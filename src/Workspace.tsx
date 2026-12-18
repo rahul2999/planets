@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, GripVertical, LayoutList, List,
+  ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, Download, GripVertical, LayoutList, List,
   Plus, RotateCcw, SlidersHorizontal, X,
 } from 'lucide-react';
+import { exportGraphic } from './graphic';
 import { chartFor } from './varga';
 import { mansion, type Sky } from './sky';
 import { signs } from './chart';
@@ -36,15 +37,14 @@ function jump(id: Division) {
   });
 }
 
-function ChartCard({ item, update, replace, natal }: {
-  natal?: Sky;
+function ChartCard({ item, update, replace, natal, selection, choose }: {
+  natal?: Sky; selection: number; choose: (index: number) => void;
   item: View; update: (patch: Partial<View>) => void; replace: () => void;
 }) {
   const { division, collapsed, style, symbols } = item;
   const [label, sampleAsc] = divisions[division];
   const { ascendant, bodies } = useMemo(() => natal ? chartFor(natal, division) :
     { ascendant: sampleAsc, bodies: placements(division) }, [natal, division, sampleAsc]);
-  const [selection, choose] = useState(0);
   const selected = bodies[selection];
   const chart = { bodies, ascendant, selected, onSelect: (body: typeof selected) => choose(bodies.indexOf(body)) };
   return <article className="chart panel" id={'view-' + division} tabIndex={-1} aria-label={title(division)}>
@@ -52,6 +52,10 @@ function ChartCard({ item, update, replace, natal }: {
       <h2><button className="chart-name" aria-label={'Replace ' + division} onClick={replace}>
         <span>{division}</span>{label}<ChevronDown/>
       </button></h2>
+      {!collapsed && style !== 'Table' && <button className="icon" title="Download SVG" aria-label={'Download ' + division + ' SVG'} onClick={() => {
+        const svg = document.querySelector<SVGSVGElement>('#view-' + division + ' .chart-body svg');
+        if (svg) exportGraphic(svg, division);
+      }}><Download/></button>}
       {!collapsed && style.endsWith('Indian') && <button className="icon symbol-switch"
         aria-label={symbols ? 'Use letters' : 'Use symbols'} aria-pressed={symbols}
         onClick={() => update({symbols: !symbols})}>{symbols ? 'Ab' : '☉︎'}</button>}
@@ -73,7 +77,7 @@ function ChartCard({ item, update, replace, natal }: {
       </div>
       <div className="chart-body">
         {style === 'Wheel' ? <Wheel {...chart}/> : style !== 'Table' &&
-          <Kundli {...chart} south={style === 'South Indian'} symbols={symbols}/>}
+          <Kundli {...chart} east={style === 'East Indian'} south={style === 'South Indian'} symbols={symbols}/>}
         <div className="reading" aria-live="polite">
           <h3>{selected.name}{selected.retrograde && ' ℞'} in {selected.sign} · House {selected.house}</h3>
           <p>{!natal && division === 'D1' ? selected.prompt : `${selected.position} · ${signs[ascendant]} Lagna`}</p>
@@ -132,6 +136,7 @@ function Editor({ layout, apply, close }: {
 type Dialog = 'add' | 'jump' | 'layouts' | 'edit' | Division;
 
 export function Workspace({ natal }: { natal?: Sky }) {
+  const [selection, choose] = useState(0);
   const [prefs, setPrefs] = useState(restore);
   const [error, setError] = useState(false);
   const [dialog, show] = useState<Dialog>();
@@ -186,7 +191,7 @@ export function Workspace({ natal }: { natal?: Sky }) {
     </div>
     {error && <p role="alert">Layouts will last for this session only. Local storage is unavailable.</p>}
     <div className={'stack' + (current.columns ? ' compare' : '')}>
-      {charts.map(c => <ChartCard natal={natal} key={c.division} item={c} replace={() => show(c.division)}
+      {charts.map(c => <ChartCard selection={selection} choose={choose} natal={natal} key={c.division} item={c} replace={() => show(c.division)}
         update={patch => change({ ...current, charts: charts.map(item => item === c ? {...c, ...patch} : item) })}/>)}
     </div>
     <div className="stack-actions">

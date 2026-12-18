@@ -26,3 +26,8 @@ test('Moon chart moves the first house without changing the zodiac', () => {
   expect(moon.bodies[1].house).toBe(1);
   expect(moon.bodies.map(b => b.index)).toEqual(natal.bodies.map(b => b.index));
 });
+
+test('Surya chart keeps the Sun in the first house', () => {
+  const data = sky(0,{name:'Test',zone:'UTC',lat:0,lon:0});
+  expect(chartFor(data,'Sun').bodies[0].house).toBe(1);
+});

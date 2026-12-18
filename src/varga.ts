@@ -4,7 +4,7 @@ import { norm, type Sky } from './sky';
 
 // Zero-based signs. Keep the fraction of the occupied part until display.
 export function divide(longitude: number, id: Division) {
-  if (id === 'D1' || id === 'Moon') return longitude;
+  if (id === 'D1' || id === 'Moon' || id === 'Sun') return longitude;
   const sign = Math.floor(longitude / 30);
   const odd = sign % 2 === 0;
   const within = longitude % 30;
@@ -36,7 +36,7 @@ export function divide(longitude: number, id: Division) {
 }
 
 export function chartFor(sky: Sky, id: Division) {
-  const ascendant = Math.floor((id === 'Moon' ? sky.longitudes[1] : divide(sky.asc, id)) / 30);
+  const ascendant = Math.floor((id === 'Sun' ? sky.longitudes[0] : id === 'Moon' ? sky.longitudes[1] : divide(sky.asc, id)) / 30);
   const bodies: Placement[] = sky.longitudes.map((v, i) => {
     const angle = divide(v, id);
     const { name, symbol } = sample[i];

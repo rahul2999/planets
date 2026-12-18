@@ -19,12 +19,13 @@ export const divisions = {
   D40: ['Khavedamsha', 8, [8, 3, 5, 0, 6, 1, 10, 2, 8]],
   D45: ['Akshavedamsha', 11, [11, 0, 3, 7, 2, 9, 4, 5, 11]],
   D60: ['Shashtiamsha', 4, [2, 4, 3, 8, 9, 10, 6, 7, 1]],
+  Sun: ['Surya', sample[0].index, sample.map(body => body.index)],
   Moon: ['Chandra', sample[1].index, sample.map(body => body.index)],
 } as const;
 
 export type Division = keyof typeof divisions;
 export const options = Object.keys(divisions) as Division[];
-export const styles = ['North Indian', 'South Indian', 'Wheel', 'Table'] as const;
+export const styles = ['North Indian', 'South Indian', 'East Indian', 'Wheel', 'Table'] as const;
 export type Style = typeof styles[number];
 export interface View {
   division: Division;
@@ -43,7 +44,7 @@ export function placements(id: Division): Placement[] {
   return sample.map((body, i) => {
     // Space invented placements evenly inside each sign to keep the markers legible.
     const same = sample.map((_, index) => index).filter(index => indices[index] === indices[i]);
-    const minutes = id === 'Moon' ? Math.round(body.angle * 60) + rising * 1800 :
+    const minutes = id === 'Moon' || id === 'Sun' ? Math.round(body.angle * 60) + rising * 1800 :
       indices[i] * 1800 + Math.round(1800 * (same.indexOf(i) + 1) / (same.length + 1));
     return { ...body, ...locate(minutes, ascendant) };
   });

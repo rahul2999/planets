@@ -155,6 +155,10 @@ test('downloads a positions table and a calendar event locally', async ({page}) 
   await page.getByLabel('Birthplace').fill('New Delhi');
   await page.locator('.suggestions button').first().click();
   await button(page, 'Calculate chart').click();
+  await page.getByLabel('D1 chart style').selectOption('East Indian');
+  const svg = page.waitForEvent('download');
+  await button(page, 'Download D1 SVG').click();
+  expect((await svg).suggestedFilename()).toBe('planets-D1.svg');
   await button(page, 'Positions').click();
   const csv = page.waitForEvent('download');
   await button(page,'Export CSV').click();
