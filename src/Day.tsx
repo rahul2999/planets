@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react';
 import { findPlaces, places, type Place } from './places';
+import { validPlace } from './time';
 import { Almanac } from './Almanac';
 import { events, panchang } from './calendar';
 import { useAtlas } from './useAtlas';
@@ -60,6 +61,10 @@ export function Day() {
   const request = useRef(0);
   function choose(city: Place, remember: boolean) {
     request.current++;
+    if (!validPlace(city)) {
+      setStatus('This location or time zone is unavailable in this browser. Choose another city.');
+      return;
+    }
     setPlace(city);
     setStatus('');
     setOpen(false);
@@ -104,7 +109,7 @@ export function Day() {
       const name = localStorage.getItem(preference);
       if (atlas && name) {
         const city = atlas.byName(name);
-        if (city) setPlace(city);
+        if (city && validPlace(city)) setPlace(city);
       }
     } catch { /* City stays in memory. */ }
   }, [atlas]);

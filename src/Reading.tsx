@@ -7,6 +7,8 @@ import { useAtlas } from './useAtlas';
 import { bases, defaults, degrees, horizon, lords, mansion, norm, planets, position, sky, type Settings, type Sky } from './sky';
 import { signs } from './chart';
 import { Almanac } from './Almanac';
+import type { RecordEntry } from './library';
+import { Compare } from './Compare';
 import { Study } from './Study';
 import { Timing } from './Timeline';
 import { Workspace } from './Workspace';
@@ -52,7 +54,7 @@ export function Details({ data }: {data: Sky}) {
   </section>;
 }
 
-function Results({ birth, site, start }: {birth: Birth; site: Place; start: number}) {
+function Results({ birth, entries, site, start }: {birth: Birth; entries: RecordEntry[]; site: Place; start: number}) {
   const [settings, setSettings] = useState<Settings>(defaults);
   const [tab, setTab] = useState('Charts');
   const data = useMemo(() => sky(start, site, settings), [start, site, settings]);
@@ -91,10 +93,11 @@ function Results({ birth, site, start }: {birth: Birth; site: Place; start: numb
     {sensitive && <p className="notice">The rising sign changes within {delta} minute(s) of the entered time.</p>}
     {boundary && <p className="notice">A planet is near a sign boundary or the Moon is near a Pada boundary. Small differences may change the result.</p>}
     <div className="switcher">
-      {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis'].map(t => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}
+      {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis', 'Compare'].map(t => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}
       <button onClick={() => window.print()}><Printer/>Print</button>
     </div>
     {tab === 'Charts' && <Workspace natal={data}/>}
+    {tab === 'Compare' && <Compare data={data} entries={entries}/>}
     {tab === 'Analysis' && <Study data={data}/>}
     {tab === 'Timing' && <Timing data={data}/>}
     {tab === 'Panchang' && <section className="panel"><Almanac at={data.at} site={site} birth settings={settings}/></section>}
@@ -103,14 +106,14 @@ function Results({ birth, site, start }: {birth: Birth; site: Place; start: numb
   </>;
 }
 
-export function Reading({ birth }: {birth: Birth}) {
+export function Reading({ birth, entries }: {birth: Birth; entries: RecordEntry[]}) {
   const atlas = useAtlas();
   const site = birth.site ?? findPlaces(birth.place).find(p => p.name === birth.place) ?? atlas?.byName(birth.place);
   if (!site) return <p className="notice">Choose Edit to confirm the birthplace and time zone for this earlier record.</p>;
   try {
     const { start, end } = birthWindow(birth, site);
     if (end !== start) return <Unknown birth={birth} site={site} start={start} end={end}/>;
-    return <Results birth={birth} site={site} start={start}/>;
+    return <Results entries={entries} birth={birth} site={site} start={start}/>;
   } catch (e) {
     return <p role="alert">{(e as Error).message} Choose Edit to correct the details.</p>;
   }

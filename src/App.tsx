@@ -93,6 +93,7 @@ export function App() {
           {active && <p>{describe(active)}</p>}
         </div>
         {active ? <div className="actions">
+          <button onClick={() => { setDraft(blank); location.hash = 'home'; }}>New chart</button>
           <button onClick={() => { setDraft(active); location.hash = 'home'; }}><Pencil/>Edit</button>
           <button disabled={saving || !!savedId} onClick={() => save(active)}>
             {savedId ? <><Check/>Saved</> : <><Bookmark/>Save</>}
@@ -100,7 +101,7 @@ export function App() {
           <button onClick={() => download(active)}><Download/>Export JSON</button>
         </div> : <a className="text-btn" href="#home"><Pencil/>New chart</a>}
       </div>
-      {active ? <Reading birth={active}/> : <>
+      {active ? <Reading birth={active} entries={entries.filter(entry => entry.id !== savedId)}/> : <>
         <div className="notice">Fictional example · Use New chart for your own birth details.</div>
         <Workspace/>
       </>}
