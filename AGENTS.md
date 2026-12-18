@@ -6,12 +6,12 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [design](docs/design.md) and the [test 
 
 - Proceed with routine implementation, documentation, tests, builds and local commits within the requested scope. No separate owner review is needed for these steps. Respect requests to plan only or leave work uncommitted.
 - Commit often, once each small, coherent change is ready. Check the staged diff, include only the intended files and run relevant checks. Use a short, plain-language message that describes what changed, such as “Show D9 below D1 on phones”.
-- Once a remote exists, start focused branches from the latest main. Use pull requests and squash merges.
+- Start focused branches from the latest main. Push the working branch, open a pull request and squash merge into main when the requested work is ready. Report local test results in the pull request. Follow any narrower instructions for a given task.
 
 ## When to ask
 
-- Get explicit authorization before creating a remote repository, pushing branches or tags, opening a pull request, merging, changing protections, releasing or deploying Pages. For a push, show the commits, destination and checks. Existing approval covers the agreed actions and destination.
-- Ask before discarding user work, rewriting shared history or taking other destructive actions unless the owner has already authorized that specific action. Explain the impact and what decision is needed.
+- The normal pull request process above is authorized. Ask before changing repository visibility or protections, rewriting shared history, pushing tags, releasing or deploying Pages. Keep CI and Pages workflows out of the prototype unless the owner requests them.
+- Ask before discarding user work or taking other destructive actions unless the owner has already authorized that specific action. Explain the impact and what decision is needed.
 
 ## Other repositories
 

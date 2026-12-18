@@ -6,6 +6,6 @@ Read the [design](docs/design.md) and [test guide](tests/README.md). Start a foc
 2. Add a small regression test. For chart math, specify the units, conventions and expected values.
 3. Run the [local checks](README.md) and inspect the packaged preview. Record any manual checks.
 4. Update the [changelog](CHANGELOG.md) and relevant guides. Inspect the diff and new files for personal data or machine-specific details.
-5. Open a pull request against main with a concise title, changes, checks and limitations. Resolve review threads and squash merge after checks pass and a maintainer approves.
+5. Open a pull request against main with a concise title, changes, checks and limitations. Report local test results, resolve review threads and squash merge when ready. The prototype has no CI or required reviewer.
 
 Coding agents must follow [AGENTS.md](AGENTS.md). Report sensitive issues through the [security policy](SECURITY.md).

@@ -20,11 +20,11 @@ node --test
 node scripts/build.js
 ```
 
-Open `site/index.html` to review the exact files prepared for GitHub Pages. The generated directory stays out of Git.
+Open `site/index.html` to review the prototype locally. The generated directory stays out of Git.
 
 - [Design and calculation scope](docs/design.md)
 - [Test guide](tests/README.md)
-- [Publishing on GitHub Pages](docs/publishing.md)
+- [Prototype and publishing status](docs/publishing.md)
 - [Contributing](CONTRIBUTING.md) and [security](SECURITY.md)
 - [Changelog](CHANGELOG.md)
 
