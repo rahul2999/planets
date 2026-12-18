@@ -109,6 +109,9 @@ export function App() {
     </main>}
     {guide && <Modal title="Chart guide" close={() => setGuide(false)}>
       <p>Every chart in this prototype uses fictional positions. Save birth details on this device or export them for later. JSON files include private notes.</p>
+      <h3>Reading the charts</h3>
+      <p>D1 (Rashi) is the birth chart. D9 (Navamsha) is a divisional chart. Choose the title to replace a chart, or change its style underneath. Add more charts below the stack.</p>
+      <p>In the North Indian view, the top diamond is the first house. Numbers identify signs from Aries (1) through Pisces (12). The South Indian view keeps signs fixed. Asc marks the rising sign.</p>
       <h3>Reading the wheel</h3>
       <p>Pick a planet in the list or on the wheel. Each sign covers 30 degrees, marked in five-degree steps.</p>
       <h3>Counting houses</h3>

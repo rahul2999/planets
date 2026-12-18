@@ -24,6 +24,12 @@ function stars(count: number, offset: number, radius: number, size: number) {
 }
 
 export function Wheel({ bodies, ascendant, selected, onSelect }: ChartProps) {
+  // Stagger neighbouring labels while keeping the degree ticks fixed.
+  const ordered = [...bodies].sort((a, b) => a.angle - b.angle);
+  const dense = ordered.some((b, i) => i > 0 && b.angle - ordered[i - 1].angle < 9);
+  const paired = ordered.some((b, i) => i > 0 && b.angle - ordered[i - 1].angle < 18);
+  const radius = dense ? 11 : paired ? 16 : 23;
+  const track = (body: Placement) => dense ? (ordered.indexOf(body) % 2 ? 166 : 132) : 150;
   return <svg className="wheel" viewBox="-265 -265 530 530" aria-hidden="true">
     <circle r="250" className="paper"/>
     <circle r="241" className="sky"/>
@@ -58,11 +64,11 @@ export function Wheel({ bodies, ascendant, selected, onSelect }: ChartProps) {
     {bodies.map(body => <g key={body.name}
       className={`marker ${body.name} ${body === selected ? 'active' : ''}`}
       onClick={() => onSelect(body)}>
-      <line x1="-169" x2="-201" transform={`rotate(${-body.angle})`}/>
+      <line x1={-track(body)} x2="-201" transform={`rotate(${-body.angle})`}/>
       <circle r="3" transform={`translate(${point(body.angle, 199)})`}/>
-      <g transform={`translate(${point(body.angle, 150)})`}>
-        <circle r="23" className="disc"/>
-        <text y="1">{body.symbol}︎</text>
+      <g transform={`translate(${point(body.angle, track(body))})`}>
+        <circle r={radius} className="disc"/>
+        <text transform={`scale(${radius / 23})`} y="1">{body.symbol}︎</text>
       </g>
     </g>)}
   </svg>;
