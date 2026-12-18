@@ -1,12 +1,12 @@
 # Planets feature roadmap
 
-**First release · 0.1 · Planned**
+**First release · 0.1 · In development**
 
 Planets is a free, MIT-licensed Vedic astrology website. Someone opening their first Kundli on a phone should be able to generate and understand a chart in a few steps. An experienced astrologer should be able to inspect the same chart down to individual calculations, compare divisions and save a preferred layout.
 
 **0.1 is one release.** All the first-release features below ship together, including compatibility, Shadbala and Ashtakavarga. The work can land in small pull requests. Later releases will refine the experience and add specialist features as needed.
 
-The hosted prototype uses fictional placements. See the [README](../README.md) for implemented features and current limits. The checklist below covers complete release requirements. CI stays off and Pages deployments are manual.
+The prototype calculates real charts from birth inputs. The sample remains fictional. The 16 divisions, Panchang, transits, aspects, basic Yoga rules, unreduced Ashtakavarga, comparison and backups are available to try. Partial items remain unchecked, including expanded strength calculations, compatibility scoring, additional house systems, event searches, reports and verification on physical phones. See the [README](../README.md) for implemented features and current limits. The checklist below covers complete release requirements. CI stays off and Pages deployments are manual.
 
 ## Product commitments
 
@@ -104,7 +104,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 
 ### Birth chart and planetary detail
 
-- [ ] Calculate the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu and Lagna. Start with the sidereal zodiac, Lahiri ayanamsa, whole-sign houses and mean nodes. Offer true nodes and documented alternative settings. Keep optional outer planets hidden by default.
+- [x] Calculate the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu and Lagna. Start with the sidereal zodiac, Lahiri ayanamsa, whole-sign houses and mean nodes. Offer true nodes and documented alternative settings. Keep optional outer planets hidden by default.
 - [ ] Show Lagna, Moon and Sun signs, ruling planets, birth Nakshatra and Pada, current Mahadasha and Antardasha. Include birth Panchang, local sunrise and sunset, lunar month, Paksha, Gana, Nadi, Yoni, Varna, Vashya and naming syllables.
 - [ ] Provide North Indian, South Indian, East Indian, circular and table views. Default to North Indian. Include Moon and Sun reference charts and Bhava Chalit.
 - [ ] Show precise longitude, sign, house, Nakshatra, Pada, sign and Nakshatra lords, latitude, declination, daily motion, retrograde and stationary states. Handle several bodies in one house without overlapping labels.
@@ -118,7 +118,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 
 ### Divisional charts
 
-- [ ] Support the full set of sixteen divisions below. Offer a matrix of planetary placements, linked highlights, chart comparison and Vargottama indicators.
+- [x] Support the full set of sixteen divisions below. Offer a matrix of planetary placements, linked highlights, chart comparison and Vargottama indicators.
 - [ ] Explain the selected calculation method and highlight divisions sensitive to the entered birth-time range. Preserve full precision until display.
 
 | Division | Traditional focus | Division | Traditional focus |
@@ -134,7 +134,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 
 ### Dashas and transits
 
-- [ ] Calculate the Vimshottari starting lord and balance at birth. Show the 120-year cycle with expandable Mahadasha, Antardasha, Pratyantardasha, Sookshma and Prana periods. Document the year-length convention.
+- [x] Calculate the Vimshottari starting lord and balance at birth. Show the 120-year cycle with expandable Mahadasha, Antardasha, Pratyantardasha, Sookshma and Prana periods. Document the year-length convention.
 - [ ] Jump to today or any date, filter by planet, inspect exact period boundaries and remaining time, add private notes and export selected dates to a calendar.
 - [ ] Show Gochar positions beside or over the natal chart. Switch the reference between Lagna, Moon and natal planets. Step by day, month or year and compare with the active Dasha.
 - [ ] List sign and Nakshatra changes, conjunctions, exact contacts, retrograde intervals and upcoming events. Include Sade Sati phases, Dhaiya, Ashtama Shani and Kantaka Shani with entry, exit and re-entry dates.

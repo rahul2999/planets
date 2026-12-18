@@ -2,12 +2,14 @@
 
 ## Unreleased
 
-- Stack D1 and D9 on mobile. Add, replace and reorder sample charts, save layouts and compare columns on desktop.
-- Select North Indian, South Indian, wheel or table views for each chart.
-- Support manual publication of the static prototype from main.
-- Add a mobile birth form, local sunrise and sunset estimates, saved records and JSON import and export.
-- Migrate the interactive preview to React, TypeScript and Vite.
+- Calculate a birth chart privately. Explore divisions, timing, Panchang and traditional rules or compare two charts.
+- Switch chart styles from a phone dropdown or desktop buttons. Save and restore charts, print a view or download a chart, table or calendar event.
+- Added the star logo, site icon and Changelog tab with links to each published change.
 
+## Earlier prototype
+
+- Stack and reorder sample charts, save layouts and switch between views.
+- Moved the mobile form and library to React, TypeScript and Vite with manual publication.
 - Explore nine fictional placements on a whole-sign chart using the wheel or keyboard-accessible list.
 - Read a short chart guide and switch between light and dark themes.
 - Preview the app from local files and build a local copy for testing.
