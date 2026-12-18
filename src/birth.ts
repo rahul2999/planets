@@ -1,5 +1,12 @@
+import { bases, type Settings } from './sky';
+import { validPlace } from './time';
+import type { Place } from './places';
+
 export const precisions = ['Exact', 'Approximate', 'Time range', 'Unknown'] as const;
 export interface Birth {
+  settings?: Settings;
+  site?: Place;
+  fold?: 'first' | 'second';
   name: string;
   date: string;
   time: string;
@@ -21,6 +28,10 @@ export function validBirth(data: unknown): data is Birth {
   const date = new Date(value.date);
   return /^\d{4}-\d\d-\d\d$/.test(value.date) && Number.isFinite(date.getTime())
     && date.toISOString().slice(0, 10) === value.date
+    && (value.site === undefined || (validPlace(value.site) && value.site.name === value.place))
+    && (value.settings === undefined || (value.settings !== null && typeof value.settings.zodiac === 'string'
+      && Object.hasOwn(bases, value.settings.zodiac) && typeof value.settings.trueNode === 'boolean'))
+    && (value.fold === undefined || value.fold === 'first' || value.fold === 'second')
     && precisions.includes(value.precision)
     && (value.precision === 'Unknown' ? !value.time : clock.test(value.time))
     && (value.precision === 'Time range' ? clock.test(value.end) && value.end > value.time : !value.end)

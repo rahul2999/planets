@@ -13,10 +13,9 @@ test('the static bundle contains only local app assets and licenses', async () =
   const files = result.output.map(file => file.fileName);
   assert.ok(files.includes('index.html') && files.includes('LICENSE.txt'));
   for (const file of result.output) {
-    assert.match(file.fileName, /^(index\.html|LICENSE\.txt|assets\/[\w-]+\.(css|js))$/);
+    assert.match(file.fileName, /^(index\.html|LICENSE\.txt|assets\/[\w-]+\.(css|js|svg))$/);
     if (file.type === 'asset' && file.fileName === 'index.html') {
       for (const [, link] of String(file.source).matchAll(/(?:href|src)="([^"]+)"/g)) {
-        if (link === 'data:,') continue; // Suppress browser requests for a default favicon.
         assert.ok(link.startsWith('./') && files.includes(link.slice(2)), link);
       }
     }

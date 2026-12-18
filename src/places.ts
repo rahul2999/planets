@@ -70,24 +70,3 @@ export function localDate(at: Date, zone: string) {
   const part = (key: string) => Number(parts.find(p => p.type === key)?.value);
   return Date.UTC(part('year'), part('month') - 1, part('day'));
 }
-
-// Approximate solar events for the selected civil day. Coordinates use east-positive longitude.
-export function daylight(at: Date, { zone, lat, lon }: Place) {
-  const day = localDate(at, zone);
-  const year = new Date(day).getUTCFullYear();
-  const start = Date.UTC(year, 0, 1);
-  const angle = 2 * Math.PI * (day - start) / (Date.UTC(year + 1, 0, 1) - start);
-  const { sin, cos, tan, acos, PI } = Math;
-  const equation = 229.18 * (0.000075 + 0.001868 * cos(angle) - 0.032077 * sin(angle)
-    - 0.014615 * cos(2 * angle) - 0.040849 * sin(2 * angle));
-  const declination = 0.006918 - 0.399912 * cos(angle) + 0.070257 * sin(angle)
-    - 0.006758 * cos(2 * angle) + 0.000907 * sin(2 * angle)
-    - 0.002697 * cos(3 * angle) + 0.00148 * sin(3 * angle);
-  const rad = PI / 180;
-  const limit = cos(90.833 * rad) / (cos(lat * rad) * cos(declination)) - tan(lat * rad) * tan(declination);
-  if (Math.abs(limit) > 1) return null;
-  const noon = 720 - 4 * lon - equation;
-  const half = 4 * acos(limit) / rad;
-  const event = (minutes: number) => new Date(day + Math.round(minutes) * 60000);
-  return { sunrise: event(noon - half), sunset: event(noon + half) };
-}

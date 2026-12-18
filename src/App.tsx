@@ -1,25 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  BookOpen, Bookmark, Check, Download, FolderOpen, Home as House, Moon, Orbit, Pencil, Sun,
+  BookOpen, Bookmark, History, Check, Download, FolderOpen, Home as House, Moon, Orbit, Pencil, Sun,
 } from 'lucide-react';
+import { Changelog } from './Changelog';
+import stars from './stars.svg';
 import { Modal } from './Modal';
 import { Home } from './Home';
 import { Library } from './SavedCharts';
 import { blank, describe, type Birth } from './birth';
-import { deleteRecord, exportFile, readLibrary, writeRecord, type RecordEntry } from './library';
+import { deleteRecord, download, readLibrary, writeRecord, type RecordEntry } from './library';
+import { Reading } from './Reading';
 import { Workspace } from './Workspace';
-
-function download(data: Birth) {
-  const url = URL.createObjectURL(new Blob([exportFile(data)], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'planets-chart.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 const navigation = [
   ['#home', House, 'Home'], ['#charts', Orbit, 'Charts'], ['#saved', FolderOpen, 'Saved'],
+  ['#changelog', History, 'Changelog'],
 ] as const;
 
 function currentPage() {
@@ -75,10 +70,10 @@ export function App() {
     } catch { setWarning('Could not delete this record. Check your browser storage settings.'); }
   }
 
-  const library = <Library compact={page === '#home'} entries={entries} open={open} remove={remove}/>;
+  const library = <Library append={added => setEntries(rows => [...added, ...rows])} compact={page === '#home'} entries={entries} open={open} remove={remove}/>;
   return <div className={'app' + (dark ? ' dark' : '')}>
     <header><div className="bar">
-      <a className="site-name" href="#home">Planets</a>
+      <a className="site-name" href="#home"><img alt="" width="36" height="36" src={stars}/>Planets</a>
       <nav aria-label="Main">
         {navigation.map(([hash, Icon, label]) => <a key={hash} href={hash}
           aria-current={page === hash ? 'page' : undefined}><Icon/>{label}</a>)}
@@ -90,6 +85,7 @@ export function App() {
     </div></header>
     {warning && <p role="alert">{warning}</p>}
     {page === '#home' && <Home birth={draft} update={setDraft} preview={birth => open(birth)}>{library}</Home>}
+    {page === '#changelog' && <Changelog/>}
     {page === '#saved' && <main tabIndex={-1} className="saved-page">{library}</main>}
     {page === '#charts' && <main tabIndex={-1} className="workspace">
       <div className="row chart-title">
@@ -97,6 +93,7 @@ export function App() {
           {active && <p>{describe(active)}</p>}
         </div>
         {active ? <div className="actions">
+          <button onClick={() => { setDraft(blank); location.hash = 'home'; }}>New chart</button>
           <button onClick={() => { setDraft(active); location.hash = 'home'; }}><Pencil/>Edit</button>
           <button disabled={saving || !!savedId} onClick={() => save(active)}>
             {savedId ? <><Check/>Saved</> : <><Bookmark/>Save</>}
@@ -104,20 +101,33 @@ export function App() {
           <button onClick={() => download(active)}><Download/>Export JSON</button>
         </div> : <a className="text-btn" href="#home"><Pencil/>New chart</a>}
       </div>
-      <div className="notice">Sample placements · Birth details do not change the positions yet.</div>
-      <Workspace/>
+      {active ? <Reading birth={active} entries={entries.filter(entry => entry.id !== savedId)}
+        setSettings={settings => {
+          revision.current++;
+          setActive({...active, settings});
+          setSavedId(undefined);
+        }}/> : <>
+        <div className="notice">Fictional example · Use New chart for your own birth details.</div>
+        <Workspace/>
+      </>}
     </main>}
     {guide && <Modal title="Chart guide" close={() => setGuide(false)}>
-      <p>Every chart in this prototype uses fictional positions. Save birth details on this device or export them for later. JSON files include private notes.</p>
+      <p>Choose Calculate chart for your birth details. The sample is a fictional example. Save birth details on this device or export them for later. JSON files include private notes.</p>
+      <h3>How precise is my chart?</h3>
+      <p>These are estimates. In a test of 804 dates from 1900 to 2100, the Moon differed by up to 1.17 arcminutes from an independent calculation. Check the birth time, coordinates and time zone, especially near a sign or division boundary.</p>
       <h3>Reading the charts</h3>
       <p>D1 (Rashi) is the birth chart. D9 (Navamsha) is a divisional chart. Choose the title to replace a chart, or change its style underneath. Add more charts below the stack.</p>
-      <p>In the North Indian view, the top diamond is the first house. Numbers identify signs from Aries (1) through Pisces (12). The South Indian view keeps signs fixed. Asc marks the rising sign.</p>
+      <p>In the North Indian view, the top diamond is the first house. Numbers identify signs from Aries (1) through Pisces (12). The South and East Indian views keep signs fixed. In the East Indian view, Aries is at the top centre. Select a planet to follow it across charts. Asc marks the rising sign.</p>
       <h3>Reading the wheel</h3>
       <p>Pick a planet in the list or on the wheel. Each sign covers 30 degrees, marked in five-degree steps.</p>
       <h3>Counting houses</h3>
       <p>In the sample birth chart, Taurus fills house 1. Count counterclockwise through Gemini in house 2 to Aries in house 12.</p>
       <h3>Planets and nodes</h3>
       <p>The list includes the Sun, the Moon and two lunar nodes. Rahu and Ketu sit opposite each other.</p>
+      <h3>Timing and analysis</h3>
+      <p>Dashas divide time into periods ruled by planets. Open a period to see shorter periods within it. Transits show the sky at another time. Panchang shows the lunar day, weekday, lunar mansion, Yoga and Karana.</p>
+      <p>Analysis explains traditional rules behind each combination. These interpretations cannot predict individual outcomes.</p>
+      <p>Planets · 0.1 prototype · City data © GeoNames contributors · <a className="text-btn" href="./LICENSE.txt" target="_blank" rel="noreferrer">Licenses</a></p>
     </Modal>}
   </div>;
 }

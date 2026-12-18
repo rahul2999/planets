@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, GripVertical, LayoutList, List,
+  ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, Download, GripVertical, LayoutList, List,
   Plus, RotateCcw, SlidersHorizontal, X,
 } from 'lucide-react';
+import { exportGraphic } from './graphic';
+import { chartFor } from './varga';
+import { mansion, type Sky } from './sky';
 import { signs } from './chart';
 import { Modal } from './Modal';
 import { Kundli } from './Kundli';
@@ -34,19 +37,28 @@ function jump(id: Division) {
   });
 }
 
-function ChartCard({ item, update, replace }: {
+function ChartCard({ item, update, replace, natal, selection, choose }: {
+  natal?: Sky; selection: number; choose: (index: number) => void;
   item: View; update: (patch: Partial<View>) => void; replace: () => void;
 }) {
   const { division, collapsed, style, symbols } = item;
-  const [label, ascendant] = divisions[division];
-  const bodies = useMemo(() => placements(division), [division]);
-  const [selected, onSelect] = useState(bodies[0]);
-  const chart = { bodies, ascendant, selected, onSelect };
+  const [label, sampleAsc] = divisions[division];
+  const { ascendant, bodies } = useMemo(() => natal ? chartFor(natal, division) :
+    { ascendant: sampleAsc, bodies: placements(division) }, [natal, division, sampleAsc]);
+  const selected = bodies[selection];
+  const chart = { bodies, ascendant, selected, onSelect: (body: typeof selected) => choose(bodies.indexOf(body)) };
   return <article className="chart panel" id={'view-' + division} tabIndex={-1} aria-label={title(division)}>
     <div className="row">
       <h2><button className="chart-name" aria-label={'Replace ' + division} onClick={replace}>
         <span>{division}</span>{label}<ChevronDown/>
       </button></h2>
+      {!collapsed && style !== 'Table' && <button className="icon" title="Download SVG" aria-label={'Download ' + division + ' SVG'} onClick={() => {
+        const svg = document.querySelector<SVGSVGElement>('#view-' + division + ' .chart-body svg');
+        if (svg) exportGraphic(svg, division);
+      }}><Download/></button>}
+      {!collapsed && style.endsWith('Indian') && <button className="icon symbol-switch"
+        aria-label={symbols ? 'Use letters' : 'Use symbols'} aria-pressed={symbols}
+        onClick={() => update({symbols: !symbols})}>{symbols ? 'Ab' : '☉︎'}</button>}
       <button className="icon" aria-label={(collapsed ? 'Expand ' : 'Collapse ') + division}
         aria-expanded={!collapsed} onClick={() => update({ collapsed: !collapsed })}>
         {collapsed ? <ChevronDown/> : <ChevronUp/>}
@@ -54,19 +66,21 @@ function ChartCard({ item, update, replace }: {
     </div>
     {!collapsed && <>
       <div className="card-options">
-        <select aria-label={division + ' chart style'} value={style} onChange={e => update({ style: e.target.value as Style })}>
+        <select className="mobile-style" aria-label={division + ' chart style'} value={style}
+          onChange={e => update({ style: e.target.value as Style })}>
           {styles.map(option => <option key={option}>{option}</option>)}
         </select>
-        {style.endsWith('Indian') && <button aria-pressed={symbols} onClick={() => update({symbols: !symbols})}>
-          {symbols ? 'Use letters' : 'Use symbols'}
-        </button>}
+        <div className="styles" role="group" aria-label={division + ' display options'}>
+          {styles.map(option => <button key={option} aria-label={option} aria-pressed={style === option}
+            onClick={() => update({ style: option })}>{option.split(' ')[0]}</button>)}
+        </div>
       </div>
       <div className="chart-body">
         {style === 'Wheel' ? <Wheel {...chart}/> : style !== 'Table' &&
-          <Kundli {...chart} south={style === 'South Indian'} symbols={symbols}/>}
+          <Kundli {...chart} east={style === 'East Indian'} south={style === 'South Indian'} symbols={symbols}/>}
         <div className="reading" aria-live="polite">
-          <h3>{selected.name} in {selected.sign} · House {selected.house}</h3>
-          <p>{division === 'D1' ? selected.prompt : `${selected.position} · ${signs[ascendant]} Lagna`}</p>
+          <h3>{selected.name}{selected.retrograde && ' ℞'} in {selected.sign} · House {selected.house}</h3>
+          <p>{!natal && division === 'D1' ? selected.prompt : `${selected.position} · ${signs[ascendant]} Lagna`}</p>
         </div>
       </div>
       {style === 'Table' ? <Positions {...chart}/> :
@@ -121,7 +135,8 @@ function Editor({ layout, apply, close }: {
 
 type Dialog = 'add' | 'jump' | 'layouts' | 'edit' | Division;
 
-export function Workspace() {
+export function Workspace({ natal }: { natal?: Sky }) {
+  const [selection, choose] = useState(0);
   const [prefs, setPrefs] = useState(restore);
   const [error, setError] = useState(false);
   const [dialog, show] = useState<Dialog>();
@@ -166,7 +181,9 @@ export function Workspace() {
   }
   return <>
     <div className="summary">
-      <div><small>Lagna</small>Taurus</div><div><small>Moon sign</small>Pisces</div><div><small>Nakshatra</small>Revati</div>
+      <div><small>Lagna</small>{natal ? signs[Math.floor(natal.asc / 30)] : 'Taurus'}</div>
+      <div><small>Moon sign</small>{natal ? signs[Math.floor(natal.longitudes[1] / 30)] : 'Pisces'}</div>
+      <div><small>Nakshatra</small>{natal ? mansion(natal.longitudes[1]).name : 'Revati'}</div>
     </div>
     <div className="toolbar">
       <button title="Choose or save a layout" onClick={() => show('layouts')}><LayoutList/>{current.name}{modified ? ' *' : ''}<ChevronDown/></button>
@@ -174,7 +191,7 @@ export function Workspace() {
     </div>
     {error && <p role="alert">Layouts will last for this session only. Local storage is unavailable.</p>}
     <div className={'stack' + (current.columns ? ' compare' : '')}>
-      {charts.map(c => <ChartCard key={c.division} item={c} replace={() => show(c.division)}
+      {charts.map(c => <ChartCard selection={selection} choose={choose} natal={natal} key={c.division} item={c} replace={() => show(c.division)}
         update={patch => change({ ...current, charts: charts.map(item => item === c ? {...c, ...patch} : item) })}/>)}
     </div>
     <div className="stack-actions">

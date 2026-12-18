@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react';
-import { daylight, findPlaces, places, type Place } from './places';
+import { findPlaces, places, type Place } from './places';
+import { validPlace } from './time';
+import { Almanac } from './Almanac';
+import { events, panchang } from './calendar';
+import { useAtlas } from './useAtlas';
 import { Modal } from './Modal';
 
 function Horizon() {
@@ -57,6 +61,10 @@ export function Day() {
   const request = useRef(0);
   function choose(city: Place, remember: boolean) {
     request.current++;
+    if (!validPlace(city)) {
+      setStatus('This location or time zone is unavailable in this browser. Choose another city.');
+      return;
+    }
     setPlace(city);
     setStatus('');
     setOpen(false);
@@ -86,14 +94,26 @@ export function Day() {
     }).catch(() => {});
     return () => { request.current++; clearInterval(timer); };
   }, []);
-  const events = daylight(now, place);
+  const [full, setFull] = useState(false);
+  const times = useMemo(() => events(+now, place), [now, place]);
+  const limbs = useMemo(() => panchang(+now), [now]);
   const day = now.toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long', timeZone: place.zone,
   });
-  const time = (at?: Date) => at?.toLocaleTimeString('en-US', {
+  const time = (at?: number) => (at ? new Date(at) : null)?.toLocaleTimeString('en-US', {
     hour: 'numeric', minute: '2-digit', timeZone: place.zone,
   }) ?? '—';
-  const matches = findPlaces(query);
+  const atlas = useAtlas();
+  useEffect(() => {
+    try {
+      const name = localStorage.getItem(preference);
+      if (atlas && name) {
+        const city = atlas.byName(name);
+        if (city && validPlace(city)) setPlace(city);
+      }
+    } catch { /* City stays in memory. */ }
+  }, [atlas]);
+  const matches = (atlas?.search ?? findPlaces)(query);
   return <section className="day panel" aria-label="Today's Panchang">
     <div className="skyline">
       <Horizon/>
@@ -106,18 +126,23 @@ export function Day() {
       </div>
     </div>
     <div className="sun-times">
-      <div><Sunrise/><div>Sunrise<strong>{time(events?.sunrise)}</strong></div></div>
-      <div><Sunset/><div>Sunset<strong>{time(events?.sunset)}</strong></div></div>
+      <div><Sunrise/><div>Sunrise<strong>{time(times.Sunrise)}</strong></div></div>
+      <div><Sunset/><div>Sunset<strong>{time(times.Sunset)}</strong></div></div>
     </div>
-    <p className="caption">{events ? 'Approximate local times' : 'No daily rise and set pair'} · {place.zone.replaceAll('_', ' ')}</p>
+    <div className="daily-limbs">
+      <span><small>Tithi</small>{limbs.Tithi}</span>
+      <span><small>Nakshatra</small>{limbs.Nakshatra}</span>
+    </div>
+    <button className="wide text-btn" onClick={() => setFull(true)}>View Panchang · {place.zone.replaceAll('_', ' ')}</button>
+    {full && <Modal title="Panchang" close={() => setFull(false)}><Almanac at={+now} site={place}/></Modal>}
     {open && <Modal title="Panchang location" close={() => { request.current++; setOpen(false); setStatus(''); }}>
       <p>Use your position for today’s solar times in your device time zone, or choose a city. Your birthplace stays separate.</p>
       <button className="text-btn" onClick={locate}><LocateFixed/>Use current location</button>
       {status && <p role="status">{status}</p>}
       <input type="search" placeholder="Search cities" aria-label="Search cities" value={query} onChange={e => setQuery(e.target.value)}/>
       <div className="choices">
-        {matches.map(p => <button key={p.name} onClick={() => choose(p, true)}>{p.name}<small>{p.zone}</small></button>)}
-        {!matches.length && <p>No matches in the starter list. Try another city or your current location.</p>}
+        {matches.map((p,i) => <button key={i} onClick={() => choose(p, true)}>{p.name}<small>{p.zone}</small></button>)}
+        {!matches.length && <p>No matches. Try another city or your current location.</p>}
       </div>
     </Modal>}
   </section>;

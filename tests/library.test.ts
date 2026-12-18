@@ -14,3 +14,16 @@ test('invalid or unsupported files cannot enter the library', () => {
     expect(() => parseFile(raw)).toThrow();
   }
 });
+
+test('calculation settings survive a backup and unknown options are rejected', () => {
+  const settings = {zodiac:'Raman',trueNode:true} as const;
+  expect(parseFile(exportFile({...birth, settings})).settings).toEqual(settings);
+  expect(() => parseFile(exportFile({...birth, settings}).replace('Raman','other'))).toThrow();
+});
+
+test('library backups can omit names and notes and reject a damaged batch', async () => {
+  const {backup, importData} = await import('../src/library');
+  const raw = backup([{...birth,name:'Example'},birth],false);
+  expect(importData(raw)).toEqual([{...birth,notes:''},{...birth,notes:''}]);
+  expect(() => importData(backup([birth,{...birth,date:'invalid'}],true))).toThrow();
+});
