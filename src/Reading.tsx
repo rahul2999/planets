@@ -8,6 +8,7 @@ import { bases, defaults, degrees, horizon, lords, mansion, norm, planets, posit
 import { signs } from './chart';
 import { Almanac } from './Almanac';
 import type { RecordEntry } from './library';
+import { positionsCSV, saveFile } from './reports';
 import { Compare } from './Compare';
 import { Study } from './Study';
 import { Timing } from './Timeline';
@@ -33,7 +34,9 @@ function Unknown({ birth, site, start, end }: {birth: Birth; site: Place; start:
 export function Details({ data }: {data: Sky}) {
   const rashi = chartFor(data, 'D1');
   return <section className="panel report">
-    <h2>Planetary positions</h2>
+    <div className="row"><h2>Planetary positions</h2>
+      <button className="text-btn" onClick={() => saveFile('planets.csv', positionsCSV(data), 'text/csv')}>Export CSV</button>
+    </div>
     <p>Sidereal degrees and daily motion. Select a planet for its coordinates and rulers.</p>
     <dl><div><dt>Ascendant</dt><dd>{position(data.asc)}</dd></div></dl>
     {rashi.bodies.map((body, i) => {

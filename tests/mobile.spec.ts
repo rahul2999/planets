@@ -148,3 +148,21 @@ test('shows analysis, Panchang and two different charts on a phone', async ({pag
   await expect(star.locator('td').first()).not.toContainText('Swati');
   await fits(page);
 });
+
+test('downloads a positions table and a calendar event locally', async ({page}) => {
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+  await button(page, 'Positions').click();
+  const csv = page.waitForEvent('download');
+  await button(page,'Export CSV').click();
+  expect((await csv).suggestedFilename()).toBe('planets.csv');
+  await button(page,'Timing').click();
+  await page.locator('.periods button').first().click();
+  const ics = page.waitForEvent('download');
+  await button(page,'Export ICS').click();
+  expect((await ics).suggestedFilename()).toBe('planets-Mahadasha.ics');
+  await fits(page);
+});
