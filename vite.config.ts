@@ -1,9 +1,23 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
+// Only public commit IDs and subjects are used. No author data or network requests.
+function history() {
+  try {
+    return execFileSync('git', ['log', '--first-parent', '-60', '--format=%H%x09%cs%x09%s'], {
+      encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim().split('\n').map(line => {
+      const [hash, date, subject] = line.split('\t');
+      return { hash, date, subject };
+    });
+  } catch { return []; }
+}
+
 export default defineConfig({
   base: './',
+  define: { __HISTORY__: JSON.stringify(history()) },
   build: { assetsInlineLimit: 0 },
   publicDir: false,
   test: { include: ['tests/**/*.test.ts'] },

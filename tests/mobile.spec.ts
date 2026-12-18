@@ -26,7 +26,7 @@ test('layout editing preserves the reading order, style and named copies', async
   await page.getByPlaceholder('Search by name or division').fill('D10');
   await button(page, 'D10 · Dashamsha').click();
   await expect(cards.last()).toBeInViewport();
-  await page.locator('#view-D10').getByRole('button', { name: 'South Indian' }).click();
+  await page.getByLabel('D10 chart style').selectOption('South Indian');
   await button(page, 'Edit layout').click();
   await button(page, 'Move D10 up').click();
   await page.getByLabel('Two columns on wider screens').check();
@@ -36,7 +36,7 @@ test('layout editing preserves the reading order, style and named copies', async
   await button(page, 'Save copy').click();
   await page.reload();
   await expect(cards.nth(1)).toHaveAttribute('id', 'view-D10');
-  await expect(page.locator('#view-D10').getByRole('button', {name: 'South Indian'})).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByLabel('D10 chart style')).toHaveValue('South Indian');
   await button(page, 'Custom').click();
   await page.getByRole('dialog').getByText('Career').click();
   await button(page, 'Collapse D9').click();
@@ -58,7 +58,8 @@ test('keyboard and touch selection work at phone and desktop widths', async ({ p
     await page.getByRole('link', { name: 'Home' }).click();
     await fits(page);
     await button(page, 'Explore sample chart').click();
-    await page.locator('#view-D1').getByRole('button', { name: 'Wheel' }).click();
+    if (width < 840) await page.getByLabel('D1 chart style').selectOption('Wheel');
+    else await page.locator('#view-D1').getByRole('button', { name: 'Wheel' }).click();
     await page.locator('#view-D1 .Moon .disc').tap();
     await expect(page.locator('#view-D1 .reading')).toContainText('Moon in Pisces');
     await page.locator('#view-D1 summary').click();

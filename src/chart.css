@@ -121,3 +121,8 @@ svg text {
   .line b { width: 15px; font-size: 16px; }
 }
 .marker text { pointer-events: none; }
+.mobile-style { display: none; }
+@media (max-width: 839px) {
+  .styles { display: none; }
+  .mobile-style { display: block; border: 0; color: var(--muted); font-size: .88rem; padding: 0; width: auto; margin: 0 0 10px; }
+}

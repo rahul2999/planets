@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  BookOpen, Bookmark, Check, Download, FolderOpen, Home as House, Moon, Orbit, Pencil, Sun,
+  BookOpen, Bookmark, History, Check, Download, FolderOpen, Home as House, Moon, Orbit, Pencil, Sun,
 } from 'lucide-react';
+import { Changelog } from './Changelog';
 import stars from './stars.svg';
 import { Modal } from './Modal';
 import { Home } from './Home';
@@ -12,6 +13,7 @@ import { Workspace } from './Workspace';
 
 const navigation = [
   ['#home', House, 'Home'], ['#charts', Orbit, 'Charts'], ['#saved', FolderOpen, 'Saved'],
+  ['#changelog', History, 'Changelog'],
 ] as const;
 
 function currentPage() {
@@ -82,6 +84,7 @@ export function App() {
     </div></header>
     {warning && <p role="alert">{warning}</p>}
     {page === '#home' && <Home birth={draft} update={setDraft} preview={birth => open(birth)}>{library}</Home>}
+    {page === '#changelog' && <Changelog/>}
     {page === '#saved' && <main tabIndex={-1} className="saved-page">{library}</main>}
     {page === '#charts' && <main tabIndex={-1} className="workspace">
       <div className="row chart-title">

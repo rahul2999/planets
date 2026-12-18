@@ -215,3 +215,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .site-name img { width: 31px; height: 31px; }
   .guide .lucide { display: none; }
 }
+.history section { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.history time { font-size: .85rem; color: var(--muted); }
+.history code { color: var(--accent); }
+.history ul { padding-left: 20px; margin: 0 0 10px; }
+.history li { margin: 5px 0; }
+@media (min-width: 840px) and (max-width: 990px) {
+  nav { gap: 16px; }
+  nav .lucide { display: none; }
+  .site-name { margin-right: 0; }
+}

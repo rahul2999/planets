@@ -9,7 +9,7 @@ import { Kundli } from './Kundli';
 import { Positions, Wheel } from './Wheel';
 import {
   divisions, initial, isLayout, options, placements, preset, presets, reorder, styles, view,
-  type Division, type Preferences, type SavedLayout, type View,
+  type Division, type Preferences, type SavedLayout, type Style, type View,
 } from './layout';
 
 const key = 'planets.layouts.1';
@@ -57,7 +57,11 @@ function ChartCard({ item, update, replace }: {
     </div>
     {!collapsed && <>
       <div className="card-options">
-        <div className="styles" role="group" aria-label={division + ' chart style'}>
+        <select className="mobile-style" aria-label={division + ' chart style'} value={style}
+          onChange={e => update({ style: e.target.value as Style })}>
+          {styles.map(option => <option key={option}>{option}</option>)}
+        </select>
+        <div className="styles" role="group" aria-label={division + ' display options'}>
           {styles.map(option => <button key={option} aria-label={option} aria-pressed={style === option}
             onClick={() => update({ style: option })}>{option.split(' ')[0]}</button>)}
         </div>
