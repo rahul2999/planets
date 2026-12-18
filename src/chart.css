@@ -117,3 +117,4 @@ svg text {
   .positions button { font-size: .75rem; }
   .line b { width: 15px; font-size: 16px; }
 }
+.marker text { pointer-events: none; }

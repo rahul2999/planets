@@ -1,0 +1,18 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  testMatch: '**/*.spec.ts',
+  timeout: 20000,
+  use: {
+    baseURL: 'http://127.0.0.1:4382/planets/',
+    channel: process.env.PLANETS_BROWSER || undefined,
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    permissions: [],
+  },
+  webServer: {
+    command: 'npm run preview -- --host 127.0.0.1 --port 4382 --strictPort --base /planets/',
+    url: 'http://127.0.0.1:4382/planets/',
+  },
+});
