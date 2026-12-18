@@ -7,6 +7,7 @@ import { useAtlas } from './useAtlas';
 import { bases, defaults, degrees, horizon, lords, mansion, norm, planets, position, sky, type Settings, type Sky } from './sky';
 import { signs } from './chart';
 import { Almanac } from './Almanac';
+import { Study } from './Study';
 import { Timing } from './Timeline';
 import { Workspace } from './Workspace';
 import { chartFor } from './varga';
@@ -90,10 +91,11 @@ function Results({ birth, site, start }: {birth: Birth; site: Place; start: numb
     {sensitive && <p className="notice">The rising sign changes within {delta} minute(s) of the entered time.</p>}
     {boundary && <p className="notice">A planet is near a sign boundary or the Moon is near a Pada boundary. Small differences may change the result.</p>}
     <div className="switcher">
-      {['Charts', 'Positions', 'Timing', 'Panchang'].map(t => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}
+      {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis'].map(t => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}
       <button onClick={() => window.print()}><Printer/>Print</button>
     </div>
     {tab === 'Charts' && <Workspace natal={data}/>}
+    {tab === 'Analysis' && <Study data={data}/>}
     {tab === 'Timing' && <Timing data={data}/>}
     {tab === 'Panchang' && <section className="panel"><Almanac at={data.at} site={site} birth settings={settings}/></section>}
     {tab === 'Positions' && <Details data={data}/>}
