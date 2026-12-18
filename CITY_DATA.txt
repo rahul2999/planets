@@ -1,0 +1,9 @@
+City coordinates and time zones © GeoNames contributors
+https://www.geonames.org/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Planets uses a reduced and reformatted copy of cities15000 and admin1CodesASCII
+from the GeoNames download dated 2026-12-18. Selected fields include the city,
+region, country code, coordinates, time zone and ASCII name. Rows are ordered by
+population. The license for this dataset is separate from the Planets code.

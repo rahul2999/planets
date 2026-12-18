@@ -39,6 +39,9 @@ export default defineConfig({
       generateBundle() {
         const notices = ['react', 'react-dom', 'scheduler', 'lucide-react'].map(name =>
           name + '\n' + readFileSync('node_modules/' + name + '/LICENSE', 'utf8'));
+        const astronomy = readFileSync('node_modules/astronomy-engine/astronomy.js', 'utf8');
+        notices.push(astronomy.slice(astronomy.indexOf('MIT License'), astronomy.indexOf('*/')));
+        notices.push(readFileSync('CITY_DATA.txt', 'utf8'));
         this.emitFile({
           type: 'asset', fileName: 'LICENSE.txt',
           source: [readFileSync('LICENSE', 'utf8'), ...notices].join('\n\n'),

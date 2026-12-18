@@ -17,6 +17,11 @@ export function parseFile(raw: string): Birth {
   }
   const result = { ...blank };
   for (const key of Object.keys(blank)) Object.assign(result, { [key]: data.birth[key] });
+  if (data.birth.site) {
+    const { name, zone, lat, lon } = data.birth.site;
+    result.site = { name, zone, lat, lon };
+  }
+  if (data.birth.fold) result.fold = data.birth.fold;
   return result;
 }
 
