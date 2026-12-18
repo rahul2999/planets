@@ -38,4 +38,4 @@ export const sample = entries.map(([name, symbol, sign, degree, minute, prompt])
   name, symbol, prompt, ...locate((sign * 30 + degree) * 60 + minute, rising),
 }));
 
-export type Placement = typeof sample[number];
+export type Placement = Omit<typeof sample[number], "prompt"> & { prompt: string; retrograde?: boolean };
