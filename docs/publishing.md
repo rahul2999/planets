@@ -4,7 +4,7 @@ Planets is a prototype. GitHub hosts the source. The repository has no active CI
 
 ## Local verification
 
-Run the [README checks](../README.md) and open the generated `site/index.html`. Keep the generated directory out of Git. Describe the checks and any limitations in the pull request.
+Run the [README checks](../README.md) and open the local preview URL printed by Vite. Keep the generated directory out of Git. Describe the checks and any limitations in the pull request.
 
 ## Future hosting
 

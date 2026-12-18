@@ -2,8 +2,8 @@
 
 Run the [README checks](../README.md) from a Git checkout. The repository check includes untracked, non-ignored files so it also works before the first commit. Review the tree manually for sensitive data as well.
 
-- [Chart tests](chart.test.js) cover sign transitions, house order, invalid inputs and the synthetic lunar nodes.
-- [Publication tests](public.test.js) build in a temporary directory, verify the asset list and local links, and check for private paths and filenames.
+- [Chart tests](chart.test.ts) cover sign transitions, house order, invalid inputs and the synthetic lunar nodes.
+- [Publication tests](public.test.ts) build in memory, verify the asset list and local links, and check for private paths and filenames.
 
 ## Browser checks
 

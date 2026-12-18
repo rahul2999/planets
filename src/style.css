@@ -22,7 +22,7 @@
   --brass: #d6aa6b;
 }
 * { box-sizing: border-box; }
-body {
+body, #root > div { min-height: 100vh;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -55,7 +55,7 @@ main {
   padding: clamp(32px, 6vh, 90px) 0;
 }
 .explorer { text-align: center; }
-#wheel { width: 100%; display: block; margin: auto; }
+.wheel { width: 100%; display: block; margin: auto; }
 .paper { fill: var(--paper); }
 .sky { fill: #1e354b; }
 .dark .sky { fill: #0e1c2c; }
@@ -70,7 +70,7 @@ text {
 }
 .zodiac { fill: #fff4d8; font-size: 24px; }
 .number { font: 16px var(--serif); fill: var(--muted); }
-#focus-symbol { font-size: 60px; fill: #f5cf8a; }
+.focus-symbol { font-size: 60px; fill: #f5cf8a; }
 .Sun { --tint: #ad6310; }
 .Moon { --tint: #516ca2; }
 .Mars { --tint: #ad4d3e; }
@@ -110,11 +110,11 @@ h1 { font-size: clamp(42px, 4.5vw, 64px); line-height: 1.15; letter-spacing: -2p
 }
 .columns { margin-top: 24px; height: 38px; color: var(--muted); }
 .line span:last-child { text-align: center; }
-#list button { height: clamp(46px, 6vh, 56px); font-size: 15px; }
-#list button:hover { background: color-mix(in srgb, var(--wash) 55%, transparent); }
-#list [aria-pressed=true] { background: var(--wash); box-shadow: inset 3px 0 var(--tone); }
-#list span:nth-child(-n+2) { display: flex; align-items: center; gap: 9px; }
-#list span:first-child { font-weight: 550; }
+.positions button { height: clamp(46px, 6vh, 56px); font-size: 15px; }
+.positions button:hover { background: color-mix(in srgb, var(--wash) 55%, transparent); }
+.positions [aria-pressed=true] { background: var(--wash); box-shadow: inset 3px 0 var(--tone); }
+.positions span:nth-child(-n+2) { display: flex; align-items: center; gap: 9px; }
+.positions span:first-child { font-weight: 550; }
 b, i { font: 23px var(--symbol); color: var(--tone); width: 24px; text-align: center; }
 i { font-size: 17px; color: var(--muted); width: 18px; }
 dialog {
@@ -133,8 +133,8 @@ dialog h2 { margin-bottom: 12px; }
 @media (max-width: 1000px) {
   main { grid-template-columns: 1fr 1.05fr; gap: 22px; }
   .line { padding: 0 6px; }
-  #list button { font-size: 14px; }
-  #list span:nth-child(-n+2) { gap: 4px; }
+  .positions button { font-size: 14px; }
+  .positions span:nth-child(-n+2) { gap: 4px; }
   .columns { letter-spacing: 1px; }
 }
 @media (max-width: 800px) {
@@ -145,18 +145,18 @@ dialog h2 { margin-bottom: 12px; }
   .eyebrow, h1, .details p { order: -1; }
   h1 { margin: -6px 0 0; }
   .details p { text-align: center; font-size: 14px; }
-  #wheel { max-width: 410px; }
-  .explorer, #list { width: 100%; }
+  .wheel { max-width: 410px; }
+  .explorer, .positions { width: 100%; }
   .columns { margin-top: 0; }
   .reading { margin: 0; }
   .reading p { min-height: 42px; }
-  #list { margin-top: -10px; }
+  .positions { margin-top: -10px; }
 }
 @media (max-width: 440px) {
   i { display: none; }
   .line { grid-template-columns: 32% 29% 22% 17%; }
   .columns { font-size: 10px; }
-  #list button { font-size: 13px; }
+  .positions button { font-size: 13px; }
   b { width: 20px; font-size: 20px; }
   #guide svg { display: none; }
 }
