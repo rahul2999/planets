@@ -70,7 +70,7 @@ export function App() {
     } catch { setWarning('Could not delete this record. Check your browser storage settings.'); }
   }
 
-  const library = <Library compact={page === '#home'} entries={entries} open={open} remove={remove}/>;
+  const library = <Library append={added => setEntries(rows => [...added, ...rows])} compact={page === '#home'} entries={entries} open={open} remove={remove}/>;
   return <div className={'app' + (dark ? ' dark' : '')}>
     <header><div className="bar">
       <a className="site-name" href="#home"><img alt="" width="36" height="36" src={stars}/>Planets</a>
