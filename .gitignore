@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+*.log
+*.pem
+*.key
+.vscode/
+.idea/
+node_modules/
+coverage/
+/site/
+/dist/
+/data/
+/profiles/
+/exports/
+/backups/
