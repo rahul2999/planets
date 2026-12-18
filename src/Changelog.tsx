@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 
-declare const __HISTORY__: { hash: string; date: string; subject: string }[];
+declare const __HISTORY__: { hash: string; date: string; subject: string; bullets: string[] }[];
 
 const summaries: Record<string, string[]> = {
   '004afa4': [
@@ -18,11 +18,6 @@ const summaries: Record<string, string[]> = {
 };
 
 function notes(hash: string, subject: string) {
-  if (subject.startsWith('Calculate Vedic birth charts')) return [
-    'Build a birth chart with your date, time and place.',
-    'Switch chart styles in one click on desktop. Export a saved chart straight from the list.',
-    'Added a star icon and this history page.',
-  ];
   return summaries[hash.slice(0, 7)] ?? [subject.replace(/ \(#\d+\)$/, '')];
 }
 
@@ -31,7 +26,7 @@ export function Changelog() {
     <h1>Changelog</h1>
     <p>Recent updates to Planets, newest first.</p>
     {!__HISTORY__.length && <p>History is available on the published site.</p>}
-    {__HISTORY__.map(({hash, date, subject}) => <section key={hash}>
+    {__HISTORY__.map(({hash, date, subject, bullets}) => <section key={hash}>
       <div className="row"><time dateTime={date}>{new Date(date).toLocaleDateString('en-GB', {
         timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
       })}</time>
@@ -39,7 +34,7 @@ export function Changelog() {
           <code>{hash.slice(0, 7)}</code><ArrowUpRight/>
         </a>
       </div>
-      <ul>{notes(hash, subject).map(text => <li key={text}>{text}</li>)}</ul>
+      <ul>{(bullets.length ? bullets : notes(hash, subject)).map(text => <li key={text}>{text}</li>)}</ul>
     </section>)}
   </main>;
 }

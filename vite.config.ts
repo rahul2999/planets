@@ -3,14 +3,15 @@ import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-// Only public commit IDs and subjects are used. No author data or network requests.
+// Include only public history fields and up to three explicit Change trailers.
 function history() {
   try {
-    return execFileSync('git', ['log', '--first-parent', '-60', '--format=%H%x09%cs%x09%s'], {
+    return execFileSync('git', ['log', '--first-parent', '-60', '--format=%H%x09%cs%x09%s%x09%(trailers:key=Change,valueonly,unfold,separator=%x1f)'], {
       encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
     }).trim().split('\n').map(line => {
-      const [hash, date, subject] = line.split('\t');
-      return { hash, date, subject };
+      const [hash, date, subject, changes = ''] = line.split('\t');
+      const bullets = changes.split('\x1f').map(s => s.trim()).filter(Boolean).slice(0,3);
+      return { hash, date, subject, bullets };
     });
   } catch { return []; }
 }

@@ -8,6 +8,10 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [design](docs/design.md) and the [test 
 - Commit often, once each small, coherent change is ready. Check the staged diff, include only the intended files and run relevant checks. Use a short, plain-language message that describes what changed, such as “Show D9 below D1 on phones”.
 - Start focused branches from the latest main. Push the working branch, open a pull request and squash merge into main when the requested work is ready. Report local test results in the pull request. Follow any narrower instructions for a given task.
 
+## Website changelog
+
+For each squash merge, finish the commit body with one to three short lines starting with `Change: `. Put a blank line before this group. Use everyday language about what visitors can do or what was fixed. The Changelog tab pairs these bullets with the date and commit link at build time. If there are no such lines it uses a historical summary or the commit subject. Keep the subject readable on its own.
+
 ## When to ask
 
 - The normal pull request process and manual Pages updates from merged main are authorized for this prototype. Follow [publishing](docs/publishing.md) and verify each deployment. Keep automated CI checks off. Ask before changing repository visibility or protections, rewriting shared history, pushing tags or creating releases.
