@@ -2,11 +2,16 @@
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [design](docs/design.md) and the [test guide](tests/README.md) before changing code. Check the working tree and preserve existing edits.
 
-## Review and publishing
+## Local work and commits
 
-- Show the owner the exact proposed files or diff, checks and remaining limitations. Wait for explicit approval before committing.
-- For each push, show the commits, destination and checks. Wait for separate approval covering that push. This applies to branches, tags, tools and APIs. Ask again if the changes or destination change.
-- Once a remote exists, start focused branches from the latest main. Use pull requests and squash merges. Merge, create a remote repository, change protections or deploy Pages only when authorized. See [publishing](docs/publishing.md).
+- Proceed with routine implementation, documentation, tests, builds and local commits within the requested scope. No separate owner review is needed for these steps. Respect requests to plan only or leave work uncommitted.
+- Commit often, once each small, coherent change is ready. Check the staged diff, include only the intended files and run relevant checks. Use a short, plain-language message that describes what changed, such as “Show D9 below D1 on phones”.
+- Once a remote exists, start focused branches from the latest main. Use pull requests and squash merges.
+
+## When to ask
+
+- Get explicit authorization before creating a remote repository, pushing branches or tags, opening a pull request, merging, changing protections, releasing or deploying Pages. For a push, show the commits, destination and checks. Existing approval covers the agreed actions and destination.
+- Ask before discarding user work, rewriting shared history or taking other destructive actions unless the owner has already authorized that specific action. Explain the impact and what decision is needed.
 
 ## Other repositories
 
@@ -17,4 +22,4 @@ Do not open, search, inspect, copy from, mention or link to the owner's other Gi
 - Keep the implementation, documentation, history and review text specific to Planets. Do not consult, cite or link other projects as examples without explicit permission. Keep artwork, fonts and runtime code local. Avoid network requests, trackers and remote calculation services.
 - Keep sample data fictional. Do not include personal birth records, local paths, credentials or private context in public files or history. Follow [SECURITY.md](SECURITY.md).
 - Keep calculation logic independent of the browser. Document assumptions, cover boundary cases and label invented results. Preserve released behavior with regression tests.
-- Run the README checks before review. Verify visible changes at narrow and wide widths. Update the documentation and [changelog](CHANGELOG.md) for user-facing changes. Report skipped checks and why.
+- Run the README checks before finishing. Verify visible changes at narrow and wide widths. Update the documentation and [changelog](CHANGELOG.md) for user-facing changes. Report skipped checks and why.
