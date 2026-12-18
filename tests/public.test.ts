@@ -36,6 +36,7 @@ test('public files exclude home paths, local profiles and environment files', ()
     assert.doesNotMatch(content, /\/(Users|home)\/[^/]+\/|[A-Z]:\\Users\\/i, name);
     if (!name.endsWith('.md')) continue;
     for (const [, link] of content.matchAll(/\]\(([^)#]+)\)/g)) {
+      if (link === 'https://rahul2999.github.io/planets/') continue;
       assert.ok(fs.existsSync(path.resolve(path.dirname(full), link)), name + ' → ' + link);
     }
   }

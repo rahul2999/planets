@@ -6,7 +6,7 @@ Planets is a free, MIT-licensed Vedic astrology website. Someone opening their f
 
 **0.1 is one release.** All the first-release features below ship together, including compatibility, Shadbala and Ashtakavarga. The work can land in small pull requests. Later releases will refine the experience and add specialist features as needed.
 
-The current prototype displays a fictional chart. This roadmap describes the intended product. GitHub hosts the source during prototyping. CI and Pages workflows are off.
+The hosted prototype uses fictional placements. See the [README](../README.md) for implemented features and current limits. The checklist below covers complete release requirements. CI stays off and Pages deployments are manual.
 
 ## Product commitments
 
@@ -178,7 +178,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 2. **Shared calculation engine.** Keep TypeScript calculation modules independent of React. Package the worldwide city index, historical time-zone rules and astronomical data locally. Verify redistribution rights and test data size on a phone. Record the source, version, method and valid range of each dataset.
 3. **Chart and time calculations.** Resolve civil time, astronomical time scales, Julian dates, sidereal time, planetary and lunar positions, nodes, motion, horizon events and the ascendant. Derive D1, Vargas, Dashas, transits and Panchang from the same inputs. Move lengthy searches and calculations into Web Workers.
 4. **Analysis and personal use.** Connect the rules, strengths, compatibility, saved charts, reports and learning tools. Keep calculation profiles distinct from appearance. Show effective settings, including ayanamsa, nodes, house method, Dasha year and calendar convention, in calculation details and reports.
-5. **Release verification.** Test from a static project subdirectory on real phones and desktop browsers. Run checks locally during prototyping. Publishing requires a separate decision.
+5. **Release verification.** Test from a static project subdirectory on real phones and desktop browsers. Run checks locally during prototyping. Publish prototype updates manually from merged main.
 
 ### Acceptance checks
 

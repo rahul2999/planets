@@ -8,7 +8,13 @@ Planets has one static entry point, [index.html](../index.html). Vite builds rel
 
 The rising sign fills house 1. Count forward from it, wrapping at twelve signs. The wheel starts the first house at the left and counts counterclockwise. For example, a Sun at 12° 24′ Leo appears in house 4 when Taurus rises.
 
-[App.tsx](../src/App.tsx) draws the wheel and list from the same placements. Only trusted, bundled constants enter the SVG and list markup. Keep user input out of markup strings. The reflection prompts belong to this sample.
+[Workspace](../src/Workspace.tsx) renders one ordered list of cards. [Layout data](../src/layout.ts) supplies fictional examples for the sixteen divisions and a Moon chart. These examples exercise the views independently. They are not derived from one astronomical instant. [Kundli](../src/Kundli.tsx), the [wheel and list](../src/Wheel.tsx) share each card's selection.
+
+## Local state
+
+[App](../src/App.tsx) keeps unsaved details in memory and routes with fixed fragments. [Library](../src/library.ts) stores records in IndexedDB on explicit save. Only validated version 1 birth inputs enter from JSON. Layouts and the chosen daily city use local storage separately. Storage is scoped to the browser origin. Other pages served on the same origin can access that storage.
+
+[Day](../src/Day.tsx) uses a city time zone or, with permission, device coordinates and the device time zone. [Solar estimates](../src/places.ts) use fractional-year approximations for the equation of time and declination with a 90.833° zenith. There is no historical birth-time conversion or lunar calendar yet.
 
 ## Calculation scope
 
