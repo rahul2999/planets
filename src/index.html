@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Planets · Birth chart</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="site-name">Planets</div>
+      <button type="button" id="guide" aria-haspopup="dialog">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20"/>
+        </svg>Chart guide
+      </button>
+      <button type="button" id="theme" aria-label="Dark theme" aria-pressed="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 14A9 9 0 0 1 10 3A9 9 0 1 0 21 14Z"/>
+          <path d="M17 3V9M14 6H20"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="explorer" aria-label="Chart wheel">
+      <svg id="wheel" viewBox="-265 -265 530 530" aria-hidden="true"></svg>
+      <div class="reading" aria-live="polite" aria-atomic="true">
+        <h2 id="placement"></h2>
+        <p id="meaning"></p>
+      </div>
+    </section>
+    <section class="details" aria-labelledby="title">
+      <div class="eyebrow"><span aria-hidden="true">✦</span> Sample chart</div>
+      <h1 id="title">Birth chart</h1>
+      <p>Choose a planet to explore its sign and house.</p>
+      <noscript>Enable JavaScript to explore this sample.</noscript>
+      <div class="columns line" aria-hidden="true">
+        <span>Planet</span><span>Sign</span><span>Degree</span><span>House</span>
+      </div>
+      <div id="list" role="group" aria-label="Planet placements"></div>
+    </section>
+  </main>
+  <dialog aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="Close chart guide">×</button></form>
+    <h2 id="guide-title">Chart guide</h2>
+    <p>This fictional chart shows how to read placements. It uses invented positions and has no birth date or location.</p>
+    <h3>Reading the wheel</h3>
+    <p>Pick a planet in the list or on the wheel. Its line points to a degree on the outer ring. Each zodiac sign covers 30 degrees, marked in five-degree steps.</p>
+    <h3>Counting houses</h3>
+    <p>This example uses whole-sign houses. Taurus, the rising sign, fills house 1. Follow the numbers counterclockwise to Gemini in house 2 and onward to Aries in house 12.</p>
+    <h3>Planets and nodes</h3>
+    <p>The list includes the Sun, the Moon and two lunar nodes. Rahu and Ketu sit opposite each other. Each placement comes with a question for reflection.</p>
+  </dialog>
+</body>
+</html>
