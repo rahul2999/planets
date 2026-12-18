@@ -1,15 +1,15 @@
 # Testing Planets
 
-Run the [README checks](../README.md) from a Git checkout. The repository check includes untracked, non-ignored files so it also works before the first commit. Review the tree manually for sensitive data as well.
+Run the [README checks](../README.md) in a Git checkout. All fixtures must be fictional.
 
-- [Chart tests](chart.test.js) cover sign transitions, house order, invalid inputs and the synthetic lunar nodes.
-- [Publication tests](public.test.js) build in a temporary directory, verify the asset list and local links, and check for private paths and filenames.
+- [Chart](chart.test.ts) and [layout](layout.test.ts) tests cover whole-sign boundaries, sample placements and preset ordering.
+- [Home](home.test.ts) and [library](library.test.ts) tests cover dates, solar estimates and JSON validation.
+- [Publication tests](public.test.ts) build in memory, verify asset names and relative paths, and check for private filenames and local paths.
 
 ## Browser checks
 
-Open the built page at desktop and phone widths. Confirm the following with both themes.
+Build first. With Chrome installed, run `PLANETS_BROWSER=chrome npm run test:browser` on macOS or Linux. Alternatively install Chromium with `npx playwright install chromium` and run `npm run test:browser`.
 
-1. The Sun starts in Leo in house 4. Select the Moon on the wheel. The list and caption should move to Pisces in house 11.
-2. Tab to Jupiter in the list and press Enter. The wheel should highlight Jupiter in Sagittarius in house 8.
-3. Open the chart guide and dismiss it with Escape. Check focus, text wrapping and horizontal scrolling.
-4. Reload and confirm the default selection returns. Inspect the console for errors and the network panel for external requests.
+The [browser suite](mobile.spec.ts) starts its own local preview under the project path. It covers layout editing, keyboard and touch selection, widths from 320 to 1280 pixels, city selection and a JSON round trip. The tests use isolated browser contexts.
+
+Also check on physical phones when available. Verify the date and time pickers, focus, text zoom, scrolling, drag handles, file download and restore. Test with location allowed, denied and unavailable. Confirm no personal data appears in the URL or outgoing requests.

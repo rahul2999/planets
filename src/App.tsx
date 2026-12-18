@@ -1,0 +1,123 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  BookOpen, Bookmark, Check, Download, FolderOpen, Home as House, Moon, Orbit, Pencil, Sun,
+} from 'lucide-react';
+import { Modal } from './Modal';
+import { Home } from './Home';
+import { Library } from './SavedCharts';
+import { blank, describe, type Birth } from './birth';
+import { deleteRecord, exportFile, readLibrary, writeRecord, type RecordEntry } from './library';
+import { Workspace } from './Workspace';
+
+function download(data: Birth) {
+  const url = URL.createObjectURL(new Blob([exportFile(data)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'planets-chart.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const navigation = [
+  ['#home', House, 'Home'], ['#charts', Orbit, 'Charts'], ['#saved', FolderOpen, 'Saved'],
+] as const;
+
+function currentPage() {
+  return navigation.find(([hash]) => hash === location.hash)?.[0] ?? '#home';
+}
+
+export function App() {
+  const [page, setPage] = useState(currentPage);
+  const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches);
+  const [guide, setGuide] = useState(false);
+  const [draft, setDraft] = useState(blank);
+  const [active, setActive] = useState<Birth | null>(null);
+  const [savedId, setSavedId] = useState<string>();
+  const [entries, setEntries] = useState<RecordEntry[]>([]);
+  const [warning, setWarning] = useState('');
+  const revision = useRef(0);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    const change = () => setPage(currentPage());
+    window.addEventListener('hashchange', change);
+    void readLibrary().then(setEntries).catch(() => setWarning('Browser storage unavailable. Export a JSON copy to keep your chart.'));
+    return () => window.removeEventListener('hashchange', change);
+  }, []);
+  useEffect(() => {
+    document.title = 'Planets · ' + navigation.find(([hash]) => hash === page)?.[2];
+    window.scrollTo(0, 0);
+    document.querySelector('main')?.focus({ preventScroll: true });
+  }, [page]);
+
+  function open(birth: Birth | null, id?: string) {
+    revision.current++;
+    setActive(birth);
+    setSavedId(id);
+    location.hash = 'charts';
+  }
+  async function save(birth: Birth) {
+    const current = revision.current;
+    setSaving(true);
+    try {
+      const entry = { id: crypto.randomUUID(), updated: Date.now(), birth };
+      await writeRecord(entry);
+      setEntries(rows => [entry, ...rows]);
+      if (revision.current === current) setSavedId(entry.id);
+      setWarning('');
+    } catch { setWarning('Could not save. Export a JSON copy to keep your chart.'); }
+    finally { setSaving(false); }
+  }
+  async function remove(id: string) {
+    try {
+      await deleteRecord(id);
+      setEntries(rows => rows.filter(row => row.id !== id));
+      if (savedId === id) setSavedId(undefined);
+    } catch { setWarning('Could not delete this record. Check your browser storage settings.'); }
+  }
+
+  const library = <Library compact={page === '#home'} entries={entries} open={open} remove={remove}/>;
+  return <div className={'app' + (dark ? ' dark' : '')}>
+    <header><div className="bar">
+      <a className="site-name" href="#home">Planets</a>
+      <nav aria-label="Main">
+        {navigation.map(([hash, Icon, label]) => <a key={hash} href={hash}
+          aria-current={page === hash ? 'page' : undefined}><Icon/>{label}</a>)}
+      </nav>
+      <button className="guide" onClick={() => setGuide(true)}><BookOpen/>Chart guide</button>
+      <button className="icon theme" aria-label="Dark theme" aria-pressed={dark} onClick={() => setDark(!dark)}>
+        {dark ? <Sun/> : <Moon/>}
+      </button>
+    </div></header>
+    {warning && <p role="alert">{warning}</p>}
+    {page === '#home' && <Home birth={draft} update={setDraft} preview={birth => open(birth)}>{library}</Home>}
+    {page === '#saved' && <main tabIndex={-1} className="saved-page">{library}</main>}
+    {page === '#charts' && <main tabIndex={-1} className="workspace">
+      <div className="row chart-title">
+        <div><h1>{active?.name || (active ? 'Birth chart' : 'Sample chart')}</h1>
+          {active && <p>{describe(active)}</p>}
+        </div>
+        {active ? <div className="actions">
+          <button onClick={() => { setDraft(active); location.hash = 'home'; }}><Pencil/>Edit</button>
+          <button disabled={saving || !!savedId} onClick={() => save(active)}>
+            {savedId ? <><Check/>Saved</> : <><Bookmark/>Save</>}
+          </button>
+          <button onClick={() => download(active)}><Download/>Export JSON</button>
+        </div> : <a className="text-btn" href="#home"><Pencil/>New chart</a>}
+      </div>
+      <div className="notice">Sample placements · Birth details do not change the positions yet.</div>
+      <Workspace/>
+    </main>}
+    {guide && <Modal title="Chart guide" close={() => setGuide(false)}>
+      <p>Every chart in this prototype uses fictional positions. Save birth details on this device or export them for later. JSON files include private notes.</p>
+      <h3>Reading the charts</h3>
+      <p>D1 (Rashi) is the birth chart. D9 (Navamsha) is a divisional chart. Choose the title to replace a chart, or change its style underneath. Add more charts below the stack.</p>
+      <p>In the North Indian view, the top diamond is the first house. Numbers identify signs from Aries (1) through Pisces (12). The South Indian view keeps signs fixed. Asc marks the rising sign.</p>
+      <h3>Reading the wheel</h3>
+      <p>Pick a planet in the list or on the wheel. Each sign covers 30 degrees, marked in five-degree steps.</p>
+      <h3>Counting houses</h3>
+      <p>In the sample birth chart, Taurus fills house 1. Count counterclockwise through Gemini in house 2 to Aries in house 12.</p>
+      <h3>Planets and nodes</h3>
+      <p>The list includes the Sun, the Moon and two lunar nodes. Rahu and Ketu sit opposite each other.</p>
+    </Modal>}
+  </div>;
+}

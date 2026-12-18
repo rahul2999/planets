@@ -1,0 +1,124 @@
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react';
+import { daylight, findPlaces, places, type Place } from './places';
+import { Modal } from './Modal';
+
+function Horizon() {
+  return <svg className="horizon" aria-hidden="true" viewBox="0 0 480 205" preserveAspectRatio="xMaxYMax slice">
+    <defs>
+      <radialGradient id="dawn" cx=".77" cy=".66" r=".64">
+        <stop stopColor="#b87848"/><stop offset=".4" stopColor="#38516a"/><stop offset="1" stopColor="#142d43"/>
+      </radialGradient>
+      <linearGradient id="sun" x2="0" y2="1">
+        <stop stopColor="#fff0c9"/><stop offset="1" stopColor="#efa858"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 0H480V205H0Z" fill="url(#dawn)"/>
+    {Array.from({ length: 70 }, (_, i) =>
+      <circle key={i} cx={i * 157 % 480} cy={i * i * 31 % 158}
+        r={i % 5 ? .6 : 1} fill="#fff5da" opacity=".62"/>)}
+    <g transform="translate(375 118)" stroke="#e3bb75" strokeWidth=".7" fill="none">
+      {[39, 44, 69, 90, 112].map(r => <circle key={r} r={r} opacity=".7"/>)}
+      {Array.from({length: 96}, (_, i) =>
+        <path key={i} transform={`rotate(${i * 3.75})`} d={`M0 -48V-${i % 4 ? 54 : 63}`}/>)}
+      <path d="M0 -118V90M-150 0H110" opacity=".6"/>
+      <circle r="35" stroke="none" fill="url(#sun)"/>
+      <circle cx="69" r="3" fill="#e3bb75"/><circle cx="-90" r="3" fill="#e3bb75"/>
+    </g>
+    {[[252,55],[318,29],[439,81],[290,95],[375,28],[193,25]].map(([x,y]) =>
+      <path key={x} fill="#f6da9c" transform={`translate(${x} ${y})`} d="M0 -7Q0 0 5 0Q0 0 0 7Q0 0 -5 0Q0 0 0 -7"/>)}
+    <path fill="#526074" d="M0 161L132 155L202 125L233 142L276 110L348 150L420 139L480 126V205H0Z"/>
+    <path fill="#30455b" d="M0 144L85 125L180 158L231 145L267 151L301 130L342 146L377 154L480 105V205H0Z"/>
+    <path fill="#132d43" d="M0 148Q73 128 139 159T290 162Q324 153 360 168L424 151L480 122V205H0Z"/>
+    <g fill="none" stroke="#c99556" strokeWidth=".7">
+      {Array.from({length: 12}, (_, i) => <path key={i} opacity={.68-i*.04}
+        transform={`translate(0 ${i * 4})`}
+        d={`M0 155Q75 ${116+i*7} 158 164T320 174Q400 ${181-i*4} 480 132`}/>)}
+    </g>
+  </svg>;
+}
+
+const preference = 'planets.day.city';
+const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+function initialPlace() {
+  try {
+    const manual = places.find(p => p.name === localStorage.getItem(preference));
+    if (manual) return manual;
+  } catch { /* Storage is optional. */ }
+  return places.find(p => p.zone === deviceZone) ?? places[0];
+}
+
+export function Day() {
+  const [place, setPlace] = useState(initialPlace);
+  const [now, setNow] = useState(() => new Date());
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('');
+  const request = useRef(0);
+  function choose(city: Place, remember: boolean) {
+    request.current++;
+    setPlace(city);
+    setStatus('');
+    setOpen(false);
+    try {
+      if (remember) localStorage.setItem(preference, city.name);
+      else localStorage.removeItem(preference);
+    } catch { /* Keep the choice in memory. */ }
+  }
+  function locate() {
+    const id = ++request.current;
+    const fail = () => {
+      if (request.current === id) setStatus('Location unavailable. Choose a city below.');
+    };
+    if (!navigator.geolocation) return fail();
+    setStatus('Finding your location…');
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      if (request.current === id) choose({
+        name: 'Current location', zone: deviceZone, lat: coords.latitude, lon: coords.longitude,
+      }, false);
+    }, fail, { timeout: 8000, maximumAge: 300000 });
+  }
+  useEffect(() => {
+    const initial = request.current;
+    const timer = setInterval(() => setNow(new Date()), 30000);
+    navigator.permissions?.query({ name: 'geolocation' }).then(permission => {
+      if (initial === request.current && permission.state === 'granted' && !localStorage.getItem(preference)) locate();
+    }).catch(() => {});
+    return () => { request.current++; clearInterval(timer); };
+  }, []);
+  const events = daylight(now, place);
+  const day = now.toLocaleDateString('en-GB', {
+    weekday: 'long', day: 'numeric', month: 'long', timeZone: place.zone,
+  });
+  const time = (at?: Date) => at?.toLocaleTimeString('en-US', {
+    hour: 'numeric', minute: '2-digit', timeZone: place.zone,
+  }) ?? '—';
+  const matches = findPlaces(query);
+  return <section className="day panel" aria-label="Today's Panchang">
+    <div className="skyline">
+      <Horizon/>
+      <div className="day-text">
+        <small>{day}</small>
+        <h2>Today’s Panchang</h2>
+        <button onClick={() => { setQuery(''); setOpen(true); }} aria-label={`Change city, ${place.name}`}>
+          <MapPin/>{place.name.split(',')[0]}<ChevronDown/>
+        </button>
+      </div>
+    </div>
+    <div className="sun-times">
+      <div><Sunrise/><div>Sunrise<strong>{time(events?.sunrise)}</strong></div></div>
+      <div><Sunset/><div>Sunset<strong>{time(events?.sunset)}</strong></div></div>
+    </div>
+    <p className="caption">{events ? 'Approximate local times' : 'No daily rise and set pair'} · {place.zone.replaceAll('_', ' ')}</p>
+    {open && <Modal title="Panchang location" close={() => { request.current++; setOpen(false); setStatus(''); }}>
+      <p>Use your position for today’s solar times in your device time zone, or choose a city. Your birthplace stays separate.</p>
+      <button className="text-btn" onClick={locate}><LocateFixed/>Use current location</button>
+      {status && <p role="status">{status}</p>}
+      <input type="search" placeholder="Search cities" aria-label="Search cities" value={query} onChange={e => setQuery(e.target.value)}/>
+      <div className="choices">
+        {matches.map(p => <button key={p.name} onClick={() => choose(p, true)}>{p.name}<small>{p.zone}</small></button>)}
+        {!matches.length && <p>No matches in the starter list. Try another city or your current location.</p>}
+      </div>
+    </Modal>}
+  </section>;
+}

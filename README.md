@@ -1,35 +1,42 @@
 # Planets
 
-Planets is a free, open-source astrology app. Explore a fictional birth chart by selecting a planet on the wheel or in the list. The chart highlights its sign and house and offers a question for reflection.
+[Open Planets](https://rahul2999.github.io/planets/) to explore a free, mobile-first Vedic astrology prototype. Choose **Explore sample chart** to try it without entering personal information.
 
-This early preview uses nine invented placements and Taurus rising. It does not calculate positions from birth details.
+**The chart positions are fictional.** Birth details can be entered, saved and restored. They do not determine planetary positions yet. The [0.1 roadmap](docs/feature-roadmap.md) describes the planned calculation engine and release scope.
 
-See the [0.1 feature roadmap](docs/feature-roadmap.md) for the planned mobile-first Vedic astrology website, chart layouts, calculations and local backups.
+## Try the workspace
 
-## Try it locally
-
-Open [src/index.html](src/index.html) in a browser. Choose **Chart guide** to learn how the rings fit together. Use Tab and Enter to select a placement from the list.
-
-The app works offline from the local files. All artwork and scripts are included. There are no accounts, analytics, remote fonts or API keys. Reloading the page resets the selection and theme.
+- Scroll from D1 to D9. Tap a planet or open its placement list. Change the chart style to North Indian, South Indian, wheel or table.
+- Use **Add chart** to append a division, tap a chart title to replace it or use **Edit layout** to reorder and remove views. Open the layout menu to switch presets, save a copy or set a reset default.
+- Save birth records in this browser. Use **Export JSON** before clearing site data. **Import JSON** opens a preview. Saving creates a separate record. Files contain personal notes in plain text.
+- Today's Panchang currently estimates local sunrise and sunset. Its city picker has a starter list. The birth form also accepts free text. A manual city overrides device location.
 
 ## Develop
 
-Use Node.js 22 or newer for checks and packaging. No package installation is required. From the repository root, run
+Use Node.js 22.12 or newer. From the repository root, run
 
 ```sh
-node --check src/app.js
-node --test
-node scripts/build.js
+npm ci
+npm run dev
 ```
 
-Open `site/index.html` to review the prototype locally. The generated directory stays out of Git.
+Open the local URL printed by Vite. React renders the UI. TypeScript checks the components, data model and tests.
+
+## Verify
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+Open the preview URL printed by Vite. Use the [test guide](tests/README.md) for browser tests. The production site contains only static files in `dist/`.
 
 - [Design and calculation scope](docs/design.md)
-- [Test guide](tests/README.md)
-- [Prototype and publishing status](docs/publishing.md)
-- [Contributing](CONTRIBUTING.md) and [security](SECURITY.md)
+- [Manual publication](docs/publishing.md)
+- [Contributing](CONTRIBUTING.md) and [privacy](SECURITY.md)
 - [Changelog](CHANGELOG.md)
 
 ## License
 
-[MIT](LICENSE) © 2026 Rahul Verma
+[MIT](LICENSE) © 2026 Rahul Verma. The site build includes notices for bundled dependencies in `LICENSE.txt`.

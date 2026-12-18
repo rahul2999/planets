@@ -10,7 +10,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [design](docs/design.md) and the [test 
 
 ## When to ask
 
-- The normal pull request process above is authorized. Ask before changing repository visibility or protections, rewriting shared history, pushing tags, releasing or deploying Pages. Keep CI and Pages workflows out of the prototype unless the owner requests them.
+- The normal pull request process and manual Pages updates from merged main are authorized for this prototype. Follow [publishing](docs/publishing.md) and verify each deployment. Keep automated CI checks off. Ask before changing repository visibility or protections, rewriting shared history, pushing tags or creating releases.
 - Ask before discarding user work or taking other destructive actions unless the owner has already authorized that specific action. Explain the impact and what decision is needed.
 
 ## Other repositories
