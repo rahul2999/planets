@@ -83,7 +83,7 @@ export function Home({ birth, update, preview, children }: HomeProps) {
         </details>
         {error && <p role="alert">{error}</p>}
         <button className="primary wide">Calculate chart <ArrowRight/></button>
-        <p className="caption">Lahiri · Whole-sign houses · 1900–2100</p>
+        <p className="caption">{birth.settings?.zodiac ?? 'Lahiri'} · Whole-sign houses · 1900–2100</p>
       </form>
       <button className="text-btn wide" onClick={() => preview(null)}><Orbit/>Explore sample chart</button>
     </section>

@@ -21,6 +21,10 @@ export function parseFile(raw: string): Birth {
     const { name, zone, lat, lon } = data.birth.site;
     result.site = { name, zone, lat, lon };
   }
+  if (data.birth.settings) {
+    const { zodiac, trueNode } = data.birth.settings;
+    result.settings = { zodiac, trueNode };
+  }
   if (data.birth.fold) result.fold = data.birth.fold;
   return result;
 }

@@ -277,3 +277,7 @@ dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; font-v
 .pair { border-collapse: collapse; width: 100%; table-layout: fixed; overflow-wrap: anywhere; font-size: .88rem; }
 .pair th, .pair td { padding: 10px 4px; text-align: left; border-top: 1px solid var(--rule); }
 .pair th { color: var(--muted); font-weight: 550; }
+.matrix { max-width: 100%; overflow-x: auto; }
+.matrix table { border-spacing: 0; font-size: .85rem; }
+.matrix th, .matrix td { padding: 9px; text-align: left; border-top: 1px solid var(--rule); }
+.matrix th:first-child { position: sticky; left: 0; background: var(--paper); }

@@ -101,7 +101,12 @@ export function App() {
           <button onClick={() => download(active)}><Download/>Export JSON</button>
         </div> : <a className="text-btn" href="#home"><Pencil/>New chart</a>}
       </div>
-      {active ? <Reading birth={active} entries={entries.filter(entry => entry.id !== savedId)}/> : <>
+      {active ? <Reading birth={active} entries={entries.filter(entry => entry.id !== savedId)}
+        setSettings={settings => {
+          revision.current++;
+          setActive({...active, settings});
+          setSavedId(undefined);
+        }}/> : <>
         <div className="notice">Fictional example · Use New chart for your own birth details.</div>
         <Workspace/>
       </>}

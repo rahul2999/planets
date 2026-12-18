@@ -13,6 +13,7 @@ import { Compare } from './Compare';
 import { Study } from './Study';
 import { Timing } from './Timeline';
 import { Workspace } from './Workspace';
+import { options, divisions } from './layout';
 import { chartFor } from './varga';
 
 function Unknown({ birth, site, start, end }: {birth: Birth; site: Place; start: number; end: number}) {
@@ -39,6 +40,19 @@ export function Details({ data }: {data: Sky}) {
     </div>
     <p>Sidereal degrees and daily motion. Select a planet for its coordinates and rulers.</p>
     <dl><div><dt>Ascendant</dt><dd>{position(data.asc)}</dd></div></dl>
+    <details><summary>All divisions</summary>
+      <p>Each row shows the rising sign followed by the nine placements. Scroll sideways for more columns. D30 uses unequal parts. D60 counts from the natal sign.</p>
+      <div className="matrix" tabIndex={0} role="region" aria-label="Divisional signs">
+        <table><thead><tr><th>Chart</th><th>Lagna</th>{planets.map(p => <th key={p}>{p}</th>)}</tr></thead>
+          <tbody>{options.filter(id => id.startsWith('D')).map(id => {
+            const chart = chartFor(data,id);
+            return <tr key={id}><th scope="row" title={divisions[id][0]}>{id}</th>
+              <td>{signs[chart.ascendant]}</td>
+              {chart.bodies.map(b => <td key={b.name}>{b.sign}</td>)}</tr>;
+          })}</tbody>
+        </table>
+      </div>
+    </details>
     {rashi.bodies.map((body, i) => {
       const star = mansion(data.longitudes[i]);
       return <details key={body.name}>
@@ -57,8 +71,14 @@ export function Details({ data }: {data: Sky}) {
   </section>;
 }
 
-function Results({ birth, entries, site, start }: {birth: Birth; entries: RecordEntry[]; site: Place; start: number}) {
-  const [settings, setSettings] = useState<Settings>(defaults);
+interface ReadingProps {
+  birth: Birth;
+  entries: RecordEntry[];
+  setSettings: (settings: Settings) => void;
+}
+
+function Results({ birth, entries, site, start, setSettings }: ReadingProps & {site: Place; start: number}) {
+  const settings = birth.settings ?? defaults;
   const [tab, setTab] = useState('Charts');
   const data = useMemo(() => sky(start, site, settings), [start, site, settings]);
   const star = mansion(data.longitudes[1]);
@@ -89,7 +109,7 @@ function Results({ birth, entries, site, start }: {birth: Birth; entries: Record
           <div><dt>Ascendant</dt><dd>{position(data.asc)}</dd></div>
           <div><dt>Moon</dt><dd>{star.name} · Pada {star.pada} · {star.lord}</dd></div>
         </dl>
-        <p>Whole-sign houses. Changes here are temporary. Birth details are saved separately. Historical time zones depend on the browser. Small time or position errors can change divisions near a boundary.</p>
+        <p>Whole-sign houses. Save or export JSON to keep these settings. Saving changes creates a separate copy. Historical time zones depend on the browser. Small time or position errors can change divisions near a boundary.</p>
       </div>
     </details>
     {birth.precision === 'Approximate' && <p className="notice">Approximate time. Houses and higher divisions may change with the time.</p>}
@@ -109,14 +129,14 @@ function Results({ birth, entries, site, start }: {birth: Birth; entries: Record
   </>;
 }
 
-export function Reading({ birth, entries }: {birth: Birth; entries: RecordEntry[]}) {
+export function Reading({ birth, entries, setSettings }: ReadingProps) {
   const atlas = useAtlas();
   const site = birth.site ?? findPlaces(birth.place).find(p => p.name === birth.place) ?? atlas?.byName(birth.place);
   if (!site) return <p className="notice">Choose Edit to confirm the birthplace and time zone for this earlier record.</p>;
   try {
     const { start, end } = birthWindow(birth, site);
     if (end !== start) return <Unknown birth={birth} site={site} start={start} end={end}/>;
-    return <Results entries={entries} birth={birth} site={site} start={start}/>;
+    return <Results setSettings={setSettings} entries={entries} birth={birth} site={site} start={start}/>;
   } catch (e) {
     return <p role="alert">{(e as Error).message} Choose Edit to correct the details.</p>;
   }
