@@ -4,6 +4,8 @@ Planets is a free, open-source astrology app. Explore a fictional birth chart by
 
 This early preview uses nine invented placements and Taurus rising. It does not calculate positions from birth details.
 
+See the [0.1 feature roadmap](docs/feature-roadmap.md) for the planned mobile-first Vedic astrology website, chart layouts, calculations and local backups.
+
 ## Try it locally
 
 Open [src/index.html](src/index.html) in a browser. Choose **Chart guide** to learn how the rings fit together. Use Tab and Enter to select a placement from the list.
