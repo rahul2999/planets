@@ -225,3 +225,39 @@ body:has(dialog[open]) { overflow: hidden; }
   nav .lucide { display: none; }
   .site-name { margin-right: 0; }
 }
+.locate-actions button { font-size: .8rem; color: var(--accent); }
+.locate-actions { gap: 2px; }
+.coords { font-size: .78rem; margin: 7px 0; }
+.suggestions { max-height: 220px; overflow: auto; border: 1px solid var(--rule); border-radius: 10px; margin-top: 4px; }
+.suggestions button { display: block; width: 100%; text-align: left; border-bottom: 1px solid var(--rule); padding: 8px 12px; }
+.suggestions button:hover { background: var(--wash); }
+.suggestions small { display: block; color: var(--muted); margin-top: 3px; font-weight: 400; }
+.suggestions p { padding: 10px; }
+.location + .optional { margin-top: 0; }
+.location .fields { margin-bottom: 8px; }
+@media (max-width: 415px) {
+  .fields label:has(input[type="time"]) { flex-basis: 155px; }
+}
+.settings { margin: 6px 0; }
+.settings summary { font-size: .85rem; }
+.report { margin-top: 12px; }
+.report h2 { margin-bottom: 10px; }
+.report h3 { margin-top: 18px; }
+.report details { border-top: 1px solid var(--rule); }
+.report summary { width: 100%; justify-content: space-between; flex-wrap: wrap; padding-block: 8px; text-align: left; }
+.report summary span:last-child { color: var(--ink); font-weight: 450; }
+.report summary::after { content: '+'; }
+.report details[open] > summary::after { content: '−'; }
+dl { font-size: .88rem; margin-block: 14px; }
+dl > div { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; padding: 7px 0; }
+dt { color: var(--muted); }
+dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.switcher { display: flex; gap: 6px; flex-wrap: wrap; margin-block: 12px; }
+.switcher button { border-radius: 10px; padding-inline: 12px; font-size: .85rem; background: var(--paper); border: 1px solid var(--rule); }
+.switcher button[aria-pressed=true] { color: var(--contrast); background: var(--action); }
+@media print {
+  header, .switcher, .actions, .toolbar, .stack-actions, .icon, .card-options, .planet-list:not([open]) { display:none !important; }
+  .panel { break-inside: avoid; box-shadow: none; }
+  .app { padding: 0; }
+  body { print-color-adjust: exact; }
+}

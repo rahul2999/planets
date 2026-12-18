@@ -3,6 +3,8 @@ import {
   ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, GripVertical, LayoutList, List,
   Plus, RotateCcw, SlidersHorizontal, X,
 } from 'lucide-react';
+import { chartFor } from './varga';
+import { mansion, type Sky } from './sky';
 import { signs } from './chart';
 import { Modal } from './Modal';
 import { Kundli } from './Kundli';
@@ -34,14 +36,17 @@ function jump(id: Division) {
   });
 }
 
-function ChartCard({ item, update, replace }: {
+function ChartCard({ item, update, replace, natal }: {
+  natal?: Sky;
   item: View; update: (patch: Partial<View>) => void; replace: () => void;
 }) {
   const { division, collapsed, style, symbols } = item;
-  const [label, ascendant] = divisions[division];
-  const bodies = useMemo(() => placements(division), [division]);
-  const [selected, onSelect] = useState(bodies[0]);
-  const chart = { bodies, ascendant, selected, onSelect };
+  const [label, sampleAsc] = divisions[division];
+  const { ascendant, bodies } = useMemo(() => natal ? chartFor(natal, division) :
+    { ascendant: sampleAsc, bodies: placements(division) }, [natal, division, sampleAsc]);
+  const [selection, choose] = useState(0);
+  const selected = bodies[selection];
+  const chart = { bodies, ascendant, selected, onSelect: (body: typeof selected) => choose(bodies.indexOf(body)) };
   return <article className="chart panel" id={'view-' + division} tabIndex={-1} aria-label={title(division)}>
     <div className="row">
       <h2><button className="chart-name" aria-label={'Replace ' + division} onClick={replace}>
@@ -70,8 +75,8 @@ function ChartCard({ item, update, replace }: {
         {style === 'Wheel' ? <Wheel {...chart}/> : style !== 'Table' &&
           <Kundli {...chart} south={style === 'South Indian'} symbols={symbols}/>}
         <div className="reading" aria-live="polite">
-          <h3>{selected.name} in {selected.sign} · House {selected.house}</h3>
-          <p>{division === 'D1' ? selected.prompt : `${selected.position} · ${signs[ascendant]} Lagna`}</p>
+          <h3>{selected.name}{selected.retrograde && ' ℞'} in {selected.sign} · House {selected.house}</h3>
+          <p>{!natal && division === 'D1' ? selected.prompt : `${selected.position} · ${signs[ascendant]} Lagna`}</p>
         </div>
       </div>
       {style === 'Table' ? <Positions {...chart}/> :
@@ -126,7 +131,7 @@ function Editor({ layout, apply, close }: {
 
 type Dialog = 'add' | 'jump' | 'layouts' | 'edit' | Division;
 
-export function Workspace() {
+export function Workspace({ natal }: { natal?: Sky }) {
   const [prefs, setPrefs] = useState(restore);
   const [error, setError] = useState(false);
   const [dialog, show] = useState<Dialog>();
@@ -171,7 +176,9 @@ export function Workspace() {
   }
   return <>
     <div className="summary">
-      <div><small>Lagna</small>Taurus</div><div><small>Moon sign</small>Pisces</div><div><small>Nakshatra</small>Revati</div>
+      <div><small>Lagna</small>{natal ? signs[Math.floor(natal.asc / 30)] : 'Taurus'}</div>
+      <div><small>Moon sign</small>{natal ? signs[Math.floor(natal.longitudes[1] / 30)] : 'Pisces'}</div>
+      <div><small>Nakshatra</small>{natal ? mansion(natal.longitudes[1]).name : 'Revati'}</div>
     </div>
     <div className="toolbar">
       <button title="Choose or save a layout" onClick={() => show('layouts')}><LayoutList/>{current.name}{modified ? ' *' : ''}<ChevronDown/></button>
@@ -179,7 +186,7 @@ export function Workspace() {
     </div>
     {error && <p role="alert">Layouts will last for this session only. Local storage is unavailable.</p>}
     <div className={'stack' + (current.columns ? ' compare' : '')}>
-      {charts.map(c => <ChartCard key={c.division} item={c} replace={() => show(c.division)}
+      {charts.map(c => <ChartCard natal={natal} key={c.division} item={c} replace={() => show(c.division)}
         update={patch => change({ ...current, charts: charts.map(item => item === c ? {...c, ...patch} : item) })}/>)}
     </div>
     <div className="stack-actions">

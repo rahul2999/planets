@@ -9,6 +9,7 @@ import { Home } from './Home';
 import { Library } from './SavedCharts';
 import { blank, describe, type Birth } from './birth';
 import { deleteRecord, download, readLibrary, writeRecord, type RecordEntry } from './library';
+import { Reading } from './Reading';
 import { Workspace } from './Workspace';
 
 const navigation = [
@@ -99,11 +100,13 @@ export function App() {
           <button onClick={() => download(active)}><Download/>Export JSON</button>
         </div> : <a className="text-btn" href="#home"><Pencil/>New chart</a>}
       </div>
-      <div className="notice">Sample placements · Birth details do not change the positions yet.</div>
-      <Workspace/>
+      {active ? <Reading birth={active}/> : <>
+        <div className="notice">Fictional example · Use New chart for your own birth details.</div>
+        <Workspace/>
+      </>}
     </main>}
     {guide && <Modal title="Chart guide" close={() => setGuide(false)}>
-      <p>Every chart in this prototype uses fictional positions. Save birth details on this device or export them for later. JSON files include private notes.</p>
+      <p>Choose Calculate chart for your birth details. The sample is a fictional example. Save birth details on this device or export them for later. JSON files include private notes.</p>
       <h3>Reading the charts</h3>
       <p>D1 (Rashi) is the birth chart. D9 (Navamsha) is a divisional chart. Choose the title to replace a chart, or change its style underneath. Add more charts below the stack.</p>
       <p>In the North Indian view, the top diamond is the first house. Numbers identify signs from Aries (1) through Pisces (12). The South Indian view keeps signs fixed. Asc marks the rising sign.</p>

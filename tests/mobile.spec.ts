@@ -76,16 +76,18 @@ test('keyboard and touch selection work at phone and desktop widths', async ({ p
 test('birthplace stays separate, and JSON survives a fresh library', async ({ page }) => {
   await page.getByLabel('Birth date').fill('2001-01-01');
   await page.getByLabel('Birth time').fill('10:00');
-  await page.getByLabel('Birthplace').fill('Test City');
+  await page.getByLabel('Birthplace').fill('Chennai');
+  await page.locator('.suggestions button').first().click();
   await page.getByText('Optional details').click();
   await page.getByLabel('Name', { exact: true }).fill('Example');
   await page.getByRole('button', { name: /Change city/ }).click();
   await page.getByLabel('Search cities').fill('Tokyo');
-  await page.getByText('Tokyo, Japan').click();
-  await expect(page.getByLabel('Birthplace')).toHaveValue('Test City');
-  await button(page, 'Preview charts').click();
+  await page.getByRole('dialog').locator('.choices button').first().click();
+  await expect(page.getByLabel('Birthplace')).toHaveValue(/Chennai/);
+  await button(page, 'Calculate chart').click();
   await expect(page.locator('h1')).toHaveText('Example');
   expect(page.url()).toMatch(/planets\/#charts$/);
+  await expect(page.locator('#view-D1')).toBeVisible();
   await button(page, 'Save').click();
   await expect(button(page, 'Saved')).toBeVisible();
   const download = page.waitForEvent('download');
@@ -101,6 +103,25 @@ test('birthplace stays separate, and JSON survives a fresh library', async ({ pa
   await expect(page.getByText('No saved charts yet')).toBeVisible();
   await page.locator('input[type=file]').setInputFiles(file);
   await expect(page.locator('h1')).toHaveText('Example');
-  await expect(page.locator('.chart-title')).toContainText('Test City');
+  await expect(page.locator('.chart-title')).toContainText('Chennai');
   await expect(button(page, 'Save')).toBeEnabled();
+});
+
+test('calculates a known chart, switches reference settings and shows the changelog', async ({page}) => {
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30:00');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+  await expect(page.locator('.summary')).toContainText('Gemini');
+  await expect(page.locator('.summary')).toContainText('Libra');
+  await expect(page.locator('.summary')).toContainText('Swati');
+  await button(page, 'Positions').click();
+  await expect(page.locator('main')).toContainText('Sagittarius 16° 30');
+  await page.locator('.settings summary').click();
+  await page.getByLabel('Ayanamsa').selectOption('Raman');
+  await expect(page.locator('main')).not.toContainText('Sagittarius 16° 30');
+  await page.getByRole('link', {name:'Changelog'}).click();
+  await expect(page.getByRole('heading', {name:'Changelog'})).toBeVisible();
+  await fits(page);
 });

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react';
 import { daylight, findPlaces, places, type Place } from './places';
+import { useAtlas } from './useAtlas';
 import { Modal } from './Modal';
 
 function Horizon() {
@@ -93,7 +94,17 @@ export function Day() {
   const time = (at?: Date) => at?.toLocaleTimeString('en-US', {
     hour: 'numeric', minute: '2-digit', timeZone: place.zone,
   }) ?? '—';
-  const matches = findPlaces(query);
+  const atlas = useAtlas();
+  useEffect(() => {
+    try {
+      const name = localStorage.getItem(preference);
+      if (atlas && name) {
+        const city = atlas.byName(name);
+        if (city) setPlace(city);
+      }
+    } catch { /* City stays in memory. */ }
+  }, [atlas]);
+  const matches = (atlas?.search ?? findPlaces)(query);
   return <section className="day panel" aria-label="Today's Panchang">
     <div className="skyline">
       <Horizon/>
@@ -116,8 +127,8 @@ export function Day() {
       {status && <p role="status">{status}</p>}
       <input type="search" placeholder="Search cities" aria-label="Search cities" value={query} onChange={e => setQuery(e.target.value)}/>
       <div className="choices">
-        {matches.map(p => <button key={p.name} onClick={() => choose(p, true)}>{p.name}<small>{p.zone}</small></button>)}
-        {!matches.length && <p>No matches in the starter list. Try another city or your current location.</p>}
+        {matches.map((p,i) => <button key={i} onClick={() => choose(p, true)}>{p.name}<small>{p.zone}</small></button>)}
+        {!matches.length && <p>No matches. Try another city or your current location.</p>}
       </div>
     </Modal>}
   </section>;
