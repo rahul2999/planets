@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react';
-import { daylight, findPlaces, places, type Place } from './places';
+import { findPlaces, places, type Place } from './places';
+import { Almanac } from './Almanac';
+import { events, panchang } from './calendar';
 import { useAtlas } from './useAtlas';
 import { Modal } from './Modal';
 
@@ -87,11 +89,13 @@ export function Day() {
     }).catch(() => {});
     return () => { request.current++; clearInterval(timer); };
   }, []);
-  const events = daylight(now, place);
+  const [full, setFull] = useState(false);
+  const times = useMemo(() => events(+now, place), [now, place]);
+  const limbs = useMemo(() => panchang(+now), [now]);
   const day = now.toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long', timeZone: place.zone,
   });
-  const time = (at?: Date) => at?.toLocaleTimeString('en-US', {
+  const time = (at?: number) => (at ? new Date(at) : null)?.toLocaleTimeString('en-US', {
     hour: 'numeric', minute: '2-digit', timeZone: place.zone,
   }) ?? '—';
   const atlas = useAtlas();
@@ -117,10 +121,15 @@ export function Day() {
       </div>
     </div>
     <div className="sun-times">
-      <div><Sunrise/><div>Sunrise<strong>{time(events?.sunrise)}</strong></div></div>
-      <div><Sunset/><div>Sunset<strong>{time(events?.sunset)}</strong></div></div>
+      <div><Sunrise/><div>Sunrise<strong>{time(times.Sunrise)}</strong></div></div>
+      <div><Sunset/><div>Sunset<strong>{time(times.Sunset)}</strong></div></div>
     </div>
-    <p className="caption">{events ? 'Approximate local times' : 'No daily rise and set pair'} · {place.zone.replaceAll('_', ' ')}</p>
+    <div className="daily-limbs">
+      <span><small>Tithi</small>{limbs.Tithi}</span>
+      <span><small>Nakshatra</small>{limbs.Nakshatra}</span>
+    </div>
+    <button className="wide text-btn" onClick={() => setFull(true)}>View Panchang · {place.zone.replaceAll('_', ' ')}</button>
+    {full && <Modal title="Panchang" close={() => setFull(false)}><Almanac at={+now} site={place}/></Modal>}
     {open && <Modal title="Panchang location" close={() => { request.current++; setOpen(false); setStatus(''); }}>
       <p>Use your position for today’s solar times in your device time zone, or choose a city. Your birthplace stays separate.</p>
       <button className="text-btn" onClick={locate}><LocateFixed/>Use current location</button>

@@ -261,3 +261,16 @@ dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; font-v
   .app { padding: 0; }
   body { print-color-adjust: exact; }
 }
+.daily-limbs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 15px; }
+.daily-limbs span { font-weight: 550; font-size: .9rem; padding: 0 6px; text-align: center; }
+.daily-limbs span + span { border-left: 1px solid var(--rule); }
+.daily-limbs small, dd small { display: block; color: var(--muted); font-size: .8rem; font-weight: normal; }
+.day > .text-btn { margin: 12px 0 5px; font-size: .83rem; border-top: 1px solid var(--rule); }
+.calendar-date { display: flex; gap: 8px; }
+.calendar-date button { min-width: 44px; }
+.calendar-date input { margin: 0; }
+.report p { margin: 12px 0; }
+.periods button { width: 100%; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--rule); font-size: .86rem; }
+.periods button[aria-current=true] { background: var(--wash); color: var(--accent); }
+.periods button small { font-size: .74rem; font-weight: 450; }
+.periods .periods { padding-left: 8px; border-left: 1px solid var(--brass); }
