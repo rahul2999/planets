@@ -32,20 +32,24 @@ export function Kundli({ bodies, ascendant, selected, onSelect, south, symbols }
       const occupants = bodies.filter(b => b.index === index);
       const count = occupants.length;
       const columns = Math.min(3, count);
-      const dense = count > 2;
+      const side = !south && (x === 36 || x === 364);
+      const triangle = side || (!south && (y === 36 || y === 364));
+      const pitch = count > 6 ? (triangle ? 18 : 23) : count > 2 ? (triangle ? 21 : 28) : side ? 28 : 37;
+      const top = count > 6 ? -36 : count > 3 ? -24 : -15;
+      const tag = y === 36 ? Math.max(-24,top) : y === 364 && count > 3 ? -38 : top;
       const label = south ? signs[index].slice(0, 3) : String(index + 1);
       return <g key={i} transform={`translate(${x} ${y})`}>
-        <text className="sign-tag" y={count ? (dense ? -30 : -15) : 0}>
+        <text className="sign-tag" y={count ? tag : 0}>
           {index === ascendant ? 'Asc · ' : ''}{label}
         </text>
         {occupants.map((body, j) => {
           const row = Math.floor(j / columns);
           const width = Math.min(columns, count - row * columns);
-          const dx = (j % columns - (width - 1) / 2) * (dense ? 31 : 39);
-          const dy = dense ? row * 31 - 3 : 12;
+          const dx = (j % columns - (width - 1) / 2) * pitch;
+          const dy = tag + 10 + pitch * (row + .5);
           return <g key={body.name} className={`marker ${body.name} ${body === selected ? 'active' : ''}`}
-            onClick={() => onSelect(body)} transform={`translate(${dx} ${dy})`}>
-            <circle r={dense ? 15 : 19} className="disc"/>
+            onClick={() => onSelect(body)} transform={`translate(${dx} ${dy}) scale(${pitch / 38})`}>
+            <circle r={18} className="disc"/>
             <text className={symbols ? 'glyph' : 'abbrev'}>{symbols ? body.symbol + '\ufe0e' : body.name.slice(0, 2)}</text>
           </g>;
         })}
