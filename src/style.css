@@ -205,3 +205,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .side .library { align-self: stretch; }
   .empty { padding-top: 32px; }
 }
+.site-name img { flex: none; }
+.export-row { color: var(--accent); font-size: .8rem; margin-inline: 4px; gap: 4px; }
+.saved-row > button:first-child { min-width: 0; }
+.export-row svg { width: 16px; }
+@media (max-width: 400px) {
+  .bar { gap: 6px; }
+  .site-name { font-size: 1.62rem; }
+  .site-name img { width: 31px; height: 31px; }
+  .guide .lucide { display: none; }
+}

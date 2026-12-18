@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { ArrowUpRight, ChevronRight, FolderOpen, Trash2, Upload } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, FolderOpen, Download, Trash2, Upload } from 'lucide-react';
 import { describe, type Birth } from './birth';
-import { parseFile, type RecordEntry } from './library';
+import { download, parseFile, type RecordEntry } from './library';
 import { Modal } from './Modal';
 
 export function Library({ entries, open, remove, compact }: {
@@ -48,11 +48,13 @@ export function Library({ entries, open, remove, compact }: {
           <span>{entry.birth.name || entry.birth.place}<small>{describe(entry.birth)}</small></span>
           <ChevronRight/>
         </button>
+        <button className="export-row" aria-label={'Export JSON for ' + (entry.birth.name || entry.birth.place)}
+          onClick={() => download(entry.birth)}><Download/>Export</button>
         {!compact && <button className="icon" aria-label={'Delete ' + (entry.birth.name || entry.birth.place)}
           onClick={() => setPending(entry)}><Trash2/></button>}
       </div>)}
       {compact ? <a className="text-btn" href="#saved">View all<ArrowUpRight/></a>
-        : <p className="caption">Saved in this browser only. Open a chart and export JSON before clearing site data.</p>}
+        : <p className="caption">Saved in this browser only. Export JSON before clearing site data.</p>}
     </>}
     {pending && <Modal title="Delete saved chart?" close={() => setPending(undefined)}>
       <p>This will delete {pending.birth.name || pending.birth.place} from this browser.</p>

@@ -49,3 +49,12 @@ export function writeRecord(entry: RecordEntry) {
 export function deleteRecord(id: string) {
   return transaction('readwrite', store => store.delete(id));
 }
+
+export function download(data: Birth) {
+  const url = URL.createObjectURL(new Blob([exportFile(data)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'planets-chart.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

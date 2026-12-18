@@ -9,7 +9,7 @@ import { Kundli } from './Kundli';
 import { Positions, Wheel } from './Wheel';
 import {
   divisions, initial, isLayout, options, placements, preset, presets, reorder, styles, view,
-  type Division, type Preferences, type SavedLayout, type Style, type View,
+  type Division, type Preferences, type SavedLayout, type View,
 } from './layout';
 
 const key = 'planets.layouts.1';
@@ -47,6 +47,9 @@ function ChartCard({ item, update, replace }: {
       <h2><button className="chart-name" aria-label={'Replace ' + division} onClick={replace}>
         <span>{division}</span>{label}<ChevronDown/>
       </button></h2>
+      {!collapsed && style.endsWith('Indian') && <button className="icon symbol-switch"
+        aria-label={symbols ? 'Use letters' : 'Use symbols'} aria-pressed={symbols}
+        onClick={() => update({symbols: !symbols})}>{symbols ? 'Ab' : '☉︎'}</button>}
       <button className="icon" aria-label={(collapsed ? 'Expand ' : 'Collapse ') + division}
         aria-expanded={!collapsed} onClick={() => update({ collapsed: !collapsed })}>
         {collapsed ? <ChevronDown/> : <ChevronUp/>}
@@ -54,12 +57,10 @@ function ChartCard({ item, update, replace }: {
     </div>
     {!collapsed && <>
       <div className="card-options">
-        <select aria-label={division + ' chart style'} value={style} onChange={e => update({ style: e.target.value as Style })}>
-          {styles.map(option => <option key={option}>{option}</option>)}
-        </select>
-        {style.endsWith('Indian') && <button aria-pressed={symbols} onClick={() => update({symbols: !symbols})}>
-          {symbols ? 'Use letters' : 'Use symbols'}
-        </button>}
+        <div className="styles" role="group" aria-label={division + ' chart style'}>
+          {styles.map(option => <button key={option} aria-label={option} aria-pressed={style === option}
+            onClick={() => update({ style: option })}>{option.split(' ')[0]}</button>)}
+        </div>
       </div>
       <div className="chart-body">
         {style === 'Wheel' ? <Wheel {...chart}/> : style !== 'Table' &&

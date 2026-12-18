@@ -2,21 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen, Bookmark, Check, Download, FolderOpen, Home as House, Moon, Orbit, Pencil, Sun,
 } from 'lucide-react';
+import stars from './stars.svg';
 import { Modal } from './Modal';
 import { Home } from './Home';
 import { Library } from './SavedCharts';
 import { blank, describe, type Birth } from './birth';
-import { deleteRecord, exportFile, readLibrary, writeRecord, type RecordEntry } from './library';
+import { deleteRecord, download, readLibrary, writeRecord, type RecordEntry } from './library';
 import { Workspace } from './Workspace';
-
-function download(data: Birth) {
-  const url = URL.createObjectURL(new Blob([exportFile(data)], { type: 'application/json' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'planets-chart.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 const navigation = [
   ['#home', House, 'Home'], ['#charts', Orbit, 'Charts'], ['#saved', FolderOpen, 'Saved'],
@@ -78,7 +70,7 @@ export function App() {
   const library = <Library compact={page === '#home'} entries={entries} open={open} remove={remove}/>;
   return <div className={'app' + (dark ? ' dark' : '')}>
     <header><div className="bar">
-      <a className="site-name" href="#home">Planets</a>
+      <a className="site-name" href="#home"><img alt="" width="36" height="36" src={stars}/>Planets</a>
       <nav aria-label="Main">
         {navigation.map(([hash, Icon, label]) => <a key={hash} href={hash}
           aria-current={page === hash ? 'page' : undefined}><Icon/>{label}</a>)}

@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   base: './',
+  build: { assetsInlineLimit: 0 },
   publicDir: false,
   test: { include: ['tests/**/*.test.ts'] },
   plugins: [

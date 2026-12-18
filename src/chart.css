@@ -56,9 +56,12 @@ svg text {
 .chart-name { font: 1.35rem var(--serif); text-align: left; overflow-wrap: anywhere; }
 .chart-name span { font: 650 .88rem system-ui; background: var(--wash); border-radius: 6px; color: var(--accent); padding: 6px 8px; }
 .chart-name svg { width: 15px; }
-.card-options { display: flex; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; }
-.card-options select, .card-options button { font-size: .83rem; padding: 0; margin: 0; color: var(--muted); }
-.card-options select { cursor: pointer; border: none; min-height: 44px; width: auto; }
+.styles { display: grid; grid-template-columns: repeat(4,1fr); padding: 3px; margin: 8px 0 18px; border-radius: 12px; background: var(--canvas); border: 1px solid var(--rule); }
+.styles button { font-size: .84rem; border-radius: 9px; }
+.styles button[aria-pressed=true] { background: var(--action); color: var(--contrast); }
+.symbol-switch { font-size: 1.3rem; font-family: var(--symbol); }
+.symbol-switch[aria-pressed=true] { font: 1rem var(--serif); }
+.chart > .row { gap: 0; }
 .chart-body { margin: auto; text-align: center; }
 .kundli { width: 100%; max-width: 430px; }
 .lagna { fill: var(--wash); }
