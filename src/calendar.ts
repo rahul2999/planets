@@ -1,5 +1,6 @@
-import { Body, Observer, SearchRiseSet } from 'astronomy-engine';
-import { day, defaults, luminaries, mansion, norm, rad, type Settings } from './sky';
+import { Body, Observer, SearchRiseSet, SearchMoonPhase } from 'astronomy-engine';
+import { signs } from './chart';
+import { planets, day, defaults, luminaries, mansion, norm, rad, type Settings } from './sky';
 import { localDate, type Place } from './places';
 import { resolveWall } from './time';
 
@@ -45,14 +46,31 @@ export const dateISO = (at: number) => new Date(at).toISOString().slice(0, 10);
 
 export function events(ms: number, site: Place) {
   const date = localDate(new Date(ms), site.zone);
-  const atNoon = resolveWall(dateISO(date), '12:00', site.zone)[0] ?? ms;
+  // Start at local midnight so a previous evening's crossing cannot
+  // obscure a second crossing late on the requested date.
+  const start = resolveWall(dateISO(date), '00:00', site.zone)[0] ??
+    resolveWall(dateISO(date), '01:00', site.zone)[0] ?? ms;
   const observer = new Observer(site.lat, site.lon, 0);
   function crossing(body: Body, direction: number) {
-    const event = SearchRiseSet(body, observer, direction, new Date(atNoon - 14 * 3600000), 1.2);
+    const event = SearchRiseSet(body, observer, direction, new Date(start), 1.2);
     if (event && localDate(event.date, site.zone) === date) return event.date.getTime();
   }
   return { Sunrise: crossing(Body.Sun, 1), Sunset: crossing(Body.Sun, -1),
     Moonrise: crossing(Body.Moon, 1), Moonset: crossing(Body.Moon, -1) };
+}
+
+const months = ['Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada',
+  'Ashwin','Kartika','Margashirsha','Pausha','Magha','Phalguna'];
+
+function lunarMonth(ms: number, settings: Settings) {
+  const before = SearchMoonPhase(0, new Date(ms), -32);
+  const after = SearchMoonPhase(0, new Date(ms), 32);
+  if (!before || !after) return 'Unavailable';
+  const sign = (date: Date) => Math.floor(luminaries(+date, settings)[0] / 30);
+  const first = sign(before.date);
+  const delta = (sign(after.date) + 12 - first) % 12;
+  if (delta > 1) return 'Two solar ingresses · check local convention';
+  return (delta === 0 ? 'Adhika ' : '') + months[(first + 1) % 12];
 }
 
 export function calendar(ms: number, site: Place, settings: Settings) {
@@ -60,8 +78,17 @@ export function calendar(ms: number, site: Place, settings: Settings) {
   const weekday = new Date(localDate(new Date(ms), site.zone)).getUTCDay();
   const vara = weekdays[(weekday + (times.Sunrise && ms < times.Sunrise ? 6 : 0)) % 7];
   const { Sunrise, Sunset } = times;
+  const horas: [string, number, number][] = [];
   const periods: [string, number, number][] = [];
-  if (Sunrise && Sunset && Sunset > Sunrise) {
+  if (Sunrise !== undefined && Sunset !== undefined && Sunset > Sunrise) {
+    const nextSun = SearchRiseSet(Body.Sun, new Observer(site.lat, site.lon, 0), 1, new Date(Sunset), 1)?.date;
+    const order = [0,5,3,1,6,4,2];
+    const first = order.indexOf(weekday);
+    for (let i = 0; i < (nextSun ? 24 : 12); i++) {
+      const start = i < 12 ? Sunrise : Sunset;
+      const length = ((i < 12 ? Sunset : +nextSun!) - start) / 12;
+      horas.push([planets[order[(first+i)%7]], start + i%12 * length, start + (i%12+1) * length]);
+    }
     const duration = Sunset - Sunrise;
     for (const [name, slots] of [
       ['Rahu Kalam', [7,1,6,4,5,3,2]],
@@ -74,5 +101,6 @@ export function calendar(ms: number, site: Place, settings: Settings) {
     periods.push(['Abhijit', Sunrise + duration * 7 / 15, Sunrise + duration * 8 / 15]);
   }
   const [sun, moon] = luminaries(ms, settings);
-  return { times, vara, periods, illumination: Math.round(50 * (1 - Math.cos((moon - sun) * rad))) };
+  return { times, vara, periods, horas, month:lunarMonth(ms, settings),
+    sun:signs[Math.floor(sun/30)], moon:signs[Math.floor(moon/30)], illumination: Math.round(50 * (1 - Math.cos((moon - sun) * rad))) };
 }

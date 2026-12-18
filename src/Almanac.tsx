@@ -40,11 +40,18 @@ export function Almanac({ at, site, settings = defaults, birth = false }: {
         <div><dt>Vara</dt><dd>{result.vara}</dd></div>
         {result.rows.map(({key, value, end}) => <div key={key}><dt>{key}</dt>
           <dd>{value}<small>Until {new Date(end).toLocaleDateString('en-GB', {day:'numeric',month:'short',timeZone:site.zone})} · {time(end)}</small></dd></div>)}
+        <div><dt>Amanta month</dt><dd>{result.month}</dd></div>
+        <div><dt>Sun / Moon</dt><dd>{result.sun} / {result.moon}</dd></div>
         <div><dt>Moon lit</dt><dd>≈ {result.illumination}%</dd></div>
         {Object.entries(result.times).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value ? time(value) : 'None today'}</dd></div>)}
         {result.periods.map(([name, from, to]) => <div key={name}><dt>{name}</dt><dd>{time(from)} – {time(to)}</dd></div>)}
       </dl>
-      <p>Estimated times in {site.zone}. The weekday begins at sunrise. Selected calendar dates show the elements at local noon.</p>
+      {!!result.horas.length && <details><summary>Planetary hours · Hora</summary>
+        <dl>{result.horas.map(([name, from, to]) => <div key={from}><dt>{name}</dt>
+          <dd>{time(from)} – {time(to)}{localDate(new Date(to),site.zone) > Date.parse(date) && ' (+1)'}</dd></div>)}</dl>
+        <p>Day and night each have twelve parts. (+1) marks the next local date.</p>
+      </details>}
+      <p>Estimated times in {site.zone}. The weekday begins at sunrise, or follows the civil date when sunrise is unavailable. Amanta months start at new moon. Selected calendar dates show the elements at local noon.</p>
     </> : <p>This civil date is unavailable in the selected time zone.</p>}
   </div>;
 }

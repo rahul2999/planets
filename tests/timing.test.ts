@@ -31,3 +31,13 @@ test('Vimshottari subperiods partition each lord and use half-open boundaries', 
     expect(sub[8].end).toBeCloseTo(item.end, 1);
   }
 });
+
+test('a moonrise on the previous evening cannot hide a late moonrise', () => {
+  const site = {name:'Test',lat:0,lon:0,zone:'UTC'};
+  const result = calendar(Date.UTC(2025,0,21,12),site,defaults);
+  expect(new Date(result.times.Moonrise!).toISOString()).toMatch(/^2025-01-21T23:55/);
+  expect(result.horas).toHaveLength(24);
+  expect(result.horas[0][0]).toBe('Mars');
+  expect(result.horas[11][2]).toBeCloseTo(result.times.Sunset!,1);
+  expect(calendar(Date.UTC(2024,3,9),site,defaults).month).toBe('Chaitra');
+});
