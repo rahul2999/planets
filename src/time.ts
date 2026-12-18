@@ -48,7 +48,14 @@ export function birthWindow(birth: Birth, site: Place) {
     if (choices.length > 1 && !birth.fold) throw new Error('This time occurred twice. Choose the first or second occurrence.');
     return choices[birth.fold === 'second' ? choices.length - 1 : 0];
   };
-  const start = resolve(unknown ? '00:00' : birth.time);
-  const end = unknown ? resolve('23:59:59') : birth.end ? resolve(birth.end) : start;
+  if (unknown) {
+    // A local day can start with a skipped hour or have a repeated midnight.
+    const bounds = ['00:00', '01:00', '02:00', '22:59:59', '23:59:59']
+      .flatMap(time => resolveWall(birth.date,time,site.zone));
+    if (!bounds.length) throw new Error('This date was skipped in the selected time zone.');
+    return {start: Math.min(...bounds), end: Math.max(...bounds)};
+  }
+  const start = resolve(birth.time);
+  const end = birth.end ? resolve(birth.end) : start;
   return { start, end };
 }

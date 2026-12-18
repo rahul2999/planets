@@ -18,3 +18,9 @@ test('disambiguates cities by region and accepts local corrections', () => {
   expect(validPlace(search('Vienna')[0])).toBe(true);
   expect(validPlace({ ...search('Tokyo')[0], lat: 91 })).toBe(false);
 });
+
+test('an unknown time can cover a civil day with no midnight', () => {
+  const zone = 'America/Sao_Paulo';
+  const span = birthWindow({...blank,precision:'Unknown',date:'2018-11-04'}, {name:'Test',lat:-23,lon:-46,zone});
+  expect(span.end - span.start).toBe(23 * 3600000 - 1000);
+});

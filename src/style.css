@@ -283,3 +283,11 @@ dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; font-v
 .matrix th:first-child { position: sticky; left: 0; background: var(--paper); }
 .check { display: flex; align-items: center; gap: 10px; min-height: 44px; overflow-wrap: anywhere; }
 .check input { width: 19px; height: 19px; min-height: 0; flex: none; margin: 0; }
+@media (max-width: 839px) {
+  .workspace .summary { margin-block: 14px; }
+  .workspace .toolbar { margin-block: 4px; }
+  .workspace .switcher { flex-wrap: nowrap; overflow-x: auto; margin-block: 6px; padding: 3px; }
+  .switcher button { flex: none; padding-inline: 10px; }
+  .chart-title .actions { gap: 4px 14px; }
+  .workspace .chart-name { max-width: 100%; }
+}
