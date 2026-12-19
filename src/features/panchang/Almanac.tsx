@@ -1,3 +1,4 @@
+import { Month } from './Month';
 import { useMemo, useState } from 'react';
 import { observance } from '../../astrology/observance';
 import { WindowFinder } from './WindowFinder';
@@ -19,6 +20,7 @@ export function Almanac({
   settings?: Settings;
   birth?: boolean;
 }) {
+  const [monthly, toggle] = useState(false);
   const [selected, setSelected] = useState('');
   const today = dateISO(localDate(new Date(at), site.zone));
   const date = selected || today;
@@ -196,6 +198,10 @@ export function Almanac({
               : 'Amanta months start at new moon.'}{' '}
             Selected calendar dates show the elements at local noon.
           </p>
+          <details onToggle={(e) => toggle(e.currentTarget.open)}>
+            <summary>Monthly Panchang, ephemeris and transits</summary>
+            {monthly && ms !== undefined && <Month site={site} settings={settings} at={ms} />}
+          </details>
         </>
       ) : (
         <p>This civil date is unavailable in the selected time zone.</p>
