@@ -50,3 +50,28 @@ test('Dosha explanations agree with their combined test, including the node axis
       expect(name === 'Kemadruma' ? checks?.every(Boolean) : checks?.some(Boolean)).toBe(hit);
     }
 });
+
+test('Yoga results include only the planets involved in the matched D1 rule', () => {
+  const sample = sky(Date.parse('2000-01-01T12:00Z'), {
+    lat: 28.6139,
+    lon: 77.209,
+    zone: 'Asia/Kolkata',
+    name: 'Test',
+  });
+  const matches = combinations(sample);
+  const bodies = (name: string) => matches.find(([n]) => n === name)?.[3];
+  expect(bodies('Gaja Kesari')).toEqual([1, 4]);
+  expect(bodies('Dharma Karmadhipati')).toEqual([6, 4]);
+  expect(bodies('Viparita Raja')).toEqual([5]);
+  expect(bodies('Parivartana')).toEqual([2, 6]);
+  expect(bodies('Sunapha')).toEqual([1, 5]);
+  expect(bodies('Chandra Mangala')).toEqual([]);
+});
+
+test('multiple links include each planet once and exclude the nodes', () => {
+  const sample = { ...chart, asc: 0, longitudes: [0, 0, 0, 0, 0, 0, 0, 30, 210] };
+  const rows = combinations(sample);
+  expect(rows.find(([n]) => n === 'Sunapha')?.[3]).toEqual([]);
+  expect(rows.find(([n]) => n === 'Dhana')?.[3]).toEqual([5, 0, 4, 6]);
+  expect(rows.find(([n]) => n === 'Neecha Bhanga')?.[3]).toEqual([6, 2]);
+});
