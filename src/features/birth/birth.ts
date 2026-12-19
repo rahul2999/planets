@@ -1,4 +1,4 @@
-import { bases, type Settings } from '../../astrology/sky';
+import { validSettings, type Settings } from '../../astrology/sky';
 import { resolveWall, validPlace } from '../../locations/time';
 import { localDate, type Place } from '../../locations/places';
 
@@ -35,13 +35,11 @@ export function validBirth(data: unknown): data is Birth {
   return (
     /^\d{4}-\d\d-\d\d$/.test(value.date) &&
     Number.isFinite(date.getTime()) &&
+    date.getUTCFullYear() >= 1900 &&
+    date.getUTCFullYear() <= 2100 &&
     date.toISOString().slice(0, 10) === value.date &&
     (value.site === undefined || (validPlace(value.site) && value.site.name === value.place)) &&
-    (value.settings === undefined ||
-      (value.settings !== null &&
-        typeof value.settings.zodiac === 'string' &&
-        Object.hasOwn(bases, value.settings.zodiac) &&
-        typeof value.settings.trueNode === 'boolean')) &&
+    (value.settings === undefined || validSettings(value.settings)) &&
     (value.fold === undefined || value.fold === 'first' || value.fold === 'second') &&
     precisions.includes(value.precision) &&
     (value.precision === 'Unknown' ? !value.time : clock.test(value.time)) &&

@@ -5,6 +5,7 @@ import {
   Ecliptic,
   GeoMoonState,
   GeoVector,
+  Vector,
   Rotation_EQJ_ECT,
   RotateState,
   SiderealTime,
@@ -55,8 +56,49 @@ export const stars = [
 export const lords = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
 export const cycle = [8, 5, 0, 1, 2, 7, 4, 6, 3];
 
-export const bases = { Lahiri: 23.85709235, Raman: 22.4108, KP: 23.76024 };
-export type Settings = { zodiac: keyof typeof bases; trueNode: boolean };
+export const bases = { Lahiri: 23.85709235, Raman: 22.4108, KP: 23.76024, 'True Chitra': 0, Custom: 0 };
+export type Settings = {
+  zodiac: keyof typeof bases;
+  trueNode: boolean;
+  custom?: number;
+  houses?: import('./houses').System;
+  year?: number;
+  month?: 'Amanta' | 'Purnimanta';
+};
+export function validSettings(value: unknown): value is Settings {
+  const s = value as Settings;
+  return (
+    !!s &&
+    typeof s.zodiac === 'string' &&
+    Object.hasOwn(bases, s.zodiac) &&
+    typeof s.trueNode === 'boolean' &&
+    (s.custom === undefined
+      ? s.zodiac !== 'Custom'
+      : Number.isFinite(s.custom) && s.custom >= -180 && s.custom <= 180) &&
+    (s.houses === undefined || ['Whole sign', 'Equal', 'Sripati'].includes(s.houses)) &&
+    (s.year === undefined || [360, 365.25, 365.2422, 365.25636].includes(s.year)) &&
+    (s.month === undefined || s.month === 'Amanta' || s.month === 'Purnimanta')
+  );
+}
+export function cleanSettings(s: Settings) {
+  const { zodiac, trueNode, custom, houses, year, month } = s;
+  return { zodiac, trueNode, custom, houses, year, month };
+}
+// Spica ICRS at J2000 and Hipparcos proper motion in milliarcseconds/year.
+// Rotate the propagated vector to the true ecliptic of date.
+function chitra(time: AstroTime) {
+  const years = time.tt / 365.25;
+  const dec = -(11 + 9 / 60 + 40.7501 / 3600 + (30.67 * years) / 3600000) * rad;
+  const ra = (15 * (13 + 25 / 60 + 11.57937 / 3600) - (42.35 * years) / (3600000 * Math.cos(dec))) * rad;
+  const v = new Vector(Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec), time);
+  return Ecliptic(v).elon - 180;
+}
+export function outerPositions(s: Sky) {
+  return [Body.Uranus, Body.Neptune, Body.Pluto].map((body) => [
+    body,
+    position(norm(Ecliptic(GeoVector(body, new Date(s.at), true)).elon - s.offset)),
+  ]);
+}
 export const defaults: Settings = { zodiac: 'Lahiri', trueNode: false };
 
 export function mansion(longitude: number) {
@@ -86,7 +128,11 @@ function frame(ms: number, settings: Settings) {
   const t = time.tt / 36525;
   const tilt = e_tilt(time);
   const precession = (5028.796195 + (1.1054348 + 0.00007964 * t) * t) * t;
-  const offset = bases[settings.zodiac] + (precession + tilt.dpsi) / 3600;
+  const offset =
+    settings.zodiac === 'True Chitra'
+      ? chitra(time)
+      : (settings.zodiac === 'Custom' ? (settings.custom ?? 0) : bases[settings.zodiac]) +
+        (precession + tilt.dpsi) / 3600;
   return { time, t, tilt, offset };
 }
 

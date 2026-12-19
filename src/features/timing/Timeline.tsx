@@ -88,7 +88,7 @@ export function Timing({ data }: { data: Sky }) {
   const [now, setNow] = useState(Date.now);
   const [inspect, setInspect] = useState<number>();
   const heading = useRef<HTMLHeadingElement>(null);
-  const list = dasha(data.at, data.longitudes[1]);
+  const list = dasha(data.at, data.longitudes[1], data.settings.year);
   const [date, setDate] = useState('');
   const start = date ? resolveWall(date, '12:00', zone)[0] : now;
   const ms = inspect ?? start;
@@ -147,7 +147,8 @@ export function Timing({ data }: { data: Sky }) {
           {target && sub ? planets[target.lord] + ' / ' + planets[sub.lord] : 'Outside the displayed cycle'}
         </h3>
         <p>
-          Vimshottari balance at birth · {((list[0].end - data.at) / day / 365.25).toFixed(2)} years of{' '}
+          Vimshottari balance at birth ·{' '}
+          {((list[0].end - data.at) / day / (data.settings.year ?? 365.25)).toFixed(2)} years of{' '}
           {planets[list[0].lord]}.
         </p>
         {!live && <p role="alert">This date has no local noon in {zone}.</p>}
@@ -220,8 +221,8 @@ export function Timing({ data }: { data: Sky }) {
       <section className="panel report">
         <Periods list={list} selected={ms} level={0} zone={zone} />
         <p>
-          Open a period for its subdivisions. Dates use {zone} and 365.25 days per year. Full periods at the
-          edges extend beyond the 120-year window.
+          Open a period for its subdivisions. Dates use {zone} and {data.settings.year ?? 365.25} days per
+          year. Full periods at the edges extend beyond the 120-year window.
         </p>
       </section>
     </div>
