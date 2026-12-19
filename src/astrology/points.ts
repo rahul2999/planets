@@ -116,10 +116,12 @@ export function points(
 }
 export const latta = (index: number, i: number) =>
   stars[(index + [11, -21, 2, -6, 5, -4, 7, -8, -8][i] + 27) % 27];
+export const ring = [...stars.slice(0, 21), 'Abhijit', ...stars.slice(21)];
+export function star28(x: number) {
+  return x >= 276 + 40 / 60 && x < 280 + 53 / 60 + 20 / 3600 ? 21 : ring.indexOf(mansion(x).name);
+}
 export function specialStars(x: number) {
-  const ring = stars.slice();
-  ring.splice(21, 0, 'Abhijit');
-  const index = x >= 276 + 40 / 60 && x < 280 + 53 / 60 + 20 / 3600 ? 21 : ring.indexOf(mansion(x).name);
+  const index = star28(x);
   return [1, 10, 16, 18, 19, 23, 26, 27, 28].map((i) => ring[(index + i - 1) % 28]);
 }
 export function taraRows(s: Sky, origin: number) {
