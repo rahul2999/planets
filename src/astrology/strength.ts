@@ -108,6 +108,9 @@ export function solarClock(s: Sky) {
   const tilt = e_tilt(new AstroTime(new Date(at))).tobl * rad;
   const ra = Math.atan2(Math.cos(tilt) * Math.sin(ab), Math.cos(ab)) / rad;
   return {
+    rise,
+    set,
+    next,
     daylight,
     third: (daylight ? [3, 0, 6] : [1, 5, 2])[Math.floor(part * 3)],
     noon: 60 - arc(s.sidereal, ra) / 3,
