@@ -1,3 +1,5 @@
+import { progressed, shares, patyayini, type Interval } from '../../astrology/annual';
+import { levels } from '../../astrology/dashas';
 import { Sahams } from './Sahams';
 import { useState } from 'react';
 import { planets, position, sky, day, type Sky } from '../../astrology/sky';
@@ -27,12 +29,23 @@ export function EventChart({ data, at, duration }: { data: Sky; at: number; dura
       {time === undefined ? (
         <p>No sunrise on this date.</p>
       ) : (
-        <Snapshot data={data} time={time} duration={duration} seed={seed} pick={pick} id={id} set={set} />
+        <Snapshot
+          key={at}
+          year={Math.floor((at - data.at) / (365.25636 * day) + 0.001)}
+          data={data}
+          time={time}
+          duration={duration}
+          seed={seed}
+          pick={pick}
+          id={id}
+          set={set}
+        />
       )}
     </div>
   );
 }
 function Snapshot({
+  year,
   data,
   time,
   duration,
@@ -41,6 +54,7 @@ function Snapshot({
   id,
   set,
 }: {
+  year: number;
   data: Sky;
   time: number;
   duration?: number;
@@ -49,13 +63,16 @@ function Snapshot({
   id: Division;
   set: (id: Division) => void;
 }) {
+  const [step, change] = useState(String(year));
+  const [path, show] = useState<number[]>([]);
   const s = sky(time, data.site, data.settings),
     chart = project(s, (x) => divide(x, id));
   const cal = calendar(time, data.site, data.settings);
   const fmt = (n: number) => instant(n, data.site.zone);
   const l = limbs(s.longitudes[0], s.longitudes[1]);
-  const start =
-    seed === 'Natal Moon'
+  const start = seed.startsWith('Progressed')
+    ? progressed(data, +step, seed.endsWith('Lagna'))
+    : seed === 'Natal Moon'
       ? data.longitudes[1]
       : seed === 'Natal Lagna'
         ? data.asc
@@ -63,6 +80,18 @@ function Snapshot({
           ? s.asc
           : s.longitudes[1];
   const scale = duration && duration > 0 ? duration : undefined;
+  const order = shares(s);
+  const top: Interval = { start: time, end: time + (scale ?? 0), lead: 0 };
+  let spans = patyayini(order, top);
+  const trail: string[] = [];
+  for (const j of path) {
+    const parent = spans[j];
+    if (!parent) break;
+    trail.push(order[parent.lead].name);
+    spans = patyayini(order, parent);
+  }
+  const valid =
+    !seed.startsWith('Progressed') || (step !== '' && Number.isInteger(+step) && Math.abs(+step) <= 1000);
   return (
     <>
       <p>
@@ -88,19 +117,89 @@ function Snapshot({
           <summary>Compressed Vimshottari · {(scale / day).toFixed(5)} days</summary>
           <Choice
             label="Starting point"
-            items={['Event Moon', 'Event Lagna', 'Natal Moon', 'Natal Lagna']}
+            items={[
+              'Event Moon',
+              'Event Lagna',
+              'Natal Moon',
+              'Natal Lagna',
+              'Progressed Moon',
+              'Progressed Lagna',
+            ]}
             value={seed}
             set={pick}
           />
-          <Grid
-            title="One cycle"
-            headers={['Lord', 'Starts', 'Ends']}
-            rows={dasha(time, start, scale / day / 120).map((p, i) => [
-              String(i + 1) + ' · ' + planets[p.lord],
-              fmt(Math.max(time, p.start)),
-              fmt(Math.min(time + scale, p.end)),
-            ])}
-          />
+          {seed.startsWith('Progressed') && (
+            <>
+              <label>
+                Progression years
+                <input
+                  type="number"
+                  min="-1000"
+                  max="1000"
+                  step="1"
+                  value={step}
+                  onChange={(e) => change(e.target.value)}
+                />
+              </label>
+              <p>Advance the natal Moon by one star or Lagna by one sign per year.</p>
+            </>
+          )}
+          {valid ? (
+            <>
+              <p>Seed · {position(start)}</p>
+              <Grid
+                title="One cycle"
+                headers={['Lord', 'Starts', 'Ends']}
+                rows={dasha(time, start, scale / day / 120).map((p, i) => [
+                  String(i + 1) + ' · ' + planets[p.lord],
+                  fmt(Math.max(time, p.start)),
+                  fmt(Math.min(time + scale, p.end)),
+                ])}
+              />
+            </>
+          ) : (
+            <p role="alert">Enter whole years between −1000 and 1000.</p>
+          )}
+        </details>
+      )}
+      {scale && (
+        <details>
+          <summary>Patyayini Dasha</summary>
+          <p>
+            Each share follows the gap between the rising point and planets sorted by degree within a sign.
+            Select a period for its subdivisions.
+          </p>
+          <h3>{[...trail, levels[trail.length]].join(' › ')}</h3>
+          {path.length > 0 && (
+            <button type="button" className="text-btn" onClick={() => show(path.slice(0, -1))}>
+              Up one level
+            </button>
+          )}
+          {spans.length ? (
+            <>
+              <Grid
+                title="Patyayini periods"
+                headers={['Lord', 'Starts', 'Ends', 'Share']}
+                rows={spans.map((r) => [
+                  order[r.lead].name,
+                  fmt(r.start),
+                  fmt(r.end),
+                  (order[r.lead].weight * 100).toFixed(2) + '%',
+                ])}
+              />
+              {trail.length < 5 && (
+                <div className="tool-menu">
+                  {spans.map((r, i) => (
+                    <button type="button" key={r.lead} onClick={() => show([...path, i])}>
+                      Inside {order[r.lead].name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <p>No positive intervals.</p>
+          )}
         </details>
       )}
     </>

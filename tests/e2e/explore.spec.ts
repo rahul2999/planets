@@ -135,3 +135,25 @@ test('compare strengths and highlight relationships in a divisional chart', asyn
   await expect(page.getByRole('region', { name: 'Amsa rulers' }).getByRole('row')).toHaveCount(17);
   await fits(page);
 });
+
+test('find a natal Saham and compare annual period starts', async ({ page }) => {
+  await button(page, 'Special points').click();
+  await page.getByText(/Tajaka Sahams/).click();
+  await expect(page.getByRole('region', { name: '36 Sahams' }).getByRole('row')).toHaveCount(37);
+  await button(page, 'Events').click();
+  await page.getByLabel('Find event').selectOption('Target longitude');
+  await page.getByLabel('Moving body').selectOption('Moon');
+  await page.getByLabel('Natal point or sign start').selectOption('Vivaha Saham');
+  await page.getByLabel('Extra arcminutes').fill('-30');
+  await expect(page.getByText(/Vivaha · /)).toBeVisible();
+  await page.getByRole('button', { name: /Next ·/ }).click();
+  await expect(page.getByText(/Interval ends/)).toBeVisible();
+  await page.getByText(/Compressed Vimshottari/).click();
+  await page.getByLabel('Starting point').selectOption('Progressed Lagna');
+  await page.getByLabel('Progression years').fill('7');
+  await expect(page.getByText(/Seed ·/)).toBeVisible();
+  await page.getByText('Patyayini Dasha').click();
+  await button(page, 'Inside Lagna').click();
+  await expect(page.getByRole('heading', { name: 'Lagna › Antardasha' })).toBeVisible();
+  await fits(page);
+});
