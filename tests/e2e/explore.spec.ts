@@ -67,3 +67,20 @@ test('change observation settings and calculate monthly tables locally', async (
   await expect(page.getByRole('region', { name: 'Exact transits' })).toContainText('210°');
   await fits(page);
 });
+
+test('find a solar return, switch the D9 event view and cast a Dasha entry', async ({ page }) => {
+  await button(page, 'Events').click();
+  await page.getByLabel('Search date').fill('2024-03-10');
+  await page.getByLabel('Return interval').selectOption('5 hours');
+  await page.getByRole('button', { name: /Next ·/ }).click();
+  await page.getByLabel('Event division').selectOption('D9');
+  await expect(page.getByRole('region', { name: 'Event positions' })).toContainText('Event D9');
+  await page.getByText(/Compressed Vimshottari/).click();
+  await expect(page.getByRole('region', { name: 'One cycle' })).toBeVisible();
+  await fits(page);
+  await button(page, 'Timing').click();
+  await page.locator('.periods button').first().click();
+  await button(page, 'Period start chart').click();
+  await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();
+  await fits(page);
+});

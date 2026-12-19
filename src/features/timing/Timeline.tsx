@@ -1,3 +1,4 @@
+import { EventChart } from '../explore/EventChart';
 import type { LifeEvent } from '../birth/birth';
 import { bindus } from '../../astrology/analysis';
 import { ScrollRegion } from '../../components/ScrollRegion';
@@ -14,16 +15,19 @@ import { DateStepper } from '../../components/DateStepper';
 import { signs } from '../../astrology/chart';
 
 function Periods({
+  data,
   list,
   level,
   selected,
   zone,
 }: {
+  data: Sky;
   list: Period[];
   level: number;
   selected: number;
   zone: string;
 }) {
+  const [cast, display] = useState<number>();
   const [opened, setOpen] = useState<Period['index']>();
   const [first, setFirst] = useState<number>();
   const format = (t: number) =>
@@ -34,7 +38,7 @@ function Periods({
       timeZone: zone,
       ...(level >= 2 ? { hour: '2-digit', minute: '2-digit' } : {}),
     });
-  const name = ['Mahadasha', 'Antardasha', 'Pratyantardasha', 'Sookshma', 'Prana'][level];
+  const name = ['Mahadasha', 'Antardasha', 'Pratyantardasha', 'Sookshma', 'Prana', 'Deha'][level];
   const precise = (t: number) => new Date(t).toLocaleString('en-GB', { timeZone: zone });
   return (
     <div className="periods">
@@ -56,7 +60,7 @@ function Periods({
               <small>
                 {format(p.start)} – {format(p.end)}
               </small>
-              {level < 4 && (open ? '−' : '+')}
+              {level < 5 && (open ? '−' : '+')}
             </button>
             {open && (
               <div className="row period-date">
@@ -70,11 +74,20 @@ function Periods({
                 >
                   Export ICS
                 </button>
+                <button
+                  type="button"
+                  className="text-btn"
+                  aria-expanded={cast === p.start}
+                  onClick={() => display(cast === p.start ? undefined : p.start)}
+                >
+                  Period start chart
+                </button>
               </div>
             )}
+            {open && cast === p.start && <EventChart data={data} at={p.start} duration={p.end - p.start} />}
             {open &&
-              (level < 4 ? (
-                <Periods level={level + 1} list={children(p)} selected={selected} zone={zone} />
+              (level < 5 ? (
+                <Periods data={data} level={level + 1} list={children(p)} selected={selected} zone={zone} />
               ) : (
                 <p>{((p.end - p.start) / 3600000).toFixed(2)} hours</p>
               ))}
@@ -300,6 +313,7 @@ export function Timing({
           </select>
         </label>
         <Periods
+          data={data}
           list={filter ? list.filter((p) => planets[p.lord] === filter) : list}
           selected={ms}
           level={0}

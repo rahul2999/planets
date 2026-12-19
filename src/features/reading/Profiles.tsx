@@ -174,10 +174,26 @@ export function Profiles({ data, set }: { data: Sky; set: (v: Settings) => void 
         <label>
           Dasha year in days
           <select value={s.year ?? 365.25} onChange={(e) => set({ ...s, year: +e.target.value })}>
-            {[365.25, 360, 365.2422, 365.25636].map((n) => (
+            {[...new Set([365.25, 360, 365.2422, 365.2425, 365.25636, s.year ?? 365.25])].map((n) => (
               <option key={n}>{n}</option>
             ))}
           </select>
+        </label>
+        <label>
+          Custom days per year
+          <input
+            type="number"
+            key={s.year}
+            defaultValue={s.year ?? 365.25}
+            min="1"
+            max="1000"
+            step="any"
+            onBlur={(e) => {
+              const year = e.currentTarget.valueAsNumber;
+              if (year >= 1 && year <= 1000) set({ ...s, year });
+              else e.target.value = String(s.year ?? 365.25);
+            }}
+          />
         </label>
         <label>
           Month convention
