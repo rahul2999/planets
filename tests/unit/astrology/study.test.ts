@@ -33,3 +33,20 @@ test('count sign offsets across Pisces and show specific aspect and ownership ru
   ).toEqual([4, 7, 8]);
   expect(lessons(d, 3)[5].dignity).toBe('Own · Exalted · Moolatrikona');
 });
+import { amsa } from '../../../src/astrology/amsa';
+test('discrete rulers reverse for even signs and follow unequal trimsamsas', () => {
+  expect([0, 29.5, 30, 59.5].map((a) => amsa(a, 'D60'))).toEqual([
+    'Ghora',
+    'Chandrarekha',
+    'Chandrarekha',
+    'Ghora',
+  ]);
+  expect([4.99, 5, 18, 35, 42].map((a) => amsa(a, 'D30'))).toEqual([
+    'Agni',
+    'Vayu',
+    'Kubera',
+    'Kubera',
+    'Indra',
+  ]);
+  expect(amsa(58.5, 'D20')).toBe('Aparajita');
+});
