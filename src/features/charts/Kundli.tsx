@@ -1,3 +1,4 @@
+import { useNames } from './names';
 import type { ChartProps } from './Wheel';
 import { signs } from '../../astrology/chart';
 
@@ -44,6 +45,9 @@ const southern = [
   [50, 50],
 ];
 
+const uneven = southern.map((coords) =>
+  coords.map((x) => ({ 50: 55, 150: 155, 250: 245, 350: 345 })[x] ?? x),
+);
 export function Kundli({
   bodies,
   ascendant,
@@ -51,6 +55,7 @@ export function Kundli({
   highlight,
   onSelect,
   south,
+  irregular,
   east,
   symbols,
   lines,
@@ -58,6 +63,7 @@ export function Kundli({
   degrees,
 }: ChartProps & {
   south: boolean;
+  irregular?: boolean;
   east: boolean;
   symbols: boolean;
   lines?: number[];
@@ -65,8 +71,9 @@ export function Kundli({
   highlight?: number[];
   degrees?: boolean;
 }) {
-  const place = (h: number) =>
-    (east ? eastern : south ? southern : northern)[south || east ? (h - 1 + ascendant) % 12 : h - 1];
+  const labels = useNames();
+  const grid = east ? eastern : south ? (irregular ? uneven : southern) : northern;
+  const place = (h: number) => grid[south || east ? (h - 1 + ascendant) % 12 : h - 1];
   const [x1, y1] = place(selected.house);
   return (
     <svg className="kundli" viewBox="-6 -6 412 412" aria-hidden="true">
@@ -82,14 +89,18 @@ export function Kundli({
           ) : (
             <path
               className="brass"
-              d="M100 0V400M300 0V400M0 100H400M0 300H400M200 0V100M200 300V400M0 200H100M300 200H400"
+              d={
+                irregular
+                  ? 'M110 0V400M290 0V400M0 110H400M0 290H400M200 0V110M200 290V400M0 200H110M290 200H400'
+                  : 'M100 0V400M300 0V400M0 100H400M0 300H400M200 0V100M200 300V400M0 200H100M300 200H400'
+              }
             />
           )}
           <text x="200" y="179" className="zodiac-large">
             {String.fromCodePoint(9800 + ascendant)}︎
           </text>
           <text x="200" y="225" className="asc-label">
-            {signs[ascendant]} Lagna
+            {labels.sign(ascendant)} Lagna
           </text>
         </>
       ) : (
@@ -121,7 +132,7 @@ export function Kundli({
       })}
       {signs.map((_, i) => {
         const index = south || east ? i : (i + ascendant) % 12;
-        const [x, y] = (east ? eastern : south ? southern : northern)[i];
+        const [x, y] = grid[i];
         const occupants = bodies.filter((b) => b.index === index);
         const count = occupants.length;
         const columns = Math.min(3, count);
@@ -154,7 +165,7 @@ export function Kundli({
               : y === 364 && count > 3
                 ? -38
                 : top;
-        const label = south || east ? signs[index].slice(0, 3) : String(index + 1);
+        const label = south || east ? labels.short(labels.sign(index), 3) : String(index + 1);
         return (
           <g key={signs[index]} transform={`translate(${x} ${y})`}>
             <text
@@ -183,10 +194,14 @@ export function Kundli({
                     className={symbols && !names ? 'glyph' : 'abbrev'}
                     y={degrees ? -5 : 0}
                     transform={names ? 'scale(.56)' : degrees ? 'scale(.78)' : undefined}
-                    textLength={names ? 54 : undefined}
+                    textLength={names ? 54 : labels.native && !symbols ? 30 : undefined}
                     lengthAdjust="spacingAndGlyphs"
                   >
-                    {names ? body.name : symbols ? body.symbol + '︎' : body.name.slice(0, 2)}
+                    {names
+                      ? labels.planet(body.name)
+                      : symbols
+                        ? body.symbol + '︎'
+                        : labels.short(labels.planet(body.name), 2)}
                   </text>
                   {degrees && (
                     <text className="abbrev" transform="translate(0 9) scale(.55)">

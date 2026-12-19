@@ -1,8 +1,8 @@
 import { combinations } from '../../astrology/analysis';
 import { ReadingNote, RuleMeaning } from '../reading/RuleMeaning';
-import { signs } from '../../astrology/chart';
+import { useNames } from '../charts/names';
 import { calendar, limbs } from '../../astrology/calendar';
-import { type Division, divisions } from '../../astrology/divisions';
+import type { Division } from '../../astrology/divisions';
 import { matching } from '../../astrology/matching';
 import { chartHouses } from '../../astrology/houses';
 import { mansion, planets, position, type Sky } from '../../astrology/sky';
@@ -43,12 +43,13 @@ export function Grid({ title, headers, rows }: { title: string; headers: string[
   );
 }
 export function Diagram({ data, id, style }: { data: Sky; id: Division; style: Style }) {
+  const labels = useNames();
   const chart = chartFor(data, id);
   const props = { ...chart, selected: chart.bodies[0], onSelect: () => {} };
   return (
     <figure>
       <figcaption>
-        {id} · {divisions[id][0]} · {signs[chart.ascendant]} Lagna
+        {labels.title(id)} · {labels.sign(chart.ascendant)} Lagna
       </figcaption>
       {style === 'Wheel' ? (
         <Wheel {...props} />
@@ -56,7 +57,8 @@ export function Diagram({ data, id, style }: { data: Sky; id: Division; style: S
         style !== 'Table' && (
           <Kundli
             {...props}
-            south={style === 'South Indian'}
+            south={style.startsWith('South')}
+            irregular={style.endsWith('Irregular')}
             east={style === 'East Indian'}
             symbols={false}
           />
@@ -65,7 +67,7 @@ export function Diagram({ data, id, style }: { data: Sky; id: Division; style: S
       <div className={style === 'Table' ? '' : 'sr-only'}>
         {chart.bodies.map((b) => (
           <div key={b.name}>
-            {b.name} · {b.sign} {b.position} · H{b.house}
+            {labels.planet(b.name)} · {labels.sign(b.index)} {b.position} · H{b.house}
           </div>
         ))}
       </div>

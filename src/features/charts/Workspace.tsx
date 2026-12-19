@@ -1,3 +1,4 @@
+import { useNames } from './names';
 import { useSession, type StorageAccess } from '../../app/session';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, LayoutList, Plus, RotateCcw, SlidersHorizontal } from 'lucide-react';
@@ -51,6 +52,7 @@ function jump(id: Division) {
 type Dialog = 'add' | 'jump' | 'layouts' | 'edit' | Division;
 
 export function Workspace({ natal }: { natal?: Sky }) {
+  const labels = useNames();
   const { storage } = useSession();
   const [selection, choose] = useState(0);
   const [prefs, setPrefs] = useState(() => restore(storage));
@@ -96,7 +98,7 @@ export function Workspace({ natal }: { natal?: Sky }) {
   }
 
   const choices = (dialog === 'jump' ? charts.map((c) => c.division) : remaining).filter((id) =>
-    title(id).toLowerCase().includes(query.trim().toLowerCase()),
+    (title(id) + ' ' + labels.title(id)).toLowerCase().includes(query.trim().toLowerCase()),
   );
   const duplicate = all.some((item) => item.name.toLowerCase() === name.trim().toLowerCase());
   const activeDefault = all.find((item) => item.name === defaultName) ?? preset('Essentials');
@@ -261,7 +263,7 @@ export function Workspace({ natal }: { natal?: Sky }) {
             <div className="choices">
               {choices.map((id) => (
                 <button type="button" key={id} onClick={() => pick(id)}>
-                  {title(id)}
+                  {labels.title(id)}
                   {dialog !== 'jump' && <Plus />}
                 </button>
               ))}

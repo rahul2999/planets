@@ -1,4 +1,5 @@
 import { markerAngles } from './markers';
+import { useNames } from './names';
 import { signs, type Placement } from '../../astrology/chart';
 
 export interface ChartProps {
@@ -107,6 +108,7 @@ export function Wheel({ bodies, ascendant, selected, onSelect }: ChartProps) {
 }
 
 export function Positions({ bodies, selected, onSelect }: ChartProps) {
+  const labels = useNames();
   return (
     <>
       <div className="columns line" aria-hidden="true">
@@ -126,11 +128,11 @@ export function Positions({ bodies, selected, onSelect }: ChartProps) {
           >
             <span>
               <b aria-hidden="true">{body.symbol}︎</b>
-              {body.name}
+              <span lang={labels.lang}>{labels.planet(body.name)}</span>
             </span>
             <span>
               <i aria-hidden="true">{String.fromCodePoint(9800 + body.index)}︎</i>
-              {body.sign}
+              <span lang={labels.lang}>{labels.sign(body.index)}</span>
             </span>
             <span>{body.position}</span>
             <span>
