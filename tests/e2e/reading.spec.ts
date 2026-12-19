@@ -44,3 +44,23 @@ test('shows analysis, Panchang and two different charts on a phone', async ({pag
   await expect(star.locator('td').first()).not.toContainText('Swati');
   await fits(page);
 });
+
+test('filters the local transit search, inspects an event and changes Karaka scheme', async ({page}) => {
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page,'Calculate chart').click();
+  await button(page,'Timing').click();
+  await page.getByLabel('Explore date').fill('2024-04-01');
+  await page.getByLabel('Event type').selectOption('Station');
+  await page.getByLabel('Transiting planet').selectOption('Mercury');
+  await page.getByRole('button',{name:/Mercury · Turns direct/}).click();
+  await expect(button(page,'Back to search date')).toBeVisible();
+  await expect(page.getByLabel('Explore date')).toHaveValue('2024-04-25');
+  await fits(page);
+  await button(page,'Analysis').click();
+  await button(page,'8 bodies').click();
+  await expect(page.getByRole('region',{name:'Karaka rankings'})).toContainText('Rahu');
+  await fits(page);
+});

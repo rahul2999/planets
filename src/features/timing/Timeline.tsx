@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { day, planets, position, sky, type Sky } from '../../astrology/sky';
+import { TransitFinder } from './TransitFinder';
+import { useRef, useState } from 'react';
+import { day, mansion, planets, position, sky, type Sky } from '../../astrology/sky';
 import { children, current, dasha, type Period } from '../../astrology/timing';
 import { dateISO } from '../../astrology/calendar';
 import { localDate } from '../../locations/places';
@@ -41,10 +42,18 @@ function Periods({ list, level, selected, zone }: {
 
 export function Timing({ data }: { data: Sky }) {
   const zone = data.site.zone;
-  const now = Date.now();
+  const [now,setNow] = useState(Date.now);
+  const [inspect,setInspect] = useState<number>();
+  const heading = useRef<HTMLHeadingElement>(null);
   const list = dasha(data.at, data.longitudes[1]);
   const [date, setDate] = useState('');
-  const ms = date ? resolveWall(date, '12:00', zone)[0] : now;
+  const start = date ? resolveWall(date, '12:00', zone)[0] : now;
+  const ms = inspect ?? start;
+  function viewEvent(at:number) {
+    setInspect(at);
+    heading.current?.focus();
+    heading.current?.scrollIntoView({block:'start'});
+  }
   const target = current(ms, list);
   const sub = target && current(ms, children(target));
   const live = Number.isFinite(ms) ? sky(ms, data.site, data.settings) : null;
@@ -53,24 +62,37 @@ export function Timing({ data }: { data: Sky }) {
   const saturn = live && (Math.floor(live.longitudes[6] / 30) - Math.floor(data.longitudes[1] / 30) + 12) % 12;
   const tara = live && taraBala(data.longitudes[1],live.longitudes[1]);
   const phase = saturn === 11 ? 'Rising' : saturn === 0 ? 'Peak' : saturn === 1 ? 'Setting' : 'Outside Sade Sati';
-  return <section className="panel report">
-    <div className="row"><h2>Dashas &amp; transits</h2><button className="text-btn" onClick={() => setDate('')}>Today</button></div>
-    <DateStepper date={date || dateISO(localDate(new Date(now),zone))} pick={setDate} label="Explore date"/>
+  return <div className="timing-grid"><section className="panel report">
+
+    <div className="row"><h2 tabIndex={-1} ref={heading}>Dashas &amp; transits</h2><button className="text-btn" onClick={() => {setNow(Date.now());setDate('');setInspect(undefined);}}>Today</button></div>
+    <DateStepper date={inspect ? dateISO(localDate(new Date(inspect),zone)) : date || dateISO(localDate(new Date(now),zone))}
+      pick={iso => {setDate(iso);setInspect(undefined);}} label="Explore date"/>
+    {inspect && <button className="text-btn" onClick={() => setInspect(undefined)}>Back to search date</button>}
     <h3>{target && sub ? planets[target.lord] + ' / ' + planets[sub.lord] : 'Outside the displayed cycle'}</h3>
     <p>Vimshottari balance at birth · {((list[0].end - data.at) / day / 365.25).toFixed(2)} years of {planets[list[0].lord]}.</p>
     {!live && <p role="alert">This date has no local noon in {zone}.</p>}
-    {live && <details open><summary>Transits · {date ? 'Local noon' : 'Now'}</summary>
+    {live && <details open><summary>Transits · {inspect ? new Date(ms).toLocaleString('en-GB',{timeZone:zone}) : date ? 'Local noon' : 'Now'}</summary>
       <p>{saturn !== null && [0, 1, 11].includes(saturn) ? 'Sade Sati · ' : ''}{phase}</p>
       {tara && <p>Tara Bala · <strong>{tara.name}</strong> · Star {tara.count} from the birth Moon</p>}
       <label>Count houses from<select value={origin} onChange={e => setOrigin(Number(e.target.value))}>
         <option value="-1">Lagna</option>
         {planets.map((p,i) => <option key={p} value={i}>{p}</option>)}
       </select></label>
-      <dl>{live.longitudes.map((v,i) => <div key={i}><dt>{planets[i]} {live.speed[i]<0 && '℞'}</dt>
-        <dd>{position(v)} · H{(Math.floor(v / 30) - Math.floor(reference / 30) + 12) % 12 + 1}</dd></div>)}</dl>
+      <div className="matrix" tabIndex={0} role="region" aria-label="Transits compared with birth">
+        <table><thead><tr><th>Planet</th><th>Transit</th><th>H</th><th>Birth</th><th>Star · Pada</th></tr></thead>
+          <tbody>{live.longitudes.map((v,i) => <tr key={i}>
+            <th scope="row">{planets[i]} {live.speed[i] < 0 && '℞'}</th>
+            <td>{position(v)}</td><td>{(Math.floor(v / 30) - Math.floor(reference / 30) + 12) % 12 + 1}</td>
+            <td>{position(data.longitudes[i])}</td><td>{mansion(v).name} · {mansion(v).pada}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
       <p>Houses counted from natal {signs[Math.floor(reference / 30)]} {origin < 0 ? 'Lagna' : planets[origin]}.</p>
     </details>}
+  </section>
+    {Number.isFinite(start) && <TransitFinder data={data} start={start} inspect={viewEvent}/>}
+    <section className="panel report">
     <Periods list={list} selected={ms} level={0} zone={zone}/>
     <p>Open a period for its subdivisions. Dates use {zone} and 365.25 days per year. Full periods at the edges extend beyond the 120-year window.</p>
-  </section>;
+  </section></div>;
 }

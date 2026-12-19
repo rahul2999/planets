@@ -28,3 +28,14 @@
 @media (max-width: 839px) {
   .matrix th:first-child { position: static; }
 }
+.event-list { max-height: 330px; overflow-y: auto; overscroll-behavior: contain; }
+.event-list button { display: flex; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; border-bottom: 1px solid var(--rule); text-align: left; padding: 6px 4px; }
+.event-list button:hover { background: var(--wash); }
+.event-list small { color: var(--muted); font-size: .8rem; }
+.timing-grid .matrix { margin-top: 12px; }
+.timing-grid h2 { scroll-margin: 16px; }
+@media (min-width: 940px) {
+  .timing-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 12px; align-items: start; }
+  .timing-grid > section { margin: 0; }
+  .timing-grid > :last-child { grid-column: 1/-1; }
+}

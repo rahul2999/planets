@@ -102,3 +102,12 @@ export function sky(ms: number, site: Place, settings = defaults) {
 }
 
 export type Sky = ReturnType<typeof sky>;
+
+// Used by the transit search to refine a boundary for just one body.
+export function longitudeAt(ms: number, index: number, settings: Settings) {
+  const f = frame(ms,settings);
+  const longitude = index < bodies.length
+    ? Ecliptic(GeoVector(bodies[index],f.time,true)).elon
+    : lunarNode(f,settings.trueNode) + (index === 8 ? 180 : 0);
+  return norm(longitude - f.offset);
+}
