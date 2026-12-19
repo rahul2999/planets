@@ -3,7 +3,8 @@ import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react'
 import { findPlaces, places, type Place } from '../../locations/places';
 import { validPlace } from '../../locations/time';
 import { Almanac } from './Almanac';
-import { events, panchang } from '../../astrology/calendar';
+import { defaults } from '../../astrology/sky';
+import { activeHours, calendar, nextChange, panchang } from '../../astrology/calendar';
 import { useAtlas } from '../../locations/useAtlas';
 import { Modal } from '../../components/Modal';
 
@@ -95,14 +96,18 @@ export function Day() {
     return () => { request.current++; clearInterval(timer); };
   }, []);
   const [full, setFull] = useState(false);
-  const times = useMemo(() => events(+now, place), [now, place]);
-  const limbs = useMemo(() => panchang(+now), [now]);
+  const { times, limbs, hours, vara, periods, until } = useMemo(() => {
+    const data = calendar(+now,place,defaults);
+    return { ...data, limbs:panchang(+now), hours:activeHours(+now,place,defaults,data),
+      until:nextChange(+now,'Tithi') };
+  },[now,place]);
   const day = now.toLocaleDateString('en-GB', {
     weekday: 'long', day: 'numeric', month: 'long', timeZone: place.zone,
   });
   const time = (at?: number) => (at ? new Date(at) : null)?.toLocaleTimeString('en-US', {
     hour: 'numeric', minute: '2-digit', timeZone: place.zone,
   }) ?? '—';
+  const rahu = periods[0];
   const atlas = useAtlas();
   useEffect(() => {
     try {
@@ -130,8 +135,14 @@ export function Day() {
       <div><Sunset/><div>Sunset<strong>{time(times.Sunset)}</strong></div></div>
     </div>
     <div className="daily-limbs">
-      <span><small>Tithi</small>{limbs.Tithi}</span>
+      <span><small>Tithi · ends {time(until)}</small>{limbs.Tithi}</span>
       <span><small>Nakshatra</small>{limbs.Nakshatra}</span>
+      <span><small>Vara</small>{vara}</span>
+      <span><small>Yoga</small>{limbs.Yoga}</span>
+      <span><small>Karana</small>{limbs.Karana}</span>
+      <span><small>Hora · now</small>{hours.hora?.[0] ?? '—'}</span>
+      <span><small>Rahu Kalam</small>{rahu ? time(rahu[1]) + ' – ' + time(rahu[2]) : '—'}</span>
+      <span><small>Choghadiya · now</small>{hours.slot?.[0] ?? '—'}</span>
     </div>
     <button className="wide text-btn" onClick={() => setFull(true)}>View Panchang · {place.zone.replaceAll('_', ' ')}</button>
     {full && <Modal title="Panchang" close={() => setFull(false)}><Almanac at={+now} site={place}/></Modal>}

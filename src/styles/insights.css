@@ -10,3 +10,12 @@
 .matrix button { min-width: 36px; min-height: 36px; border-radius: 8px; color: var(--accent); }
 .matrix { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; }
 .matrix:focus-visible { outline-offset: 1px; }
+.windows { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 12px; }
+.windows dl > div { padding: 5px 6px; border-bottom: 1px solid var(--rule); }
+.windows .current { background: var(--wash); color: var(--accent); font-weight: 600; }
+.calendar-date select { margin-top: 0; width: 6.1rem; padding-inline: 6px; flex: none; }
+.calendar-date input { flex: 1 1 125px; }
+.calendar-date { gap: 3px; flex-wrap: wrap; }
+@media (max-width: 375px) {
+  .calendar-date select { order: 4; width: 100%; }
+}

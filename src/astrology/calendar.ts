@@ -104,3 +104,42 @@ export function calendar(ms: number, site: Place, settings: Settings) {
   return { times, vara, periods, horas, month:lunarMonth(ms, settings),
     sun:signs[Math.floor(sun/30)], moon:signs[Math.floor(moon/30)], illumination: Math.round(50 * (1 - Math.cos((moon - sun) * rad))) };
 }
+
+export type Window = [string, number, number];
+
+export function choghadiya(horas: Window[]): Window[] {
+  if (!horas.length) return [];
+  const dayOrder = ['Udveg','Char','Labh','Amrit','Kaal','Shubh','Rog'];
+  const nightOrder = ['Shubh','Amrit','Char','Rog','Kaal','Labh','Udveg'];
+  const weekday = planets.indexOf(horas[0][0]);
+  return Array.from({length: horas.length === 24 ? 16 : 8}, (_, i) => {
+    const offset = i < 8 ? 0 : 12;
+    const start = horas[offset][1];
+    const length = (horas[offset+11][2] - start) / 8;
+    const name = i < 8 ? dayOrder[(weekday * 3 + i) % 7] : nightOrder[(weekday * 2 + i - 8) % 7];
+    return [name, start + (i%8)*length, start + (i%8+1)*length];
+  });
+}
+
+// The hours before sunrise belong to the preceding sunrise's schedule.
+export function activeHours(ms: number, site: Place, settings: Settings, today: ReturnType<typeof calendar>) {
+  const previous = today.times.Sunrise !== undefined && ms < today.times.Sunrise;
+  const date = dateISO(localDate(new Date(ms), site.zone) - day);
+  const noon = previous && resolveWall(date, '12:00', site.zone)[0];
+  const hours = noon ? calendar(noon,site,settings).horas : today.horas;
+  const active = ([,start,end]: Window) => start <= ms && ms < end;
+  return {hora: hours.find(active), slot: choghadiya(hours).find(active)};
+}
+
+export function shiftDate(date: string, amount: number, unit: 'day' | 'month' | 'year') {
+  const value = new Date(date);
+  if (unit === 'day') value.setUTCDate(value.getUTCDate() + amount);
+  else {
+    const d = value.getUTCDate();
+    value.setUTCDate(1);
+    value.setUTCMonth(value.getUTCMonth() + amount * (unit === 'year' ? 12 : 1));
+    const last = new Date(Date.UTC(value.getUTCFullYear(),value.getUTCMonth()+1,0)).getUTCDate();
+    value.setUTCDate(Math.min(d,last));
+  }
+  return dateISO(+value);
+}

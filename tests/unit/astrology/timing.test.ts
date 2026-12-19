@@ -41,3 +41,19 @@ test('a moonrise on the previous evening cannot hide a late moonrise', () => {
   expect(result.horas[11][2]).toBeCloseTo(result.times.Sunset!,1);
   expect(calendar(Date.UTC(2024,3,9),site,defaults).month).toBe('Chaitra');
 });
+
+test('Sunday schedules span sunrise, sunset and the following early morning', async () => {
+  const {choghadiya,activeHours,shiftDate} = await import('../../../src/astrology/calendar');
+  const site = {name:'Test',lat:0,lon:0,zone:'UTC'};
+  const noon = Date.UTC(2025,0,5,12);
+  const result = calendar(noon,site,defaults);
+  const windows = choghadiya(result.horas);
+  expect(windows).toHaveLength(16);
+  expect(windows[0][0]).toBe('Udveg');
+  expect(windows[8][0]).toBe('Shubh');
+  expect(windows[8][1]).toBeCloseTo(result.times.Sunset!,1);
+  const morning = noon + 14*3600000;
+  expect(activeHours(morning,site,defaults,calendar(morning,site,defaults)).hora).toBeDefined();
+  expect(shiftDate('2024-01-31',1,'month')).toBe('2024-02-29');
+  expect(shiftDate('2024-02-29',1,'year')).toBe('2025-02-28');
+});

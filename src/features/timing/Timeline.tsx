@@ -6,6 +6,7 @@ import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
 import { calendarFile, saveFile } from '../../exports/reports';
 import { taraBala } from '../../astrology/indicators';
+import { DateStepper } from '../../components/DateStepper';
 import { signs } from '../../astrology/chart';
 
 function Periods({ list, level, selected, zone }: {
@@ -54,9 +55,7 @@ export function Timing({ data }: { data: Sky }) {
   const phase = saturn === 11 ? 'Rising' : saturn === 0 ? 'Peak' : saturn === 1 ? 'Setting' : 'Outside Sade Sati';
   return <section className="panel report">
     <div className="row"><h2>Dashas &amp; transits</h2><button className="text-btn" onClick={() => setDate('')}>Today</button></div>
-    <input type="date" aria-label="Explore date" min="1900-01-01" max="2100-12-31"
-      value={date || dateISO(localDate(new Date(now), zone))}
-      onChange={e => { if (e.target.validity.valid) setDate(e.target.value); }}/>
+    <DateStepper date={date || dateISO(localDate(new Date(now),zone))} pick={setDate} label="Explore date"/>
     <h3>{target && sub ? planets[target.lord] + ' / ' + planets[sub.lord] : 'Outside the displayed cycle'}</h3>
     <p>Vimshottari balance at birth · {((list[0].end - data.at) / day / 365.25).toFixed(2)} years of {planets[list[0].lord]}.</p>
     {!live && <p role="alert">This date has no local noon in {zone}.</p>}
