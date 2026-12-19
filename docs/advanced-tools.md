@@ -45,3 +45,9 @@ Daylight and night each have eight time portions starting with the weekday lord 
 Explore → Dashas keeps the standard Timing view intact. The selected star and its fractional progress set the first period and its balance. Kshema, Utpanna and Adhana offset the Moon by three, four and eighteen stars. Ashtottari and Shashtihayani use 28 stars with Abhijit, weighting each star in a group equally. The other systems use 27 stars. Each subperiod starts the sequence from its parent and uses proportional shares. Tribhagi repeats a third-length cycle three times. Applicability notes describe the selection rules. They do not suppress alternatives.
 
 Solar years use 360° of Sun motion, and lunar years use 4,320° of Moon–Sun elongation. Fixed-day years use the chart profile. The term option rescales the entire nominal cycle from birth, including fractional first and last periods. The table shows full periods at the edges. Times far outside the tested date range are extrapolations. Use an IANA time zone for an event. The two transit columns count from the signs of the natal major and minor period lords.
+
+## Gochar and sign boundaries
+
+The calendar compares positions at local noon with an independently selected birth division. Each eighth of a sign has a Kakshya ruler in Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon, Lagna order. A point requires its contribution to the selected natal BAV. Vedha counts blockers from the natal Moon with the Sun–Saturn and Moon–Mercury exceptions. Murthi uses the transiting Moon relative to the natal Moon at the most recent D1 ingress. Star aspects and Latta use 27 stars. Special stars include Abhijit.
+
+Under Divisions, expand **Time to change sign** to calculate adjacent boundaries of the displayed mapping. Searches stop at the supported dates or 12,000 steps. The reported times are numerical estimates and may miss brief changes.

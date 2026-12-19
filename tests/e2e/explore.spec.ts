@@ -109,3 +109,17 @@ test('find running periods and scale a term', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();
   await fits(page);
 });
+test('compare a natal and transit division and find changes on both sides', async ({ page }) => {
+  await page.getByText(/Time to change sign/).click();
+  await expect(page.getByRole('region', { name: 'Sign boundaries' }).getByRole('row')).toHaveCount(11);
+  await fits(page);
+  await button(page, 'Gochar').click();
+  await page.getByLabel('Transit day').fill('2024-02-01');
+  await page.getByLabel('Birth division').selectOption('D9');
+  await page.getByLabel('Transit division').selectOption('D10');
+  await page.getByLabel('Calendar measure').selectOption('Kakshya');
+  await page.getByRole('button', { name: /2024-02-29 · Kakshya/ }).click();
+  await expect(page.getByLabel('Transit day')).toHaveValue('2024-02-29');
+  await expect(page.getByRole('region', { name: 'Transit scores' })).toContainText('Murthi');
+  await fits(page);
+});
