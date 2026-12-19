@@ -3,16 +3,14 @@ import { Strengths, Reductions } from './Strengths';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { useState } from 'react';
 import { Indicators } from './Indicators';
-import { bindus, combinations, conditions } from '../../astrology/analysis';
+import { Rules } from './Rules';
+import { bindus, conditions } from '../../astrology/analysis';
 import { planets, type Sky } from '../../astrology/sky';
 
 export function Study({ data }: { data: Sky }) {
   const [detail, setDetail] = useState<{ sign: string; planet: string; sources: string[] }>();
-  const [search, find] = useState('');
+
   const rows = conditions(data);
-  const results = combinations(data).filter(([name, , rule]) =>
-    (name + ' ' + rule).toLowerCase().includes(search.toLowerCase()),
-  );
   const matrix = bindus(data);
   return (
     <div className="study">
@@ -65,32 +63,7 @@ export function Study({ data }: { data: Sky }) {
         <Relationships data={data} />
       </section>
       <Indicators data={data} />
-      <section className="panel report">
-        <h2>Yogas and Doshas</h2>
-        <p>
-          These are basic traditional tests. Schools differ on exceptions and cancellations. A match does not
-          predict an outcome.
-        </p>
-        <label>
-          Find a rule
-          <input type="search" value={search} onChange={(e) => find(e.target.value)} />
-        </label>
-        <p>{rows.map((r) => r.name + ' H' + r.house).join(' · ')}</p>
-        {[true, false].map((hit) => (
-          <details key={String(hit)} open={hit}>
-            <summary>
-              {hit ? 'Matched' : 'Unmatched'} ({results.filter((r) => r[1] === hit).length})
-            </summary>
-            {results
-              .filter((r) => r[1] === hit)
-              .map(([name, , rule]) => (
-                <p key={name}>
-                  <strong>{name}</strong> · {rule}
-                </p>
-              ))}
-          </details>
-        ))}
-      </section>
+      <Rules data={data} />
       <section className="panel report">
         <h2>Ashtakavarga</h2>
         <p>Unreduced points by sign. Choose a score to see the contributing planets and Lagna.</p>

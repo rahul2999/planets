@@ -83,7 +83,7 @@ export function combinations(data: Sky) {
   const side = data.longitudes.slice(0, 7).map((v) => difference(v, data.longitudes[7]));
   matches.push([
     'Kala Sarpa',
-    side.every((a) => a > 0) || side.every((a) => a < 0),
+    side.every((a) => a > 0 && a < 180) || side.every((a) => a < 0 && a > -180),
     'All seven classical bodies lie on one side of the line through the nodes.',
   ]);
   const exchanges = p.slice(0, 7).flatMap((sign, i) => {

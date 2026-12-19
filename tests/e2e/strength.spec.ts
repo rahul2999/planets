@@ -22,5 +22,9 @@ test('review all six strengths, export the table and reduce Saturn points', asyn
   expect((await download).suggestedFilename()).toBe('shadbala.csv');
   await page.getByText(/Trikona, Ekadhipatya/).click();
   await page.getByLabel('Reduce scores for').selectOption('6');
+  await page.getByLabel('Rule group').selectOption('Dosha checks');
+  await button(page, 'Show Kemadruma in D1').click();
+  await expect(page.getByText(/Inspect Kemadruma/)).toBeVisible();
+  await expect(page.locator('.rule-chart .active')).toHaveCount(6);
   await fits(page);
 });
