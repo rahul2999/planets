@@ -240,8 +240,8 @@ export function Reports({
           <h2>Planets · {preset === 'Custom' ? 'Vedic chart' : preset}</h2>
           <p>
             {data.settings.zodiac} {data.offset.toFixed(4)}° · {data.settings.trueNode ? 'True' : 'Mean'}{' '}
-            nodes · {data.settings.houses ?? 'Whole sign'} · {data.settings.year ?? 365.25} days ·{' '}
-            {data.settings.month ?? 'Amanta'}
+            nodes · {data.settings.houses ?? 'Whole sign'} · {data.settings.reference ?? 'Lagna'}{' '}
+            {data.settings.anchor} · {data.settings.year ?? 365.25} days · {data.settings.month ?? 'Amanta'}
           </p>
           {birth.precision === 'Approximate' && (
             <p>Approximate time. House and divisional placements may change.</p>
