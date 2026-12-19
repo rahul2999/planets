@@ -38,7 +38,7 @@ export function Library({
   async function restore() {
     setBusy(true);
     try {
-      append(await addRecords(additions));
+      append(await addRecords(additions.map((birth) => ({ birth }))));
     } catch {
       setError('Could not restore this backup. Your existing records are unchanged.');
     } finally {

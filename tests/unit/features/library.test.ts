@@ -35,3 +35,28 @@ test('library backups can omit names and notes and reject a damaged batch', asyn
   ]);
   expect(() => importData(backup([birth, { ...birth, date: 'invalid' }], true))).toThrow();
 });
+
+test('preserves chart events, versions and layouts and strips optional identifying fields', async () => {
+  const { backup, importData, backupInfo, planImport } = await import(
+    '../../../src/features/library/library'
+  );
+  const { preset } = await import('../../../src/features/charts/layout');
+  const profile = {
+    ...birth,
+    folder: 'Folder',
+    tags: 'Tags',
+    favourite: true,
+    events: [{ date: '2020-02-29', note: 'Event' }],
+  };
+  const raw = backup([profile], true, [preset('Career')]);
+  expect(backupInfo(raw).layouts[0].name).toBe('Career');
+  expect(backupInfo(raw).changed).toBe(false);
+  expect(importData(raw)).toEqual([profile]);
+  expect(importData(backup([profile], false))).toEqual([{ ...birth, notes: '' }]);
+  const entries = [{ id: '1', updated: 1, birth: profile }];
+  expect(planImport([profile], entries, 'Skip')).toHaveLength(0);
+  expect(planImport([profile], entries, 'Keep both')[0].id).toBeUndefined();
+  expect(planImport([birth], entries, 'Replace')[0].id).toBe('1');
+  expect(() => importData(raw.replace('2020-02-29', '2021-02-29'))).toThrow();
+  expect(() => importData(raw.replace('"Career"', '""'))).toThrow();
+});

@@ -3,7 +3,15 @@ import { resolveWall, validPlace } from '../../locations/time';
 import { localDate, type Place } from '../../locations/places';
 
 export const precisions = ['Exact', 'Approximate', 'Time range', 'Unknown'] as const;
+export interface LifeEvent {
+  date: string;
+  note: string;
+}
 export interface Birth {
+  tags?: string;
+  folder?: string;
+  favourite?: boolean;
+  events?: LifeEvent[];
   settings?: Settings;
   site?: Place;
   fold?: 'first' | 'second';
@@ -46,6 +54,23 @@ export function validBirth(data: unknown): data is Birth {
     (value.precision === 'Time range'
       ? clock.test(value.end) && value.end.padEnd(8, ':00') > value.time.padEnd(8, ':00')
       : !value.end) &&
+    (value.tags === undefined || (typeof value.tags === 'string' && value.tags.length <= 240)) &&
+    (value.folder === undefined || (typeof value.folder === 'string' && value.folder.length <= 64)) &&
+    (value.favourite === undefined || typeof value.favourite === 'boolean') &&
+    (value.events === undefined ||
+      (Array.isArray(value.events) &&
+        value.events.length <= 200 &&
+        value.events.every(
+          (e) =>
+            e &&
+            typeof e.date === 'string' &&
+            /^\d{4}-\d{2}-\d{2}$/.test(e.date) &&
+            Number.isFinite(Date.parse(e.date)) &&
+            new Date(e.date).toISOString().slice(0, 10) === e.date &&
+            typeof e.note === 'string' &&
+            e.note.length > 0 &&
+            e.note.length <= 800,
+        ))) &&
     value.name.length <= 80 &&
     value.notes.length <= 2000 &&
     value.place.trim().length > 0 &&
