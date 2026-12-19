@@ -51,3 +51,11 @@ Solar years use 360° of Sun motion, and lunar years use 4,320° of Moon–Sun e
 The calendar compares positions at local noon with an independently selected birth division. Each eighth of a sign has a Kakshya ruler in Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon, Lagna order. A point requires its contribution to the selected natal BAV. Vedha counts blockers from the natal Moon with the Sun–Saturn and Moon–Mercury exceptions. Murthi uses the transiting Moon relative to the natal Moon at the most recent D1 ingress. Star aspects and Latta use 27 stars. Special stars include Abhijit.
 
 Under Divisions, expand **Time to change sign** to calculate adjacent boundaries of the displayed mapping. Searches stop at the supported dates or 12,000 steps. The reported times are numerical estimates and may miss brief changes.
+
+## Strengths and learning aids
+
+Choose a classical planet and division. The learning chart shows whole-sign placements, full planetary and sign aspects, and four pairs of Argala positions, without deciding their cancellation. Relationship colors read from the selected planet to each other planet. Pachakadi requires both the specified planet and the relative house. The MKS table uses 4 and 7 for Mercury, 6 for Venus, 9 for Rahu and 4 for Ketu.
+
+The four Vimsopaka schemes use own-sign points of 20 and relation points of 5, 7, 10, 15 and 18. The default uses D1 compound relationships. The alternate source recalculates those relationships in each division. Vaiseshikamsa counts own, exalted and root placements before any afflictions. The separate Dwadasa balance uses Tajaka friends in 3, 5, 9 and 11 and enemies in angles in each division. D60 uses Kulanta at 41 and Vamshakshaya at 42. D30 follows the five unequal intervals.
+
+Sayanadi uses the one-based star, planet and part within the sign, then adds the Moon star, elapsed whole 24-minute ghatis and Lagna number. It requires a local sunrise. Age stays in D1. Mood lists the dignity or relationship state plus concurrent malefic and solar conditions. The nodes have no classical friendship scores here.

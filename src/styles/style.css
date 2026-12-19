@@ -315,3 +315,13 @@ fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
 .explore .tool-menu {display:flex;gap:4px;flex-wrap:wrap;padding:6px 0}
 .explore .tool-menu button {font-size:.85rem;padding:4px 10px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;min-height:38px}
 .explore .tool-menu button[aria-pressed=true] {background:var(--action);color:var(--contrast)}
+
+.study-grid {display:grid;grid-template-columns:repeat(4,1fr);margin:12px auto;max-width:490px;gap:1px;background:var(--grid);border:1px solid var(--grid);font-size:.84rem;text-align:center}
+.study-grid>div {background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;min-height:70px;overflow-wrap:anywhere;min-width:0}
+.study-grid>div:nth-child(6),.study-grid>div:nth-child(8) {grid-column:4}
+.study-grid .lit,.study-grid .focus {background:var(--wash);color:var(--accent)}
+.study-grid span {padding:1px 3px;border-radius:4px;max-width:100%}
+.study-grid .friend {background:#d0efd9;color:#124926}
+.study-grid .enemy {background:#ffe0d4;color:#7b2924}
+.study-grid .neutral {background:var(--canvas);color:var(--muted)}
+.study-grid small {font-size:.82rem}
