@@ -250,7 +250,7 @@ function Results({
       )}
       {tab === 'Panchang' && (
         <section className="panel">
-          <Almanac at={data.at} site={site} birth settings={settings} />
+          <Almanac at={data.at} site={site} birth settings={data.settings} />
         </section>
       )}
       {tab === 'Reports' && (

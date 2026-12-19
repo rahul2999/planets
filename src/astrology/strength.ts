@@ -1,4 +1,5 @@
-import { AstroTime, Body, Observer, SearchRiseSet, e_tilt } from 'astronomy-engine';
+import { AstroTime, Observer, e_tilt } from 'astronomy-engine';
+import { solarCrossing } from './calendar';
 import { conditions, house, relative, signOf } from './analysis';
 import { meridian } from './houses';
 import { relationship } from './relationships';
@@ -91,7 +92,7 @@ export function solarClock(s: Sky) {
   const { site, at } = s;
   const observer = new Observer(site.lat, site.lon, 0);
   const event = (t: number, direction: number, limit: number) =>
-    SearchRiseSet(Body.Sun, observer, direction, new Date(t), limit)?.date.getTime();
+    solarCrossing(observer, direction, new Date(t), limit, s.settings)?.date.getTime();
   const rise = event(at + 1, 1, -1.2);
   if (rise === undefined) return;
   const set = event(rise, -1, 1.1);

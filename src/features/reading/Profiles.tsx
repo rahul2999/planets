@@ -71,7 +71,7 @@ export function Profiles({ data, set }: { data: Sky; set: (v: Settings) => void 
   const [index, pick] = useState(0);
   const [status, message] = useState('');
   const list = [{ name: 'Planets default', settings: defaults }, ...profiles];
-  const s = data.settings;
+  const s = cleanSettings(data.settings);
   const other = list[index] ?? list[0];
   const rows = changes(data, sky(data.at, data.site, other.settings));
   function save(next: Profile[], chosen: number) {
@@ -106,6 +106,37 @@ export function Profiles({ data, set }: { data: Sky; set: (v: Settings) => void 
             />
           </label>
         )}
+        <label>
+          Viewpoint
+          <select
+            value={s.topocentric ? 'Topocentric' : 'Geocentric'}
+            onChange={(e) => set({ ...s, topocentric: e.target.value === 'Topocentric' })}
+          >
+            <option>Geocentric</option>
+            <option>Topocentric</option>
+          </select>
+        </label>
+        <label>
+          Planet positions
+          <select
+            value={s.geometric ? 'Geometric' : 'Apparent'}
+            onChange={(e) => set({ ...s, geometric: e.target.value === 'Geometric' })}
+          >
+            <option>Apparent</option>
+            <option>Geometric</option>
+          </select>
+        </label>
+        <label>
+          Solar horizon
+          <select
+            value={s.rise ?? 'Apparent tip'}
+            onChange={(e) => set({ ...s, rise: e.target.value as Settings['rise'] })}
+          >
+            <option>Apparent tip</option>
+            <option>True tip</option>
+            <option>True center</option>
+          </select>
+        </label>
         <label>
           House system
           <select
