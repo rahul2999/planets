@@ -1,4 +1,8 @@
 import {
+  GeoMoon,
+  HelioVector,
+  ObserverVector,
+  Observer,
   AstroTime,
   SetDeltaTFunction,
   Body,
@@ -57,11 +61,25 @@ export const stars = [
 export const lords = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
 export const cycle = [8, 5, 0, 1, 2, 7, 4, 6, 3];
 
-export const bases = { Lahiri: 23.85709235, Raman: 22.4108, KP: 23.76024, 'True Chitra': 0, Custom: 0 };
+export const bases = {
+  Lahiri: 23.85709235,
+  Raman: 22.4108,
+  KP: 23.76024,
+  'Usha-Shashi': 20.057541,
+  'Fagan-Bradley': 24.7403,
+  Tropical: 0,
+  'True Chitra': 0,
+  Custom: 0,
+};
 export type Settings = {
   zodiac: keyof typeof bases;
   trueNode: boolean;
   custom?: number;
+  topocentric?: boolean;
+  geometric?: boolean;
+  rise?: 'Apparent tip' | 'True tip' | 'True center';
+  // Runtime observer. Never stored as part of a calculation profile.
+  observer?: { lat: number; lon: number };
   houses?: import('./houses').System;
   anchor?: 'Start' | 'Middle';
   reference?: 'Lagna' | 'Moon' | 'Sun';
@@ -78,6 +96,9 @@ export function validSettings(value: unknown): value is Settings {
     (s.custom === undefined
       ? s.zodiac !== 'Custom'
       : Number.isFinite(s.custom) && s.custom >= -180 && s.custom <= 180) &&
+    (s.topocentric === undefined || typeof s.topocentric === 'boolean') &&
+    (s.geometric === undefined || typeof s.geometric === 'boolean') &&
+    (s.rise === undefined || ['Apparent tip', 'True tip', 'True center'].includes(s.rise)) &&
     (s.houses === undefined || houseSystems.includes(s.houses)) &&
     (s.anchor === undefined || ['Start', 'Middle'].includes(s.anchor)) &&
     (s.reference === undefined || ['Lagna', 'Moon', 'Sun'].includes(s.reference)) &&
@@ -86,8 +107,9 @@ export function validSettings(value: unknown): value is Settings {
   );
 }
 export function cleanSettings(s: Settings) {
-  const { zodiac, trueNode, custom, houses, anchor, reference, year, month } = s;
-  return { zodiac, trueNode, custom, houses, anchor, reference, year, month };
+  const { zodiac, trueNode, custom, houses, anchor, reference, year, month, topocentric, geometric, rise } =
+    s;
+  return { zodiac, trueNode, custom, houses, anchor, reference, year, month, topocentric, geometric, rise };
 }
 // Spica ICRS at J2000 and Hipparcos proper motion in milliarcseconds/year.
 // Rotate the propagated vector to the true ecliptic of date.
@@ -98,10 +120,29 @@ function chitra(time: AstroTime) {
   const v = new Vector(Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec), time);
   return Ecliptic(v).elon - 180;
 }
+export function atSite(site: Place, settings: Settings = defaults): Settings {
+  return settings.topocentric ? { ...settings, observer: { lat: site.lat, lon: site.lon } } : settings;
+}
+function vector(body: Body, time: AstroTime, s: Settings) {
+  let v: Vector;
+  if (s.geometric) {
+    if (body === Body.Moon) v = GeoMoon(time);
+    else {
+      const earth = HelioVector(Body.Earth, time),
+        target = HelioVector(body, time);
+      v = new Vector(target.x - earth.x, target.y - earth.y, target.z - earth.z, time);
+    }
+  } else v = GeoVector(body, time, true);
+  if (s.topocentric && s.observer) {
+    const o = ObserverVector(time, new Observer(s.observer.lat, s.observer.lon, 0), false);
+    return new Vector(v.x - o.x, v.y - o.y, v.z - o.z, time);
+  }
+  return v;
+}
 export function outerPositions(s: Sky) {
   return [Body.Uranus, Body.Neptune, Body.Pluto].map((body) => [
     body,
-    position(norm(Ecliptic(GeoVector(body, new Date(s.at), true)).elon - s.offset)),
+    position(norm(Ecliptic(vector(body, new AstroTime(new Date(s.at)), s.settings)).elon - s.offset)),
   ]);
 }
 export const defaults: Settings = { zodiac: 'Lahiri', trueNode: false };
@@ -134,10 +175,12 @@ function frame(ms: number, settings: Settings) {
   const tilt = e_tilt(time);
   const precession = (5028.796195 + (1.1054348 + 0.00007964 * t) * t) * t;
   const offset =
-    settings.zodiac === 'True Chitra'
-      ? chitra(time)
-      : (settings.zodiac === 'Custom' ? (settings.custom ?? 0) : bases[settings.zodiac]) +
-        (precession + tilt.dpsi) / 3600;
+    settings.zodiac === 'Tropical'
+      ? 0
+      : settings.zodiac === 'True Chitra'
+        ? chitra(time)
+        : (settings.zodiac === 'Custom' ? (settings.custom ?? 0) : bases[settings.zodiac]) +
+          (precession + tilt.dpsi) / 3600;
   return { time, t, tilt, offset };
 }
 
@@ -162,12 +205,12 @@ const bodies = [Body.Sun, Body.Moon, Body.Mars, Body.Mercury, Body.Jupiter, Body
 
 export function luminaries(ms: number, settings = defaults) {
   const { time, offset } = frame(ms, settings);
-  return [Body.Sun, Body.Moon].map((body) => norm(Ecliptic(GeoVector(body, time, true)).elon - offset));
+  return [Body.Sun, Body.Moon].map((body) => norm(Ecliptic(vector(body, time, settings)).elon - offset));
 }
 
 function coordinates(ms: number, settings: Settings) {
   const f = frame(ms, settings);
-  const vectors = bodies.map((body) => Ecliptic(GeoVector(body, f.time, true)));
+  const vectors = bodies.map((body) => Ecliptic(vector(body, f.time, settings)));
   const node = lunarNode(f, settings.trueNode);
   const longitudes = [...vectors.map((v) => v.elon), node, node + 180].map((v) => norm(v - f.offset));
   const latitudes = [...vectors.map((v) => v.elat), 0, 0];
@@ -188,6 +231,7 @@ export function horizon(ms: number, site: Place, settings = defaults) {
 }
 
 export function sky(ms: number, site: Place, settings = defaults) {
+  settings = atSite(site, settings);
   const { offset, longitudes, latitudes, tilt } = coordinates(ms, settings);
   const after = coordinates(ms + day / 48, settings).longitudes;
   const before = coordinates(ms - day / 48, settings).longitudes;
@@ -214,12 +258,31 @@ export function sky(ms: number, site: Place, settings = defaults) {
 
 export type Sky = ReturnType<typeof sky>;
 
+export function spatial(s: Sky) {
+  const sample = (at: number) => {
+    const f = frame(at, s.settings);
+    return [...bodies, Body.Uranus, Body.Neptune, Body.Pluto].map((body) => {
+      const v = vector(body, f.time, s.settings),
+        e = Ecliptic(v);
+      return { body, longitude: norm(e.elon - f.offset), latitude: e.elat, au: v.Length() };
+    });
+  };
+  const h = day / 288;
+  const a = sample(s.at - h),
+    b = sample(s.at + h);
+  return sample(s.at).map((row, i) => ({
+    ...row,
+    longitudeRate: difference(b[i].longitude, a[i].longitude) * 144,
+    latitudeRate: (b[i].latitude - a[i].latitude) * 144,
+    auRate: (b[i].au - a[i].au) * 144,
+  }));
+}
 // Used by the transit search to refine a boundary for just one body.
 export function longitudeAt(ms: number, index: number, settings: Settings) {
   const f = frame(ms, settings);
   const longitude =
     index < bodies.length
-      ? Ecliptic(GeoVector(bodies[index], f.time, true)).elon
+      ? Ecliptic(vector(bodies[index], f.time, settings)).elon
       : lunarNode(f, settings.trueNode) + (index === 8 ? 180 : 0);
   return norm(longitude - f.offset);
 }

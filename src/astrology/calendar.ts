@@ -1,4 +1,4 @@
-import { Body, Observer, SearchRiseSet, SearchMoonPhase } from 'astronomy-engine';
+import { Body, Observer, SearchAltitude, SearchRiseSet, SearchMoonPhase } from 'astronomy-engine';
 import { signs } from './chart';
 import { planets, day, defaults, luminaries, mansion, norm, rad, type Settings } from './sky';
 import { localDate, type Place } from '../locations/places';
@@ -90,7 +90,25 @@ export function nextChange(ms: number, key: keyof ReturnType<typeof limbs>, sett
 
 export const dateISO = (at: number) => new Date(at).toISOString().slice(0, 10);
 
-export function events(ms: number, site: Place) {
+export function solarCrossing(
+  observer: Observer,
+  direction: number,
+  start: Date,
+  days: number,
+  settings: Settings,
+) {
+  if (settings.rise === 'True center' || settings.rise === 'True tip')
+    return SearchAltitude(
+      Body.Sun,
+      observer,
+      direction,
+      start,
+      days,
+      settings.rise === 'True center' ? 0 : -16 / 60,
+    );
+  return SearchRiseSet(Body.Sun, observer, direction, start, days);
+}
+export function events(ms: number, site: Place, settings = defaults) {
   const date = localDate(new Date(ms), site.zone);
   // Start at local midnight so a previous evening's crossing cannot
   // obscure a second crossing late on the requested date.
@@ -100,7 +118,10 @@ export function events(ms: number, site: Place) {
     ms;
   const observer = new Observer(site.lat, site.lon, 0);
   function crossing(body: Body, direction: number) {
-    const event = SearchRiseSet(body, observer, direction, new Date(start), 1.2);
+    const event =
+      body === Body.Sun
+        ? solarCrossing(observer, direction, new Date(start), 1.2, settings)
+        : SearchRiseSet(body, observer, direction, new Date(start), 1.2);
     if (event && localDate(event.date, site.zone) === date) return event.date.getTime();
   }
   return {
@@ -138,19 +159,19 @@ function lunarMonth(ms: number, settings: Settings) {
 }
 
 export function calendar(ms: number, site: Place, settings: Settings) {
-  const times = events(ms, site);
+  const times = events(ms, site, settings);
   const weekday = new Date(localDate(new Date(ms), site.zone)).getUTCDay();
   const vara = weekdays[(weekday + (times.Sunrise && ms < times.Sunrise ? 6 : 0)) % 7];
   const { Sunrise, Sunset } = times;
   const horas: [string, number, number][] = [];
   const periods: [string, number, number][] = [];
   if (Sunrise !== undefined && Sunset !== undefined && Sunset > Sunrise) {
-    const nextSun = SearchRiseSet(
-      Body.Sun,
+    const nextSun = solarCrossing(
       new Observer(site.lat, site.lon, 0),
       1,
       new Date(Sunset),
       1,
+      settings,
     )?.date;
     const order = [0, 5, 3, 1, 6, 4, 2];
     const first = order.indexOf(weekday);

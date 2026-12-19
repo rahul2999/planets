@@ -1,5 +1,5 @@
 import { signs } from '../../astrology/chart';
-import { luminaries, mansion } from '../../astrology/sky';
+import { atSite, luminaries, mansion } from '../../astrology/sky';
 import { birthWindow } from '../../locations/time';
 import type { Birth } from '../birth/birth';
 
@@ -12,7 +12,7 @@ export function summaryFor(birth: Birth) {
   if (previous) return previous;
   try {
     const { start } = birthWindow(birth, birth.site);
-    const moon = luminaries(start, birth.settings)[1];
+    const moon = luminaries(start, atSite(birth.site, birth.settings))[1];
     const result = { moon: signs[Math.floor(moon / 30)], star: mansion(moon).name };
     summaries.set(birth, result);
     return result;

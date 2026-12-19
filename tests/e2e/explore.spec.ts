@@ -52,3 +52,18 @@ test('KP subs, quadrant settings and numbered Prasna', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'Prasna divisions' }).getByRole('row')).toHaveCount(17);
   await fits(page);
 });
+
+test('change observation settings and calculate monthly tables locally', async ({ page }) => {
+  await button(page, 'Ephemeris').click();
+  await page.locator('.settings summary').first().click();
+  await page.getByLabel('Viewpoint').selectOption('Topocentric');
+  await page.getByLabel('Solar horizon').selectOption('True center');
+  await page.locator('.settings summary').first().click();
+  await expect(page.getByRole('region', { name: 'At chart time' }).getByRole('row')).toHaveCount(11);
+  await page.getByLabel('Calendar month').fill('2024-02');
+  await expect(page.getByRole('region', { name: /Panchang · 2024-02/ }).getByRole('row')).toHaveCount(30);
+  await page.getByLabel('Monthly view').selectOption('Exact transits');
+  await page.getByLabel('Filter rows').fill('H8');
+  await expect(page.getByRole('region', { name: 'Exact transits' })).toContainText('210°');
+  await fits(page);
+});

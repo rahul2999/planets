@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Choose topocentric, geometric or tropical positions and change the sunrise definition.
+- See planetary distances and daily speeds.
+- Filter and download a month of Panchang, Hora, ephemeris or transit data.
+
+## Houses and KP
+
 - Compare five levels of KP sub-lords for planets and houses.
 - Explore Prasna numbers and uniform or unequal Nadi divisions.
 - Choose more house systems and count from Lagna, the Moon or the Sun.
