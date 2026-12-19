@@ -53,6 +53,10 @@ test('filters the local transit search, inspects an event and changes Karaka sch
   await button(page, 'Calculate chart').click();
   await button(page, 'Timing').click();
   await page.getByLabel('Explore date').fill('2024-04-01');
+  await page.getByLabel('Search length').selectOption('90');
+  await page.getByText(/Saturn cycles ·/).click();
+  await expect(page.getByRole('region', { name: 'Saturn periods' })).toContainText('Sade Sati');
+  await page.getByLabel('Mahadasha lord').selectOption('Mercury');
   await page.getByLabel('Event type').selectOption('Station');
   await page.getByLabel('Transiting planet').selectOption('Mercury');
   await page.getByRole('button', { name: /Mercury · Turns direct/ }).click();
@@ -91,6 +95,9 @@ test('Panchang changes month and filters the seven-day finder', async ({ page })
   await page.getByLabel('Step by').selectOption('month');
   await button(page, 'Next month').click();
   await expect(page.getByLabel('Panchang date')).toHaveValue('2024-02-29');
+  await page.getByLabel('Panchang date').fill('2024-04-08');
+  await expect(page.getByText(/Amavasya · touches/)).toBeVisible();
+  await expect(page.getByText('Nishita', { exact: true })).toBeVisible();
   await page.getByLabel('Hora lord').selectOption('Sun');
   await page.getByRole('combobox', { name: 'Choghadiya', exact: true }).selectOption('');
   const matching = page.getByRole('region', { name: 'Matching windows' });
