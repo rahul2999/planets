@@ -103,7 +103,7 @@ function calculate(birth: Birth, data: Sky) {
   }
 }
 
-export function Compare({ data, entries }: { data: Sky; entries: RecordEntry[] }) {
+export function Compare({ data, entries, hidden }: { data: Sky; entries: RecordEntry[]; hidden: boolean }) {
   const [id, setId] = useState(entries[0]?.id);
   const [draft, setDraft] = useState<Birth>(blank);
   const [manual, setManual] = useState<Birth | null>(null);
@@ -117,9 +117,9 @@ export function Compare({ data, entries }: { data: Sky; entries: RecordEntry[] }
           Other chart
           <select value={id ?? ''} onChange={(e) => setId(e.target.value)}>
             <option value="">Enter another birth</option>
-            {entries.map((e) => (
+            {entries.map((e, i) => (
               <option key={e.id} value={e.id}>
-                {e.birth.name} {describeBirth(e.birth)}
+                {hidden ? 'Chart ' + (i + 1) : e.birth.name + ' ' + describeBirth(e.birth)}
               </option>
             ))}
           </select>

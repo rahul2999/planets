@@ -270,6 +270,12 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
           {active ? (
             <Reading
               birth={active}
+              hidden={hidden}
+              updateEvents={(events) => {
+                revision.current++;
+                setActive({ ...active, events });
+                setSavedId(undefined);
+              }}
               entries={entries.filter((entry) => entry.id !== savedId)}
               setSettings={(settings) => {
                 revision.current++;

@@ -58,3 +58,36 @@ test('replaces matching records after review, supports copies and confirms clear
   await button(page, 'Delete all charts').click();
   await expect(page.getByText('No saved charts yet')).toBeVisible();
 });
+
+test('dated notes follow a working chart and portable layouts skip name collisions', async ({ page }) => {
+  await save(page, 'One');
+  await page.getByRole('link', { name: 'Charts' }).click();
+  await page.locator('.toolbar button').first().click();
+  await page.getByLabel('Layout name').fill('Shared');
+  await button(page, 'Save copy').click();
+  await button(page, 'Timing').click();
+  await page.getByLabel('Explore date').fill('2024-04-01');
+  await page.getByText(/Private timeline notes/).click();
+  await page.getByLabel('Note for 2024-04-01').fill('Example milestone');
+  await button(page, 'Add dated note').click();
+  await button(page, 'Save').click();
+  await expect(button(page, 'Saved')).toBeVisible();
+  await page.getByRole('link', { name: 'Saved' }).click();
+  await button(page, 'Back up charts').click();
+  await page.getByLabel(/Include named layouts/).check();
+  const dl = page.waitForEvent('download');
+  await button(page, 'Export JSON (2)').click();
+  const file = await (await dl).path();
+  for (let i = 0; i < 2; i++) {
+    if (i === 0) await page.evaluate(() => localStorage.removeItem('planets.layouts.1'));
+    await page.locator('input[type=file]').setInputFiles(file);
+    await page.getByLabel(/Add 1 layouts/).check();
+    await button(page, 'Save records (0)').click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    expect(
+      await page.evaluate(() => JSON.parse(localStorage.getItem('planets.layouts.1') ?? '{}').layouts.length),
+    ).toEqual(1);
+  }
+  await page.getByLabel('Find saved charts').fill('milestone');
+  await expect(page.locator('.saved-row')).toHaveCount(1);
+});

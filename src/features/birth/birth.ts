@@ -64,6 +64,8 @@ export function validBirth(data: unknown): data is Birth {
           (e) =>
             e &&
             typeof e.date === 'string' &&
+            e.date >= '1900-01-01' &&
+            e.date <= '2100-12-31' &&
             /^\d{4}-\d{2}-\d{2}$/.test(e.date) &&
             Number.isFinite(Date.parse(e.date)) &&
             new Date(e.date).toISOString().slice(0, 10) === e.date &&
