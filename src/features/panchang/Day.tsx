@@ -1,3 +1,4 @@
+import { useSession, type StorageAccess } from '../../app/session';
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react';
 import { skySnapshot, type Birth } from '../birth/birth';
@@ -80,9 +81,9 @@ function Horizon() {
 
 const preference = 'planets.day.city';
 const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-function initialPlace() {
+function initialPlace(storage: StorageAccess) {
   try {
-    const manual = places.find((p) => p.name === localStorage.getItem(preference));
+    const manual = places.find((p) => p.name === storage.getItem(preference));
     if (manual) return manual;
   } catch {
     /* Storage is optional. */
@@ -91,7 +92,8 @@ function initialPlace() {
 }
 
 export function Day({ preview }: { preview: (data: Birth) => void }) {
-  const [place, setPlace] = useState(initialPlace);
+  const { storage } = useSession();
+  const [place, setPlace] = useState(() => initialPlace(storage));
   const [now, setNow] = useState(() => new Date());
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -107,8 +109,8 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
     setStatus('');
     setOpen(false);
     try {
-      if (remember) localStorage.setItem(preference, city.name);
-      else localStorage.removeItem(preference);
+      if (remember) storage.setItem(preference, city.name);
+      else storage.removeItem(preference);
     } catch {
       /* Keep the choice in memory. */
     }
@@ -144,11 +146,7 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
     navigator.permissions
       ?.query({ name: 'geolocation' })
       .then((permission) => {
-        if (
-          initial === request.current &&
-          permission.state === 'granted' &&
-          !localStorage.getItem(preference)
-        )
+        if (initial === request.current && permission.state === 'granted' && !storage.getItem(preference))
           locateOnLoad();
       })
       .catch(() => {});
@@ -156,7 +154,7 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
       request.current++;
       clearInterval(timer);
     };
-  }, []);
+  }, [storage]);
   const [full, setFull] = useState(false);
   const { times, limbs, hours, vara, periods, until } = useMemo(() => {
     const data = calendar(+now, place, defaults);
@@ -182,7 +180,7 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
   const rahu = periods[0];
   const [restoreCity] = useState(() => {
     try {
-      return !!localStorage.getItem(preference);
+      return !!storage.getItem(preference);
     } catch {
       return false;
     }
@@ -190,7 +188,7 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
   const atlas = useAtlas(open || restoreCity);
   useEffect(() => {
     try {
-      const name = localStorage.getItem(preference);
+      const name = storage.getItem(preference);
       if (atlas && name) {
         const city = atlas.byName(name);
         if (city && validPlace(city)) setPlace(city);
@@ -198,7 +196,7 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
     } catch {
       /* City stays in memory. */
     }
-  }, [atlas]);
+  }, [atlas, storage]);
   const matches = (atlas?.search ?? findPlaces)(query);
   return (
     <section className="day panel" aria-label="Today's Panchang">
