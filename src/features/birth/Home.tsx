@@ -14,6 +14,31 @@ interface HomeProps {
 }
 
 export function Home({ birth, update, preview, children }: HomeProps) {
+  return (
+    <main className="home" tabIndex={-1}>
+      <section className="panel composer">
+        <h1>New birth chart</h1>
+        <p>Calculate your Vedic chart privately in this browser.</p>
+        <BirthForm birth={birth} update={update} preview={preview} />
+        <button type="button" className="text-btn wide" onClick={() => preview(null)}>
+          <Orbit />
+          Explore sample chart
+        </button>
+      </section>
+      <div className="side">
+        <Day preview={preview} />
+        {children}
+      </div>
+    </main>
+  );
+}
+
+export function BirthForm({
+  birth,
+  update,
+  preview,
+  compare = false,
+}: Omit<HomeProps, 'children'> & { compare?: boolean }) {
   const atlas = useAtlas(!!birth.place && !birth.site);
   const [repeated, setRepeated] = useState(false);
   const [error, setError] = useState('');
@@ -37,127 +62,117 @@ export function Home({ birth, update, preview, children }: HomeProps) {
     </label>
   );
   return (
-    <main className="home" tabIndex={-1}>
-      <section className="panel composer">
-        <h1>New birth chart</h1>
-        <p>Calculate your Vedic chart privately in this browser.</p>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            const data = {
-              ...birth,
-              name: birth.name.trim(),
-              place: birth.place.trim(),
-              time: birth.precision === 'Unknown' ? '' : birth.time,
-              end: birth.precision === 'Time range' ? birth.end : '',
-            };
-            if (!data.site && atlas) {
-              const exact = atlas
-                .search(data.place)
-                .filter((p) =>
-                  [p.name, p.name.split(',')[0]].some((x) => x.toLowerCase() === data.place.toLowerCase()),
-                );
-              data.site = exact.length === 1 ? exact[0] : atlas.byName(data.place);
-            }
-            if (!validPlace(data.site)) {
-              setError('Choose a birthplace from the list or enter coordinates and a valid time zone.');
-              return;
-            }
-            data.place = data.site.name;
-            if (!validBirth(data)) {
-              setError('Check the date, place and time. A range must end later on the same day.');
-              return;
-            }
-            try {
-              birthWindow(data, data.site);
-              update(data);
-              preview(data);
-            } catch (error) {
-              const message = (error as Error).message;
-              setRepeated(message.includes('twice'));
-              setError(message);
-            }
-          }}
-        >
-          <div className="fields">
-            <label>
-              Birth date
-              <input
-                type="date"
-                min="1900-01-01"
-                max="2100-12-31"
-                required
-                value={birth.date}
-                onChange={(e) => change({ date: e.target.value })}
-              />
-            </label>
-            {birth.precision !== 'Unknown' &&
-              clock('time', birth.precision === 'Time range' ? 'Start time' : 'Birth time')}
-            {birth.precision === 'Time range' && clock('end', 'End time')}
-          </div>
-          <label className="precision">
-            Time accuracy
-            <span>
-              <select
-                value={birth.precision}
-                onChange={(e) => change({ precision: e.target.value as Birth['precision'] })}
-              >
-                {precisions.map((p) => (
-                  <option key={p}>{p}</option>
-                ))}
-              </select>
-              <ChevronDown />
-            </span>
-          </label>
-          <Location birth={birth} change={change} />
-          {(repeated || birth.fold) && (
-            <label>
-              Repeated clock time
-              <select
-                required
-                value={birth.fold ?? ''}
-                onChange={(e) => change({ fold: e.target.value as Birth['fold'] })}
-              >
-                <option value="">Choose an occurrence</option>
-                <option value="first">First</option>
-                <option value="second">Second</option>
-              </select>
-            </label>
-          )}
-          <details className="optional">
-            <summary>
-              <Plus />
-              Optional details
-            </summary>
-            <label>
-              Name
-              <input maxLength={80} value={birth.name} onChange={(e) => change({ name: e.target.value })} />
-            </label>
-            <label>
-              Notes
-              <textarea
-                rows={3}
-                maxLength={2000}
-                value={birth.notes}
-                onChange={(e) => change({ notes: e.target.value })}
-              />
-            </label>
-          </details>
-          {error && <p role="alert">{error}</p>}
-          <button type="submit" className="primary wide">
-            Calculate chart <ArrowRight />
-          </button>
-          <p className="caption">{birth.settings?.zodiac ?? 'Lahiri'} · Whole-sign houses · 1900–2100</p>
-        </form>
-        <button type="button" className="text-btn wide" onClick={() => preview(null)}>
-          <Orbit />
-          Explore sample chart
-        </button>
-      </section>
-      <div className="side">
-        <Day preview={preview} />
-        {children}
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = {
+          ...birth,
+          name: birth.name.trim(),
+          place: birth.place.trim(),
+          time: birth.precision === 'Unknown' ? '' : birth.time,
+          end: birth.precision === 'Time range' ? birth.end : '',
+        };
+        if (!data.site && atlas) {
+          const exact = atlas
+            .search(data.place)
+            .filter((p) =>
+              [p.name, p.name.split(',')[0]].some((x) => x.toLowerCase() === data.place.toLowerCase()),
+            );
+          data.site = exact.length === 1 ? exact[0] : atlas.byName(data.place);
+        }
+        if (!validPlace(data.site)) {
+          setError('Choose a birthplace from the list or enter coordinates and a valid time zone.');
+          return;
+        }
+        data.place = data.site.name;
+        if (!validBirth(data)) {
+          setError('Check the date, place and time. A range must end later on the same day.');
+          return;
+        }
+        try {
+          const interval = birthWindow(data, data.site);
+          if (compare && interval.start !== interval.end)
+            throw Error(
+              'Choose a single time for a comparison. A range may include different stars and houses.',
+            );
+          update(data);
+          preview(data);
+        } catch (error) {
+          const message = (error as Error).message;
+          setRepeated(message.includes('twice'));
+          setError(message);
+        }
+      }}
+    >
+      <div className="fields">
+        <label>
+          Birth date
+          <input
+            type="date"
+            min="1900-01-01"
+            max="2100-12-31"
+            required
+            value={birth.date}
+            onChange={(e) => change({ date: e.target.value })}
+          />
+        </label>
+        {birth.precision !== 'Unknown' &&
+          clock('time', birth.precision === 'Time range' ? 'Start time' : 'Birth time')}
+        {birth.precision === 'Time range' && clock('end', 'End time')}
       </div>
-    </main>
+      <label className="precision">
+        Time accuracy
+        <span>
+          <select
+            value={birth.precision}
+            onChange={(e) => change({ precision: e.target.value as Birth['precision'] })}
+          >
+            {precisions.map((p) => (
+              <option key={p}>{p}</option>
+            ))}
+          </select>
+          <ChevronDown />
+        </span>
+      </label>
+      <Location birth={birth} change={change} />
+      {(repeated || birth.fold) && (
+        <label>
+          Repeated clock time
+          <select
+            required
+            value={birth.fold ?? ''}
+            onChange={(e) => change({ fold: e.target.value as Birth['fold'] })}
+          >
+            <option value="">Choose an occurrence</option>
+            <option value="first">First</option>
+            <option value="second">Second</option>
+          </select>
+        </label>
+      )}
+      <details className="optional">
+        <summary>
+          <Plus />
+          Optional details
+        </summary>
+        <label>
+          Name
+          <input maxLength={80} value={birth.name} onChange={(e) => change({ name: e.target.value })} />
+        </label>
+        <label>
+          Notes
+          <textarea
+            rows={3}
+            maxLength={2000}
+            value={birth.notes}
+            onChange={(e) => change({ notes: e.target.value })}
+          />
+        </label>
+      </details>
+      {error && <p role="alert">{error}</p>}
+      <button type="submit" className="primary wide">
+        {compare ? 'Compare without saving' : 'Calculate chart'} <ArrowRight />
+      </button>
+      <p className="caption">{birth.settings?.zodiac ?? 'Lahiri'} · Whole-sign houses · 1900–2100</p>
+    </form>
   );
 }

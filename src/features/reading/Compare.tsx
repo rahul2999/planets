@@ -1,3 +1,6 @@
+import { Matching } from './Matching';
+import { BirthForm } from '../birth/Home';
+import { blank } from '../birth/birth';
 import { useState } from 'react';
 import { describeBirth, type Birth } from '../birth/birth';
 import type { RecordEntry } from '../library/library';
@@ -61,6 +64,7 @@ function Pair({ first, second }: { first: Sky; second: Sky }) {
         <strong>{taraBala(first.longitudes[1], second.longitudes[1]).name}</strong>. In reverse ·{' '}
         <strong>{taraBala(second.longitudes[1], first.longitudes[1]).name}</strong>.
       </p>
+      <Matching first={first} second={second} />
       <table className="pair">
         <thead>
           <tr>
@@ -101,17 +105,18 @@ function calculate(birth: Birth, data: Sky) {
 
 export function Compare({ data, entries }: { data: Sky; entries: RecordEntry[] }) {
   const [id, setId] = useState(entries[0]?.id);
-  const other = entries.find((e) => e.id === id)?.birth;
+  const [draft, setDraft] = useState<Birth>(blank);
+  const [manual, setManual] = useState<Birth | null>(null);
+  const other = id ? entries.find((e) => e.id === id)?.birth : manual;
   const second = other && calculate(other, data);
   return (
     <section className="panel report">
       <h2>Compare charts</h2>
-      {!entries.length ? (
-        <p>Save a chart, then open another one to compare them here.</p>
-      ) : (
+      {entries.length > 0 && (
         <label>
           Other chart
           <select value={id ?? ''} onChange={(e) => setId(e.target.value)}>
+            <option value="">Enter another birth</option>
             {entries.map((e) => (
               <option key={e.id} value={e.id}>
                 {e.birth.name} {describeBirth(e.birth)}
@@ -119,6 +124,20 @@ export function Compare({ data, entries }: { data: Sky; entries: RecordEntry[] }
             ))}
           </select>
         </label>
+      )}
+      {!id && (
+        <details className="composer" open={!manual}>
+          <summary>Enter another birth</summary>
+          <BirthForm
+            compare
+            birth={{ ...draft, settings: data.settings }}
+            update={(value) => {
+              setDraft(value);
+              setManual(null);
+            }}
+            preview={setManual}
+          />
+        </details>
       )}
       {other?.precision === 'Approximate' && (
         <p>The other chart has an approximate birth time. Houses and divisions may change.</p>
