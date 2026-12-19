@@ -94,10 +94,12 @@ export function Profiles({ data, set }: { data: Sky; set: (v: Settings) => void 
               min="-180"
               max="180"
               step="any"
-              value={s.custom ?? 0}
-              onChange={(e) => {
+              key={s.custom}
+              defaultValue={s.custom ?? 0}
+              onBlur={(e) => {
                 const n = e.currentTarget.valueAsNumber;
                 if (Number.isFinite(n) && Math.abs(n) <= 180) set({ ...s, custom: n });
+                else e.target.value = String(s.custom ?? 0);
               }}
             />
           </label>

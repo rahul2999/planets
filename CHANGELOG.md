@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Compare calculation profiles, inspect houses and switch lunar months.
+- Choose chart labels and aspects, or download a PNG.
+- Enter coordinates in degrees and minutes and explore more Yoga rules.
+
+## Strengths
+
 - Review Shadbala arithmetic and download the seven-planet strength table.
 - Inspect house strength, additional measures and reduced Ashtakavarga points.
 

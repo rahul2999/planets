@@ -108,15 +108,15 @@ All sections in this checklist belong to the first release. The checkboxes track
 
 - [x] Calculate the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu and Lagna. Start with the sidereal zodiac, Lahiri ayanamsa, whole-sign houses and mean nodes. Offer true nodes and documented alternative settings. Keep optional outer planets hidden by default.
 - [x] Show Lagna, Moon and Sun signs, ruling planets, birth Nakshatra and Pada, current Mahadasha and Antardasha. Include birth Panchang, local sunrise and sunset, lunar month, Paksha, Gana, Nadi, Yoni, Varna, Vashya and naming syllables.
-- [ ] Provide North Indian, South Indian, East Indian, circular and table views. Default to North Indian. Include Moon and Sun reference charts and Bhava Chalit.
-- [ ] Show precise longitude, sign, house, Nakshatra, Pada, sign and Nakshatra lords, latitude, declination, daily motion, retrograde and stationary states. Handle several bodies in one house without overlapping labels.
+- [x] Provide North Indian, South Indian, East Indian, circular and table views. Default to North Indian. Include Moon and Sun reference charts and Bhava Chalit.
+- [x] Show precise longitude, sign, house, Nakshatra, Pada, sign and Nakshatra lords, latitude, declination, daily motion, retrograde and stationary states. Handle several bodies in one house without overlapping labels.
 - [ ] Select a planet or house to highlight occupants, lordship, conjunctions, aspects given and received, related divisions and periods. Toggle degrees, aspect lines, symbols, abbreviations and full names.
 
 ### Calculation preferences
 
-- [ ] Save named calculation profiles. Compare two profiles against the same birth inputs and highlight changes to signs, houses, Nakshatras, Dashas and divisional placements. Preserve the original chart until the user saves the changes.
-- [ ] Offer Lahiri, Raman, KP, True Chitra and custom ayanamsa settings. Distinguish whole-sign, equal and Sripati house calculations. Keep tropical longitudes available for comparison while retaining a Vedic focus.
-- [ ] Expose the UTC conversion, Julian date, sidereal time, ayanamsa value and longitude conversion. Support decimal or degree-based coordinates, 12- or 24-hour time, Amanta and Purnimanta months, and documented year lengths.
+- [x] Save named calculation profiles. Compare two profiles against the same birth inputs and highlight changes to signs, houses, Nakshatras, Dashas and divisional placements. Preserve the original chart until the user saves the changes.
+- [x] Offer Lahiri, Raman, KP, True Chitra and custom ayanamsa settings. Distinguish whole-sign, equal and Sripati house calculations. Keep tropical longitudes available for comparison while retaining a Vedic focus.
+- [x] Expose the UTC conversion, Julian date, sidereal time, ayanamsa value and longitude conversion. Support decimal or degree-based coordinates, 12- or 24-hour time, Amanta and Purnimanta months, and documented year lengths.
 
 ### Divisional charts
 
@@ -138,19 +138,19 @@ All sections in this checklist belong to the first release. The checkboxes track
 
 - [x] Calculate the Vimshottari starting lord and balance at birth. Show the 120-year cycle with expandable Mahadasha, Antardasha, Pratyantardasha, Sookshma and Prana periods. Document the year-length convention.
 - [ ] Jump to today or any date, filter by planet, inspect exact period boundaries and remaining time, add private notes and export selected dates to a calendar.
-- [ ] Show Gochar positions beside or over the natal chart. Switch the reference between Lagna, Moon and natal planets. Step by day, month or year and compare with the active Dasha.
+- [x] Show Gochar positions beside or over the natal chart. Switch the reference between Lagna, Moon and natal planets. Step by day, month or year and compare with the active Dasha.
 - [ ] List sign and Nakshatra changes, conjunctions, exact contacts, retrograde intervals and upcoming events. Include Sade Sati phases, Dhaiya, Ashtama Shani and Kantaka Shani with entry, exit and re-entry dates.
 
 ### Panchang and calendar
 
-- [ ] Make Panchang available without a birth chart. Provide daily, weekly, monthly and yearly navigation for the selected location, with previous, next and today controls.
+- [x] Make Panchang available without a birth chart. Provide daily, weekly, monthly and yearly navigation for the selected location, with previous, next and today controls.
 - [ ] Show Tithi, Vara, Nakshatra, Yoga and Karana with local transition times. Include sunrise, sunset, moonrise, moonset, phase, illumination, signs, Paksha, lunar and solar months, Ritu, Ayana, Samvatsara and calendar years.
 - [ ] Include Rahu Kalam, Yamaganda, Gulika Kalam, Brahma and Abhijit Muhurta, Dur Muhurta, Varjyam, Amrit Kalam, Pradosh, Nishita, Horas and day and night Choghadiya.
 - [ ] Mark Ekadashi, Purnima, Amavasya and Sankranti. Expose the lunar month convention. Explain missing rise or set events and dates spanning midnight.
 
 ### Interpretation, relationships and strengths
 
-- [ ] Show exaltation, debilitation, Moolatrikona, own and friendly signs, combustion, planetary war, Gandanta, Sandhi and Pushkara positions. Explain natural, temporary and compound friendship, Graha and Rashi Drishti, exchanges and dispositor chains.
+- [x] Show exaltation, debilitation, Moolatrikona, own and friendly signs, combustion, planetary war, Gandanta, Sandhi and Pushkara positions. Explain natural, temporary and compound friendship, Graha and Rashi Drishti, exchanges and dispositor chains.
 - [ ] Begin the Yoga library with Gaja Kesari, Budha Aditya, Chandra Mangala, Neecha Bhanga, Viparita Raja, Dharma Karmadhipati, Adhi, Amala, Saraswati, Lakshmi and the five Mahapurusha Yogas. Group related Raja, Dhana, lunar, solar and exchange combinations.
 - [ ] Check Manglik, Kala Sarpa, Pitru, Grahan, Guru Chandal, Kemadruma and Shakata combinations. For each rule show the selected definition, matched and missing conditions, exceptions, chart highlights and an original explanation. Avoid deterministic predictions.
 - [x] Break Shadbala into Sthana, Dig, Kala, Cheshta, Naisargika and Drik Bala. Show units, component arithmetic, totals and thresholds. Include Bhava Bala, Vimshopaka Bala, Ishta and Kashta Phala and planetary Avasthas. Include Harsha Bala, Pancha Vargeeya Bala and Rashmi calculations.
@@ -169,8 +169,8 @@ All sections in this checklist belong to the first release. The checkboxes track
 - [ ] Import JSON locally. Validate format, version, fields and ranges, preview records and offer skip, keep both or replace for duplicates. Leave existing records intact on failure. Recalculate from original inputs and flag version changes that may affect results.
 - [ ] Explain that browser data can be cleared and saved charts do not sync automatically. Offer backup before deletion and warn that exported files can contain sensitive information. Provide a way to hide personal details in views and reports.
 - [ ] Generate a one-page chart, detailed Kundli, divisional, Dasha, transit, Panchang and matching reports. Let users select sections, names, notes, chart style, paper size and orientation. Preview before printing or saving as PDF.
-- [ ] Download SVG or PNG charts, CSV calculation tables and ICS events. Label JSON as the format to use for restoring charts.
-- [ ] Include an in-context glossary and reading guides for Grahas, Rashis, Bhavas, Nakshatras, Vargas, Dashas, Yogas and Panchang. Let users inspect the underlying rule without leaving their chart.
+- [x] Download SVG or PNG charts, CSV calculation tables and ICS events. Label JSON as the format to use for restoring charts.
+- [x] Include an in-context glossary and reading guides for Grahas, Rashis, Bhavas, Nakshatras, Vargas, Dashas, Yogas and Panchang. Let users inspect the underlying rule without leaving their chart.
 
 ## Building and verifying 0.1
 
