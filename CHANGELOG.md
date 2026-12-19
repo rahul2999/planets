@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Read the potential benefits and challenges of each Yoga.
+- Search by theme and see which planets and houses are involved.
+- Print or save a report with only the matched Yogas and Doshas.
+
+## Reports and layouts
+
 - Choose report sections and paper settings, then print or save a PDF.
 - Inspect the rules behind a result and see which divisions change with birth time.
 - Reorder panels below your charts and control automatic location use.

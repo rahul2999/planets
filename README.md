@@ -27,6 +27,12 @@ For a quick tour, choose **Explore sample chart**. The sample uses fictional pos
 
 On phones, use the dropdown on each chart to change its style. Wider screens offer direct buttons. Use **Add chart** to extend the stack and **Edit layout** to reorder it. Under **Reading panels**, add positions, birth Panchang, Dashas, transits or strengths below your charts. Download charts as SVG or PNG, positions as CSV and Dasha periods as ICS, or print the current view.
 
+### Understanding a Yoga
+
+In **Analysis**, select **Yogas and Doshas** to jump to the matches. Each Yoga shows its rule, a potential benefit and a possible challenge. Select the D1 row to see the planets, signs and house themes. Search by name or theme, such as leadership. Unmatched combinations appear separately for reference.
+
+In **Reports**, choose **Yogas and Doshas** for a printable copy of the matches, or add this section to a custom report. The readings are traditional interpretations and prompts for reflection. They cannot predict personal outcomes.
+
 ## Privacy and portability
 
 Calculations and city searches run locally. The browser loads static files from the host, including a city index on demand. Planets uses no remote calculation service or analytics. Location access is optional. The daily city and birthplace are separate.
