@@ -123,3 +123,15 @@ test('compare a natal and transit division and find changes on both sides', asyn
   await expect(page.getByRole('region', { name: 'Transit scores' })).toContainText('Murthi');
   await fits(page);
 });
+
+test('compare strengths and highlight relationships in a divisional chart', async ({ page }) => {
+  await button(page, 'Strengths').click();
+  await page.getByLabel('Study division').selectOption('D9');
+  await page.getByLabel('Study planet').selectOption('Saturn');
+  await page.getByRole('combobox', { name: 'Highlight', exact: true }).selectOption('Relationships');
+  await expect(page.locator('.study-grid .friend,.study-grid .enemy,.study-grid .neutral')).toHaveCount(6);
+  await page.getByLabel('Inspect weights').selectOption('Shad');
+  await expect(page.getByRole('region', { name: /Saturn · Shad/ }).getByRole('row')).toHaveCount(7);
+  await expect(page.getByRole('region', { name: 'Amsa rulers' }).getByRole('row')).toHaveCount(17);
+  await fits(page);
+});

@@ -7,7 +7,7 @@ import { drishti, type shadbala } from './strength';
 import { divide } from './varga';
 
 type Scores = NonNullable<ReturnType<typeof shadbala>>;
-const weights = {
+export const weights = {
   D1: 3.5,
   D2: 1,
   D3: 1,
@@ -53,6 +53,13 @@ const terms = [
   '35426',
   '54326',
 ];
+export function age(angle: number) {
+  const stage = Math.floor((angle % 30) / 6);
+  return ['Bala', 'Kumara', 'Yuva', 'Vriddha', 'Mrita'][signOf(angle) % 2 ? 4 - stage : stage];
+}
+export function vimsopakaPoints(i: number, lord: number, relation: number) {
+  return lord === i ? 20 : [5, 7, 10, 15, 18][2 + relation];
+}
 export function measures(s: Sky, r: Scores[number]) {
   const {
     i,
@@ -64,11 +71,10 @@ export function measures(s: Sky, r: Scores[number]) {
     h = house(sign, signOf(s.asc));
   const vimshopaka = Object.entries(weights).reduce((acc, [id, w]) => {
     const lord = lords[signOf(divide(angle, id as Division))];
-    const score = lord === i ? 20 : [5, 7, 10, 15, 18][2 + relationship(s, i, lord).compound];
+    const score = vimsopakaPoints(i, lord, relationship(s, i, lord).compound);
     return acc + (score * w) / 20;
   }, 0);
-  const stage = Math.floor((angle % 30) / 6);
-  const avastha = ['Bala', 'Kumara', 'Yuva', 'Vriddha', 'Mrita'][sign % 2 ? 4 - stage : stage];
+  const avastha = age(angle);
   const male = [0, 2, 4].includes(i);
   const harsha =
     5 *

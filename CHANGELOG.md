@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Compare the four Vimsopaka scores and see each contribution.
+- Look up Amsa rulers and planetary states.
+- Highlight aspects, relationships and Argala in a division.
+
+## Gochar
+
 - Compare a birth division with a different transit division.
 - Choose a date on the Gochar calendar and inspect transit scores.
 - Check how long before or after birth a divisional placement changes.

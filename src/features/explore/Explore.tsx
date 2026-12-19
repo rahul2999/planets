@@ -7,7 +7,9 @@ import { Events } from './Events';
 import { Points } from './Points';
 import { Periods } from './Periods';
 import { Transits } from './Transits';
+import { Learning } from './Learning';
 const tools = {
+  Strengths: Learning,
   Gochar: Transits,
   Dashas: Periods,
   'Special points': Points,
