@@ -6,7 +6,7 @@ export interface Interpretation {
 
 export const interpretations: Record<string, Interpretation> = {
   'Gaja Kesari': {
-    benefit: 'The Moon and Jupiter together suggest good judgment and a gift for giving reassuring advice.',
+    benefit: 'Jupiter’s link with the Moon suggests sound judgment and a gift for giving reassuring advice.',
     challenge: 'Confidence in a familiar answer can make it easy to miss what someone is actually asking.',
   },
   'Budha Aditya': {
@@ -50,7 +50,8 @@ export const interpretations: Record<string, Interpretation> = {
     challenge: 'A preference for order can become rigid when a team needs room to try a different approach.',
   },
   Parivartana: {
-    benefit: 'The two planets exchange signs. Skills developed in one area of life can support the other.',
+    benefit:
+      'Skills developed in one area of life can support the other, such as using experience from a hobby at work.',
     challenge:
       'The same connection can carry pressure both ways. A setback in one area may take time away from the other.',
   },
