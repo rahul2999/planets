@@ -5,12 +5,53 @@ import { localDate, type Place } from '../locations/places';
 import { resolveWall } from '../locations/time';
 
 const weekdays = ['Ravivara', 'Somavara', 'Mangalavara', 'Budhavara', 'Guruvara', 'Shukravara', 'Shanivara'];
-const tithis = ['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami',
-  'Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima'];
-const yogas = ['Vishkambha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma',
-  'Dhriti','Shula','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi',
-  'Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
-const movable = ['Bava','Balava','Kaulava','Taitila','Gara','Vanija','Vishti'];
+const tithis = [
+  'Pratipada',
+  'Dwitiya',
+  'Tritiya',
+  'Chaturthi',
+  'Panchami',
+  'Shashthi',
+  'Saptami',
+  'Ashtami',
+  'Navami',
+  'Dashami',
+  'Ekadashi',
+  'Dwadashi',
+  'Trayodashi',
+  'Chaturdashi',
+  'Purnima',
+];
+const yogas = [
+  'Vishkambha',
+  'Priti',
+  'Ayushman',
+  'Saubhagya',
+  'Shobhana',
+  'Atiganda',
+  'Sukarma',
+  'Dhriti',
+  'Shula',
+  'Ganda',
+  'Vriddhi',
+  'Dhruva',
+  'Vyaghata',
+  'Harshana',
+  'Vajra',
+  'Siddhi',
+  'Vyatipata',
+  'Variyana',
+  'Parigha',
+  'Shiva',
+  'Siddha',
+  'Sadhya',
+  'Shubha',
+  'Shukla',
+  'Brahma',
+  'Indra',
+  'Vaidhriti',
+];
+const movable = ['Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti'];
 
 export function limbs(sun: number, moon: number) {
   const separation = norm(moon - sun);
@@ -20,8 +61,13 @@ export function limbs(sun: number, moon: number) {
   return {
     Tithi: (lunarDay < 15 ? 'Shukla ' : 'Krishna ') + (lunarDay === 29 ? 'Amavasya' : tithis[lunarDay % 15]),
     Nakshatra: star.name,
-    Yoga: yogas[Math.floor(norm(moon + sun) * 27 / 360)],
-    Karana: half === 0 ? 'Kimstughna' : half > 56 ? ['Shakuni', 'Chatushpada', 'Naga'][half - 57] : movable[(half - 1) % 7],
+    Yoga: yogas[Math.floor((norm(moon + sun) * 27) / 360)],
+    Karana:
+      half === 0
+        ? 'Kimstughna'
+        : half > 56
+          ? ['Shakuni', 'Chatushpada', 'Naga'][half - 57]
+          : movable[(half - 1) % 7],
   };
 }
 
@@ -48,19 +94,37 @@ export function events(ms: number, site: Place) {
   const date = localDate(new Date(ms), site.zone);
   // Start at local midnight so a previous evening's crossing cannot
   // obscure a second crossing late on the requested date.
-  const start = resolveWall(dateISO(date), '00:00', site.zone)[0] ??
-    resolveWall(dateISO(date), '01:00', site.zone)[0] ?? ms;
+  const start =
+    resolveWall(dateISO(date), '00:00', site.zone)[0] ??
+    resolveWall(dateISO(date), '01:00', site.zone)[0] ??
+    ms;
   const observer = new Observer(site.lat, site.lon, 0);
   function crossing(body: Body, direction: number) {
     const event = SearchRiseSet(body, observer, direction, new Date(start), 1.2);
     if (event && localDate(event.date, site.zone) === date) return event.date.getTime();
   }
-  return { Sunrise: crossing(Body.Sun, 1), Sunset: crossing(Body.Sun, -1),
-    Moonrise: crossing(Body.Moon, 1), Moonset: crossing(Body.Moon, -1) };
+  return {
+    Sunrise: crossing(Body.Sun, 1),
+    Sunset: crossing(Body.Sun, -1),
+    Moonrise: crossing(Body.Moon, 1),
+    Moonset: crossing(Body.Moon, -1),
+  };
 }
 
-const months = ['Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada',
-  'Ashwin','Kartika','Margashirsha','Pausha','Magha','Phalguna'];
+const months = [
+  'Chaitra',
+  'Vaishakha',
+  'Jyeshtha',
+  'Ashadha',
+  'Shravana',
+  'Bhadrapada',
+  'Ashwin',
+  'Kartika',
+  'Margashirsha',
+  'Pausha',
+  'Magha',
+  'Phalguna',
+];
 
 function lunarMonth(ms: number, settings: Settings) {
   const before = SearchMoonPhase(0, new Date(ms), -32);
@@ -81,45 +145,63 @@ export function calendar(ms: number, site: Place, settings: Settings) {
   const horas: [string, number, number][] = [];
   const periods: [string, number, number][] = [];
   if (Sunrise !== undefined && Sunset !== undefined && Sunset > Sunrise) {
-    const nextSun = SearchRiseSet(Body.Sun, new Observer(site.lat, site.lon, 0), 1, new Date(Sunset), 1)?.date;
-    const order = [0,5,3,1,6,4,2];
+    const nextSun = SearchRiseSet(
+      Body.Sun,
+      new Observer(site.lat, site.lon, 0),
+      1,
+      new Date(Sunset),
+      1,
+    )?.date;
+    const order = [0, 5, 3, 1, 6, 4, 2];
     const first = order.indexOf(weekday);
     for (let i = 0; i < (nextSun ? 24 : 12); i++) {
       const start = i < 12 ? Sunrise : Sunset;
       const finish = i < 12 ? Sunset : nextSun?.getTime();
       if (finish === undefined) break;
       const length = (finish - start) / 12;
-      horas.push([planets[order[(first+i)%7]], start + i%12 * length, start + (i%12+1) * length]);
+      horas.push([
+        planets[order[(first + i) % 7]],
+        start + (i % 12) * length,
+        start + ((i % 12) + 1) * length,
+      ]);
     }
     const duration = Sunset - Sunrise;
     for (const [name, slots] of [
-      ['Rahu Kalam', [7,1,6,4,5,3,2]],
-      ['Yamaganda', [4,3,2,1,0,6,5]],
-      ['Gulika', [6,5,4,3,2,1,0]],
+      ['Rahu Kalam', [7, 1, 6, 4, 5, 3, 2]],
+      ['Yamaganda', [4, 3, 2, 1, 0, 6, 5]],
+      ['Gulika', [6, 5, 4, 3, 2, 1, 0]],
     ] as const) {
-      const start = Sunrise + duration * slots[weekday] / 8;
+      const start = Sunrise + (duration * slots[weekday]) / 8;
       periods.push([name, start, start + duration / 8]);
     }
-    periods.push(['Abhijit', Sunrise + duration * 7 / 15, Sunrise + duration * 8 / 15]);
+    periods.push(['Abhijit', Sunrise + (duration * 7) / 15, Sunrise + (duration * 8) / 15]);
   }
   const [sun, moon] = luminaries(ms, settings);
-  return { times, vara, periods, horas, month:lunarMonth(ms, settings),
-    sun:signs[Math.floor(sun/30)], moon:signs[Math.floor(moon/30)], illumination: Math.round(50 * (1 - Math.cos((moon - sun) * rad))) };
+  return {
+    times,
+    vara,
+    periods,
+    horas,
+    month: lunarMonth(ms, settings),
+    sun: signs[Math.floor(sun / 30)],
+    moon: signs[Math.floor(moon / 30)],
+    illumination: Math.round(50 * (1 - Math.cos((moon - sun) * rad))),
+  };
 }
 
 export type Window = [string, number, number];
 
 export function choghadiya(horas: Window[]): Window[] {
   if (!horas.length) return [];
-  const dayOrder = ['Udveg','Char','Labh','Amrit','Kaal','Shubh','Rog'];
-  const nightOrder = ['Shubh','Amrit','Char','Rog','Kaal','Labh','Udveg'];
+  const dayOrder = ['Udveg', 'Char', 'Labh', 'Amrit', 'Kaal', 'Shubh', 'Rog'];
+  const nightOrder = ['Shubh', 'Amrit', 'Char', 'Rog', 'Kaal', 'Labh', 'Udveg'];
   const weekday = planets.indexOf(horas[0][0]);
-  return Array.from({length: horas.length === 24 ? 16 : 8}, (_, i) => {
+  return Array.from({ length: horas.length === 24 ? 16 : 8 }, (_, i) => {
     const offset = i < 8 ? 0 : 12;
     const start = horas[offset][1];
-    const length = (horas[offset+11][2] - start) / 8;
+    const length = (horas[offset + 11][2] - start) / 8;
     const name = i < 8 ? dayOrder[(weekday * 3 + i) % 7] : nightOrder[(weekday * 2 + i - 8) % 7];
-    return [name, start + (i%8)*length, start + (i%8+1)*length];
+    return [name, start + (i % 8) * length, start + ((i % 8) + 1) * length];
   });
 }
 
@@ -128,9 +210,9 @@ export function activeHours(ms: number, site: Place, settings: Settings, today: 
   const previous = today.times.Sunrise !== undefined && ms < today.times.Sunrise;
   const date = dateISO(localDate(new Date(ms), site.zone) - day);
   const noon = previous && resolveWall(date, '12:00', site.zone)[0];
-  const hours = noon ? calendar(noon,site,settings).horas : today.horas;
-  const active = ([,start,end]: Window) => start <= ms && ms < end;
-  return {hora: hours.find(active), slot: choghadiya(hours).find(active)};
+  const hours = noon ? calendar(noon, site, settings).horas : today.horas;
+  const active = ([, start, end]: Window) => start <= ms && ms < end;
+  return { hora: hours.find(active), slot: choghadiya(hours).find(active) };
 }
 
 export function shiftDate(date: string, amount: number, unit: 'day' | 'month' | 'year') {
@@ -140,8 +222,8 @@ export function shiftDate(date: string, amount: number, unit: 'day' | 'month' | 
     const d = value.getUTCDate();
     value.setUTCDate(1);
     value.setUTCMonth(value.getUTCMonth() + amount * (unit === 'year' ? 12 : 1));
-    const last = new Date(Date.UTC(value.getUTCFullYear(),value.getUTCMonth()+1,0)).getUTCDate();
-    value.setUTCDate(Math.min(d,last));
+    const last = new Date(Date.UTC(value.getUTCFullYear(), value.getUTCMonth() + 1, 0)).getUTCDate();
+    value.setUTCDate(Math.min(d, last));
   }
   return dateISO(+value);
 }

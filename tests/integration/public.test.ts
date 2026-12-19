@@ -10,7 +10,7 @@ const root = process.cwd();
 test('the static bundle contains only local app assets and licenses', async () => {
   const result = await build({ build: { write: false }, logLevel: 'error' });
   if (!('output' in result)) throw new Error('Expected a single build');
-  const files = result.output.map(file => file.fileName);
+  const files = result.output.map((file) => file.fileName);
   assert.ok(files.includes('index.html') && files.includes('LICENSE.txt'));
   for (const file of result.output) {
     assert.match(file.fileName, /^(index\.html|LICENSE\.txt|assets\/[\w-]+\.(css|js|svg))$/);
@@ -24,8 +24,12 @@ test('the static bundle contains only local app assets and licenses', async () =
 
 test('public files exclude home paths, local profiles and environment files', () => {
   // Include untracked files so the check works before the first commit.
-  const paths = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
-    { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const paths = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
+    cwd: root,
+    encoding: 'utf8',
+  })
+    .split('\0')
+    .filter(Boolean);
   assert.ok(paths.includes('index.html'));
   for (const name of paths) {
     assert.doesNotMatch(name, /(^|\/)(\.env(\.|$)|(?:data|profiles|exports|backups)\/)|\.(key|pem)$/i);

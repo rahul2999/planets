@@ -22,59 +22,112 @@ function profile(data: Sky) {
     ['Seventh lord', planets[lords[seventh]] + ' in H' + d1.bodies[lords[seventh]].house],
     ['Manglik', combinations(data).find(([name]) => name === 'Manglik')?.[1] ? 'Yes' : 'No'],
     ['D9 Lagna', signs[d9.ascendant]],
-    ...planets.map((name,i) => [name + ' · D1 / D9', d1.bodies[i].sign + ' / ' + d9.bodies[i].sign]),
+    ...planets.map((name, i) => [name + ' · D1 / D9', d1.bodies[i].sign + ' / ' + d9.bodies[i].sign]),
   ];
 }
 
-function Pair({ first, second }: {first: Sky; second: Sky}) {
+function Pair({ first, second }: { first: Sky; second: Sky }) {
   const a = profile(first);
   const b = profile(second);
   const periods = (s: Sky) => dasha(s.at, s.longitudes[1]);
-  const endOfWindow = Math.min(first.at,second.at) + 120 * 365.25 * 86400000;
-  const date = (ms: number) => new Date(ms).toISOString().slice(0,10);
-  const overlap = periods(first).flatMap(x => periods(second).flatMap(y => {
-    const start = Math.max(first.at, second.at, x.start, y.start);
-    const end = Math.min(x.end, y.end, endOfWindow);
-    return start < end ? [<div key={start}><dt>{planets[x.lord]} / {planets[y.lord]}</dt>
-      <dd>{date(start)} – {date(end)}</dd></div>] : [];
-  }));
-  return <>
-    <p>Both charts use {first.settings.zodiac}. Manglik checks Mars in houses 1, 2, 4, 7, 8 or 12 from Lagna. These placements alone cannot judge a relationship.</p>
-    <p>Tara Bala from this chart to the other · <strong>{taraBala(first.longitudes[1],second.longitudes[1]).name}</strong>.
-      In reverse · <strong>{taraBala(second.longitudes[1],first.longitudes[1]).name}</strong>.</p>
-    <table className="pair"><thead><tr><th>Placement</th><th>This chart</th><th>Other chart</th></tr></thead>
-      <tbody>{a.map(([label,value], i) => <tr key={label}>
-        <th scope="row">{label}</th><td>{value}</td><td>{b[i][1]}</td>
-      </tr>)}</tbody>
-    </table>
-    <details><summary>Overlapping Mahadashas</summary>
-      <p>This chart first, other chart second. Dates in UTC for the shared part of both 120-year cycles.</p>
-      {overlap.length ? <dl>{overlap}</dl> : <p>No shared dates.</p>}
-    </details>
-  </>;
+  const endOfWindow = Math.min(first.at, second.at) + 120 * 365.25 * 86400000;
+  const date = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+  const overlap = periods(first).flatMap((x) =>
+    periods(second).flatMap((y) => {
+      const start = Math.max(first.at, second.at, x.start, y.start);
+      const end = Math.min(x.end, y.end, endOfWindow);
+      return start < end
+        ? [
+            <div key={start}>
+              <dt>
+                {planets[x.lord]} / {planets[y.lord]}
+              </dt>
+              <dd>
+                {date(start)} – {date(end)}
+              </dd>
+            </div>,
+          ]
+        : [];
+    }),
+  );
+  return (
+    <>
+      <p>
+        Both charts use {first.settings.zodiac}. Manglik checks Mars in houses 1, 2, 4, 7, 8 or 12 from Lagna.
+        These placements alone cannot judge a relationship.
+      </p>
+      <p>
+        Tara Bala from this chart to the other ·{' '}
+        <strong>{taraBala(first.longitudes[1], second.longitudes[1]).name}</strong>. In reverse ·{' '}
+        <strong>{taraBala(second.longitudes[1], first.longitudes[1]).name}</strong>.
+      </p>
+      <table className="pair">
+        <thead>
+          <tr>
+            <th>Placement</th>
+            <th>This chart</th>
+            <th>Other chart</th>
+          </tr>
+        </thead>
+        <tbody>
+          {a.map(([label, value], i) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>{value}</td>
+              <td>{b[i][1]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <details>
+        <summary>Overlapping Mahadashas</summary>
+        <p>This chart first, other chart second. Dates in UTC for the shared part of both 120-year cycles.</p>
+        {overlap.length ? <dl>{overlap}</dl> : <p>No shared dates.</p>}
+      </details>
+    </>
+  );
 }
 
 function calculate(birth: Birth, data: Sky) {
   if (birth.site) {
     try {
-      const {start,end} = birthWindow(birth, birth.site);
+      const { start, end } = birthWindow(birth, birth.site);
       if (start === end) return sky(start, birth.site, data.settings);
-    } catch { /* Offer a correction below. */ }
+    } catch {
+      /* Offer a correction below. */
+    }
   }
 }
 
-export function Compare({data, entries}: {data: Sky; entries: RecordEntry[]}) {
+export function Compare({ data, entries }: { data: Sky; entries: RecordEntry[] }) {
   const [id, setId] = useState(entries[0]?.id);
-  const other = entries.find(e => e.id === id)?.birth;
+  const other = entries.find((e) => e.id === id)?.birth;
   const second = other && calculate(other, data);
-  return <section className="panel report">
-    <h2>Compare charts</h2>
-    {!entries.length ? <p>Save a chart, then open another one to compare them here.</p> :
-      <label>Other chart<select value={id ?? ''} onChange={e => setId(e.target.value)}>
-        {entries.map(e => <option key={e.id} value={e.id}>{e.birth.name} {describeBirth(e.birth)}</option>)}
-      </select></label>}
-    {other?.precision === 'Approximate' && <p>The other chart has an approximate birth time. Houses and divisions may change.</p>}
-    {second ? <Pair first={data} second={second}/> : other &&
-      <p>Choose a record with a single birth time and a confirmed location.</p>}
-  </section>;
+  return (
+    <section className="panel report">
+      <h2>Compare charts</h2>
+      {!entries.length ? (
+        <p>Save a chart, then open another one to compare them here.</p>
+      ) : (
+        <label>
+          Other chart
+          <select value={id ?? ''} onChange={(e) => setId(e.target.value)}>
+            {entries.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.birth.name} {describeBirth(e.birth)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {other?.precision === 'Approximate' && (
+        <p>The other chart has an approximate birth time. Houses and divisions may change.</p>
+      )}
+      {second ? (
+        <Pair first={data} second={second} />
+      ) : (
+        other && <p>Choose a record with a single birth time and a confirmed location.</p>
+      )}
+    </section>
+  );
 }

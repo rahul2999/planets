@@ -21,18 +21,21 @@ test('disambiguates cities by region and accepts local corrections', () => {
 
 test('an unknown time can cover a civil day with no midnight', () => {
   const zone = 'America/Sao_Paulo';
-  const span = birthWindow({...blank,precision:'Unknown',date:'2018-11-04'}, {name:'Test',lat:-23,lon:-46,zone});
+  const span = birthWindow(
+    { ...blank, precision: 'Unknown', date: '2018-11-04' },
+    { name: 'Test', lat: -23, lon: -46, zone },
+  );
   expect(span.end - span.start).toBe(23 * 3600000 - 1000);
 });
 
 test('sky snapshots preserve the city and repeated hour when reopened', async () => {
-  const {skySnapshot} = await import('../../src/features/birth/birth');
-  const site = {name:'Test',lat:40,lon:-74,zone:'America/New_York'};
-  for (const hour of [5,6]) {
-    const at = Date.UTC(2024,10,3,hour,20,15);
-    const birth = skySnapshot(site,at);
+  const { skySnapshot } = await import('../../src/features/birth/birth');
+  const site = { name: 'Test', lat: 40, lon: -74, zone: 'America/New_York' };
+  for (const hour of [5, 6]) {
+    const at = Date.UTC(2024, 10, 3, hour, 20, 15);
+    const birth = skySnapshot(site, at);
     expect(birth.time).toBe('01:20:15');
     expect(birth.fold).toBe(hour === 5 ? 'first' : 'second');
-    expect(birthWindow(birth,site).start).toBe(at);
+    expect(birthWindow(birth, site).start).toBe(at);
   }
 });

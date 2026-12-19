@@ -1,13 +1,29 @@
 // Positions are invented for this example. Angles start at 0° Aries.
 export const signs = [
-  'Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
-  'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces',
+  'Aries',
+  'Taurus',
+  'Gemini',
+  'Cancer',
+  'Leo',
+  'Virgo',
+  'Libra',
+  'Scorpio',
+  'Sagittarius',
+  'Capricorn',
+  'Aquarius',
+  'Pisces',
 ];
 export const rising = 1; // Taurus
 
 export function locate(arcMinutes: number, firstSign: number) {
-  if (!Number.isInteger(arcMinutes) || arcMinutes < 0 || arcMinutes >= 360 * 60 ||
-      !Number.isInteger(firstSign) || firstSign < 0 || firstSign >= 12) {
+  if (
+    !Number.isInteger(arcMinutes) ||
+    arcMinutes < 0 ||
+    arcMinutes >= 360 * 60 ||
+    !Number.isInteger(firstSign) ||
+    firstSign < 0 ||
+    firstSign >= 12
+  ) {
     throw new RangeError('Invalid position or rising sign');
   }
   const index = Math.floor(arcMinutes / 1800);
@@ -17,7 +33,7 @@ export function locate(arcMinutes: number, firstSign: number) {
     sign: signs[index],
     index,
     position: degrees + '° ' + minutes + '′',
-    house: (index - firstSign + 12) % 12 + 1,
+    house: ((index - firstSign + 12) % 12) + 1,
     angle: (arcMinutes - firstSign * 1800) / 60,
   };
 }
@@ -35,7 +51,10 @@ const entries = [
 ] as const;
 
 export const sample = entries.map(([name, symbol, sign, degree, minute, prompt]) => ({
-  name, symbol, prompt, ...locate((sign * 30 + degree) * 60 + minute, rising),
+  name,
+  symbol,
+  prompt,
+  ...locate((sign * 30 + degree) * 60 + minute, rising),
 }));
 
-export type Placement = Omit<typeof sample[number], "prompt"> & { prompt: string; retrograde?: boolean };
+export type Placement = Omit<(typeof sample)[number], 'prompt'> & { prompt: string; retrograde?: boolean };

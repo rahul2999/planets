@@ -15,7 +15,8 @@
     "test:browser": "playwright test",
     "lint": "biome lint --diagnostic-level=warn --error-on-warnings src tests *.config.ts",
     "format": "biome format --write src tests *.config.ts",
-    "check": "npm run lint && npm test && npm run build"
+    "check": "npm run format:check && npm run lint && npm test && npm run build",
+    "format:check": "biome format src tests *.config.ts"
   },
   "dependencies": {
     "astronomy-engine": "2.1.19",

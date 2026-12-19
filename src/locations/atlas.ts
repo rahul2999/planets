@@ -4,18 +4,32 @@ import { places, type Place } from './places';
 const countries = new Intl.DisplayNames('en', { type: 'region' });
 const countryNames = new Map<string, string>();
 function clean(value: string) {
-  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[,.-]/g, ' ').replace(/\s+/g, ' ').trim();
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[,.-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
-const index = source.trim().split('\n').map(line => {
-  const [city, region, code, lat, lon, zone, alias] = line.split('|');
-  if (!countryNames.has(code)) countryNames.set(code, countries.of(code) || code);
-  const name = [city, region !== city && region, countryNames.get(code)].filter(Boolean).join(', ');
-  return { name, zone, lat: +lat, lon: +lon, city: clean(city), key: clean(name), alias: clean(alias) };
-});
-export const zones = [...new Set(['UTC', ...index.map(place => place.zone)])].sort();
+const index = source
+  .trim()
+  .split('\n')
+  .map((line) => {
+    const [city, region, code, lat, lon, zone, alias] = line.split('|');
+    if (!countryNames.has(code)) countryNames.set(code, countries.of(code) || code);
+    const name = [city, region !== city && region, countryNames.get(code)].filter(Boolean).join(', ');
+    return { name, zone, lat: +lat, lon: +lon, city: clean(city), key: clean(name), alias: clean(alias) };
+  });
+export const zones = [...new Set(['UTC', ...index.map((place) => place.zone)])].sort();
 const aliases: Record<string, string> = {
-  bangalore: 'bengaluru', calcutta: 'kolkata', bombay: 'mumbai', gurgaon: 'gurugram',
-  nyc: 'new york city', 'new york': 'new york city', madras: 'chennai',
+  bangalore: 'bengaluru',
+  calcutta: 'kolkata',
+  bombay: 'mumbai',
+  gurgaon: 'gurugram',
+  nyc: 'new york city',
+  'new york': 'new york city',
+  madras: 'chennai',
 };
 
 export function search(query: string): Place[] {
@@ -32,5 +46,5 @@ export function search(query: string): Place[] {
 }
 
 export function byName(name: string) {
-  return places.find(p => p.name === name) ?? search(name).find(p => p.name === name);
+  return places.find((p) => p.name === name) ?? search(name).find((p) => p.name === name);
 }

@@ -49,25 +49,32 @@ async function transaction<T>(mode: IDBTransactionMode, action: (store: IDBObjec
     return await new Promise<T>((resolve, reject) => {
       const tx = db.transaction('births', mode);
       let request: IDBRequest<T>;
-      try { request = action(tx.objectStore('births')); }
-      catch (error) { tx.abort(); reject(error); return; }
+      try {
+        request = action(tx.objectStore('births'));
+      } catch (error) {
+        tx.abort();
+        reject(error);
+        return;
+      }
       tx.oncomplete = () => resolve(request.result);
       tx.onabort = () => reject(tx.error);
     });
-  } finally { db.close(); }
+  } finally {
+    db.close();
+  }
 }
 
 export async function readLibrary(): Promise<RecordEntry[]> {
-  const entries: RecordEntry[] = await transaction('readonly', store => store.getAll());
-  return entries.filter(row => validBirth(row?.birth)).sort((a, b) => b.updated - a.updated);
+  const entries: RecordEntry[] = await transaction('readonly', (store) => store.getAll());
+  return entries.filter((row) => validBirth(row?.birth)).sort((a, b) => b.updated - a.updated);
 }
 
 export function writeRecord(entry: RecordEntry) {
-  return transaction('readwrite', store => store.put(entry));
+  return transaction('readwrite', (store) => store.put(entry));
 }
 
 export function deleteRecord(id: string) {
-  return transaction('readwrite', store => store.delete(id));
+  return transaction('readwrite', (store) => store.delete(id));
 }
 
 export function download(data: Birth) {
@@ -75,23 +82,31 @@ export function download(data: Birth) {
 }
 
 export function backup(births: Birth[], personal: boolean) {
-  return JSON.stringify({format:'planets-library',version:1,
-    charts:births.map(b => personal ? b : {...b,name:'',notes:''})}, null, 2);
+  return JSON.stringify(
+    {
+      format: 'planets-library',
+      version: 1,
+      charts: births.map((b) => (personal ? b : { ...b, name: '', notes: '' })),
+    },
+    null,
+    2,
+  );
 }
 
 export function importData(raw: string): Birth | Birth[] {
   const data = JSON.parse(raw);
   if (data?.format !== 'planets-library') return readChart(data);
   if (data.version !== 1 || !Array.isArray(data.charts) || !data.charts.length) throw new Error();
-  return data.charts.map((birth: Birth) => readChart({format:'planets-birth',version:1,birth}));
+  return data.charts.map((birth: Birth) => readChart({ format: 'planets-birth', version: 1, birth }));
 }
 
 export async function addRecords(births: Birth[]) {
   const now = Date.now();
-  const rows = births.map((birth,i) => ({id:crypto.randomUUID(),updated:now-i,birth}));
-  if (rows.length) await transaction('readwrite', store => {
-    const requests = rows.map(row => store.add(row));
-    return requests[requests.length-1];
-  });
+  const rows = births.map((birth, i) => ({ id: crypto.randomUUID(), updated: now - i, birth }));
+  if (rows.length)
+    await transaction('readwrite', (store) => {
+      const requests = rows.map((row) => store.add(row));
+      return requests[requests.length - 1];
+    });
   return rows;
 }

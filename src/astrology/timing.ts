@@ -15,17 +15,17 @@ function periods(first: number, start: number, duration: number, count: number) 
   return Array.from({ length: count }, (_, i) => {
     const index = (first + i) % 9;
     const from = cursor;
-    cursor += duration * years[index] / 120;
+    cursor += (duration * years[index]) / 120;
     return { index, lord: cycle[index], start: from, end: cursor };
   });
 }
 
 export function dasha(at: number, moon: number) {
-  const star = moon * 27 / 360;
+  const star = (moon * 27) / 360;
   const first = Math.floor(star) % 9;
   const start = at - (star % 1) * years[first] * year;
   const list = periods(first, start, 120 * year, 10);
-  return list.filter(p => p.start < at + 120 * year);
+  return list.filter((p) => p.start < at + 120 * year);
 }
 
 export function children(period: Period) {
@@ -33,5 +33,5 @@ export function children(period: Period) {
 }
 
 export function current(at: number, list: Period[]) {
-  return list.find(p => at >= p.start && at < p.end);
+  return list.find((p) => at >= p.start && at < p.end);
 }

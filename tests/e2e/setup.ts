@@ -5,8 +5,8 @@ export const fits = async (page: Page) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 };
 
-export async function start({page}: {page: Page}) {
-  await page.route('**/*', route => {
+export async function start({ page }: { page: Page }) {
+  await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== 'http://127.0.0.1:4382' || !url.pathname.startsWith('/planets/')) {
       throw new Error('Unexpected request outside the app');

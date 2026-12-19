@@ -1,21 +1,57 @@
 import { Modal } from '../../components/Modal';
 
-export function ChartGuide({close}: {close: () => void}) {
-  return <Modal title="Chart guide" close={close}>
-    <p>Enter a date, local time and birthplace for a personal chart. For the sky at the city shown on Home, choose <strong>Chart for now</strong>. The sample uses fictional placements.</p>
-    <h3>Start with D1 and D9</h3>
-    <p>D1 (Rashi) maps the sky at birth. D9 (Navamsha) divides each sign into nine parts. Select a planet to follow it across both charts. Choose a chart title to replace it or use Add chart below the stack.</p>
-    <p><strong>Asc</strong> marks the rising sign, or Lagna. In a North Indian chart the top diamond is house 1. Count counterclockwise. The numbers identify signs, from Aries (1) to Pisces (12). South and East Indian charts keep signs fixed.</p>
-    <p>On the wheel each sign spans 30 degrees. A line connects each planet to its exact position. Rahu and Ketu are opposite lunar nodes. ℞ marks retrograde motion.</p>
-    <h3>Read the tables</h3>
-    <p>Scroll sideways for more columns. A Nakshatra is one of 27 divisions of the zodiac. Each has four quarters called Padas. Positions lists the Nakshatra and Pada of each planet.</p>
-    <h3>Explore a date</h3>
-    <p><strong>Timing</strong> shows Dashas, or periods ruled by planets. Open any period to see its subdivisions. Pick a transit event to inspect the planets and active period together.</p>
-    <p><strong>Panchang</strong> shows the weekday, lunar day, lunar mansion, Yoga and Karana. The Muhurta finder matches planetary hours with the time windows you choose.</p>
-    <h3>How precise is my chart?</h3>
-    <p>In a test of 804 dates from 1900 to 2100, the Moon differed by up to 1.17 arcminutes from an independent calculation. Check your birth time, coordinates and time zone, especially near sign and division boundaries. Traditional interpretations cannot predict individual outcomes.</p>
-    <h3>Keep a copy</h3>
-    <p>Save stores your chart in this browser. Export JSON to restore it later. Single-chart exports include names and notes. Under Saved, use Back up charts to leave those fields out.</p>
-    <p>Planets · 0.1 prototype · City data © GeoNames contributors · <a className="text-btn" href="./LICENSE.txt" target="_blank" rel="noreferrer">Licenses</a></p>
-  </Modal>;
+export function ChartGuide({ close }: { close: () => void }) {
+  return (
+    <Modal title="Chart guide" close={close}>
+      <p>
+        Enter a date, local time and birthplace for a personal chart. For the sky at the city shown on Home,
+        choose <strong>Chart for now</strong>. The sample uses fictional placements.
+      </p>
+      <h3>Start with D1 and D9</h3>
+      <p>
+        D1 (Rashi) maps the sky at birth. D9 (Navamsha) divides each sign into nine parts. Select a planet to
+        follow it across both charts. Choose a chart title to replace it or use Add chart below the stack.
+      </p>
+      <p>
+        <strong>Asc</strong> marks the rising sign, or Lagna. In a North Indian chart the top diamond is house
+        1. Count counterclockwise. The numbers identify signs, from Aries (1) to Pisces (12). South and East
+        Indian charts keep signs fixed.
+      </p>
+      <p>
+        On the wheel each sign spans 30 degrees. A line connects each planet to its exact position. Rahu and
+        Ketu are opposite lunar nodes. ℞ marks retrograde motion.
+      </p>
+      <h3>Read the tables</h3>
+      <p>
+        Scroll sideways for more columns. A Nakshatra is one of 27 divisions of the zodiac. Each has four
+        quarters called Padas. Positions lists the Nakshatra and Pada of each planet.
+      </p>
+      <h3>Explore a date</h3>
+      <p>
+        <strong>Timing</strong> shows Dashas, or periods ruled by planets. Open any period to see its
+        subdivisions. Pick a transit event to inspect the planets and active period together.
+      </p>
+      <p>
+        <strong>Panchang</strong> shows the weekday, lunar day, lunar mansion, Yoga and Karana. The Muhurta
+        finder matches planetary hours with the time windows you choose.
+      </p>
+      <h3>How precise is my chart?</h3>
+      <p>
+        In a test of 804 dates from 1900 to 2100, the Moon differed by up to 1.17 arcminutes from an
+        independent calculation. Check your birth time, coordinates and time zone, especially near sign and
+        division boundaries. Traditional interpretations cannot predict individual outcomes.
+      </p>
+      <h3>Keep a copy</h3>
+      <p>
+        Save stores your chart in this browser. Export JSON to restore it later. Single-chart exports include
+        names and notes. Under Saved, use Back up charts to leave those fields out.
+      </p>
+      <p>
+        Planets · 0.1 prototype · City data © GeoNames contributors ·{' '}
+        <a className="text-btn" href="./LICENSE.txt" target="_blank" rel="noreferrer">
+          Licenses
+        </a>
+      </p>
+    </Modal>
+  );
 }

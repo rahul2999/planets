@@ -3,7 +3,7 @@ import { rising, sample } from './chart';
 // Separate fictional layouts for interface testing. These are not calculated Vargas.
 // Each entry gives the label, rising sign and nine zero-based sign indices.
 export const divisions = {
-  D1: ['Rashi', rising, sample.map(body => body.index)],
+  D1: ['Rashi', rising, sample.map((body) => body.index)],
   D9: ['Navamsha', 5, [3, 8, 8, 9, 6, 5, 10, 1, 7]],
   D10: ['Dashamsha', 3, [6, 0, 2, 9, 4, 7, 1, 5, 11]],
   D2: ['Hora', 4, [4, 3, 4, 3, 4, 3, 3, 4, 3]],
@@ -19,8 +19,8 @@ export const divisions = {
   D40: ['Khavedamsha', 8, [8, 3, 5, 0, 6, 1, 10, 2, 8]],
   D45: ['Akshavedamsha', 11, [11, 0, 3, 7, 2, 9, 4, 5, 11]],
   D60: ['Shashtiamsha', 4, [2, 4, 3, 8, 9, 10, 6, 7, 1]],
-  Sun: ['Surya', sample[0].index, sample.map(body => body.index)],
-  Moon: ['Chandra', sample[1].index, sample.map(body => body.index)],
+  Sun: ['Surya', sample[0].index, sample.map((body) => body.index)],
+  Moon: ['Chandra', sample[1].index, sample.map((body) => body.index)],
 } as const;
 
 export type Division = keyof typeof divisions;

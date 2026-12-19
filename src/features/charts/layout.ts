@@ -6,7 +6,7 @@ export { divisions, options, type Division };
 export const title = (id: Division) => id + ' · ' + divisions[id][0];
 
 export const styles = ['North Indian', 'South Indian', 'East Indian', 'Wheel', 'Table'] as const;
-export type Style = typeof styles[number];
+export type Style = (typeof styles)[number];
 export interface View {
   division: Division;
   style: Style;
@@ -23,9 +23,11 @@ export function placements(id: Division): Placement[] {
   if (id === 'D1') return sample;
   return sample.map((body, i) => {
     // Space invented placements evenly inside each sign to keep the markers legible.
-    const same = sample.map((_, index) => index).filter(index => indices[index] === indices[i]);
-    const minutes = id === 'Moon' || id === 'Sun' ? Math.round(body.angle * 60) + rising * 1800 :
-      indices[i] * 1800 + Math.round(1800 * (same.indexOf(i) + 1) / (same.length + 1));
+    const same = sample.map((_, index) => index).filter((index) => indices[index] === indices[i]);
+    const minutes =
+      id === 'Moon' || id === 'Sun'
+        ? Math.round(body.angle * 60) + rising * 1800
+        : indices[i] * 1800 + Math.round((1800 * (same.indexOf(i) + 1)) / (same.length + 1));
     return { ...body, ...locate(minutes, ascendant) };
   });
 }
@@ -65,9 +67,21 @@ export function initial(): Preferences {
 }
 
 export function isLayout(value: SavedLayout) {
-  return value && typeof value.name === 'string' && typeof value.columns === 'boolean' &&
-    Array.isArray(value.charts) && value.charts.length > 0 && value.charts.length <= options.length &&
-    value.charts.every(c => c && options.includes(c.division) && styles.includes(c.style) &&
-      typeof c.symbols === 'boolean' && typeof c.collapsed === 'boolean') &&
-    new Set(value.charts.map(c => c.division)).size === value.charts.length;
+  return (
+    value &&
+    typeof value.name === 'string' &&
+    typeof value.columns === 'boolean' &&
+    Array.isArray(value.charts) &&
+    value.charts.length > 0 &&
+    value.charts.length <= options.length &&
+    value.charts.every(
+      (c) =>
+        c &&
+        options.includes(c.division) &&
+        styles.includes(c.style) &&
+        typeof c.symbols === 'boolean' &&
+        typeof c.collapsed === 'boolean',
+    ) &&
+    new Set(value.charts.map((c) => c.division)).size === value.charts.length
+  );
 }

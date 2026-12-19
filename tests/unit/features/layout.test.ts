@@ -1,8 +1,17 @@
 import { expect, test } from 'vitest';
-import { divisions, initial, isLayout, options, placements, preset, presets, reorder } from '../../../src/features/charts/layout';
+import {
+  divisions,
+  initial,
+  isLayout,
+  options,
+  placements,
+  preset,
+  presets,
+  reorder,
+} from '../../../src/features/charts/layout';
 
 test('all presets use unique charts and start with Rashi', () => {
-  expect(initial().current.charts.map(c => c.division)).toEqual(['D1', 'D9']);
+  expect(initial().current.charts.map((c) => c.division)).toEqual(['D1', 'D9']);
   for (const name of Object.keys(presets)) {
     const layout = preset(name);
     expect(layout.charts[0].division).toBe('D1');

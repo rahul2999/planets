@@ -5,4 +5,8 @@ import './styles/style.css';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing app container');
-createRoot(root).render(<StrictMode><App /></StrictMode>);
+createRoot(root).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

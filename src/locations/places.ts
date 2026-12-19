@@ -58,15 +58,21 @@ export const places: Place[] = centres.map(([name, zone, lat, lon]) => ({ name, 
 
 export function findPlaces(query: string) {
   const clean = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-  const term = clean(query.trim()).replace('bangalore', 'bengaluru').replace('bombay', 'mumbai')
-    .replace('calcutta', 'kolkata').replace('gurgaon', 'gurugram');
-  return places.filter(place => clean(place.name).includes(term));
+  const term = clean(query.trim())
+    .replace('bangalore', 'bengaluru')
+    .replace('bombay', 'mumbai')
+    .replace('calcutta', 'kolkata')
+    .replace('gurgaon', 'gurugram');
+  return places.filter((place) => clean(place.name).includes(term));
 }
 
 export function localDate(at: Date, zone: string) {
   const parts = new Intl.DateTimeFormat('en', {
-    timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric',
+    timeZone: zone,
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
   }).formatToParts(at);
-  const part = (key: string) => Number(parts.find(p => p.type === key)?.value);
+  const part = (key: string) => Number(parts.find((p) => p.type === key)?.value);
   return Date.UTC(part('year'), part('month') - 1, part('day'));
 }

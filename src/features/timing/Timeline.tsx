@@ -11,88 +11,219 @@ import { taraBala } from '../../astrology/indicators';
 import { DateStepper } from '../../components/DateStepper';
 import { signs } from '../../astrology/chart';
 
-function Periods({ list, level, selected, zone }: {
-  list: Period[]; level: number; selected: number; zone: string;
+function Periods({
+  list,
+  level,
+  selected,
+  zone,
+}: {
+  list: Period[];
+  level: number;
+  selected: number;
+  zone: string;
 }) {
   const [opened, setOpen] = useState<Period['index']>();
   const [first, setFirst] = useState<number>();
-  const format = (t: number) => new Date(t).toLocaleString('en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: zone,
-    ...(level >= 2 ? {hour:'2-digit', minute:'2-digit'} : {}),
-  });
-  const name = ['Mahadasha','Antardasha','Pratyantardasha','Sookshma','Prana'][level];
-  const precise = (t:number) => new Date(t).toLocaleString('en-GB', {timeZone:zone});
-  return <div className="periods">
-    <h3>{name}</h3>
-    {list.map(p => {
-      const open = p.index === opened && p.start === first;
-      return <div key={p.start}>
-        <button type="button" aria-expanded={open} aria-current={selected >= p.start && selected < p.end}
-          onClick={() => {setOpen(open ? undefined : p.index); setFirst(p.start);}}>
-          {planets[p.lord]}<small>{format(p.start)} – {format(p.end)}</small>{level < 4 && (open ? '−' : '+')}
-        </button>
-        {open && <div className="row period-date"><small>{precise(p.start)} – {precise(p.end)} · {zone}</small>
-          <button type="button" className="text-btn" onClick={() => saveFile('planets-' + name + '.ics', calendarFile(p,name),'text/calendar')}>Export ICS</button>
-        </div>}
-        {open && (level < 4 ? <Periods level={level + 1} list={children(p)} selected={selected} zone={zone}/> :
-          <p>{((p.end - p.start) / 3600000).toFixed(2)} hours</p>)}
-      </div>;
-    })}
-  </div>;
+  const format = (t: number) =>
+    new Date(t).toLocaleString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: zone,
+      ...(level >= 2 ? { hour: '2-digit', minute: '2-digit' } : {}),
+    });
+  const name = ['Mahadasha', 'Antardasha', 'Pratyantardasha', 'Sookshma', 'Prana'][level];
+  const precise = (t: number) => new Date(t).toLocaleString('en-GB', { timeZone: zone });
+  return (
+    <div className="periods">
+      <h3>{name}</h3>
+      {list.map((p) => {
+        const open = p.index === opened && p.start === first;
+        return (
+          <div key={p.start}>
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-current={selected >= p.start && selected < p.end}
+              onClick={() => {
+                setOpen(open ? undefined : p.index);
+                setFirst(p.start);
+              }}
+            >
+              {planets[p.lord]}
+              <small>
+                {format(p.start)} – {format(p.end)}
+              </small>
+              {level < 4 && (open ? '−' : '+')}
+            </button>
+            {open && (
+              <div className="row period-date">
+                <small>
+                  {precise(p.start)} – {precise(p.end)} · {zone}
+                </small>
+                <button
+                  type="button"
+                  className="text-btn"
+                  onClick={() => saveFile('planets-' + name + '.ics', calendarFile(p, name), 'text/calendar')}
+                >
+                  Export ICS
+                </button>
+              </div>
+            )}
+            {open &&
+              (level < 4 ? (
+                <Periods level={level + 1} list={children(p)} selected={selected} zone={zone} />
+              ) : (
+                <p>{((p.end - p.start) / 3600000).toFixed(2)} hours</p>
+              ))}
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 export function Timing({ data }: { data: Sky }) {
   const zone = data.site.zone;
-  const [now,setNow] = useState(Date.now);
-  const [inspect,setInspect] = useState<number>();
+  const [now, setNow] = useState(Date.now);
+  const [inspect, setInspect] = useState<number>();
   const heading = useRef<HTMLHeadingElement>(null);
   const list = dasha(data.at, data.longitudes[1]);
   const [date, setDate] = useState('');
   const start = date ? resolveWall(date, '12:00', zone)[0] : now;
   const ms = inspect ?? start;
-  function viewEvent(at:number) {
+  function viewEvent(at: number) {
     setInspect(at);
     heading.current?.focus();
-    heading.current?.scrollIntoView({block:'start'});
+    heading.current?.scrollIntoView({ block: 'start' });
   }
   const target = current(ms, list);
   const sub = target && current(ms, children(target));
   const live = Number.isFinite(ms) ? sky(ms, data.site, data.settings) : null;
   const [origin, setOrigin] = useState(-1);
   const reference = origin < 0 ? data.asc : data.longitudes[origin];
-  const saturn = live && (Math.floor(live.longitudes[6] / 30) - Math.floor(data.longitudes[1] / 30) + 12) % 12;
-  const tara = live && taraBala(data.longitudes[1],live.longitudes[1]);
-  const phase = saturn === 11 ? 'Rising' : saturn === 0 ? 'Peak' : saturn === 1 ? 'Setting' : 'Outside Sade Sati';
-  return <div className="timing-grid"><section className="panel report">
-
-    <div className="row"><h2 tabIndex={-1} ref={heading}>Dashas &amp; transits</h2><button type="button" className="text-btn" onClick={() => {setNow(Date.now());setDate('');setInspect(undefined);}}>Today</button></div>
-    <DateStepper date={inspect ? dateISO(localDate(new Date(inspect),zone)) : date || dateISO(localDate(new Date(now),zone))}
-      pick={iso => {setDate(iso);setInspect(undefined);}} label="Explore date"/>
-    {inspect && <button type="button" className="text-btn" onClick={() => setInspect(undefined)}>Back to search date</button>}
-    <h3>{target && sub ? planets[target.lord] + ' / ' + planets[sub.lord] : 'Outside the displayed cycle'}</h3>
-    <p>Vimshottari balance at birth · {((list[0].end - data.at) / day / 365.25).toFixed(2)} years of {planets[list[0].lord]}.</p>
-    {!live && <p role="alert">This date has no local noon in {zone}.</p>}
-    {live && <details open><summary>Transits · {inspect ? new Date(ms).toLocaleString('en-GB',{timeZone:zone}) : date ? 'Local noon' : 'Now'}</summary>
-      <p>{saturn !== null && [0, 1, 11].includes(saturn) ? 'Sade Sati · ' : ''}{phase}</p>
-      {tara && <p>Tara Bala · <strong>{tara.name}</strong> · Star {tara.count} from the birth Moon</p>}
-      <label>Count houses from<select value={origin} onChange={e => setOrigin(Number(e.target.value))}>
-        <option value="-1">Lagna</option>
-        {planets.map((p,i) => <option key={p} value={i}>{p}</option>)}
-      </select></label>
-      <ScrollRegion label="Transits compared with birth">
-        <table><thead><tr><th>Planet</th><th>Transit</th><th>H</th><th>Birth</th><th>Star · Pada</th></tr></thead>
-          <tbody>{live.longitudes.map((v,i) => <tr key={planets[i]}>
-            <th scope="row">{planets[i]} {live.speed[i] < 0 && '℞'}</th>
-            <td>{position(v)}</td><td>{(Math.floor(v / 30) - Math.floor(reference / 30) + 12) % 12 + 1}</td>
-            <td>{position(data.longitudes[i])}</td><td>{mansion(v).name} · {mansion(v).pada}</td>
-          </tr>)}</tbody>
-        </table></ScrollRegion>
-      <p>Houses counted from natal {signs[Math.floor(reference / 30)]} {origin < 0 ? 'Lagna' : planets[origin]}.</p>
-    </details>}
-  </section>
-    {Number.isFinite(start) && <TransitFinder data={data} start={start} inspect={viewEvent}/>}
-    <section className="panel report">
-    <Periods list={list} selected={ms} level={0} zone={zone}/>
-    <p>Open a period for its subdivisions. Dates use {zone} and 365.25 days per year. Full periods at the edges extend beyond the 120-year window.</p>
-  </section></div>;
+  const saturn =
+    live && (Math.floor(live.longitudes[6] / 30) - Math.floor(data.longitudes[1] / 30) + 12) % 12;
+  const tara = live && taraBala(data.longitudes[1], live.longitudes[1]);
+  const phase =
+    saturn === 11 ? 'Rising' : saturn === 0 ? 'Peak' : saturn === 1 ? 'Setting' : 'Outside Sade Sati';
+  return (
+    <div className="timing-grid">
+      <section className="panel report">
+        <div className="row">
+          <h2 tabIndex={-1} ref={heading}>
+            Dashas &amp; transits
+          </h2>
+          <button
+            type="button"
+            className="text-btn"
+            onClick={() => {
+              setNow(Date.now());
+              setDate('');
+              setInspect(undefined);
+            }}
+          >
+            Today
+          </button>
+        </div>
+        <DateStepper
+          date={
+            inspect
+              ? dateISO(localDate(new Date(inspect), zone))
+              : date || dateISO(localDate(new Date(now), zone))
+          }
+          pick={(iso) => {
+            setDate(iso);
+            setInspect(undefined);
+          }}
+          label="Explore date"
+        />
+        {inspect && (
+          <button type="button" className="text-btn" onClick={() => setInspect(undefined)}>
+            Back to search date
+          </button>
+        )}
+        <h3>
+          {target && sub ? planets[target.lord] + ' / ' + planets[sub.lord] : 'Outside the displayed cycle'}
+        </h3>
+        <p>
+          Vimshottari balance at birth · {((list[0].end - data.at) / day / 365.25).toFixed(2)} years of{' '}
+          {planets[list[0].lord]}.
+        </p>
+        {!live && <p role="alert">This date has no local noon in {zone}.</p>}
+        {live && (
+          <details open>
+            <summary>
+              Transits ·{' '}
+              {inspect
+                ? new Date(ms).toLocaleString('en-GB', { timeZone: zone })
+                : date
+                  ? 'Local noon'
+                  : 'Now'}
+            </summary>
+            <p>
+              {saturn !== null && [0, 1, 11].includes(saturn) ? 'Sade Sati · ' : ''}
+              {phase}
+            </p>
+            {tara && (
+              <p>
+                Tara Bala · <strong>{tara.name}</strong> · Star {tara.count} from the birth Moon
+              </p>
+            )}
+            <label>
+              Count houses from
+              <select value={origin} onChange={(e) => setOrigin(Number(e.target.value))}>
+                <option value="-1">Lagna</option>
+                {planets.map((p, i) => (
+                  <option key={p} value={i}>
+                    {p}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <ScrollRegion label="Transits compared with birth">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Planet</th>
+                    <th>Transit</th>
+                    <th>H</th>
+                    <th>Birth</th>
+                    <th>Star · Pada</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {live.longitudes.map((v, i) => (
+                    <tr key={planets[i]}>
+                      <th scope="row">
+                        {planets[i]} {live.speed[i] < 0 && '℞'}
+                      </th>
+                      <td>{position(v)}</td>
+                      <td>{((Math.floor(v / 30) - Math.floor(reference / 30) + 12) % 12) + 1}</td>
+                      <td>{position(data.longitudes[i])}</td>
+                      <td>
+                        {mansion(v).name} · {mansion(v).pada}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollRegion>
+            <p>
+              Houses counted from natal {signs[Math.floor(reference / 30)]}{' '}
+              {origin < 0 ? 'Lagna' : planets[origin]}.
+            </p>
+          </details>
+        )}
+      </section>
+      {Number.isFinite(start) && <TransitFinder data={data} start={start} inspect={viewEvent} />}
+      <section className="panel report">
+        <Periods list={list} selected={ms} level={0} zone={zone} />
+        <p>
+          Open a period for its subdivisions. Dates use {zone} and 365.25 days per year. Full periods at the
+          edges extend beyond the 120-year window.
+        </p>
+      </section>
+    </div>
+  );
 }

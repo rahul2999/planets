@@ -3,19 +3,29 @@ import { signs } from './chart';
 import { lords, mansion, norm, planets, stars, type Sky } from './sky';
 
 const roles = [
-  ['AK', 'Atma', 'Self'], ['AmK', 'Amatya', 'Work'], ['BK', 'Bhratri', 'Siblings'],
-  ['MK', 'Matri', 'Mother'], ['PiK', 'Pitri', 'Father'], ['PK', 'Putra', 'Children'],
-  ['GK', 'Gnati', 'Kin'], ['DK', 'Dara', 'Partner'],
+  ['AK', 'Atma', 'Self'],
+  ['AmK', 'Amatya', 'Work'],
+  ['BK', 'Bhratri', 'Siblings'],
+  ['MK', 'Matri', 'Mother'],
+  ['PiK', 'Pitri', 'Father'],
+  ['PK', 'Putra', 'Children'],
+  ['GK', 'Gnati', 'Kin'],
+  ['DK', 'Dara', 'Partner'],
 ];
 
 export function karakas(data: Sky, eight = false) {
   const scheme = eight ? roles : roles.filter(([code]) => code !== 'PiK');
-  const rows = data.longitudes.slice(0, scheme.length).map((value, i) => ({
-    i, planet: planets[i], arc: i === 7 ? 30 - value % 30 : value % 30,
-  })).sort((a,b) => b.arc - a.arc);
+  const rows = data.longitudes
+    .slice(0, scheme.length)
+    .map((value, i) => ({
+      i,
+      planet: planets[i],
+      arc: i === 7 ? 30 - (value % 30) : value % 30,
+    }))
+    .sort((a, b) => b.arc - a.arc);
   return rows.map((row, rank) => {
     const [code, name, meaning] = scheme[rank];
-    const tied = rows.some(other => other !== row && other.arc === row.arc);
+    const tied = rows.some((other) => other !== row && other.arc === row.arc);
     return { ...row, name, code, tied, meaning: !eight && code === 'MK' ? 'Parents' : meaning };
   });
 }
@@ -25,13 +35,20 @@ export function karakas(data: Sky, eight = false) {
 export function arudhas(data: Sky) {
   const first = signOf(data.asc);
   const p = relative(data);
-  return signs.map((_,i) => {
+  return signs.map((_, i) => {
     const source = (first + i) % 12;
     const lord = lords[source];
     const projected = (2 * p[lord] - source + 12) % 12;
     const adjusted = (projected - source) % 6 === 0;
     const index = (projected + (adjusted ? 9 : 0)) % 12;
-    return { code: i === 0 ? 'AL' : i === 11 ? 'UL' : 'A' + (i+1), source, lord, index, adjusted, house: house(index,first) };
+    return {
+      code: i === 0 ? 'AL' : i === 11 ? 'UL' : 'A' + (i + 1),
+      source,
+      lord,
+      index,
+      adjusted,
+      house: house(index, first),
+    };
   });
 }
 
@@ -40,11 +57,21 @@ export function signAspects(from: number) {
     if (from === to) return false;
     if (from % 3 === 2) return to % 3 === 2;
     const adjacent = [1, 11].includes((to + 12 - from) % 12);
-    return !adjacent && from % 3 + to % 3 === 1;
+    return !adjacent && (from % 3) + (to % 3) === 1;
   });
 }
 
-export const taras = ['Janma','Sampat','Vipat','Kshema','Pratyak','Sadhana','Naidhana','Mitra','Parama Mitra'];
+export const taras = [
+  'Janma',
+  'Sampat',
+  'Vipat',
+  'Kshema',
+  'Pratyak',
+  'Sadhana',
+  'Naidhana',
+  'Mitra',
+  'Parama Mitra',
+];
 
 export function taraBala(natalMoon: number, currentMoon: number) {
   const birth = mansion(natalMoon).index;
@@ -55,16 +82,19 @@ export function taraBala(natalMoon: number, currentMoon: number) {
 
 export function navatara(moon: number) {
   const start = mansion(moon).index;
-  return taras.map((name,i) => ({
-    name, group: [0,9,18].map(n => stars[(start + i + n) % 27]),
+  return taras.map((name, i) => ({
+    name,
+    group: [0, 9, 18].map((n) => stars[(start + i + n) % 27]),
   }));
 }
 
 // Fraction remaining in the current angular subdivision.
 export function remaining(sun: number, moon: number) {
-  const left = (angle: number, count: number) => 100 * (1 - (norm(angle) * count / 360) % 1);
+  const left = (angle: number, count: number) => 100 * (1 - (((norm(angle) * count) / 360) % 1));
   return {
-    Tithi: left(moon - sun, 30), Nakshatra: left(moon, 27),
-    Yoga: left(moon + sun, 27), Karana: left(moon - sun, 60),
+    Tithi: left(moon - sun, 30),
+    Nakshatra: left(moon, 27),
+    Yoga: left(moon + sun, 27),
+    Karana: left(moon - sun, 60),
   };
 }
