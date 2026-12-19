@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- See planet positions alongside the chart and more daily details on Home. Open a chart for the current time in one tap.
+- Search transits and time windows. Explore Karakas, Arudha Padas, Tara Bala and sign aspects.
+- Find saved charts by Moon sign or Nakshatra. City data loads when needed.
+
+## Birth chart calculator
+
 - Calculate a birth chart privately. Explore divisions, timing, Panchang and traditional rules or compare two charts.
 - Switch chart styles from a phone dropdown or desktop buttons. Save and restore charts, print a view or download a chart, table or calendar event.
 - Added the star logo, site icon and Changelog tab with links to each published change.

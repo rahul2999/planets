@@ -1,0 +1,50 @@
+.segments { display: inline-flex; flex-wrap: wrap; gap: 3px; border-radius: 10px; background: var(--canvas); padding: 3px; }
+.segments button { border-radius: 8px; min-height: 36px; font-size: .85rem; padding-inline: 12px; }
+.segments button[aria-pressed=true], .matrix button[aria-pressed=true] { color: var(--contrast); background: var(--action); }
+.matrix table { width: 100%; border-spacing: 0; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.matrix td, .matrix th { padding: 7px 8px; white-space: nowrap; text-align: left; border-top: 1px solid var(--rule); }
+.matrix th:first-child { position: sticky; left: 0; background: var(--paper); z-index: 1; }
+.matrix thead th { color: var(--muted); font-weight: 550; }
+.matrix tbody tr:hover, .matrix tbody tr:hover th { background: var(--wash); }
+.matrix td:has(button) { padding: 1px 4px; }
+.matrix button { min-width: 36px; min-height: 36px; border-radius: 8px; color: var(--accent); }
+.matrix { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain; }
+.matrix:focus-visible { outline-offset: 1px; }
+.windows { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 12px; }
+.windows dl > div { padding: 5px 6px; border-bottom: 1px solid var(--rule); }
+.windows .current { background: var(--wash); color: var(--accent); font-weight: 600; }
+.calendar-date select { margin-top: 0; width: 6.1rem; padding-inline: 6px; flex: none; }
+.calendar-date input { flex: 1 1 125px; }
+.calendar-date { gap: 3px; flex-wrap: wrap; }
+@media (max-width: 375px) {
+  .calendar-date select { order: 4; width: 100%; }
+}
+.matrix td small { display: block; color: var(--accent); font-size: .78rem; }
+@media (min-width: 840px) {
+  .study { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+  .study > :first-child, .study > :last-child { grid-column: 1 / -1; }
+  .study .report { margin-top: 0; }
+}
+.matrix th:first-child { border-right: 1px solid var(--rule); }
+.matrix { scroll-padding-inline-start: 7rem; }
+@media (max-width: 450px) {
+  .matrix th:first-child { max-width: 7rem; white-space: normal; overflow-wrap: anywhere; }
+  .matrix th, .matrix td { padding-inline: 6px; }
+}
+.event-list { max-height: 330px; overflow-y: auto; overscroll-behavior: contain; }
+.event-list button { display: flex; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; border-bottom: 1px solid var(--rule); text-align: left; padding: 6px 4px; }
+.event-list button:hover { background: var(--wash); }
+.event-list small { color: var(--muted); font-size: .8rem; }
+.timing-grid .matrix { margin-top: 12px; }
+.timing-grid h2 { scroll-margin: 16px; }
+@media (min-width: 940px) {
+  .timing-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 12px; align-items: start; }
+  .timing-grid > section { margin: 0; }
+  .timing-grid > :last-child { grid-column: 1/-1; }
+}
+.finder { border-block: 1px solid var(--rule); padding-bottom: 12px; }
+.window-list { max-height: 210px; overflow: auto; overscroll-behavior: contain; font-size: .86rem; }
+.window-list > div { border-top: 1px solid var(--rule); padding: 5px; }
+.window-list small { display: block; font-size: .8rem; color: var(--muted); }
+.almanac-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); column-gap: 18px; }
+.almanac-facts > div { border-bottom: 1px solid var(--rule); }

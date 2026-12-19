@@ -6,7 +6,9 @@ Planets is a free, MIT-licensed Vedic astrology website. Someone opening their f
 
 **0.1 is one release.** All the first-release features below ship together, including compatibility, Shadbala and Ashtakavarga. The work can land in small pull requests. Later releases will refine the experience and add specialist features as needed.
 
-The prototype calculates real charts from birth inputs. The sample remains fictional. The 16 divisions, Panchang, transits, aspects, basic Yoga rules, unreduced Ashtakavarga, comparison and backups are available to try. Partial items remain unchecked, including expanded strength calculations, compatibility scoring, additional house systems, event searches, reports and verification on physical phones. See the [README](../README.md) for implemented features and current limits. The checklist below covers complete release requirements. CI stays off and Pages deployments are manual.
+The prototype calculates charts from birth inputs. A separate fictional sample is available for learning the controls. The [README](../README.md) lists the tools visitors can use now.
+
+The latest update adds compact chart and Panchang views, a 31-day transit search, a seven-day Muhurta finder, Chara Karakas, Arudha Padas, Tara Bala and saved-chart filters. The checklist keeps partially implemented items open. Remaining work includes full strength and compatibility scores, more calculation methods, longer event searches, reports and verification on physical phones. CI stays off and Pages publication is manual.
 
 ## Product commitments
 

@@ -12,7 +12,11 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "lint": "biome lint --diagnostic-level=warn --error-on-warnings src tests *.config.ts",
+    "format": "biome format --write src tests *.config.ts",
+    "check": "npm run format:check && npm run lint && npm test && npm run build",
+    "format:check": "biome format src tests *.config.ts"
   },
   "dependencies": {
     "astronomy-engine": "2.1.19",
@@ -21,6 +25,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
     "@playwright/test": "1.66.1",
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",

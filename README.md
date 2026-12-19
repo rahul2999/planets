@@ -1,48 +1,77 @@
 # Planets
 
-[Open Planets](https://rahul2999.github.io/planets/) to explore a free, mobile-first Vedic astrology prototype. Choose **Explore sample chart** to try it without entering personal information.
+**Free, browser-based Vedic astrology.** Calculate a Kundli, compare divisional charts and explore the Panchang for a place and date. Planets runs on GitHub Pages with no sign-in, subscription or installation.
 
-Choose **Calculate chart** with a date, local time and birthplace. Planets computes positions in your browser for 1900–2100. Search 34,296 places or enter coordinates and a time zone. With an unknown time or a range, the result shows sampled possibilities. Only the separate sample uses invented positions.
+[Open Planets](https://rahul2999.github.io/planets/) · [Roadmap](docs/feature-roadmap.md) · [Calculation methods](docs/design.md) · [Changelog](CHANGELOG.md)
 
-**0.1 is in development.** Start with the [calculation notes](docs/design.md) for accuracy limits and the [roadmap](docs/feature-roadmap.md) for remaining work. The Moon exceeded our proposed one-arcminute target in an independent comparison.
+## Get started
 
-## Try the workspace
+1. Enter the birth date, local time and birthplace. Select the city with the correct region and time zone, or enter coordinates manually.
+2. Choose **Calculate chart**. Start with D1 (Rashi) and scroll to D9 (Navamsha). Select a planet to follow it across charts.
+3. Choose **Save** to keep the chart in this browser or **Export JSON** to keep a portable copy.
 
-- Scroll from D1 to D9. Tap a planet or open its placement list. Change the chart style to North Indian, South Indian, East Indian, wheel or table. Use the dropdown on a phone or the buttons on desktop.
-- Use **Add chart** to append a division, tap a chart title to replace it or use **Edit layout** to reorder and remove views. Open the layout menu to switch presets, save a copy or set a reset default.
-- Save birth records in this browser. Use **Export JSON** before clearing site data. **Import JSON** opens a preview. Saving creates a separate record. Files contain personal notes in plain text.
-- **Saved → Back up charts** exports selected records or the library. Names and notes are optional. A library import previews the records and skips exact duplicates unless you choose to keep them.
-- Open **Positions** for coordinates and a table of all 16 divisions. **Timing** shows five levels of Vimshottari periods and transits. **Panchang** works on its own from Home and for the birth date. The daily city is separate from the birthplace.
-- **Analysis** explains selected traditional combinations, aspects and Ashtakavarga points. **Compare** shows two charts and overlapping periods. On phones swipe the row of tools sideways for more options.
-- Print the current view or download a chart as SVG, positions as CSV or a period as ICS. Use JSON to restore charts.
-- Open **Changelog** to see recent updates by commit.
+For a quick tour, choose **Explore sample chart**. The sample uses fictional positions. **Chart for now** opens a calculated snapshot for the city on the Panchang card. The **Chart guide** explains the terminology and controls inside the app.
 
-## Develop
+## What you can explore
 
-Use Node.js 22.12 or newer. From the repository root, run
+| View | Features |
+| --- | --- |
+| Charts | Sixteen divisional charts, Sun and Moon references, five display styles, linked planet selection and saved layouts |
+| Positions | Sidereal and tropical coordinates, motion, Nakshatras, Padas, sign rulers and a sortable planet table |
+| Timing | Five levels of Vimshottari Dasha, a 31-day transit finder, natal contacts, stations, Moon phases and upcoming global eclipses |
+| Panchang | Daily elements and transitions, rise and set times, Hora, Choghadiya and a seven-day Muhurta finder |
+| Analysis | Planetary and sign aspects, Chara Karakas, Arudha Padas, Navatara, selected Yogas and Doshas, and unreduced Ashtakavarga scores |
+| Compare | D1 and D9 placements, seventh houses, Tara Bala in both directions and overlapping Mahadashas |
+| Saved | Search by name, date, place or notes. Filter by Moon sign and Nakshatra. Back up selected charts or the full library. |
+
+On phones, use the dropdown on each chart to change its style. Wider screens offer direct buttons. Use **Add chart** to extend the stack and **Edit layout** to reorder it. Download charts as SVG, positions as CSV and Dasha periods as ICS, or print the current view.
+
+## Privacy and portability
+
+Calculations and city searches run locally. The browser loads static files from the host, including a city index on demand. Planets uses no remote calculation service or analytics. Location access is optional. The daily city and birthplace are separate.
+
+Saved charts live in IndexedDB. Clearing site data can remove them. **JSON is the restore format.** Single-chart exports include names and notes in plain text. Library backups can omit those fields, but birth times and locations remain sensitive. See [security and privacy](SECURITY.md).
+
+## Calculation scope
+
+Version **0.1 is in development**. Planets supports dates from 1900 through 2100 and defaults to the sidereal zodiac, Lahiri ayanamsa, mean lunar nodes and whole-sign houses. For unknown or ranged times, Planets shows sampled possibilities. Results near boundaries depend on the exact inputs and historical time-zone data.
+
+In a comparison of 804 synthetic dates, the largest lunar longitude difference was 1.17 arcminutes. That exceeds the initial one-arcminute target. The [design notes](docs/design.md) describe the conventions, measurements and remaining limits. Traditional interpretations are provided for study.
+
+## Local development
+
+Use Node.js 22.12 or newer and npm. From the repository root, run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. React renders the UI. TypeScript checks the components, data model and tests.
+Open the local URL printed by Vite. The app uses React and strict TypeScript. It requires no API keys, account or database setup.
 
-## Verify
+| Command | Purpose |
+| --- | --- |
+| `npm run check` | Verify formatting, lint, run Vitest, type-check and build the static site |
+| `npm run test:browser` | Run Playwright and automated accessibility checks against the built site |
+| `npm run preview` | Serve the production build locally |
+| `npm run format` | Format the TypeScript source, configuration and tests |
 
-```sh
-npm test
-npm run build
-npm run preview
-```
+Build before running the browser suite. The [test guide](tests/README.md) covers browser setup and manual checks. The production build writes static files to `dist/`. [Publishing to GitHub Pages](docs/publishing.md) is a manual step from `main`.
 
-Open the preview URL printed by Vite. Use the [test guide](tests/README.md) for browser tests. The production site contains only static files in `dist/`.
+## Repository layout
 
-- [Design and calculation scope](docs/design.md)
-- [Manual publication](docs/publishing.md)
-- [Contributing](CONTRIBUTING.md) and [privacy](SECURITY.md)
-- [Changelog](CHANGELOG.md)
+| Path | Responsibility |
+| --- | --- |
+| [src/app](src/app) | Navigation, application state and build-time commit history |
+| [src/features](src/features) | Birth entry, chart layouts, readings, timing, Panchang and saved records |
+| [src/astrology](src/astrology) | Calculation functions independent of React |
+| [src/locations](src/locations) | Local city search and civil time conversion |
+| [src/components](src/components), [src/styles](src/styles), [src/assets](src/assets) | Shared controls, responsive styles and artwork |
+| [src/workers](src/workers), [src/downloads](src/downloads) | Background searches and file exports |
+| [tests](tests) | Unit, integration and end-to-end tests |
+
+See [Contributing](CONTRIBUTING.md) for the pull request process. Use synthetic records for examples and bug reports.
 
 ## License
 
-[MIT](LICENSE) © 2026 Rahul Verma. The local [city dataset](CITY_DATA.txt) is credited separately under CC BY 4.0. The site build includes notices for bundled dependencies in `LICENSE.txt`.
+Planets is available under the [MIT License](LICENSE) © 2026 Rahul Verma. The [city dataset](CITY_DATA.txt) is attributed to GeoNames contributors under CC BY 4.0. The published site includes third-party notices in `LICENSE.txt`.

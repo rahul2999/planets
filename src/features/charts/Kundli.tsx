@@ -1,0 +1,166 @@
+import type { ChartProps } from './Wheel';
+import { signs } from '../../astrology/chart';
+
+const northern = [
+  [200, 100],
+  [100, 36],
+  [36, 100],
+  [100, 200],
+  [36, 300],
+  [100, 364],
+  [200, 300],
+  [300, 364],
+  [364, 300],
+  [300, 200],
+  [364, 100],
+  [300, 36],
+];
+const eastern = [
+  [200, 67],
+  [92, 36],
+  [36, 93],
+  [67, 200],
+  [36, 307],
+  [92, 364],
+  [200, 333],
+  [308, 364],
+  [364, 307],
+  [333, 200],
+  [364, 93],
+  [308, 36],
+];
+const southern = [
+  [150, 50],
+  [250, 50],
+  [350, 50],
+  [350, 150],
+  [350, 250],
+  [350, 350],
+  [250, 350],
+  [150, 350],
+  [50, 350],
+  [50, 250],
+  [50, 150],
+  [50, 50],
+];
+
+export function Kundli({
+  bodies,
+  ascendant,
+  selected,
+  onSelect,
+  south,
+  east,
+  symbols,
+}: ChartProps & {
+  south: boolean;
+  east: boolean;
+  symbols: boolean;
+}) {
+  return (
+    <svg className="kundli" viewBox="-6 -6 412 412" aria-hidden="true">
+      <rect x="-4" y="-4" width="408" height="408" rx="5" className="brass" />
+      <rect width="400" height="400" className="brass" />
+      {south || east ? (
+        <>
+          {east ? (
+            <path
+              className="brass"
+              d="M133 0V400M267 0V400M0 133H400M0 267H400M0 0L133 133M0 400L133 267M400 400L267 267M400 0L267 133"
+            />
+          ) : (
+            <path
+              className="brass"
+              d="M100 0V400M300 0V400M0 100H400M0 300H400M200 0V100M200 300V400M0 200H100M300 200H400"
+            />
+          )}
+          <text x="200" y="179" className="zodiac-large">
+            {String.fromCodePoint(9800 + ascendant)}︎
+          </text>
+          <text x="200" y="225" className="asc-label">
+            {signs[ascendant]} Lagna
+          </text>
+        </>
+      ) : (
+        <>
+          <path className="brass" d="M0 0L400 400M400 0L0 400M200 0L400 200L200 400L0 200Z" />
+          <path className="lagna" d="M200 1L299 100L200 199L101 100Z" />
+          <circle cx="200" cy="200" r="14" className="centre" />
+          <path
+            className="ornament"
+            d="M200 189Q201 199 210 200Q201 201 200 211Q199 201 190 200Q199 199 200 189"
+          />
+        </>
+      )}
+      {signs.map((_, i) => {
+        const index = south || east ? i : (i + ascendant) % 12;
+        const [x, y] = (east ? eastern : south ? southern : northern)[i];
+        const occupants = bodies.filter((b) => b.index === index);
+        const count = occupants.length;
+        const columns = Math.min(3, count);
+        const side = !south && (x === 36 || x === 364);
+        const triangle = side || (!south && (y === 36 || y === 364));
+        const pitch =
+          east && triangle
+            ? count > 2
+              ? 16
+              : 25
+            : count > 6
+              ? triangle
+                ? 18
+                : 23
+              : count > 2
+                ? triangle
+                  ? 21
+                  : 28
+                : side
+                  ? 28
+                  : 37;
+        const top = count > 6 ? -36 : count > 3 ? -24 : -15;
+        const tag =
+          east && side
+            ? y < 200
+              ? -19
+              : -28
+            : y === 36
+              ? Math.max(-24, top)
+              : y === 364 && count > 3
+                ? -38
+                : top;
+        const label = south || east ? signs[index].slice(0, 3) : String(index + 1);
+        return (
+          <g key={signs[index]} transform={`translate(${x} ${y})`}>
+            <text
+              className="sign-tag"
+              transform={east && triangle ? 'scale(.83)' : undefined}
+              y={count ? tag : 0}
+            >
+              {index === ascendant ? 'Asc · ' : ''}
+              {label}
+            </text>
+            {occupants.map((body, j) => {
+              const row = Math.floor(j / columns);
+              const width = Math.min(columns, count - row * columns);
+              const dx = ((j % columns) - (width - 1) / 2) * pitch;
+              const dy = tag + 10 + pitch * (row + 0.5);
+              return (
+                // biome-ignore lint/a11y/noStaticElementInteractions: The graphic mirrors the keyboard-accessible planet buttons below.
+                <g
+                  key={body.name}
+                  className={`marker ${body.name} ${body === selected ? 'active' : ''}`}
+                  onClick={() => onSelect(body)}
+                  transform={`translate(${dx} ${dy}) scale(${pitch / 38})`}
+                >
+                  <circle r={18} className="disc" />
+                  <text className={symbols ? 'glyph' : 'abbrev'}>
+                    {symbols ? body.symbol + '\ufe0e' : body.name.slice(0, 2)}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
