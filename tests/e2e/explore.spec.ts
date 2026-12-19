@@ -94,3 +94,18 @@ test('inspect moving points and compare clocks', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'Special Taras' })).toContainText('Samudayika');
   await fits(page);
 });
+
+test('find running periods and scale a term', async ({ page }) => {
+  await button(page, 'Dashas').click();
+  await page.getByLabel('Dasha system').selectOption('Yogini');
+  await page.getByLabel('Starting star from').selectOption('Gulika');
+  await page.getByLabel('Event date').fill('2000-01-02');
+  await page.getByLabel('Year measure').selectOption('360 Tithis');
+  await expect(page.getByRole('region', { name: 'Periods at event' })).toContainText('Deha');
+  await page.getByLabel('Cycle length').selectOption('Days');
+  await page.getByLabel('Term length').fill('365');
+  await page.getByLabel('Inspect period').selectOption('Antardasha');
+  await page.getByText(/Period entry chart/).click();
+  await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();
+  await fits(page);
+});
