@@ -5,6 +5,7 @@ import { dateISO } from '../../astrology/calendar';
 import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
 import { calendarFile, saveFile } from '../../exports/reports';
+import { taraBala } from '../../astrology/indicators';
 import { signs } from '../../astrology/chart';
 
 function Periods({ list, level, selected, zone }: {
@@ -49,6 +50,7 @@ export function Timing({ data }: { data: Sky }) {
   const [origin, setOrigin] = useState(-1);
   const reference = origin < 0 ? data.asc : data.longitudes[origin];
   const saturn = live && (Math.floor(live.longitudes[6] / 30) - Math.floor(data.longitudes[1] / 30) + 12) % 12;
+  const tara = live && taraBala(data.longitudes[1],live.longitudes[1]);
   const phase = saturn === 11 ? 'Rising' : saturn === 0 ? 'Peak' : saturn === 1 ? 'Setting' : 'Outside Sade Sati';
   return <section className="panel report">
     <div className="row"><h2>Dashas &amp; transits</h2><button className="text-btn" onClick={() => setDate('')}>Today</button></div>
@@ -60,6 +62,7 @@ export function Timing({ data }: { data: Sky }) {
     {!live && <p role="alert">This date has no local noon in {zone}.</p>}
     {live && <details open><summary>Transits · {date ? 'Local noon' : 'Now'}</summary>
       <p>{saturn !== null && [0, 1, 11].includes(saturn) ? 'Sade Sati · ' : ''}{phase}</p>
+      {tara && <p>Tara Bala · <strong>{tara.name}</strong> · Star {tara.count} from the birth Moon</p>}
       <label>Count houses from<select value={origin} onChange={e => setOrigin(Number(e.target.value))}>
         <option value="-1">Lagna</option>
         {planets.map((p,i) => <option key={p} value={i}>{p}</option>)}

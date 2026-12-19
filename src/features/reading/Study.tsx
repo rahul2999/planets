@@ -1,38 +1,52 @@
+import { useState } from 'react';
+import { Indicators } from './Indicators';
 import { bindus, combinations, conditions } from '../../astrology/analysis';
 import { planets, type Sky } from '../../astrology/sky';
 
 export function Study({ data }: {data: Sky}) {
+  const [detail,setDetail] = useState<{sign:string; planet:string; sources:string[]}>();
   const rows = conditions(data);
   const results = combinations(data);
   const matrix = bindus(data);
-  return <section className="panel report">
+  return <div className="study"><section className="panel report">
     <h2>Planetary relationships</h2>
-    <p>Open a planet for whole-sign aspects, conjunctions and strength components.</p>
-    {rows.map(row => <details key={row.name}>
-      <summary><span>{row.name} · H{row.house}</span><span>{row.dignity}</span></summary>
-      <dl>
-        <div><dt>Aspects to houses</dt><dd>{row.aspects.join(', ')}</dd></div>
-        <div><dt>Aspected by</dt><dd>{rows.filter(r => r.aspects.includes(row.house)).map(r => r.name).join(', ') || 'None'}</dd></div>
-        <div><dt>Same sign</dt><dd>{row.conjunction.join(', ') || 'None'}</dd></div>
-        <div><dt>Same sign in D9</dt><dd>{row.vargottama ? 'Yes · Vargottama' : 'No'}</dd></div>
-        <div><dt>Combust</dt><dd>{row.combust ? 'Yes' : 'No'}</dd></div>
-        <div><dt>Uchcha Bala</dt><dd>{row.uccha.toFixed(2)} / 60</dd></div>
-        <div><dt>Naisargika Bala</dt><dd>{row.natural.toFixed(2)} / 60</dd></div>
-      </dl>
-      <p>Uchcha measures distance from deep debilitation. Naisargika is a fixed natural strength. These are partial measures only.</p>
-    </details>)}
-    <h3>Yogas and Doshas</h3>
+    <p>Houses count from Lagna. The last two columns show exaltation strength and natural strength, each out of 60.</p>
+    <div className="matrix" tabIndex={0} role="region" aria-label="Planetary aspects">
+      <table><thead><tr><th>Planet</th><th>Condition</th><th>Aspects H</th><th>Aspected by</th>
+        <th>Same sign</th><th>Uchcha</th><th>Natural</th></tr></thead>
+        <tbody>{rows.map(row => <tr key={row.name}>
+          <th scope="row">{row.name} · H{row.house}</th>
+          <td>{row.dignity}{row.combust && ' · Combust'}{row.vargottama && ' · Vargottama'}</td>
+          <td>{row.aspects.join(', ')}</td>
+          <td>{rows.filter(r => r.aspects.includes(row.house)).map(r => r.name).join(', ') || '—'}</td>
+          <td>{row.conjunction.join(', ') || '—'}</td>
+          <td>{row.uccha.toFixed(1)}</td><td>{row.natural.toFixed(1)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    </section>
+    <Indicators data={data}/>
+    <section className="panel report">
+    <h2>Yogas and Doshas</h2>
     <p>These are basic traditional tests. Schools differ on exceptions and cancellations. A match does not predict an outcome.</p>
     {[true,false].map(hit => <details key={String(hit)} open={hit}>
       <summary>{hit ? 'Matched' : 'Unmatched'} ({results.filter(r => r[1] === hit).length})</summary>
       {results.filter(r => r[1] === hit).map(([name,,rule]) => <p key={name}><strong>{name}</strong> · {rule}</p>)}
     </details>)}
-    <h3>Ashtakavarga</h3>
-    <p>Unreduced sign totals across the seven classical planets. Select a sign to see each planet’s points and contributors.</p>
-    {matrix.map(row => <details key={row.sign}>
-      <summary>{row.sign} · {row.total} points</summary>
-      <dl>{row.points.map((sources,i) => <div key={i}><dt>{planets[i]} · {sources.length}</dt>
-        <dd>{sources.join(', ') || '—'}</dd></div>)}</dl>
-    </details>)}
-  </section>;
+    </section><section className="panel report">
+    <h2>Ashtakavarga</h2>
+    <p>Unreduced points by sign. Choose a score to see the contributing planets and Lagna.</p>
+    <div className="matrix" tabIndex={0} role="region" aria-label="Ashtakavarga scores">
+      <table><thead><tr><th>Sign</th><th>Total</th>{planets.slice(0,7).map(p => <th key={p}>{p}</th>)}</tr></thead>
+        <tbody>{matrix.map(row => <tr key={row.sign}>
+          <th scope="row">{row.sign}</th><td><strong>{row.total}</strong></td>
+          {row.points.map((sources,i) => <td key={i}><button
+            aria-pressed={detail?.sign === row.sign && detail.planet === planets[i]}
+            aria-label={planets[i] + ' in ' + row.sign + ', ' + sources.length + ' points'}
+            onClick={() => setDetail({sign:row.sign, planet:planets[i], sources})}>{sources.length}</button></td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p role="status">{detail && <><strong>{detail.planet} · {detail.sign}</strong> — {detail.sources.join(', ') || 'No contributors'}</>}</p>
+  </section></div>;
 }
