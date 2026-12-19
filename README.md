@@ -36,7 +36,7 @@ Saved charts live in IndexedDB. Clearing site data can remove them. **JSON is th
 
 Version **0.1 is in development**. Planets supports dates from 1900 through 2100 and defaults to the sidereal zodiac, Lahiri ayanamsa, mean lunar nodes and whole-sign houses. For unknown or ranged times, Planets shows sampled possibilities. Results near boundaries depend on the exact inputs and historical time-zone data.
 
-In a comparison of 804 synthetic dates, the largest lunar longitude difference was 1.17 arcminutes. That exceeds the initial one-arcminute target. The [design notes](docs/design.md) describe the conventions, measurements and remaining limits. Traditional interpretations are provided for study.
+In a comparison of 804 synthetic dates, the largest lunar longitude difference was 0.17 arcminutes after updating the terrestrial time model. Future Earth rotation is uncertain. The [design notes](docs/design.md) describe the conventions, measurements and remaining limits. Traditional interpretations are provided for study.
 
 ## Local development
 

@@ -39,6 +39,8 @@ An offline comparison used an independent Moshier ephemeris and Lahiri reference
 
 | Sun | Moon | Mars | Mercury | Jupiter | Venus | Saturn | Mean node | True node | Lagna |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.11 | 1.17 | 0.17 | 0.20 | 0.16 | 0.34 | 0.22 | 0.003 | 0.73 | 0.12 |
+| 0.048 | 0.167 | 0.176 | 0.152 | 0.157 | 0.339 | 0.219 | 0.002 | 0.732 | 0.119 |
 
-The Moon exceeded the proposed one-arcminute target. This sample gives no bound for other instants, settings, polar latitudes, rise and set, or transition times. Small differences can change signs, divisions and period boundaries. [Reference tests](../tests/unit/astrology/sky.test.ts) keep three fixed comparisons in the local suite.
+The Moon’s largest difference fell from 1.166′ to 0.167′ on the same dates. The earlier maximum occurred on 5 October 2100. This is agreement with another model, especially for future dates when Earth rotation cannot yet be measured. [Delta T](../src/astrology/deltaT.ts) converts UT to terrestrial time consistently in the main page and transit worker. It uses Espenak–Meeus before 1999 and interpolates through 1999 into US Naval Observatory January TT−UT1 observations for 2000–2026 and projections for 2027–2033. After 2033 the app extrapolates 0.33 seconds per year plus 32 seconds per squared century from the last point. UTC approximates UT1. This convention does not predict future leap seconds.
+
+The [lunar tests](../tests/unit/astrology/deltaT.test.ts) include two late-century regressions. This sample gives no bound for other instants, settings, polar latitudes, rise and set, or transition times. Small differences can change signs, divisions and period boundaries. [Reference tests](../tests/unit/astrology/sky.test.ts) keep three fixed comparisons in the local suite.

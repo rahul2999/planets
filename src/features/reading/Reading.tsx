@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { deltaT } from '../../astrology/deltaT';
 import { Settings2 } from 'lucide-react';
 import type { Birth } from '../birth/birth';
 import { type Place, findPlaces } from '../../locations/places';
@@ -131,6 +132,13 @@ function Results({
             <div>
               <dt>Julian day</dt>
               <dd>{(2440587.5 + start / 86400000).toFixed(6)}</dd>
+            </div>
+            <div>
+              <dt>ΔT · TT − UT1</dt>
+              <dd>
+                {deltaT((start - Date.UTC(2000, 0, 1, 12)) / 86400000).toFixed(2)} s
+                {start >= Date.UTC(2026, 0, 1) ? ' · projected' : ''}
+              </dd>
             </div>
             <div>
               <dt>Sidereal time</dt>

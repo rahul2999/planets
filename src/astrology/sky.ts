@@ -1,5 +1,6 @@
 import {
   AstroTime,
+  SetDeltaTFunction,
   Body,
   Ecliptic,
   GeoMoonState,
@@ -11,6 +12,11 @@ import {
 } from 'astronomy-engine';
 import { signs } from './chart';
 import type { Place } from '../locations/places';
+
+import { deltaT } from './deltaT';
+
+// All sky consumers, including workers, use the same terrestrial clock.
+SetDeltaTFunction(deltaT);
 
 export const day = 86_400_000;
 export const rad = Math.PI / 180;

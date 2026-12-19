@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Improved lunar positions and added the time correction to calculation details.
+
+## Timing and chart details
+
 - See planet positions alongside the chart and more daily details on Home. Open a chart for the current time in one tap.
 - Search transits and time windows. Explore Karakas, Arudha Padas, Tara Bala and sign aspects.
 - Find saved charts by Moon sign or Nakshatra. City data loads when needed.
