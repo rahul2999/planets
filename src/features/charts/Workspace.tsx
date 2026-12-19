@@ -1,23 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, Download, GripVertical, LayoutList, List,
-  Plus, RotateCcw, SlidersHorizontal, X,
-} from 'lucide-react';
-import { exportGraphic } from '../../downloads/graphic';
-import { chartFor } from '../../astrology/varga';
+import { useEffect, useState } from 'react';
+import { Check, ChevronDown, LayoutList, Plus, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { BirthSummary } from './BirthSummary';
-import { lords, mansion, planets, type Sky } from '../../astrology/sky';
-import { signs } from '../../astrology/chart';
+import { ChartCard } from './ChartCard';
+import { LayoutEditor } from './LayoutEditor';
+import type { Sky } from '../../astrology/sky';
 import { Modal } from '../../components/Modal';
-import { Kundli } from './Kundli';
-import { Positions, Wheel } from './Wheel';
 import {
-  divisions, initial, isLayout, options, placements, preset, presets, reorder, styles, view,
-  type Division, type Preferences, type SavedLayout, type Style, type View,
+  initial, isLayout, options, preset, presets, title, view,
+  type Division, type Preferences, type SavedLayout,
 } from './layout';
 
 const key = 'planets.layouts.1';
-const title = (id: Division) => id + ' · ' + divisions[id][0];
 
 function restore(): Preferences {
   try {
@@ -36,105 +29,6 @@ function jump(id: Division) {
     element?.focus({ preventScroll: true });
     element?.scrollIntoView({ block: 'start' });
   });
-}
-
-function ChartCard({ item, update, replace, natal, selection, choose }: {
-  natal?: Sky; selection: number; choose: (index: number) => void;
-  item: View; update: (patch: Partial<View>) => void; replace: () => void;
-}) {
-  const { division, collapsed, style, symbols } = item;
-  const [label, sampleAsc] = divisions[division];
-  const { ascendant, bodies } = useMemo(() => natal ? chartFor(natal, division) :
-    { ascendant: sampleAsc, bodies: placements(division) }, [natal, division, sampleAsc]);
-  const selected = bodies[selection];
-  const star = natal && mansion(natal.longitudes[selection]);
-  const chart = { bodies, ascendant, selected, onSelect: (body: typeof selected) => choose(bodies.indexOf(body)) };
-  return <article className="chart panel" id={'view-' + division} tabIndex={-1} aria-label={title(division)}>
-    <div className="row">
-      <h2><button type="button" className="chart-name" title="Replace chart" onClick={replace}>
-        <span>{division}</span> {label}<span className="sr-only"> · Replace chart</span><ChevronDown/>
-      </button></h2>
-      {!collapsed && style !== 'Table' && <button type="button" className="icon" title="Download SVG" aria-label={'Download ' + division + ' SVG'} onClick={() => {
-        const svg = document.querySelector<SVGSVGElement>('#view-' + division + ' .chart-body svg');
-        if (svg) exportGraphic(svg, division);
-      }}><Download/></button>}
-      {!collapsed && style.endsWith('Indian') && <button type="button" className="icon symbol-switch"
-        aria-label={symbols ? 'Use letters' : 'Use symbols'} aria-pressed={symbols}
-        onClick={() => update({symbols: !symbols})}>{symbols ? 'Ab' : '☉︎'}</button>}
-      <button type="button" className="icon" aria-label={(collapsed ? 'Expand ' : 'Collapse ') + division}
-        aria-expanded={!collapsed} onClick={() => update({ collapsed: !collapsed })}>
-        {collapsed ? <ChevronDown/> : <ChevronUp/>}
-      </button>
-    </div>
-    {!collapsed && <div className={natal && style !== 'Table' ? 'chart-grid' : undefined}>
-      <div className="card-options">
-        <select className="mobile-style" aria-label={division + ' chart style'} value={style}
-          onChange={e => update({ style: e.target.value as Style })}>
-          {styles.map(option => <option key={option}>{option}</option>)}
-        </select>
-        <fieldset className="styles" aria-label={division + ' display options'}>
-          {styles.map(option => <button type="button" key={option} aria-label={option} aria-pressed={style === option}
-            onClick={() => update({ style: option })}>{option.split(' ')[0]}</button>)}
-        </fieldset>
-      </div>
-      <div className="chart-body">
-        {style === 'Wheel' ? <Wheel {...chart}/> : style !== 'Table' &&
-          <Kundli {...chart} east={style === 'East Indian'} south={style === 'South Indian'} symbols={symbols}/>}
-        <div className="reading" aria-live="polite">
-          <h3>{selected.name}{selected.retrograde && ' ℞'} in {selected.sign} · House {selected.house}</h3>
-          <p>{!natal && division === 'D1' ? selected.prompt : `${selected.position} · ${signs[ascendant]} Lagna`}</p>
-          {star && <p>Sign lord · {planets[lords[selected.index]]} · Birth star · {star.name} {star.pada} ({star.lord})</p>}
-        </div>
-      </div>
-      {style === 'Table' ? <Positions {...chart}/> : natal ?
-        <div className="quick-positions"><Positions {...chart}/></div> :
-        <details className="planet-list">
-          <summary><List/>Planetary positions <ChevronDown/></summary>
-          <Positions {...chart}/>
-        </details>}
-    </div>}
-  </article>;
-}
-
-function Editor({ layout, apply, close }: {
-  layout: SavedLayout; apply: (value: SavedLayout) => void; close: () => void;
-}) {
-  const [draft, setDraft] = useState(layout);
-  const dragging = useRef<number | null>(null);
-  const { charts } = draft;
-  function move(from: number, to: number) {
-    setDraft(current => ({ ...current, charts: reorder(current.charts, from, to) }));
-  }
-  return <Modal title="Edit layout" close={close}>
-    <p>Reorder charts with the arrows or drag a handle. Removing a chart keeps your birth details.</p>
-    <div className="edit-list">
-      {charts.map(({division}, i) => <div key={division} data-rank={i} className="edit-line">
-        <span className="grip" aria-hidden="true"
-          onPointerDown={e => { dragging.current = i; e.currentTarget.setPointerCapture(e.pointerId); }}
-          onPointerMove={e => {
-            if (dragging.current === null) return;
-            const target = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('[data-rank]');
-            if (!target) return;
-            const to = Number(target.dataset.rank);
-            if (dragging.current !== to) {
-              move(dragging.current, to);
-              dragging.current = to;
-            }
-          }}
-          onLostPointerCapture={() => { dragging.current = null; }}>
-          <GripVertical/>
-        </span>
-        <span>{title(division)}</span>
-        <button type="button" className="icon" aria-label={`Move ${division} up`} disabled={!i} onClick={() => move(i, i - 1)}><ArrowUp/></button>
-        <button type="button" className="icon" aria-label={`Move ${division} down`} disabled={i === charts.length - 1} onClick={() => move(i, i + 1)}><ArrowDown/></button>
-        <button type="button" className="icon" aria-label={'Remove ' + division} disabled={charts.length === 1}
-          onClick={() => setDraft({ ...draft, charts: charts.filter(c => c.division !== division) })}><X/></button>
-      </div>)}
-    </div>
-    <label className="check"><input type="checkbox" checked={draft.columns}
-      onChange={e => setDraft({ ...draft, columns: e.target.checked })}/>Two columns on wider screens</label>
-    <button type="button" className="primary" onClick={() => apply(draft)}>Apply changes</button>
-  </Modal>;
 }
 
 type Dialog = 'add' | 'jump' | 'layouts' | 'edit' | Division;
@@ -202,7 +96,7 @@ export function Workspace({ natal }: { natal?: Sky }) {
       <button type="button" className="primary" disabled={!remaining.length} onClick={() => show('add')}><Plus/>Add chart</button>
       <button type="button" onClick={() => show('edit')}><SlidersHorizontal/>Edit layout</button>
     </div>
-    {dialog === 'edit' ? <Editor layout={current} close={close} apply={change}/> :
+    {dialog === 'edit' ? <LayoutEditor layout={current} close={close} apply={change}/> :
       dialog === 'layouts' ? <Modal title="Chart layouts" close={close}>
         <p>Changes persist on this device. Save a named copy to switch between arrangements.</p>
         <div className="choices">

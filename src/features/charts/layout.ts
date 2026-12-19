@@ -3,6 +3,8 @@ import { locate, rising, sample, type Placement } from '../../astrology/chart';
 import { divisions, options, type Division } from '../../astrology/divisions';
 export { divisions, options, type Division };
 
+export const title = (id: Division) => id + ' · ' + divisions[id][0];
+
 export const styles = ['North Indian', 'South Indian', 'East Indian', 'Wheel', 'Table'] as const;
 export type Style = typeof styles[number];
 export interface View {

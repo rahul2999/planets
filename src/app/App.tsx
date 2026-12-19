@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 import { Changelog } from './Changelog';
 import stars from '../assets/stars.svg';
-import { Modal } from '../components/Modal';
+import { ChartGuide } from '../features/charts/ChartGuide';
 import { Home } from '../features/birth/Home';
 import { Library } from '../features/library/SavedCharts';
 import { blank, describeBirth, type Birth } from '../features/birth/birth';
@@ -113,23 +113,6 @@ export function App() {
         <Workspace/>
       </>}
     </main>}
-    {guide && <Modal title="Chart guide" close={() => setGuide(false)}>
-      <p>Choose Calculate chart for your birth details. The sample is a fictional example. Save birth details on this device or export them for later. JSON files include private notes.</p>
-      <h3>How precise is my chart?</h3>
-      <p>These are estimates. In a test of 804 dates from 1900 to 2100, the Moon differed by up to 1.17 arcminutes from an independent calculation. Check the birth time, coordinates and time zone, especially near a sign or division boundary.</p>
-      <h3>Reading the charts</h3>
-      <p>D1 (Rashi) is the birth chart. D9 (Navamsha) is a divisional chart. Choose the title to replace a chart, or change its style underneath. Add more charts below the stack.</p>
-      <p>In the North Indian view, the top diamond is the first house. Numbers identify signs from Aries (1) through Pisces (12). The South and East Indian views keep signs fixed. In the East Indian view, Aries is at the top centre. Select a planet to follow it across charts. Asc marks the rising sign.</p>
-      <h3>Reading the wheel</h3>
-      <p>Pick a planet in the list or on the wheel. Each sign covers 30 degrees, marked in five-degree steps.</p>
-      <h3>Counting houses</h3>
-      <p>In the sample birth chart, Taurus fills house 1. Count counterclockwise through Gemini in house 2 to Aries in house 12.</p>
-      <h3>Planets and nodes</h3>
-      <p>The list includes the Sun, the Moon and two lunar nodes. Rahu and Ketu sit opposite each other.</p>
-      <h3>Timing and analysis</h3>
-      <p>Dashas divide time into periods ruled by planets. Open a period to see shorter periods within it. Transits show the sky at another time. Panchang shows the lunar day, weekday, lunar mansion, Yoga and Karana.</p>
-      <p>Analysis explains traditional rules behind each combination. These interpretations cannot predict individual outcomes.</p>
-      <p>Planets · 0.1 prototype · City data © GeoNames contributors · <a className="text-btn" href="./LICENSE.txt" target="_blank" rel="noreferrer">Licenses</a></p>
-    </Modal>}
+    {guide && <ChartGuide close={() => setGuide(false)}/>}
   </div>;
 }
