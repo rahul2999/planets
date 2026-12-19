@@ -31,3 +31,22 @@ test('Surya chart keeps the Sun in the first house', () => {
   const data = sky(0, { name: 'Test', zone: 'UTC', lat: 0, lon: 0 });
   expect(chartFor(data, 'Sun').bodies[0].house).toBe(1);
 });
+
+test('23 standard divisions, alternate orders and custom offsets preserve fractions', async () => {
+  const { vargas } = await import('../../../src/astrology/divisions');
+  const { mapping, custom, variants } = await import('../../../src/astrology/customVarga');
+  expect(vargas).toHaveLength(23);
+  expect(Math.floor(divide(71, 'D11') / 30)).toBe(2);
+  expect(Math.floor(divide(229, 'D11') / 30)).toBe(11);
+  expect(mapping('D2', 'Kashinatha')(55)).toBe(200);
+  expect(mapping('D2', 'Kashinatha')(258)).toBe(246);
+  expect(custom(32, 7, 'Natal', 'Odd/even · 1/7')).toBe(224);
+  expect(custom(359, 300)).toBe(60);
+  expect(() => custom(0, 301)).toThrow();
+  expect(divide(33.1, 'D108')).toBeCloseTo(divide(divide(33.1, 'D9'), 'D12'));
+  for (const id of vargas)
+    for (const m of variants[id] ?? []) {
+      const map = mapping(id, m);
+      for (let i = 0; i < 360; i += 0.5) if (!(map(i) >= 0 && map(i) < 360)) throw Error(m);
+    }
+});

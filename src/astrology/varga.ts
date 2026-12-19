@@ -3,8 +3,11 @@ import type { Division } from './divisions';
 import { norm, type Sky } from './sky';
 
 // Zero-based signs. Keep the fraction of the occupied part until display.
-export function divide(longitude: number, id: Division) {
+export function divide(longitude: number, id: Division): number {
   if (id === 'D1' || id === 'Moon' || id === 'Sun') return longitude;
+  if (id === 'D81') return divide(divide(longitude, 'D9'), 'D9');
+  if (id === 'D108') return divide(divide(longitude, 'D9'), 'D12');
+  if (id === 'D144') return divide(divide(longitude, 'D12'), 'D12');
   const sign = Math.floor(longitude / 30);
   const odd = sign % 2 === 0;
   const within = longitude % 30;
@@ -20,6 +23,10 @@ export function divide(longitude: number, id: Division) {
     D2: odd === (part === 0) ? 4 : 3,
     D3: sign + 4 * part,
     D4: sign + 3 * part,
+    D5: (odd ? [0, 10, 8, 2, 6] : [1, 5, 11, 9, 7])[part],
+    D6: (odd ? 0 : 6) + part,
+    D8: [0, 8, 4][sign % 3] + part,
+    D11: -sign + part,
     D7: sign + (odd ? 0 : 6) + part,
     D9: 9 * sign + part,
     D10: sign + (odd ? 0 : 8) + part,
@@ -61,6 +68,13 @@ export const methods: Record<Division, string> = {
   D2: 'Two equal halves. Odd signs start with Leo then Cancer. Even signs reverse the order.',
   D3: 'The three parts take the sign itself, the fifth and the ninth from it.',
   D4: 'Count in steps of three signs from the natal sign for the four quarters.',
+  D5: 'Five equal parts follow the odd or even sequence of signs used in D30.',
+  D6: 'Count six equal parts from Aries for odd signs or Libra for even signs.',
+  D8: 'Start at Aries, Sagittarius or Leo for movable, fixed or dual signs.',
+  D11: 'Count the natal sign number backwards from Aries, then advance one sign per part.',
+  D81: 'Apply D9 twice, keeping the full position between steps.',
+  D108: 'Apply D12 to the D9 longitude.',
+  D144: 'Apply D12 twice.',
   D7: 'Count seven parts forward from the sign itself for odd signs or its opposite for even signs.',
   D9: 'Count nine parts forward. Movable signs start at themselves, fixed signs at the ninth and dual signs at the fifth.',
   D10: 'Count ten parts from the sign itself for odd signs or the ninth for even signs.',
