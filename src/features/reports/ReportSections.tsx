@@ -1,3 +1,5 @@
+import { combinations } from '../../astrology/analysis';
+import { ReadingNote, RuleMeaning } from '../reading/RuleMeaning';
 import { signs } from '../../astrology/chart';
 import { calendar, limbs } from '../../astrology/calendar';
 import { type Division, divisions } from '../../astrology/divisions';
@@ -158,6 +160,23 @@ export function MatchingReport({ first, second }: { first: Sky; second: Sky }) {
         headers={['Check', 'Result', 'Rule']}
         rows={r.tamil.map(([k, v, rule]) => [k, v ? 'Met' : 'Not met', rule])}
       />
+    </>
+  );
+}
+
+export function YogaReport({ data }: { data: Sky }) {
+  const matches = combinations(data).filter(([, hit]) => hit);
+  return (
+    <>
+      <h3>Matched Yogas and Doshas · {matches.length}</h3>
+      <ReadingNote />
+      {!matches.length && <p>None of the included rules match this chart.</p>}
+      {matches.map((result) => (
+        <article className="printed-rule" key={result[0]}>
+          <h4>{result[0]}</h4>
+          <RuleMeaning result={result} />
+        </article>
+      ))}
     </>
   );
 }

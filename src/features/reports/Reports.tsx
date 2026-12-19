@@ -16,9 +16,19 @@ import {
   PeriodReport,
   PositionsReport,
   StrengthReport,
+  YogaReport,
 } from './ReportSections';
 
-const sections = ['Charts', 'Positions', 'Panchang', 'Strengths', 'Dashas', 'Transits', 'Matching'];
+const sections = [
+  'Charts',
+  'Positions',
+  'Panchang',
+  'Strengths',
+  'Dashas',
+  'Transits',
+  'Matching',
+  'Yogas and Doshas',
+];
 const presets: Record<string, string[]> = {
   'One-page chart': ['Charts', 'Positions'],
   'Detailed Kundli': sections.slice(0, 5),
@@ -27,6 +37,7 @@ const presets: Record<string, string[]> = {
   Transits: ['Transits'],
   Panchang: ['Panchang'],
   Matching: ['Matching'],
+  'Yogas and Doshas': ['Yogas and Doshas'],
 };
 
 export function Reports({
@@ -266,6 +277,7 @@ export function Reports({
           {has('Positions') && <PositionsReport data={data} />}
           {has('Panchang') && <CalendarReport data={data} />}
           {has('Strengths') && <StrengthReport data={data} />}
+          {has('Yogas and Doshas') && <YogaReport data={data} />}
           {has('Dashas') && <PeriodReport data={data} />}
           {has('Transits') && transit && (
             <Grid

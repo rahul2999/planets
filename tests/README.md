@@ -22,6 +22,8 @@ The [browser suite](e2e) starts its own local preview under the project path. It
 
 [Accessibility checks](e2e/accessibility.spec.ts) use axe in Chrome for the home, chart, positions, Panchang, analysis and timing views. [Reading checks](e2e/reading.spec.ts) cover the chart tools at five widths, event selection and Muhurta filters. This does not establish full accessibility conformance.
 
+[Yoga checks](e2e/yogas.spec.ts) cover reading a match, inspecting the D1 planets by keyboard, theme search and unmatched examples. [Interpretation tests](unit/features/interpretations.test.ts) check coverage of every calculated rule.
+
 [Report checks](e2e/reports.spec.ts) verify identifying details are hidden initially and inspect printed page sizes and orientation in Chrome. [Profile checks](e2e/profiles.spec.ts) cover house settings, an aspect overlay, PNG download and adding a strengths panel to the chart stack.
 
 Also check on physical phones when available. Verify the date and time pickers, focus, text zoom, scrolling, drag handles, file download and restore. Test with location allowed, denied and unavailable. Confirm no personal data appears in the URL or outgoing requests.

@@ -41,19 +41,28 @@ export function conditions(data: Sky) {
   });
 }
 
+export type Combination = [name: string, matched: boolean, rule: string, participants?: number[]];
+
 export function combinations(data: Sky) {
   const p = relative(data);
   const first = signOf(data.asc);
   const [sun, moon, mars, mercury, jupiter] = p;
-  const matches: [string, boolean, string][] = [
-    ['Gaja Kesari', angular(jupiter, moon), 'Jupiter is in the 1st, 4th, 7th or 10th sign from the Moon.'],
-    ['Budha Aditya', sun === mercury, 'Mercury and the Sun occupy the same sign.'],
-    ['Chandra Mangala', moon === mars, 'Mars and the Moon occupy the same sign.'],
+  const ruler = (h: number) => lords[(first + h - 1) % 12];
+  const links = (a: number, b: number) => ruler(a) !== ruler(b) && p[ruler(a)] === p[ruler(b)];
+  const matches: Combination[] = [
+    [
+      'Gaja Kesari',
+      angular(jupiter, moon),
+      'Jupiter is in the 1st, 4th, 7th or 10th sign from the Moon.',
+      [1, 4],
+    ],
+    ['Budha Aditya', sun === mercury, 'Mercury and the Sun occupy the same sign.', [0, 3]],
+    ['Chandra Mangala', moon === mars, 'Mars and the Moon occupy the same sign.', [1, 2]],
     [
       'Dharma Karmadhipati',
-      lords[(first + 8) % 12] !== lords[(first + 9) % 12] &&
-        p[lords[(first + 8) % 12]] === p[lords[(first + 9) % 12]],
-      'The lords of houses 9 and 10 occupy the same sign.',
+      links(9, 10),
+      'Distinct lords of houses 9 and 10 occupy the same sign.',
+      [ruler(9), ruler(10)],
     ],
     [
       'Manglik',
@@ -78,6 +87,7 @@ export function combinations(data: Sky) {
       name,
       angular(p[i], first) && (lords[p[i]] === i || p[i] === exalted[i]),
       planets[i] + ' occupies its own or exaltation sign in an angular house.',
+      [i],
     ]);
   });
   const side = data.longitudes.slice(0, 7).map((v) => difference(v, data.longitudes[7]));
@@ -88,26 +98,42 @@ export function combinations(data: Sky) {
   ]);
   const exchanges = p.slice(0, 7).flatMap((sign, i) => {
     const other = lords[sign];
-    return other > i && lords[p[other]] === i ? [planets[i] + ' and ' + planets[other]] : [];
+    return other > i && lords[p[other]] === i ? [[i, other]] : [];
   });
   matches.push([
     'Parivartana',
     !!exchanges.length,
-    'Two sign lords occupy each other’s signs. ' + exchanges.join(', '),
+    'Two sign lords occupy each other’s signs. ' +
+      exchanges.map(([a, b]) => planets[a] + ' and ' + planets[b]).join(', '),
+    exchanges.flat(),
   ]);
-  const ruler = (h: number) => lords[(first + h - 1) % 12];
   const placement = (i: number) => house(p[i], first);
   const strong = (i: number) => lords[p[i]] === i || p[i] === exalted[i];
   const trika = [6, 8, 12];
   const relief = p.slice(0, 7).flatMap((sign, i) => {
     if (sign !== (exalted[i] + 6) % 12) return [];
     const dispositor = lords[sign];
-    return [first, moon].some((origin) => angular(p[dispositor], origin)) ? [planets[i]] : [];
+    return [first, moon].some((origin) => angular(p[dispositor], origin)) ? [[i, dispositor]] : [];
   });
   const benefic = [3, 4, 5];
-  const neighbours = p.slice(2, 7).map((s) => house(s, moon));
-  const solar = p.slice(2, 7).map((s) => house(s, sun));
-  const links = (a: number, b: number) => ruler(a) !== ruler(b) && p[ruler(a)] === p[ruler(b)];
+  const beside = (origin: number, distance: number) =>
+    [2, 3, 4, 5, 6].filter((i) => house(p[i], origin) === distance);
+  const beforeMoon = beside(moon, 12);
+  const afterMoon = beside(moon, 2);
+  const beforeSun = beside(sun, 12);
+  const afterSun = beside(sun, 2);
+  const linkedLords = (houses: number[]) =>
+    houses.flatMap((a) => [5, 9].flatMap((b) => (links(a, b) ? [ruler(a), ruler(b)] : [])));
+  const raja = linkedLords([1, 4, 7, 10]);
+  const dhana = linkedLords([2, 11]);
+  const viparita = trika
+    .filter((n) => trika.includes(placement(ruler(n))) && placement(ruler(n)) !== n)
+    .map(ruler);
+  const amala = [first, moon].flatMap((origin) =>
+    [0, 2, 6, 7, 8].some((i) => house(p[i], origin) === 10)
+      ? []
+      : benefic.filter((i) => house(p[i], origin) === 10),
+  );
   const occupied = (h: number) =>
     p.flatMap((sign, i) => (house(sign, first) === h ? [planets[i]] : [])).join(', ') || 'empty';
   const h = (n: number) => 'H' + n + ' · ' + occupied(n);
@@ -116,53 +142,68 @@ export function combinations(data: Sky) {
       'Neecha Bhanga',
       !!relief.length,
       'A debilitated planet’s sign ruler is angular from Lagna or Moon. This is one cancellation test. ' +
-        relief.join(', '),
+        relief.map(([i]) => planets[i]).join(', '),
+      relief.flat(),
     ],
     [
       'Viparita Raja',
-      trika.some((n) => trika.includes(placement(ruler(n))) && placement(ruler(n)) !== n),
+      !!viparita.length,
       'A lord of H6, H8 or H12 occupies another of those houses. ' + trika.map(h).join(' · '),
+      viparita,
     ],
     [
       'Adhi',
       [6, 7, 8].every((n) => benefic.some((i) => house(p[i], moon) === n)),
       'Mercury, Jupiter and Venus cover the sixth through eighth signs from the Moon.',
+      [1, ...benefic],
     ],
     [
       'Amala',
-      [first, moon].some(
-        (origin) =>
-          benefic.some((i) => house(p[i], origin) === 10) &&
-          ![0, 2, 6, 7, 8].some((i) => house(p[i], origin) === 10),
-      ),
+      !!amala.length,
       'The tenth from Lagna or Moon has Mercury, Jupiter or Venus without Sun, Mars, Saturn or nodes.',
+      amala,
     ],
     [
       'Saraswati',
       benefic.every((i) => [1, 2, 4, 5, 7, 9, 10].includes(placement(i))) && strong(4),
       'Mercury, Jupiter and Venus occupy angles, trines or the second house. Jupiter must be in its own or exaltation sign.',
+      benefic,
     ],
     [
       'Lakshmi',
       strong(ruler(1)) && strong(ruler(9)) && [1, 4, 5, 7, 9, 10].includes(placement(ruler(9))),
       'Lagna and ninth lords occupy own or exaltation signs, with the ninth lord in an angle or trine.',
+      [ruler(1), ruler(9)],
     ],
     [
       'Raja · angular and trinal lords',
-      [1, 4, 7, 10].some((a) => [5, 9].some((b) => links(a, b))),
+      !!raja.length,
       'Distinct angular and fifth or ninth lords share a sign.',
+      raja,
     ],
     [
       'Dhana',
-      [2, 11].some((a) => [5, 9].some((b) => links(a, b))),
+      !!dhana.length,
       'A second or eleventh lord shares a sign with a distinct fifth or ninth lord.',
+      dhana,
     ],
-    ['Sunapha', neighbours.includes(2), 'A planet from Mars through Saturn is second from the Moon.'],
-    ['Anapha', neighbours.includes(12), 'A planet from Mars through Saturn is twelfth from the Moon.'],
+    [
+      'Sunapha',
+      !!afterMoon.length,
+      'A planet from Mars through Saturn is second from the Moon.',
+      [1, ...afterMoon],
+    ],
+    [
+      'Anapha',
+      !!beforeMoon.length,
+      'A planet from Mars through Saturn is twelfth from the Moon.',
+      [1, ...beforeMoon],
+    ],
     [
       'Ubhayachari',
-      solar.includes(2) && solar.includes(12),
+      !!afterSun.length && !!beforeSun.length,
       'Planets from Mars through Saturn occupy both sides of the Sun in neighbouring signs.',
+      [0, ...beforeSun, ...afterSun],
     ],
     [
       'Pitru',
@@ -173,11 +214,14 @@ export function combinations(data: Sky) {
     ],
     [
       'Kemadruma',
-      ![1, 2, 12].some((n) => neighbours.includes(n)) &&
+      ![1, 2, 12].some((n) => beside(moon, n).length) &&
         !p.slice(2, 7).some((s) => angular(s, first) || angular(s, moon)),
       'The Moon has no companions or adjacent planets from Mars through Saturn. An angular planet in that group from Lagna or Moon cancels this test.',
     ],
   );
+  for (const entry of matches) {
+    if (entry[3]) entry[3] = entry[1] ? [...new Set(entry[3])] : [];
+  }
   return matches;
 }
 
