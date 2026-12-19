@@ -98,7 +98,7 @@ export function Almanac({
               <dd>{result.slot ? result.slot[0] + ' · until ' + clock(result.slot[2]) : '—'}</dd>
             </div>
             <div>
-              <dt>Amanta month</dt>
+              <dt>{settings.month ?? 'Amanta'} month</dt>
               <dd>{result.month}</dd>
             </div>
             <div>
