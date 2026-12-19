@@ -212,3 +212,13 @@ export function eventPair(q: Query) {
     return t !== undefined && inRange(t) ? Math.round(t) : undefined;
   });
 }
+
+// Keep the following interval separate. Successive lunar, ingress and return gaps vary.
+export function eventWindow(q: Query) {
+  const pair = eventPair(q);
+  const start = pair[1];
+  if (start === undefined || q.kind === 'Life cycle' || q.kind === 'Solar progression') return pair;
+  const after = find({ ...q, at: start + 1000 }, 1);
+  if (after !== undefined && after > start && inRange(after)) pair.push(Math.round(after));
+  return pair;
+}

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Check all 36 Sahams and search for transits close to them.
+- Use the next event’s own interval when scaling periods.
+- Inspect Patyayini periods or progress the natal Moon and Lagna.
+
+## Appearance
+
 - Change text size and colors from Appearance.
 - Choose regional chart names or a second South Indian layout.
 - Add an optional heading to printed charts and reports.

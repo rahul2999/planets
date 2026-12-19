@@ -59,3 +59,9 @@ Choose a classical planet and division. The learning chart shows whole-sign plac
 The four Vimsopaka schemes use own-sign points of 20 and relation points of 5, 7, 10, 15 and 18. The default uses D1 compound relationships. The alternate source recalculates those relationships in each division. Vaiseshikamsa counts own, exalted and root placements before any afflictions. The separate Dwadasa balance uses Tajaka friends in 3, 5, 9 and 11 and enemies in angles in each division. D60 uses Kulanta at 41 and Vamshakshaya at 42. D30 follows the five unequal intervals.
 
 Sayanadi uses the one-based star, planet and part within the sign, then adds the Moon star, elapsed whole 24-minute ghatis and Lagna number. It requires a local sunrise. Age stays in D1. Mood lists the dignity or relationship state plus concurrent malefic and solar conditions. The nodes have no classical friendship scores here.
+
+## Sahams and event periods
+
+Open **Special points → Tajaka Sahams** or expand the same table on an event chart. It uses the local solar day, equal houses at the exact rising degree and classical rulers. For A − B + C, add 30° if C lies outside the forward arc from B through A, including both endpoints. Day and night formulas are shown in resolved form, including fixed formulas and the Mars-rising exception. In Events, choose **Target longitude** and a natal Saham. Signed degrees and arcminutes add independently.
+
+Each event interval ends at its own following occurrence. The initial progression count estimates whole sidereal years since birth, allowing a small tolerance at returns. Edit the count to advance the natal Moon by stars or Lagna by signs. Patyayini sorts the seven planets and Lagna by degrees within the sign. Gaps measured from zero determine proportional periods, skipping ties. Subperiods start with the parent lord and repeat the same shares through Deha.

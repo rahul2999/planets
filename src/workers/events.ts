@@ -1,7 +1,7 @@
-import { eventPair, type Query } from '../astrology/events';
+import { eventWindow, type Query } from '../astrology/events';
 self.onmessage = ({ data }: MessageEvent<Query>) => {
   try {
-    self.postMessage(eventPair(data));
+    self.postMessage(eventWindow(data));
   } catch {
     self.postMessage([]);
   }

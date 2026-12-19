@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { sahams } from '../../astrology/sahams';
+import { useEffect, useMemo, useState } from 'react';
 import { dateISO } from '../../astrology/calendar';
 import { day, norm, planets, type Sky } from '../../astrology/sky';
 import { signs } from '../../astrology/chart';
@@ -19,6 +20,7 @@ export function Events({ data }: { data: Sky }) {
     [b, two] = useState('Sun'),
     [point, ref] = useState('Sun'),
     [offset, amount] = useState('0'),
+    [minutes, arc] = useState('0'),
     [years, cycle] = useState('12');
   const [index, open] = useState(0),
     [pair, show] = useState<(number | undefined)[]>(),
@@ -34,19 +36,23 @@ export function Events({ data }: { data: Sky }) {
   const at = life || progress ? data.at : possible[0];
   const body = a === 'Lagna' ? 9 : planets.indexOf(a),
     other = planets.indexOf(b);
+  const lots = useMemo(() => sahams(data), [data]);
+  const label = (x: { name: string }) => x.name + ' Saham';
+  const lot = lots.find((x) => label(x) === point);
   const base =
     point === 'Lagna'
       ? data.asc
       : planets.includes(point)
         ? data.longitudes[planets.indexOf(point)]
-        : signs.indexOf(point) * 30;
-  const angle = norm(base + +offset);
+        : (lot?.angle ?? signs.indexOf(point) * 30);
+  const angle = norm(base + +offset + +minutes / 60);
   const parts = solar ? 12 ** steps.indexOf(level) : level === 'Day' ? 30 : level === 'Month' ? 12 : 1;
   const valid =
     Number.isFinite(at) &&
     (!conj || (body !== other && (body < 7 || other < 7))) &&
     (!life || (+years >= 1 && +years <= 200 && Number.isInteger(+years))) &&
-    (!target || (offset !== '' && Math.abs(+offset) <= 360));
+    (!target ||
+      (base >= 0 && offset !== '' && minutes !== '' && Math.abs(+offset) <= 360 && Math.abs(+minutes) < 60));
   useEffect(() => {
     show(undefined);
     open(0);
@@ -59,10 +65,11 @@ export function Events({ data }: { data: Sky }) {
     return () => worker.terminate();
   }, [data, kind, at, body, other, id, angle, parts, years, mean, valid]);
   const t = pair?.[index];
+  const following = pair?.[index + 1];
   const duration =
     span === 'Event interval'
-      ? !life && !progress && pair?.[0] !== undefined && pair[1] !== undefined
-        ? pair[1] - pair[0]
+      ? !life && !progress && t !== undefined && following !== undefined
+        ? following - t
         : undefined
       : +length * day * (span === 'Years' ? (data.settings.year ?? 365.25) : 1);
   return (
@@ -127,7 +134,7 @@ export function Events({ data }: { data: Sky }) {
           <>
             <Choice
               label="Natal point or sign start"
-              items={[...planets, 'Lagna', ...signs]}
+              items={[...planets, 'Lagna', ...signs, ...lots.map(label)]}
               value={point}
               set={ref}
             />
@@ -140,6 +147,17 @@ export function Events({ data }: { data: Sky }) {
                 step="any"
                 value={offset}
                 onChange={(e) => amount(e.target.value)}
+              />
+            </label>
+            <label>
+              Extra arcminutes (±)
+              <input
+                type="number"
+                min="-59.999"
+                max="59.999"
+                step="any"
+                value={minutes}
+                onChange={(e) => arc(e.target.value)}
               />
             </label>
           </>
@@ -157,7 +175,9 @@ export function Events({ data }: { data: Sky }) {
           ? 'Measured from the chart time.'
           : 'Dates bracket the local time. Searches use samples and can miss brief changes.'}{' '}
         {possible.length > 1 && 'First occurrence of the repeated time.'}{' '}
-        {target && 'Target ' + angle.toFixed(6) + '°.'}
+        {target && valid && 'Target ' + angle.toFixed(6) + '°. '}
+        {target && lot && lot.name + ' · ' + lot.formula + (lot.correction ? ' + 30°' : '') + '.'}
+        {target && !lots.length && 'Sahams need a local sunrise and sunset.'}
         {progress && 'Solar step ' + (30 / Number(id.slice(1))).toFixed(5) + '°.'}
         {annual &&
           'Yearly returns require the Sun in the natal sign. Monthly returns use the next repeat of the natal angle.'}
@@ -196,11 +216,14 @@ export function Events({ data }: { data: Sky }) {
                   </label>
                 )}
               </div>
-              {index === 1 && span === 'Event interval' && duration && (
-                <p>
-                  The next chart reuses the interval shown above. Search from just after it to use its
-                  following interval.
-                </p>
+              {span === 'Event interval' && duration && following !== undefined && (
+                <p>Interval ends {instant(following, data.site.zone)}.</p>
+              )}
+              {span === 'Event interval' && !duration && (
+                <p>Select Days or Years to set a cycle length for this chart.</p>
+              )}
+              {span !== 'Event interval' && (!duration || duration < 0 || duration > day * 365250) && (
+                <p role="alert">Enter a positive length up to 365,250 days.</p>
               )}
               <EventChart
                 data={data}
