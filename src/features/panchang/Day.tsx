@@ -79,6 +79,7 @@ function Horizon() {
   );
 }
 
+const automatic = 'planets.day.automatic';
 const preference = 'planets.day.city';
 const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 function initialPlace(storage: StorageAccess) {
@@ -93,6 +94,13 @@ function initialPlace(storage: StorageAccess) {
 
 export function Day({ preview }: { preview: (data: Birth) => void }) {
   const { storage } = useSession();
+  const [auto, setAuto] = useState(() => {
+    try {
+      return storage.getItem(automatic) !== 'off';
+    } catch {
+      return false;
+    }
+  });
   const [place, setPlace] = useState(() => initialPlace(storage));
   const [now, setNow] = useState(() => new Date());
   const [open, setOpen] = useState(false);
@@ -146,7 +154,12 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
     navigator.permissions
       ?.query({ name: 'geolocation' })
       .then((permission) => {
-        if (initial === request.current && permission.state === 'granted' && !storage.getItem(preference))
+        if (
+          storage.getItem(automatic) !== 'off' &&
+          initial === request.current &&
+          permission.state === 'granted' &&
+          !storage.getItem(preference)
+        )
           locateOnLoad();
       })
       .catch(() => {});
@@ -301,6 +314,23 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
             <LocateFixed />
             Use current location
           </button>
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={auto}
+              onChange={(e) => {
+                const next = e.target.checked;
+                request.current++;
+                setAuto(next);
+                try {
+                  storage.setItem(automatic, next ? 'on' : 'off');
+                } catch {
+                  setStatus('Location choice could not be saved.');
+                }
+              }}
+            />
+            Use a permitted location automatically when no city is saved
+          </label>
           {status && <p role="status">{status}</p>}
           <input
             type="search"

@@ -49,7 +49,16 @@ export function reorder<T>(items: T[], from: number, to: number) {
   return result;
 }
 
+export const panels = ['Positions', 'Birth Panchang', 'Dashas', 'Transits', 'Strengths'] as const;
+export type Panel = (typeof panels)[number];
+export function layoutPanels(layout: SavedLayout): Panel[] {
+  if (layout.panels) return layout.panels;
+  if (layout.name === 'Career' || layout.name === 'Timing') return ['Dashas', 'Transits'];
+  if (layout.name === 'Detailed study') return ['Strengths'];
+  return ['Positions', 'Birth Panchang'];
+}
 export interface SavedLayout {
+  panels?: Panel[];
   name: string;
   charts: View[];
   columns: boolean;
@@ -74,6 +83,10 @@ export function isLayout(value: SavedLayout) {
     value &&
     typeof value.name === 'string' &&
     typeof value.columns === 'boolean' &&
+    (value.panels === undefined ||
+      (Array.isArray(value.panels) &&
+        new Set(value.panels).size === value.panels.length &&
+        value.panels.every((p) => panels.includes(p)))) &&
     Array.isArray(value.charts) &&
     value.charts.length > 0 &&
     value.charts.length <= options.length &&
