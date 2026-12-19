@@ -33,7 +33,11 @@ test('the fictional chart has nine distinct entries and opposite lunar nodes', (
   assert.equal(rising, 1);
   assert.equal(sample.length, 9);
   assert.equal(new Set(sample.map(body => body.name)).size, 9);
-  const angle = (name: string) => sample.find(body => body.name === name)!.angle;
+  const angle = (name: string) => {
+    const match = sample.find(body => body.name === name);
+    if (!match) throw new Error('Missing sample body ' + name);
+    return match.angle;
+  };
   assert.equal(angle('Ketu') - angle('Rahu'), 180);
   for (const body of sample) assert.ok(body.prompt.endsWith('?'));
 });

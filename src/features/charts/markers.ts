@@ -11,7 +11,8 @@ export function markerAngles(values: number[]) {
     let center = p.angle - i * separation;
     let size = 1;
     while (groups.length && groups[groups.length - 1].center > center) {
-      const last = groups.pop()!;
+      const last = groups.pop();
+      if (!last) break;
       center = (center * size + last.center * last.size) / (size + last.size);
       size += last.size;
     }

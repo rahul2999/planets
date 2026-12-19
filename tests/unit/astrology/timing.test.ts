@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { assert, expect, test } from 'vitest';
 import { calendar, limbs, nextChange, panchang } from '../../../src/astrology/calendar';
 import { defaults, day } from '../../../src/astrology/sky';
 import { children, current, dasha } from '../../../src/astrology/timing';
@@ -16,7 +16,8 @@ test('Tithi, Karana and Nakshatra wrap at the correct boundaries', () => {
 });
 test('local day spans rising and setting on different UTC dates', () => {
   const { times, periods } = calendar(Date.UTC(2025,5,1,4), {name:'Test',lat:-33.87,lon:151.21,zone:'Australia/Sydney'}, defaults);
-  expect(times.Sunrise).toBeLessThan(times.Sunset!);
+  assert(typeof times.Sunset === "number");
+  expect(times.Sunrise).toBeLessThan(times.Sunset);
   expect(periods).toHaveLength(4);
 });
 test('Vimshottari subperiods partition each lord and use half-open boundaries', () => {
@@ -35,10 +36,11 @@ test('Vimshottari subperiods partition each lord and use half-open boundaries', 
 test('a moonrise on the previous evening cannot hide a late moonrise', () => {
   const site = {name:'Test',lat:0,lon:0,zone:'UTC'};
   const result = calendar(Date.UTC(2025,0,21,12),site,defaults);
-  expect(new Date(result.times.Moonrise!).toISOString()).toMatch(/^2025-01-21T23:55/);
+  assert(typeof result.times.Moonrise === "number" && typeof result.times.Sunset === "number");
+  expect(new Date(result.times.Moonrise).toISOString()).toMatch(/^2025-01-21T23:55/);
   expect(result.horas).toHaveLength(24);
   expect(result.horas[0][0]).toBe('Mars');
-  expect(result.horas[11][2]).toBeCloseTo(result.times.Sunset!,1);
+  expect(result.horas[11][2]).toBeCloseTo(result.times.Sunset,1);
   expect(calendar(Date.UTC(2024,3,9),site,defaults).month).toBe('Chaitra');
 });
 
@@ -51,7 +53,8 @@ test('Sunday schedules span sunrise, sunset and the following early morning', as
   expect(windows).toHaveLength(16);
   expect(windows[0][0]).toBe('Udveg');
   expect(windows[8][0]).toBe('Shubh');
-  expect(windows[8][1]).toBeCloseTo(result.times.Sunset!,1);
+  assert(typeof result.times.Sunset === "number");
+  expect(windows[8][1]).toBeCloseTo(result.times.Sunset,1);
   const morning = noon + 14*3600000;
   expect(activeHours(morning,site,defaults,calendar(morning,site,defaults)).hora).toBeDefined();
   expect(shiftDate('2024-01-31',1,'month')).toBe('2024-02-29');

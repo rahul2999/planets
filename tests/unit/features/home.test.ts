@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { assert, expect, test } from 'vitest';
 import { blank, validBirth } from '../../../src/features/birth/birth';
 import { events } from '../../../src/astrology/calendar';
 import { findPlaces, localDate, places } from '../../../src/locations/places';
@@ -26,12 +26,16 @@ test('solar estimates follow the seasons and allow polar day or night', () => {
   const london = findPlaces('London')[0];
   const summer = new Date('2025-06-21T12:00Z');
   const winter = new Date('2025-12-21T12:00Z');
-  expect(new Date(events(+summer,london).Sunrise!).getUTCHours()).toBe(3);
-  expect(new Date(events(+winter,london).Sunrise!).getUTCHours()).toBe(8);
+  const summerRise = events(+summer,london).Sunrise;
+  const winterRise = events(+winter,london).Sunrise;
+  assert(typeof summerRise === 'number' && typeof winterRise === 'number');
+  expect(new Date(summerRise).getUTCHours()).toBe(3);
+  expect(new Date(winterRise).getUTCHours()).toBe(8);
   expect(events(+summer, { ...london, lat: 89 }).Sunrise).toBeUndefined();
   for (const city of places) {
     const { Sunrise, Sunset } = events(+summer,city);
-    expect(localDate(new Date(Sunrise!), city.zone)).toBe(localDate(summer, city.zone));
-    expect(Sunrise).toBeLessThan(Sunset!);
+    assert(typeof Sunrise === 'number' && typeof Sunset === 'number');
+    expect(localDate(new Date(Sunrise), city.zone)).toBe(localDate(summer, city.zone));
+    expect(Sunrise).toBeLessThan(Sunset);
   }
 });

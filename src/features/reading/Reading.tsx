@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Settings2 } from 'lucide-react';
-import { type Birth } from '../birth/birth';
+import type { Birth } from '../birth/birth';
 import { type Place, findPlaces } from '../../locations/places';
 import { birthWindow, utcLabel } from '../../locations/time';
 import { useAtlas } from '../../locations/useAtlas';

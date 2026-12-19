@@ -7,5 +7,5 @@ test('Muhurta search keeps ordered windows through a daylight saving change', ()
   expect(list.length).toBe(7*32);
   expect(list.some(w => w.avoid)).toBe(true);
   expect(list.every(w => w.tara && w.to > w.from)).toBe(true);
-  expect(list.at(-1)!.to - list[0].from).toBeCloseTo(7*86400000,-7);
+  expect(list[list.length - 1].to - list[0].from).toBeCloseTo(7*86400000,-7);
 });

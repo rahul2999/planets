@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:browser": "playwright test",
-    "lint": "biome lint --diagnostic-level=error src tests *.config.ts",
+    "lint": "biome lint --diagnostic-level=warn --error-on-warnings src tests *.config.ts",
     "format": "biome format --write src tests *.config.ts",
     "check": "npm run lint && npm test && npm run build"
   },

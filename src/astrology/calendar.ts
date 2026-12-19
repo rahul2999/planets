@@ -86,7 +86,9 @@ export function calendar(ms: number, site: Place, settings: Settings) {
     const first = order.indexOf(weekday);
     for (let i = 0; i < (nextSun ? 24 : 12); i++) {
       const start = i < 12 ? Sunrise : Sunset;
-      const length = ((i < 12 ? Sunset : +nextSun!) - start) / 12;
+      const finish = i < 12 ? Sunset : nextSun?.getTime();
+      if (finish === undefined) break;
+      const length = (finish - start) / 12;
       horas.push([planets[order[(first+i)%7]], start + i%12 * length, start + (i%12+1) * length]);
     }
     const duration = Sunset - Sunrise;
