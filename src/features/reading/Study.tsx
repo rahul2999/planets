@@ -8,10 +8,8 @@ import { bindus, combinations, conditions } from '../../astrology/analysis';
 import { planets, type Sky } from '../../astrology/sky';
 
 export function Study({ data }: { data: Sky }) {
-  const [detail, setDetail] = useState<{ sign: string; planet: string; sources: string[] }>();
-
   const rows = conditions(data);
-  const matrix = bindus(data);
+
   const rules = combinations(data);
   const count = rules.filter(([, hit]) => hit).length;
   return (
@@ -78,62 +76,71 @@ export function Study({ data }: { data: Sky }) {
         </section>
         <Indicators data={data} />
         <Rules data={data} all={rules} />
-        <section className="panel report">
-          <h2>Ashtakavarga</h2>
-          <p>Unreduced points by sign. Choose a score to see the contributing planets and Lagna.</p>
-          <ScrollRegion label="Ashtakavarga scores">
-            <table>
-              <thead>
-                <tr>
-                  <th>Sign</th>
-                  <th>Total</th>
-                  {planets.slice(0, 7).map((p) => (
-                    <th key={p}>{p}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {matrix.map((row) => (
-                  <tr key={row.sign}>
-                    <th scope="row">{row.sign}</th>
-                    <td>
-                      <strong>{row.total}</strong>
-                    </td>
-                    {row.points.map((sources, i) => (
-                      <td
-                        key={planets[i]}
-                        className={
-                          sources.length >= 5 ? 'many-points' : sources.length < 3 ? 'few-points' : undefined
-                        }
-                      >
-                        <button
-                          type="button"
-                          aria-pressed={detail?.sign === row.sign && detail.planet === planets[i]}
-                          aria-label={planets[i] + ' in ' + row.sign + ', ' + sources.length + ' points'}
-                          onClick={() => setDetail({ sign: row.sign, planet: planets[i], sources })}
-                        >
-                          {sources.length}
-                        </button>
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </ScrollRegion>
-          <Reductions data={data} />
-          <p role="status">
-            {detail && (
-              <>
-                <strong>
-                  {detail.planet} · {detail.sign}
-                </strong>{' '}
-                — {detail.sources.join(', ') || 'No contributors'}
-              </>
-            )}
-          </p>
-        </section>
+        <PointTable data={data} />
       </div>
     </>
+  );
+}
+
+export function PointTable({ data }: { data: Sky }) {
+  const [detail, setDetail] = useState<{ sign: string; planet: string; sources: string[] }>();
+
+  const matrix = bindus(data);
+  return (
+    <section className="panel report">
+      <h2>Ashtakavarga</h2>
+      <p>Unreduced points by sign. Choose a score to see the contributing planets and Lagna.</p>
+      <ScrollRegion label="Ashtakavarga scores">
+        <table>
+          <thead>
+            <tr>
+              <th>Sign</th>
+              <th>Total</th>
+              {planets.slice(0, 7).map((p) => (
+                <th key={p}>{p}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {matrix.map((row) => (
+              <tr key={row.sign}>
+                <th scope="row">{row.sign}</th>
+                <td>
+                  <strong>{row.total}</strong>
+                </td>
+                {row.points.map((sources, i) => (
+                  <td
+                    key={planets[i]}
+                    className={
+                      sources.length >= 5 ? 'many-points' : sources.length < 3 ? 'few-points' : undefined
+                    }
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={detail?.sign === row.sign && detail.planet === planets[i]}
+                      aria-label={planets[i] + ' in ' + row.sign + ', ' + sources.length + ' points'}
+                      onClick={() => setDetail({ sign: row.sign, planet: planets[i], sources })}
+                    >
+                      {sources.length}
+                    </button>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollRegion>
+      <Reductions data={data} />
+      <p role="status">
+        {detail && (
+          <>
+            <strong>
+              {detail.planet} · {detail.sign}
+            </strong>{' '}
+            — {detail.sources.join(', ') || 'No contributors'}
+          </>
+        )}
+      </p>
+    </section>
   );
 }

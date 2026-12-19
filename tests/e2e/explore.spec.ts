@@ -1,0 +1,36 @@
+import { test, expect } from '@playwright/test';
+import { start, button, fits } from './setup';
+test.beforeEach(start);
+test.beforeEach(async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+  await button(page, 'Explore').click();
+});
+
+test('subdivide, change Hora and inspect a custom chart', async ({ page }) => {
+  await page.getByLabel('First division').selectOption('D2');
+  await page.getByLabel('Division method').selectOption('Kashinatha');
+  await page.getByRole('combobox', { name: 'Calculation', exact: true }).selectOption('Subdivide');
+  await page.getByLabel('Then divide by').selectOption('D144');
+  await expect(page.getByRole('heading', { name: /D2 × D144/ })).toBeVisible();
+  await fits(page);
+  await page.getByRole('combobox', { name: 'Calculation', exact: true }).selectOption('Custom D-N');
+  await page.getByLabel('Division number').fill('301');
+  await expect(page.getByText(/Enter a whole number/)).toBeVisible();
+  await page.getByLabel('Division number').fill('300');
+  await page.getByLabel('Count from').selectOption('Natal');
+  await page.getByLabel('Starting offsets').selectOption('Odd/even · 1/11');
+  await page.getByLabel('Study this division').selectOption('Arudhas');
+  await expect(page.getByRole('region', { name: 'Arudha Padas' }).getByRole('row')).toHaveCount(13);
+  await page.getByLabel('Study this division').selectOption('Ashtakavarga');
+  await expect(page.getByRole('region', { name: 'Ashtakavarga scores' })).toBeVisible();
+  await fits(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByLabel('Study this division').selectOption('Yogas and Doshas');
+  await expect(page.getByRole('heading', { name: 'Yogas and Doshas' })).toBeVisible();
+  await fits(page);
+});

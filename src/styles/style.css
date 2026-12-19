@@ -290,8 +290,9 @@ html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 @media (max-width: 839px) {
   .workspace .summary { margin-block: 8px; }
   .workspace .toolbar { margin-block: 4px; }
-  .workspace .switcher button:last-child { grid-column: 1 / -1; }
-  .workspace .switcher { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-block: 4px; gap: 4px; }
+  .workspace .switcher button:nth-last-child(-n+2) { grid-column: span 3; }
+  .workspace .switcher button { grid-column: span 2; }
+  .workspace .switcher { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); margin-block: 4px; gap: 4px; }
   .switcher button { overflow-wrap: anywhere; padding-inline: 6px; min-height: 38px; }
   .chart-title .actions { gap: 2px 10px; width: 100%; justify-content: space-between; }
   .chart-title { gap: 2px; }
@@ -305,3 +306,12 @@ fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
 .library-filters select { padding-inline: 6px; }
 .private-notes p { overflow-wrap: anywhere; white-space: pre-wrap; }
 @media print { .private-notes { display: none; } }
+
+.explore .fields {margin-block:8px;align-items:end}
+.explore .fields > * {min-width:0}
+.explore .fields select {max-width:100%}
+.explore .rule-chart {max-width:354px;margin:auto}
+.explore summary {overflow-wrap:anywhere}
+.explore .tool-menu {display:flex;gap:4px;flex-wrap:wrap;padding:6px 0}
+.explore .tool-menu button {font-size:.85rem;padding:4px 10px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;min-height:38px}
+.explore .tool-menu button[aria-pressed=true] {background:var(--action);color:var(--contrast)}

@@ -24,16 +24,17 @@ const houseThemes = [
 ];
 
 interface RuleProps {
+  natal?: Sky;
   data: Sky;
   result: Combination;
   chart: ReturnType<typeof chartFor>;
 }
 
-function RuleDetail({ data, result, chart }: RuleProps) {
+function RuleDetail({ data, result, chart, natal }: RuleProps) {
   const [name, hit, , participants] = result;
   const info = participants ? undefined : evidence(data, name);
   const bodies = participants ?? info?.bodies ?? [];
-  const positions = conditions(data);
+  const positions = conditions(natal ?? data);
   return (
     <div className="rule-detail">
       <strong>
@@ -116,7 +117,7 @@ function RuleCard(props: RuleProps) {
   );
 }
 
-export function Rules({ data, all }: { data: Sky; all: Combination[] }) {
+export function Rules({ data, all, natal }: { data: Sky; all: Combination[]; natal?: Sky }) {
   const [search, find] = useState('');
   const [group, show] = useState('');
   const query = search.trim().toLowerCase();
@@ -166,7 +167,7 @@ export function Rules({ data, all }: { data: Sky; all: Combination[] }) {
             {!hit && <p>These rules do not match this chart. Their meanings are included for comparison.</p>}
             <div className="rule-grid">
               {items.map((result) => (
-                <RuleCard key={result[0]} data={data} chart={chart} result={result} />
+                <RuleCard natal={natal} key={result[0]} data={data} chart={chart} result={result} />
               ))}
             </div>
           </details>

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Add seven charts, including D81, D108 and D144.
+- Use Explore to compare alternative methods, split a chart again or choose up to 300 parts.
+- Study Yogas, Arudhas and Ashtakavarga in the chosen division.
+
+## Yoga readings
+
 - Read the potential benefits and challenges of each Yoga.
 - Search by theme and see which planets and houses are involved.
 - Print or save a report with only the matched Yogas and Doshas.
