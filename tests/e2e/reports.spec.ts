@@ -30,6 +30,18 @@ test('preview omits identifying text by default and fits one page on both paper 
       await page.emulateMedia({ media: 'screen' });
     }
   }
+  await page.getByLabel('Report type').selectOption('Yogas and Doshas');
+  await expect(preview).toContainText('Matched Yogas and Doshas · 7');
+  await expect(preview).toContainText('Gaja Kesari');
+  await expect(preview).toContainText('Potential benefit');
+  await expect(preview).toContainText('Possible challenge');
+  await expect(preview).not.toContainText(/Chandra Mangala|Example person|New Delhi|Private example/);
+  await fits(page);
+  await page.emulateMedia({ media: 'print' });
+  await expect(preview.getByText('Gaja Kesari', { exact: true })).toBeVisible();
+  await page.emulateMedia({ media: 'screen' });
+  await page.getByLabel('Report type').selectOption('One-page chart');
+  await expect(preview).not.toContainText('Gaja Kesari');
   await page.getByLabel('Include names', { exact: true }).check();
   await expect(preview).toContainText('Example person');
   await page.getByLabel('Report type').selectOption('Detailed Kundli');

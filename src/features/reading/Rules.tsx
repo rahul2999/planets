@@ -6,6 +6,7 @@ import { chartFor } from '../../astrology/varga';
 import type { Sky } from '../../astrology/sky';
 import { Kundli } from '../charts/Kundli';
 import { interpretations } from './interpretations';
+import { ReadingNote, RuleMeaning } from './RuleMeaning';
 
 const houseThemes = [
   'Identity and self-expression',
@@ -87,9 +88,8 @@ function RuleDetail({ data, result, chart }: RuleProps) {
 
 function RuleCard(props: RuleProps) {
   const { result, chart } = props;
-  const [name, hit, rule, participants] = result;
+  const [name, hit, , participants] = result;
   const [open, expand] = useState(false);
-  const { benefit, challenge } = interpretations[name];
   const group = groupOf(name);
   return (
     <article className="rule-reading" aria-label={name}>
@@ -97,14 +97,7 @@ function RuleCard(props: RuleProps) {
         <h3>{name}</h3>
         <small>{hit ? group : 'Reference only'}</small>
       </div>
-      <p className="rule-definition">{rule}</p>
-      <p>
-        <strong>{group === 'Dosha checks' ? 'Constructive response' : 'Potential benefit'}</strong> ·{' '}
-        {benefit}
-      </p>
-      <p>
-        <strong>Possible challenge</strong> · {challenge}
-      </p>
+      <RuleMeaning result={result} />
       {(hit || !participants) && (
         <button type="button" className="text-btn" aria-expanded={open} onClick={() => expand(!open)}>
           {participants ? (
@@ -140,10 +133,7 @@ export function Rules({ data, all }: { data: Sky; all: Combination[] }) {
       <h2 id="yoga-title" tabIndex={-1}>
         Yogas and Doshas
       </h2>
-      <p>
-        Benefits reflect traditional readings. Challenges and responses are prompts for reflection. A match
-        describes a placement and cannot predict an outcome.
-      </p>
+      <ReadingNote />
       <div className="fields">
         <label>
           Find a rule
