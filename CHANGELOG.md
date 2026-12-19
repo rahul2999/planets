@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Compare two births without saving. Review all eight Ashtakoota scores and ten Tamil Poruthams.
+- Download a matching report and open birth-star details below the chart summary.
+
+## Lunar timing
+
 - Improved lunar positions and added the time correction to calculation details.
 
 ## Timing and chart details
