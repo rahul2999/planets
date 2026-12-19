@@ -1,7 +1,7 @@
 .wheel { max-width: 480px; width: 100%; display: block; margin: auto; }
 .paper { fill: var(--paper); }
-.sky { fill: #1e354b; }
-.dark .sky { fill: #0e1c2c; }
+.sky { fill: var(--sky); }
+
 .grid, .brass { stroke: var(--grid); fill: none; }
 .brass { stroke: var(--brass); }
 .ornament { fill: var(--brass); }
@@ -11,18 +11,18 @@ svg text {
   font: 29px var(--symbol);
   user-select: none;
 }
-.zodiac { fill: #fff4d8; font-size: 24px; }
+.zodiac { fill: var(--zodiac); font-size: 24px; }
 .number { font: 16px var(--serif); fill: var(--muted); }
-.focus-symbol { font-size: 60px; fill: #f5cf8a; }
-.Sun { --tint: #ad6310; }
-.Moon { --tint: #516ca2; }
-.Mars { --tint: #ad4d3e; }
-.Mercury { --tint: #307165; }
-.Jupiter { --tint: #925f1b; }
-.Venus { --tint: #a34870; }
-.Saturn { --tint: #505981; }
-.Rahu { --tint: #306981; }
-.Ketu { --tint: #835984; }
+.focus-symbol { font-size: 60px; fill: var(--focus); }
+.Sun { --tint: var(--Sun); }
+.Moon { --tint: var(--Moon); }
+.Mars { --tint: var(--Mars); }
+.Mercury { --tint: var(--Mercury); }
+.Jupiter { --tint: var(--Jupiter); }
+.Venus { --tint: var(--Venus); }
+.Saturn { --tint: var(--Saturn); }
+.Rahu { --tint: var(--Rahu); }
+.Ketu { --tint: var(--Ketu); }
 .marker, .line { --tone: var(--tint); }
 .dark :is(.marker, .line) { --tone: color-mix(in srgb, var(--tint), white 50%); }
 .marker { cursor: pointer; fill: var(--tone); }

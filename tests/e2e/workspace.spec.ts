@@ -68,3 +68,38 @@ test('a chart for the current sky leaves the unfinished form intact', async ({ p
   await page.getByRole('link', { name: 'Home' }).click();
   await expect(page.getByLabel('Birth date')).toHaveValue('1999-03-15');
 });
+
+test('chart language, larger text and the uneven layout survive a reload', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await button(page, 'Appearance').click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Chart names').selectOption('Hindi');
+  await dialog.getByRole('slider').press('End');
+  await dialog.getByLabel('Print heading').fill('Example print');
+  await dialog.getByText(/Customize .* colors/).click();
+  await dialog.getByLabel('accent', { exact: true }).fill('#883311');
+  await button(page, 'Apply').click();
+  await button(page, 'Explore sample chart').click();
+  await page.getByLabel('D1 chart style').selectOption('South Indian · Irregular');
+  await page.reload();
+  await expect(page.getByLabel('D1 chart style')).toHaveValue('South Indian · Irregular');
+  await expect(page.locator('#view-D9 h2')).toContainText('नवांश');
+  await expect(page.locator('#view-D1 button.line').first()).toContainText('सूर्य');
+  await expect(page.locator('html')).toHaveCSS('font-size', '18.75px');
+  expect(
+    await page.locator('.app').evaluate((x) => getComputedStyle(x).getPropertyValue('--accent').trim()),
+  ).toBe('#883311');
+  await expect(page.locator('.print-heading')).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.print-heading')).toBeVisible();
+  await page.emulateMedia({ media: 'screen' });
+  for (const width of [320, 390, 844, 1280]) {
+    await page.setViewportSize({ width, height: 780 });
+    await fits(page);
+  }
+  await button(page, 'Appearance').click();
+  await button(page, 'Reset all').click();
+  await button(page, 'Apply').click();
+  await expect(page.locator('.print-heading')).toHaveCount(0);
+  await expect(page.locator('#view-D9 h2')).toContainText('Navamsha');
+});

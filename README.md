@@ -16,17 +16,21 @@ For a quick tour, choose **Explore sample chart**. The sample uses fictional pos
 
 | View | Features |
 | --- | --- |
-| Charts | Twenty-three divisional charts, Sun and Moon references, five display styles, linked planet selection and saved layouts |
+| Charts | Twenty-three divisional charts, Sun and Moon references, six display styles, linked planet selection and saved layouts |
 | Positions | Bhava Chalit, named profiles, sidereal and tropical coordinates, motion, Nakshatras, Padas, sign rulers and a sortable planet table |
 | Timing | Six levels of Vimshottari Dasha, transits up to 366 days, Saturn phases, natal contacts, stations, Moon phases and upcoming global eclipses |
 | Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a seven-day Muhurta finder |
 | Analysis | Planetary and sign aspects, Chara Karakas, Arudha Padas, Navatara, Shadbala with six components, Bhava Bala, Yogas, Doshas and Ashtakavarga reductions |
 | Compare | D1 and D9 placements, seventh houses, Tara Bala, Ashtakoota out of 36, ten Tamil Poruthams, a matching report and overlapping Mahadashas |
 | Reports | Preview a one-page chart, a detailed Kundli, divisions, Dashas, transits, Panchang or matching. Choose sections, paper size and orientation. |
-| Explore | [Advanced tools](docs/advanced-tools.md) for custom divisions, nested charts, alternate mappings and divisional analysis |
+| Explore | [Advanced tools](docs/advanced-tools.md) for custom divisions, KP, return charts, ephemerides, Dasha options, Gochar calendars and strength comparisons |
 | Saved | Organize with favourites, folders, tags and dated notes. Start a private session. Filter by Moon sign and Nakshatra. Back up selected charts or the full library. |
 
-On phones, use the dropdown on each chart to change its style. Wider screens offer direct buttons. Use **Add chart** to extend the stack and **Edit layout** to reorder it. Under **Reading panels**, add positions, birth Panchang, Dashas, transits or strengths below your charts. Download charts as SVG or PNG, positions as CSV and Dasha periods as ICS, or print the current view.
+On phones, use the dropdown on each chart to change its style. Wider screens offer direct buttons. Use **Appearance** to change text size, customize light and dark colors separately, set an optional print heading or choose chart labels. The chart stack supports English, Sanskrit in Latin script, Hindi, Marathi, Bengali, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam. Controls and interpretations remain in English. Device fonts determine script support. Shared Sanskrit chart terms use regional scripts.
+
+Appearance settings stay in the current browser or private session and are excluded from chart exports. A saved heading appears when printing charts or reports. Check the print preview before sharing, or select **Hide details** to omit it.
+
+Use **Add chart** to extend the stack and **Edit layout** to reorder it. Under **Reading panels**, add positions, birth Panchang, Dashas, transits or strengths below your charts. Download charts as SVG or PNG, positions as CSV and Dasha periods as ICS, or print the current view.
 
 ### Understanding a Yoga
 

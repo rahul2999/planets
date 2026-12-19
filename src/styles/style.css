@@ -21,7 +21,10 @@ body, h1, h2, h3, p { margin: 0; }
   --rule: #dfdfd8;
   --wash: #f7efdf;
   --action: #1c3851;
-  --contrast: white;
+  --contrast: #ffffff;
+  --sky:#1e354b;--zodiac:#fff4d8;--focus:#f5cf8a;--skyline:#142d43;--daylight:#fff8e7;--day-label:#f0d5a5;--day-hover:#ffe3ac;
+  --high:#209874;--low:#d88325;--friend:#d0efd9;--friend-text:#124926;--enemy:#ffe0d4;--enemy-text:#7b2924;
+  --Sun:#ad6310;--Moon:#516ca2;--Mars:#ad4d3e;--Mercury:#307165;--Jupiter:#925f1b;--Venus:#a34870;--Saturn:#505981;--Rahu:#306981;--Ketu:#835984;
   background: var(--canvas);
   color: var(--ink);
   min-height: 100dvh;
@@ -39,7 +42,7 @@ body, h1, h2, h3, p { margin: 0; }
   --grid: #50616d;
   --wash: #373939;
   --action: #f5dbaf;
-  --contrast: #152437;
+  --contrast: #152437;--sky:#0e1c2c;
 }
 h1, h2, h3 { font: 400 1.78rem/1.15 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
 h2 { font-size: 1.4rem; }
@@ -140,13 +143,13 @@ summary::-webkit-details-marker { display: none; }
 .caption { font-size: .79rem; margin: 12px auto; text-align: center; }
 .composer > button { margin-top: 5px; border-top: 1px solid var(--rule); padding-top: 9px; color: var(--ink); }
 .day { padding: 0; overflow: hidden; }
-.skyline { position: relative; background: #142d43; color: #fff8e7; }
+.skyline { position: relative; background: var(--skyline); color: var(--daylight); }
 .horizon { position: absolute; width: 100%; height: 100%; }
 .day-text { position: relative; min-height: 126px; padding: 14px 18px; }
-.day-text small { color: #f0d5a5; font-weight: 500; }
+.day-text small { color: var(--day-label); font-weight: 500; }
 .day-text h2 { margin-top: 5px; }
 .day-text button { font-size: .84rem; }
-.day-text button:hover:not(:disabled) { color: #ffe3ac; }
+.day-text button:hover:not(:disabled) { color: var(--day-hover); }
 .day-text .lucide { width: 15px; }
 .sun-times { display: flex; margin-top: 14px; }
 .sun-times > div { display: flex; justify-content: center; align-items: center; gap: 10px; flex: 1; color: var(--muted); font-size: .8rem; }
@@ -272,7 +275,7 @@ dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; font-v
 .day-actions button { font-size: .86rem; }
 .day-actions button + button { border-left: 1px solid var(--rule); }
 .day-text button { max-width: 100%; overflow-wrap: anywhere; text-align: left; }
-.day-text { background: linear-gradient(90deg,#142d43 0%,#142d43cf 42%,transparent 82%); }
+.day-text { background: linear-gradient(90deg,var(--skyline) 0%,color-mix(in srgb,var(--skyline) 81%,transparent) 42%,transparent 82%); }
 html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .calendar-date { display: flex; }
 .calendar-date button { min-width: 44px; }
@@ -321,7 +324,21 @@ fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
 .study-grid>div:nth-child(6),.study-grid>div:nth-child(8) {grid-column:4}
 .study-grid .lit,.study-grid .focus {background:var(--wash);color:var(--accent)}
 .study-grid span {padding:1px 3px;border-radius:4px;max-width:100%}
-.study-grid .friend {background:#d0efd9;color:#124926}
-.study-grid .enemy {background:#ffe0d4;color:#7b2924}
+.study-grid .friend {background:var(--friend);color:var(--friend-text)}
+.study-grid .enemy {background:var(--enemy);color:var(--enemy-text)}
 .study-grid .neutral {background:var(--canvas);color:var(--muted)}
 .study-grid small {font-size:.82rem}
+
+.print-heading {display:none}
+@media print {.print-heading{display:block;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid currentColor;padding:8px;margin-bottom:10px}}
+.swatches {display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.swatches label {display:flex;align-items:center;justify-content:space-between;gap:4px;text-transform:capitalize}
+.swatches input {width:40px;min-width:0;padding:2px}
+@media(max-width:440px),(min-width:840px) and (max-width:1100px) {
+.bar {gap:3px}
+.guide .lucide {display:block}
+.guide {width:44px;flex:none}
+.guide span {display:none}
+}
+@media(max-width:359px) {.site-name{font-size:1.32rem}}
+@media(min-width:840px) and (max-width:1100px) {nav {gap:10px}nav .lucide {display:none}.site-name {margin-right:0}}
