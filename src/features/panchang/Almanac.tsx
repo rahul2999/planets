@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { WindowFinder } from './WindowFinder';
 import { DateStepper } from '../../components/DateStepper';
 import { remaining } from '../../astrology/indicators';
 import { activeHours, choghadiya, calendar, dateISO, nextChange, panchang } from '../../astrology/calendar';
@@ -29,12 +30,13 @@ export function Almanac({ at, site, settings = defaults, birth = false }: {
   return <div className="report">
     <div className="row">
       <h2>{birth && !selected ? 'Birth Panchang' : 'Daily Panchang'}</h2>
+      {birth && <button className="text-btn" onClick={() => setSelected(dateISO(localDate(new Date(),site.zone)))}>Today</button>}
       <button className="text-btn" onClick={() => setSelected('')}>{birth ? 'At birth' : 'Now'}</button>
     </div>
     <DateStepper date={date} pick={setSelected} label="Panchang date"/>
     {result ? <>
       <p>{site.name} · {time(ms)} · {settings.zodiac}</p>
-      <dl>
+      <dl className="almanac-facts">
         <div><dt>Vara</dt><dd>{result.vara}</dd></div>
         {result.rows.map(({key, value, end, left}) => <div key={key}><dt>{key}</dt>
           <dd>{value} · {left.toFixed(1)}% left<small>Until {new Date(end).toLocaleDateString('en-GB', {day:'numeric',month:'short',timeZone:site.zone})} · {time(end)}</small></dd></div>)}
@@ -46,6 +48,7 @@ export function Almanac({ at, site, settings = defaults, birth = false }: {
         {Object.entries(result.times).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value ? time(value) : 'None today'}</dd></div>)}
         {result.periods.map(([name, from, to]) => <div key={name}><dt>{name}</dt><dd>{time(from)} – {time(to)}</dd></div>)}
       </dl>
+      <WindowFinder date={date} site={site} settings={settings} natalMoon={birth ? luminaries(at,settings)[1] : undefined}/>
       {!!result.horas.length && <div className="windows">
         {([['Hora',result.horas],['Choghadiya',choghadiya(result.horas)]] as const).map(([title, periods]) =>
           <div key={title}><h3>{title}</h3>

@@ -3,6 +3,7 @@ import { describe, type Birth } from '../birth/birth';
 import type { RecordEntry } from '../library/library';
 import { birthWindow } from '../../locations/time';
 import { combinations } from '../../astrology/analysis';
+import { taraBala } from '../../astrology/indicators';
 import { signs } from '../../astrology/chart';
 import { lords, mansion, planets, sky, type Sky } from '../../astrology/sky';
 import { dasha } from '../../astrology/timing';
@@ -39,6 +40,8 @@ function Pair({ first, second }: {first: Sky; second: Sky}) {
   }));
   return <>
     <p>Both charts use {first.settings.zodiac}. Manglik checks Mars in houses 1, 2, 4, 7, 8 or 12 from Lagna. These placements alone cannot judge a relationship.</p>
+    <p>Tara Bala from this chart to the other · <strong>{taraBala(first.longitudes[1],second.longitudes[1]).name}</strong>.
+      In reverse · <strong>{taraBala(second.longitudes[1],first.longitudes[1]).name}</strong>.</p>
     <table className="pair"><thead><tr><th>Placement</th><th>This chart</th><th>Other chart</th></tr></thead>
       <tbody>{a.map(([label,value], i) => <tr key={label}>
         <th scope="row">{label}</th><td>{value}</td><td>{b[i][1]}</td>

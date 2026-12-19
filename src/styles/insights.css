@@ -39,3 +39,9 @@
   .timing-grid > section { margin: 0; }
   .timing-grid > :last-child { grid-column: 1/-1; }
 }
+.finder { border-block: 1px solid var(--rule); padding-bottom: 12px; }
+.window-list { max-height: 210px; overflow: auto; overscroll-behavior: contain; font-size: .86rem; }
+.window-list > div { border-top: 1px solid var(--rule); padding: 5px; }
+.window-list small { display: block; font-size: .8rem; color: var(--muted); }
+.almanac-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); column-gap: 18px; }
+.almanac-facts > div { border-bottom: 1px solid var(--rule); }
