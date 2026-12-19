@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Compare a birth division with a different transit division.
+- Choose a date on the Gochar calendar and inspect transit scores.
+- Check how long before or after birth a divisional placement changes.
+
+## Dasha options
+
 - Choose from eleven star-based Dasha systems and change the starting point.
 - Compare solar, lunar and fixed-length years or fit a cycle to a term.
 - Look up active periods at a local event time and inspect their entry charts.
