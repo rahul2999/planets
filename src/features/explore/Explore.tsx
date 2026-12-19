@@ -4,7 +4,14 @@ import { Divisions } from './Divisions';
 import { KP } from './KP';
 import { Ephemeris } from './Ephemeris';
 import { Events } from './Events';
-const tools = { Events: Events, Ephemeris: Ephemeris, Divisions, 'KP & Prasna': KP };
+import { Points } from './Points';
+const tools = {
+  'Special points': Points,
+  Events: Events,
+  Ephemeris: Ephemeris,
+  Divisions,
+  'KP & Prasna': KP,
+};
 export default function Explore({ data }: { data: Sky }) {
   const [tool, choose] = useState<keyof typeof tools>('Divisions');
   const Tool = tools[tool];

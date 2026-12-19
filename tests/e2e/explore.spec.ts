@@ -84,3 +84,13 @@ test('find a solar return, switch the D9 event view and cast a Dasha entry', asy
   await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();
   await fits(page);
 });
+test('inspect moving points and compare clocks', async ({ page }) => {
+  await button(page, 'Special points').click();
+  await page.getByLabel('Day begins').selectOption('06:00 mean solar');
+  await page.getByText('Time portion settings').click();
+  await page.getByLabel('Gulika portion').selectOption('Eighth');
+  await expect(page.getByRole('region', { name: 'Special longitudes' })).toContainText('Trisphuta');
+  await page.getByLabel('Tara origin').selectOption('Lagna');
+  await expect(page.getByRole('region', { name: 'Special Taras' })).toContainText('Samudayika');
+  await fits(page);
+});
