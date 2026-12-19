@@ -162,8 +162,11 @@ export function Almanac({
           </p>
           <p>
             Estimated times in {site.zone}. The weekday begins at sunrise, or follows the civil date when
-            sunrise is unavailable. Amanta months start at new moon. Selected calendar dates show the elements
-            at local noon.
+            sunrise is unavailable.{' '}
+            {settings.month === 'Purnimanta'
+              ? 'Purnimanta months start at full moon.'
+              : 'Amanta months start at new moon.'}{' '}
+            Selected calendar dates show the elements at local noon.
           </p>
         </>
       ) : (

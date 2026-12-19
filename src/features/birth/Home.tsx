@@ -172,7 +172,9 @@ export function BirthForm({
       <button type="submit" className="primary wide">
         {compare ? 'Compare without saving' : 'Calculate chart'} <ArrowRight />
       </button>
-      <p className="caption">{birth.settings?.zodiac ?? 'Lahiri'} · Whole-sign houses · 1900–2100</p>
+      <p className="caption">
+        {birth.settings?.zodiac ?? 'Lahiri'} · {birth.settings?.houses ?? 'Whole sign'} houses · 1900–2100
+      </p>
     </form>
   );
 }
