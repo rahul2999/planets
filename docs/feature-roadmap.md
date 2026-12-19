@@ -8,7 +8,9 @@ Planets is a free, MIT-licensed Vedic astrology website. Someone opening their f
 
 The prototype calculates charts from birth inputs. A separate fictional sample is available for learning the controls. The [README](../README.md) lists the tools visitors can use now.
 
-The latest update adds compact chart and Panchang views, a transit search of up to 366 days, a seven-day Muhurta finder, Chara Karakas, Arudha Padas, Tara Bala and saved-chart filters. The checklist keeps partially implemented items open. Remaining work includes reports, library management and verification on physical phones. CI stays off and Pages publication is manual.
+The 0.1 feature groups are available in the prototype. Check marks track implementation. Release verification remains open, including independent checks of complete Shadbala examples, physical phone and screen reader tests, and performance measurements on a mid-range phone. The acceptance table below describes the release criteria.
+
+The current navigation keeps Home, Charts, Saved and Changelog. The daily Panchang opens from Home. After calculating a chart, use Analysis for strengths and rules, Compare for matching, and Reports for print previews. CI stays off and Pages publication is manual.
 
 ## Product commitments
 
@@ -110,7 +112,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 - [x] Show Lagna, Moon and Sun signs, ruling planets, birth Nakshatra and Pada, current Mahadasha and Antardasha. Include birth Panchang, local sunrise and sunset, lunar month, Paksha, Gana, Nadi, Yoni, Varna, Vashya and naming syllables.
 - [x] Provide North Indian, South Indian, East Indian, circular and table views. Default to North Indian. Include Moon and Sun reference charts and Bhava Chalit.
 - [x] Show precise longitude, sign, house, Nakshatra, Pada, sign and Nakshatra lords, latitude, declination, daily motion, retrograde and stationary states. Handle several bodies in one house without overlapping labels.
-- [ ] Select a planet or house to highlight occupants, lordship, conjunctions, aspects given and received, related divisions and periods. Toggle degrees, aspect lines, symbols, abbreviations and full names.
+- [x] Select a planet or house to highlight occupants, lordship, conjunctions, aspects given and received, related divisions and periods. Toggle degrees, aspect lines, symbols, abbreviations and full names.
 
 ### Calculation preferences
 
@@ -121,7 +123,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 ### Divisional charts
 
 - [x] Support the full set of sixteen divisions below. Offer a matrix of planetary placements, linked highlights, chart comparison and Vargottama indicators.
-- [ ] Explain the selected calculation method and highlight divisions sensitive to the entered birth-time range. Preserve full precision until display.
+- [x] Explain the selected calculation method and highlight divisions sensitive to the entered birth-time range. Preserve full precision until display.
 
 | Division | Traditional focus | Division | Traditional focus |
 | --- | --- | --- | --- |
@@ -151,8 +153,8 @@ All sections in this checklist belong to the first release. The checkboxes track
 ### Interpretation, relationships and strengths
 
 - [x] Show exaltation, debilitation, Moolatrikona, own and friendly signs, combustion, planetary war, Gandanta, Sandhi and Pushkara positions. Explain natural, temporary and compound friendship, Graha and Rashi Drishti, exchanges and dispositor chains.
-- [ ] Begin the Yoga library with Gaja Kesari, Budha Aditya, Chandra Mangala, Neecha Bhanga, Viparita Raja, Dharma Karmadhipati, Adhi, Amala, Saraswati, Lakshmi and the five Mahapurusha Yogas. Group related Raja, Dhana, lunar, solar and exchange combinations.
-- [ ] Check Manglik, Kala Sarpa, Pitru, Grahan, Guru Chandal, Kemadruma and Shakata combinations. For each rule show the selected definition, matched and missing conditions, exceptions, chart highlights and an original explanation. Avoid deterministic predictions.
+- [x] Begin the Yoga library with Gaja Kesari, Budha Aditya, Chandra Mangala, Neecha Bhanga, Viparita Raja, Dharma Karmadhipati, Adhi, Amala, Saraswati, Lakshmi and the five Mahapurusha Yogas. Group related Raja, Dhana, lunar, solar and exchange combinations.
+- [x] Check Manglik, Kala Sarpa, Pitru, Grahan, Guru Chandal, Kemadruma and Shakata combinations. For each rule show the selected definition, matched and missing conditions, exceptions, chart highlights and an original explanation. Avoid deterministic predictions.
 - [x] Break Shadbala into Sthana, Dig, Kala, Cheshta, Naisargika and Drik Bala. Show units, component arithmetic, totals and thresholds. Include Bhava Bala, Vimshopaka Bala, Ishta and Kashta Phala and planetary Avasthas. Include Harsha Bala, Pancha Vargeeya Bala and Rashmi calculations.
 - [x] Provide Bhinnashtakavarga, Sarvashtakavarga, Prastara contributions, sign-wise Bindu totals, Trikona and Ekadhipatya reductions and Shodhya Pinda. Link the charts, numerical heatmap and transit comparison.
 
@@ -168,7 +170,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 - [x] Export one chart, selected charts or the whole library to **versioned JSON**. Include original birth inputs, time precision, coordinates, time zone and offset, calculation settings, engine and data versions. Let the user choose whether to include names, notes and layouts.
 - [x] Import JSON locally. Validate format, version, fields and ranges, preview records and offer skip, keep both or replace for duplicates. Leave existing records intact on failure. Recalculate from original inputs and flag version changes that may affect results.
 - [x] Explain that browser data can be cleared and saved charts do not sync automatically. Offer backup before deletion and warn that exported files can contain sensitive information. Provide a way to hide personal details in views and reports.
-- [ ] Generate a one-page chart, detailed Kundli, divisional, Dasha, transit, Panchang and matching reports. Let users select sections, names, notes, chart style, paper size and orientation. Preview before printing or saving as PDF.
+- [x] Generate a one-page chart, detailed Kundli, divisional, Dasha, transit, Panchang and matching reports. Let users select sections, names, notes, chart style, paper size and orientation. Preview before printing or saving as PDF.
 - [x] Download SVG or PNG charts, CSV calculation tables and ICS events. Label JSON as the format to use for restoring charts.
 - [x] Include an in-context glossary and reading guides for Grahas, Rashis, Bhavas, Nakshatras, Vargas, Dashas, Yogas and Panchang. Let users inspect the underlying rule without leaving their chart.
 

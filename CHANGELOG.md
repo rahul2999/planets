@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Choose report sections and paper settings, then print or save a PDF.
+- Inspect the rules behind a result and see which divisions change with birth time.
+- Reorder panels below your charts and control automatic location use.
+
+## Chart library
+
 - Organize charts with favourites, folders, tags and dated notes.
 - Start a private session and hide identifying labels.
 - Include layouts in JSON backups and review duplicates before restoring.

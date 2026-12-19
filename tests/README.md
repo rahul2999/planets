@@ -11,6 +11,7 @@ From a Git checkout, run `npm ci` followed by `npm run check`. This verifies for
 - [Civil time](integration/time.test.ts), [positions](unit/astrology/sky.test.ts) and [divisions](unit/astrology/varga.test.ts) cover historical offsets, clock transitions, reference longitudes, nodes and divisional boundaries.
 - [Timing](unit/astrology/timing.test.ts), [analysis](unit/astrology/analysis.test.ts) and [marker](unit/features/markers.test.ts) checks cover lunar boundaries, local events, nested periods, individual point contributions and crowded wheels.
 - [Indicators](unit/astrology/indicators.test.ts), [transits](unit/astrology/transits.test.ts) and [time windows](unit/astrology/windows.test.ts) cover Arudha exceptions, the Karaka schemes, lunar cycles, retrograde stations, eclipses and daylight saving boundaries.
+- [Strengths](unit/astrology/strength.test.ts) checks cover component totals, special aspects, planetary war and missing solar events. [Matching](unit/astrology/matching.test.ts) checks exercise lunar quarters and scoring boundaries.
 - [Publication tests](integration/public.test.ts) build in memory, verify asset names and relative paths, and check for private filenames and local paths.
 
 ## Browser checks
@@ -20,5 +21,7 @@ Build first. With Chrome installed, run `PLANETS_BROWSER=chrome npm run test:bro
 The [browser suite](e2e) starts its own local preview under the project path. It covers layout editing, keyboard and touch selection, widths from 320 to 1280 pixels, city selection, local birth calculation, chart comparison, Changelog navigation, library restoration and SVG, JSON, ICS and CSV downloads. The suite rejects requests outside the local project path. The tests use isolated browser contexts.
 
 [Accessibility checks](e2e/accessibility.spec.ts) use axe in Chrome for the home, chart, positions, Panchang, analysis and timing views. [Reading checks](e2e/reading.spec.ts) cover the chart tools at five widths, event selection and Muhurta filters. This does not establish full accessibility conformance.
+
+[Report checks](e2e/reports.spec.ts) verify identifying details are hidden initially and inspect printed page sizes and orientation in Chrome. [Profile checks](e2e/profiles.spec.ts) cover house settings, an aspect overlay, PNG download and adding a strengths panel to the chart stack.
 
 Also check on physical phones when available. Verify the date and time pickers, focus, text zoom, scrolling, drag handles, file download and restore. Test with location allowed, denied and unavailable. Confirm no personal data appears in the URL or outgoing requests.
