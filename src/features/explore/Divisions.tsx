@@ -1,3 +1,4 @@
+import { Changes } from './Changes';
 import { useState } from 'react';
 import { planets, position, type Sky } from '../../astrology/sky';
 import { divide } from '../../astrology/varga';
@@ -107,6 +108,16 @@ export function Divisions({ data }: { data: Sky }) {
             {scope === 'Positions' && (
               <>
                 <Plot data={chart} />
+                <Changes
+                  key={JSON.stringify([data.at, chart.longitudes, id, mode, pattern, kind, n, next, base])}
+                  data={data}
+                  id={id}
+                  mode={mode}
+                  nested={nested ? next : 'D1'}
+                  n={isCustom ? +n : 0}
+                  base={base}
+                  pattern={pattern}
+                />
                 <Grid
                   title={label + ' · Longitudes'}
                   headers={['Point', 'D1', label + ' result']}
