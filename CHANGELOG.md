@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Choose from eleven star-based Dasha systems and change the starting point.
+- Compare solar, lunar and fixed-length years or fit a cycle to a term.
+- Look up active periods at a local event time and inspect their entry charts.
+
+## Special points
+
 - Explore special ascendants, Upagrahas and Prasna points.
 - Compare sunrise, local mean time and civil time.
 - Inspect Taras, Latta, special Tithis and division rulers.

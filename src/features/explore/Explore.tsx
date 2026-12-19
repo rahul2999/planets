@@ -5,7 +5,9 @@ import { KP } from './KP';
 import { Ephemeris } from './Ephemeris';
 import { Events } from './Events';
 import { Points } from './Points';
+import { Periods } from './Periods';
 const tools = {
+  Dashas: Periods,
   'Special points': Points,
   Events: Events,
   Ephemeris: Ephemeris,
