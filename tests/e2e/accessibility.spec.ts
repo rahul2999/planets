@@ -23,3 +23,19 @@ test('check light and dark pages with automated accessibility rules', async ({pa
   await button(page,'Positions').click();
   await audit(page);
 });
+
+test('audit Panchang and analysis widgets with a keyboard-accessible detail view', async ({page}) => {
+  await page.getByRole('button',{name:/View Panchang/}).click();
+  await audit(page);
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page,'Calculate chart').click();
+  await button(page,'Analysis').click();
+  await audit(page);
+  await button(page,'Timing').click();
+  await page.getByRole('region',{name:'Upcoming transits'}).waitFor();
+  await audit(page);
+});

@@ -64,3 +64,36 @@ test('filters the local transit search, inspects an event and changes Karaka sch
   await expect(page.getByRole('region',{name:'Karaka rankings'})).toContainText('Rahu');
   await fits(page);
 });
+
+test('all reading tools stay usable at narrow and desktop widths', async ({page}) => {
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page,'Calculate chart').click();
+  for (const width of [320,390,768,844,1280]) {
+    await page.setViewportSize({width,height:800});
+    await button(page,'Charts').click();
+    await expect(page.locator('#view-D1 .quick-positions')).toBeVisible();
+    expect(await page.getByLabel('D1 chart style').isVisible()).toBe(width < 840);
+    expect(await page.getByRole('group',{name:'D1 display options'}).isVisible()).toBe(width >= 840);
+    await fits(page);
+    for (const label of ['Positions','Timing','Panchang','Analysis','Compare']) {
+      await button(page,label).click();
+      await fits(page);
+    }
+  }
+});
+
+test('Panchang changes month and filters the seven-day finder', async ({page}) => {
+  await page.getByRole('button',{name:/View Panchang/}).click();
+  await page.getByLabel('Panchang date').fill('2024-01-31');
+  await page.getByLabel('Step by').selectOption('month');
+  await button(page,'Next month').click();
+  await expect(page.getByLabel('Panchang date')).toHaveValue('2024-02-29');
+  await page.getByLabel('Hora lord').selectOption('Sun');
+  await page.getByRole('combobox',{name:'Choghadiya',exact:true}).selectOption('');
+  const matching = page.getByRole('region',{name:'Matching windows'});
+  await expect(matching).toContainText('Sun');
+  await expect(matching).not.toContainText('Venus');
+});
