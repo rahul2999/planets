@@ -8,7 +8,7 @@ Planets is a free, MIT-licensed Vedic astrology website. Someone opening their f
 
 The prototype calculates charts from birth inputs. A separate fictional sample is available for learning the controls. The [README](../README.md) lists the tools visitors can use now.
 
-The latest update adds compact chart and Panchang views, a 31-day transit search, a seven-day Muhurta finder, Chara Karakas, Arudha Padas, Tara Bala and saved-chart filters. The checklist keeps partially implemented items open. Remaining work includes full strength and compatibility scores, more calculation methods, longer event searches, reports and verification on physical phones. CI stays off and Pages publication is manual.
+The latest update adds compact chart and Panchang views, a 31-day transit search, a seven-day Muhurta finder, Chara Karakas, Arudha Padas, Tara Bala and saved-chart filters. The checklist keeps partially implemented items open. Remaining work includes more calculation methods, longer event searches, reports and verification on physical phones. CI stays off and Pages publication is manual.
 
 ## Product commitments
 
@@ -153,7 +153,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 - [ ] Show exaltation, debilitation, Moolatrikona, own and friendly signs, combustion, planetary war, Gandanta, Sandhi and Pushkara positions. Explain natural, temporary and compound friendship, Graha and Rashi Drishti, exchanges and dispositor chains.
 - [ ] Begin the Yoga library with Gaja Kesari, Budha Aditya, Chandra Mangala, Neecha Bhanga, Viparita Raja, Dharma Karmadhipati, Adhi, Amala, Saraswati, Lakshmi and the five Mahapurusha Yogas. Group related Raja, Dhana, lunar, solar and exchange combinations.
 - [ ] Check Manglik, Kala Sarpa, Pitru, Grahan, Guru Chandal, Kemadruma and Shakata combinations. For each rule show the selected definition, matched and missing conditions, exceptions, chart highlights and an original explanation. Avoid deterministic predictions.
-- [ ] Break Shadbala into Sthana, Dig, Kala, Cheshta, Naisargika and Drik Bala. Show units, component arithmetic, totals and thresholds. Include Bhava Bala, Vimshopaka Bala, Ishta and Kashta Phala and planetary Avasthas. Include Harsha Bala, Pancha Vargeeya Bala and Rashmi calculations.
+- [x] Break Shadbala into Sthana, Dig, Kala, Cheshta, Naisargika and Drik Bala. Show units, component arithmetic, totals and thresholds. Include Bhava Bala, Vimshopaka Bala, Ishta and Kashta Phala and planetary Avasthas. Include Harsha Bala, Pancha Vargeeya Bala and Rashmi calculations.
 - [ ] Provide Bhinnashtakavarga, Sarvashtakavarga, Prastara contributions, sign-wise Bindu totals, Trikona and Ekadhipatya reductions and Shodhya Pinda. Link the charts, numerical heatmap and transit comparison.
 
 ### Compatibility

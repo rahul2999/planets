@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Review Shadbala arithmetic and download the seven-planet strength table.
+- Inspect house strength, additional measures and reduced Ashtakavarga points.
+
+## Chart matching
+
 - Compare two births without saving. Review all eight Ashtakoota scores and ten Tamil Poruthams.
 - Download a matching report and open birth-star details below the chart summary.
 
