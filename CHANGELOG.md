@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Explore special ascendants, Upagrahas and Prasna points.
+- Compare sunrise, local mean time and civil time.
+- Inspect Taras, Latta, special Tithis and division rulers.
+
+## Event charts
+
 - Find returns, eclipses, ingresses and conjunctions before or after a date.
 - Cast event and sunrise charts and fit a Vimshottari cycle to an interval.
 - Open Dasha entry charts through the sixth level and choose a custom year length.

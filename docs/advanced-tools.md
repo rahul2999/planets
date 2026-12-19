@@ -33,3 +33,9 @@ Choose **Explore → Events** and set a local date and time. The first occurrenc
 Tajaka intervals split a full solar revolution into successive twelfths. Mean mode uses 365.25636 days. Tithi, Yoga and Nakshatra returns repeat the natal difference, sum or Moon longitude. Annual returns require the same solar sign. Daily Tithi returns advance by 12°. A new year uses the new Moon with the Sun in Pisces, an annual full Moon uses the Sun in Aries, and the financial year begins on April 1. These are selected conventions.
 
 Expand a period under Timing through Deha and choose **Period start chart**. A compressed Vimshottari cycle fits the selected interval or a chosen number of days or years. The Moon or rising point can be taken at birth or the event.
+
+## Special points
+
+Explore → Special points uses the Sun at day start for Bhava, Hora, Ghati and Vighati Lagna, advancing one sign per 120, 60, 24 and 2 minutes respectively. Pranapada adds two degrees per Vighati and a modality offset to the birth Sun. Indu uses the ninth lords from Lagna and Moon. Bhrigu Bindu bisects the forward arc from Rahu to the Moon. The Upagraha chain starts at Sun plus 133°20′ and takes Vyatipata as the reflection of Dhuma. The alternative Vyatipata convention remains open.
+
+Daylight and night each have eight time portions starting with the weekday lord and the fifth from it respectively. Fixed clocks use 06:00 and 18:00. Saturn and the unruled portion are selectable independently for Gulika and Mandi. Solar-dependent values are withheld without a usable day. Special Tithis multiply the Moon–Sun separation by the house number. The 22nd Drekkana and 64th Navamsha use the point 210° ahead, then apply the selected mapping.
