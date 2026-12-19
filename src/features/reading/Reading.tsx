@@ -74,9 +74,9 @@ function Results({ birth, entries, site, start, setSettings }: ReadingProps & {s
     {birth.precision === 'Approximate' && <p className="notice">Approximate time. Houses and higher divisions may change with the time.</p>}
     {sensitive && <p className="notice">The rising sign changes within {delta} minute(s) of the entered time.</p>}
     {boundary && <p className="notice">A planet is near a sign boundary or the Moon is near a Pada boundary. Small differences may change the result.</p>}
-    <div className="switcher" role="group" aria-label="Chart tools">
-      {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis', 'Compare'].map(t => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}
-    </div>
+    <fieldset className="switcher" aria-label="Chart tools">
+      {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis', 'Compare'].map(t => <button type="button" key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}
+    </fieldset>
     {tab === 'Charts' && <Workspace natal={data}/>}
     {tab === 'Compare' && <Compare data={data} entries={entries}/>}
     {tab === 'Analysis' && <Study key={settings.zodiac + settings.trueNode} data={data}/>}

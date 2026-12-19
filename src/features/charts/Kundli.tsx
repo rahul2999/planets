@@ -43,7 +43,7 @@ export function Kundli({ bodies, ascendant, selected, onSelect, south, east, sym
       const top = count > 6 ? -36 : count > 3 ? -24 : -15;
       const tag = east && side ? (y < 200 ? -19 : -28) : y === 36 ? Math.max(-24,top) : y === 364 && count > 3 ? -38 : top;
       const label = south || east ? signs[index].slice(0, 3) : String(index + 1);
-      return <g key={i} transform={`translate(${x} ${y})`}>
+      return <g key={signs[index]} transform={`translate(${x} ${y})`}>
         <text className="sign-tag" transform={east && triangle ? "scale(.83)" : undefined} y={count ? tag : 0}>
           {index === ascendant ? 'Asc · ' : ''}{label}
         </text>
@@ -52,6 +52,7 @@ export function Kundli({ bodies, ascendant, selected, onSelect, south, east, sym
           const width = Math.min(columns, count - row * columns);
           const dx = (j % columns - (width - 1) / 2) * pitch;
           const dy = tag + 10 + pitch * (row + .5);
+          // biome-ignore lint/a11y/noStaticElementInteractions: The graphic mirrors the keyboard-accessible planet buttons below.
           return <g key={body.name} className={`marker ${body.name} ${body === selected ? 'active' : ''}`}
             onClick={() => onSelect(body)} transform={`translate(${dx} ${dy}) scale(${pitch / 38})`}>
             <circle r={18} className="disc"/>

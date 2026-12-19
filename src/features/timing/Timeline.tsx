@@ -1,3 +1,4 @@
+import { ScrollRegion } from '../../components/ScrollRegion';
 import { TransitFinder } from './TransitFinder';
 import { useRef, useState } from 'react';
 import { day, mansion, planets, position, sky, type Sky } from '../../astrology/sky';
@@ -26,12 +27,12 @@ function Periods({ list, level, selected, zone }: {
     {list.map(p => {
       const open = p.index === opened && p.start === first;
       return <div key={p.start}>
-        <button aria-expanded={open} aria-current={selected >= p.start && selected < p.end}
+        <button type="button" aria-expanded={open} aria-current={selected >= p.start && selected < p.end}
           onClick={() => {setOpen(open ? undefined : p.index); setFirst(p.start);}}>
           {planets[p.lord]}<small>{format(p.start)} – {format(p.end)}</small>{level < 4 && (open ? '−' : '+')}
         </button>
         {open && <div className="row period-date"><small>{precise(p.start)} – {precise(p.end)} · {zone}</small>
-          <button className="text-btn" onClick={() => saveFile('planets-' + name + '.ics', calendarFile(p,name),'text/calendar')}>Export ICS</button>
+          <button type="button" className="text-btn" onClick={() => saveFile('planets-' + name + '.ics', calendarFile(p,name),'text/calendar')}>Export ICS</button>
         </div>}
         {open && (level < 4 ? <Periods level={level + 1} list={children(p)} selected={selected} zone={zone}/> :
           <p>{((p.end - p.start) / 3600000).toFixed(2)} hours</p>)}
@@ -64,10 +65,10 @@ export function Timing({ data }: { data: Sky }) {
   const phase = saturn === 11 ? 'Rising' : saturn === 0 ? 'Peak' : saturn === 1 ? 'Setting' : 'Outside Sade Sati';
   return <div className="timing-grid"><section className="panel report">
 
-    <div className="row"><h2 tabIndex={-1} ref={heading}>Dashas &amp; transits</h2><button className="text-btn" onClick={() => {setNow(Date.now());setDate('');setInspect(undefined);}}>Today</button></div>
+    <div className="row"><h2 tabIndex={-1} ref={heading}>Dashas &amp; transits</h2><button type="button" className="text-btn" onClick={() => {setNow(Date.now());setDate('');setInspect(undefined);}}>Today</button></div>
     <DateStepper date={inspect ? dateISO(localDate(new Date(inspect),zone)) : date || dateISO(localDate(new Date(now),zone))}
       pick={iso => {setDate(iso);setInspect(undefined);}} label="Explore date"/>
-    {inspect && <button className="text-btn" onClick={() => setInspect(undefined)}>Back to search date</button>}
+    {inspect && <button type="button" className="text-btn" onClick={() => setInspect(undefined)}>Back to search date</button>}
     <h3>{target && sub ? planets[target.lord] + ' / ' + planets[sub.lord] : 'Outside the displayed cycle'}</h3>
     <p>Vimshottari balance at birth · {((list[0].end - data.at) / day / 365.25).toFixed(2)} years of {planets[list[0].lord]}.</p>
     {!live && <p role="alert">This date has no local noon in {zone}.</p>}
@@ -78,15 +79,14 @@ export function Timing({ data }: { data: Sky }) {
         <option value="-1">Lagna</option>
         {planets.map((p,i) => <option key={p} value={i}>{p}</option>)}
       </select></label>
-      <div className="matrix" tabIndex={0} role="region" aria-label="Transits compared with birth">
+      <ScrollRegion label="Transits compared with birth">
         <table><thead><tr><th>Planet</th><th>Transit</th><th>H</th><th>Birth</th><th>Star · Pada</th></tr></thead>
-          <tbody>{live.longitudes.map((v,i) => <tr key={i}>
+          <tbody>{live.longitudes.map((v,i) => <tr key={planets[i]}>
             <th scope="row">{planets[i]} {live.speed[i] < 0 && '℞'}</th>
             <td>{position(v)}</td><td>{(Math.floor(v / 30) - Math.floor(reference / 30) + 12) % 12 + 1}</td>
             <td>{position(data.longitudes[i])}</td><td>{mansion(v).name} · {mansion(v).pada}</td>
           </tr>)}</tbody>
-        </table>
-      </div>
+        </table></ScrollRegion>
       <p>Houses counted from natal {signs[Math.floor(reference / 30)]} {origin < 0 ? 'Lagna' : planets[origin]}.</p>
     </details>}
   </section>

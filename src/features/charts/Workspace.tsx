@@ -51,17 +51,17 @@ function ChartCard({ item, update, replace, natal, selection, choose }: {
   const chart = { bodies, ascendant, selected, onSelect: (body: typeof selected) => choose(bodies.indexOf(body)) };
   return <article className="chart panel" id={'view-' + division} tabIndex={-1} aria-label={title(division)}>
     <div className="row">
-      <h2><button className="chart-name" aria-label={'Replace ' + division} onClick={replace}>
-        <span>{division}</span>{label}<ChevronDown/>
+      <h2><button type="button" className="chart-name" title="Replace chart" onClick={replace}>
+        <span>{division}</span> {label}<span className="sr-only"> · Replace chart</span><ChevronDown/>
       </button></h2>
-      {!collapsed && style !== 'Table' && <button className="icon" title="Download SVG" aria-label={'Download ' + division + ' SVG'} onClick={() => {
+      {!collapsed && style !== 'Table' && <button type="button" className="icon" title="Download SVG" aria-label={'Download ' + division + ' SVG'} onClick={() => {
         const svg = document.querySelector<SVGSVGElement>('#view-' + division + ' .chart-body svg');
         if (svg) exportGraphic(svg, division);
       }}><Download/></button>}
-      {!collapsed && style.endsWith('Indian') && <button className="icon symbol-switch"
+      {!collapsed && style.endsWith('Indian') && <button type="button" className="icon symbol-switch"
         aria-label={symbols ? 'Use letters' : 'Use symbols'} aria-pressed={symbols}
         onClick={() => update({symbols: !symbols})}>{symbols ? 'Ab' : '☉︎'}</button>}
-      <button className="icon" aria-label={(collapsed ? 'Expand ' : 'Collapse ') + division}
+      <button type="button" className="icon" aria-label={(collapsed ? 'Expand ' : 'Collapse ') + division}
         aria-expanded={!collapsed} onClick={() => update({ collapsed: !collapsed })}>
         {collapsed ? <ChevronDown/> : <ChevronUp/>}
       </button>
@@ -72,10 +72,10 @@ function ChartCard({ item, update, replace, natal, selection, choose }: {
           onChange={e => update({ style: e.target.value as Style })}>
           {styles.map(option => <option key={option}>{option}</option>)}
         </select>
-        <div className="styles" role="group" aria-label={division + ' display options'}>
-          {styles.map(option => <button key={option} aria-label={option} aria-pressed={style === option}
+        <fieldset className="styles" aria-label={division + ' display options'}>
+          {styles.map(option => <button type="button" key={option} aria-label={option} aria-pressed={style === option}
             onClick={() => update({ style: option })}>{option.split(' ')[0]}</button>)}
-        </div>
+        </fieldset>
       </div>
       <div className="chart-body">
         {style === 'Wheel' ? <Wheel {...chart}/> : style !== 'Table' &&
@@ -125,15 +125,15 @@ function Editor({ layout, apply, close }: {
           <GripVertical/>
         </span>
         <span>{title(division)}</span>
-        <button className="icon" aria-label={`Move ${division} up`} disabled={!i} onClick={() => move(i, i - 1)}><ArrowUp/></button>
-        <button className="icon" aria-label={`Move ${division} down`} disabled={i === charts.length - 1} onClick={() => move(i, i + 1)}><ArrowDown/></button>
-        <button className="icon" aria-label={'Remove ' + division} disabled={charts.length === 1}
+        <button type="button" className="icon" aria-label={`Move ${division} up`} disabled={!i} onClick={() => move(i, i - 1)}><ArrowUp/></button>
+        <button type="button" className="icon" aria-label={`Move ${division} down`} disabled={i === charts.length - 1} onClick={() => move(i, i + 1)}><ArrowDown/></button>
+        <button type="button" className="icon" aria-label={'Remove ' + division} disabled={charts.length === 1}
           onClick={() => setDraft({ ...draft, charts: charts.filter(c => c.division !== division) })}><X/></button>
       </div>)}
     </div>
     <label className="check"><input type="checkbox" checked={draft.columns}
       onChange={e => setDraft({ ...draft, columns: e.target.checked })}/>Two columns on wider screens</label>
-    <button className="primary" onClick={() => apply(draft)}>Apply changes</button>
+    <button type="button" className="primary" onClick={() => apply(draft)}>Apply changes</button>
   </Modal>;
 }
 
@@ -190,8 +190,8 @@ export function Workspace({ natal }: { natal?: Sky }) {
       <div><small>Nakshatra</small>Revati</div>
     </div>}
     <div className="toolbar">
-      <button title="Choose or save a layout" onClick={() => show('layouts')}><LayoutList/>{current.name}{modified ? ' *' : ''}<ChevronDown/></button>
-      <button onClick={() => show('jump')}>Jump to chart<ChevronDown/></button>
+      <button type="button" title="Choose or save a layout" onClick={() => show('layouts')}><LayoutList/>{current.name}{modified ? ' *' : ''}<ChevronDown/></button>
+      <button type="button" onClick={() => show('jump')}>Jump to chart<ChevronDown/></button>
     </div>
     {error && <p role="alert">Layouts will last for this session only. Local storage is unavailable.</p>}
     <div className={'stack' + (current.columns ? ' compare' : '')}>
@@ -199,40 +199,40 @@ export function Workspace({ natal }: { natal?: Sky }) {
         update={patch => change({ ...current, charts: charts.map(item => item === c ? {...c, ...patch} : item) })}/>)}
     </div>
     <div className="stack-actions">
-      <button className="primary" disabled={!remaining.length} onClick={() => show('add')}><Plus/>Add chart</button>
-      <button onClick={() => show('edit')}><SlidersHorizontal/>Edit layout</button>
+      <button type="button" className="primary" disabled={!remaining.length} onClick={() => show('add')}><Plus/>Add chart</button>
+      <button type="button" onClick={() => show('edit')}><SlidersHorizontal/>Edit layout</button>
     </div>
     {dialog === 'edit' ? <Editor layout={current} close={close} apply={change}/> :
       dialog === 'layouts' ? <Modal title="Chart layouts" close={close}>
         <p>Changes persist on this device. Save a named copy to switch between arrangements.</p>
         <div className="choices">
-          {all.map(item => <button key={item.name} onClick={() => change(item)}>
+          {all.map(item => <button type="button" key={item.name} onClick={() => change(item)}>
             <span>{item.name}{item.name === defaultName && ' · Default'}
               <small>{item.charts.map(c => c.division).join(' · ')}</small></span>
             {current.name === item.name && <Check/>}
           </button>)}
         </div>
         <div className="actions">
-          <button onClick={() => show('edit')}><SlidersHorizontal/>Edit layout</button>
-          <button onClick={() => change(activeDefault)}><RotateCcw/>Reset to default</button>
+          <button type="button" onClick={() => show('edit')}><SlidersHorizontal/>Edit layout</button>
+          <button type="button" onClick={() => change(activeDefault)}><RotateCcw/>Reset to default</button>
         </div>
         <label>Layout name<input placeholder="My layout" value={name} maxLength={32} onChange={e => setName(e.target.value)}/></label>
         {duplicate && <p role="alert">Choose a different layout name.</p>}
         <div className="actions">
-          <button className="primary" disabled={!name.trim() || duplicate} onClick={() => save(false)}>Save copy</button>
-          {custom && <button disabled={!name.trim() || duplicate} onClick={() => save(true)}>Rename</button>}
-          {custom && modified && <button onClick={() => {
+          <button type="button" className="primary" disabled={!name.trim() || duplicate} onClick={() => save(false)}>Save copy</button>
+          {custom && <button type="button" disabled={!name.trim() || duplicate} onClick={() => save(true)}>Rename</button>}
+          {custom && modified && <button type="button" onClick={() => {
             setPrefs({ ...prefs, layouts: layouts.map(l => l.name === current.name ? current : l) });
             close();
           }}>Update saved layout</button>}
-          {current.name !== defaultName && !modified && <button onClick={() => {
+          {current.name !== defaultName && !modified && <button type="button" onClick={() => {
             setPrefs({ ...prefs, defaultName: current.name }); close();
           }}>Set as default</button>}
         </div>
       </Modal> : dialog && <Modal title={dialog === 'add' ? 'Add chart' : dialog === 'jump' ? 'Jump to chart' : 'Replace ' + dialog} close={close}>
         <input type="search" aria-label="Find chart" placeholder="Search by name or division" value={query} onChange={e => setQuery(e.target.value)}/>
         <div className="choices">
-          {choices.map(id => <button key={id} onClick={() => pick(id)}>{title(id)}{dialog !== 'jump' && <Plus/>}</button>)}
+          {choices.map(id => <button type="button" key={id} onClick={() => pick(id)}>{title(id)}{dialog !== 'jump' && <Plus/>}</button>)}
           {!choices.length && <p>{remaining.length || dialog === 'jump' ? 'No matching charts.' : 'All charts are visible. Remove one in Edit layout first.'}</p>}
         </div>
       </Modal>}

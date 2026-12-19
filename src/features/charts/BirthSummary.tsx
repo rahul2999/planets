@@ -17,7 +17,7 @@ export function BirthSummary({data}: {data: Sky}) {
     ['Birth Tithi',limbs(sun,moon).Tithi],
     ['Dasha now',minor && major && today >= data.at ? planets[major.lord] + ' / ' + planets[minor.lord] : 'Outside cycle'],
   ];
-  return <div className="summary overview" aria-label="Birth summary">
+  return <section className="summary overview" aria-label="Birth summary">
     {items.map(([label,value]) => <div key={label}><small>{label}</small>{value}</div>)}
-  </div>;
+  </section>;
 }

@@ -60,7 +60,7 @@ export function Location({ birth, change }: {birth: Birth; change: (patch: Parti
         }}/></span>
     </label>
     {focused && !manual && !validSite && birth.place.trim() && <div className="suggestions">
-      {matches.map((p,i) => <button type="button" key={i} onClick={() => select(p)}>{p.name}
+      {matches.map(p => <button type="button" key={[p.name,p.lat,p.lon].join('/')} onClick={() => select(p)}>{p.name}
         <small>{p.zone} · {p.lat.toFixed(2)}, {p.lon.toFixed(2)}</small></button>)}
       {!matches.length && <p>Try a nearby city or set coordinates below.</p>}
     </div>}

@@ -39,7 +39,7 @@ export function validBirth(data: unknown): data is Birth {
     && value.place.trim().length > 0 && value.place.length <= 150;
 }
 
-export function describe(birth: Birth) {
+export function describeBirth(birth: Birth) {
   const date = new Date(birth.date).toLocaleDateString('en-GB', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
   });

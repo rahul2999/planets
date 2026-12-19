@@ -30,8 +30,8 @@ export function Almanac({ at, site, settings = defaults, birth = false }: {
   return <div className="report">
     <div className="row">
       <h2>{birth && !selected ? 'Birth Panchang' : 'Daily Panchang'}</h2>
-      {birth && <button className="text-btn" onClick={() => setSelected(dateISO(localDate(new Date(),site.zone)))}>Today</button>}
-      <button className="text-btn" onClick={() => setSelected('')}>{birth ? 'At birth' : 'Now'}</button>
+      {birth && <button type="button" className="text-btn" onClick={() => setSelected(dateISO(localDate(new Date(),site.zone)))}>Today</button>}
+      <button type="button" className="text-btn" onClick={() => setSelected('')}>{birth ? 'At birth' : 'Now'}</button>
     </div>
     <DateStepper date={date} pick={setSelected} label="Panchang date"/>
     {result ? <>

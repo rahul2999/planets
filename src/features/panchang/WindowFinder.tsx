@@ -1,3 +1,4 @@
+import { ScrollRegion } from '../../components/ScrollRegion';
 import { useMemo, useState } from 'react';
 import { planets, type Settings } from '../../astrology/sky';
 import { weekWindows } from '../../astrology/windows';
@@ -26,11 +27,10 @@ export function WindowFinder({date,site,settings,natalMoon}: {
     <label className="check"><input type="checkbox" checked={avoid} onChange={e => setAvoid(e.target.checked)}/>
       Exclude Rahu Kalam, Yamaganda and Gulika</label>
     <p role="status">{matches.length} matching windows · {site.zone}</p>
-    <div className="window-list" tabIndex={0} role="region" aria-label="Matching windows">
+    <ScrollRegion label="Matching windows" className="window-list">
       {matches.map(w => <div key={w.from}>
         <strong>{format.formatRange(w.from,w.to)}</strong> · {w.planet} · {w.slot}
-        <small>{w.Tithi} · {w.Nakshatra}{w.tara && ' · ' + w.tara}</small>
-      </div>)}
-    </div>
+        <small>{w.Tithi} · {w.Nakshatra}{w.tara && ' · ' + w.tara}</small></div>)}
+    </ScrollRegion>
   </section>;
 }

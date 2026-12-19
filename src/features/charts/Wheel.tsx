@@ -14,13 +14,13 @@ function point(degrees: number, radius: number) {
 }
 
 function spokes(count: number, start: number, end: (i: number) => number) {
-  return Array.from({ length: count }, (_, i) =>
-    <line key={i} transform={`rotate(${-360 * i / count})`} x1={-start} x2={-end(i)} />);
+  return Array.from({length:count},(_,i) => i).map(i =>
+    <line key={360 * i / count} transform={`rotate(${-360 * i / count})`} x1={-start} x2={-end(i)} />);
 }
 
 function stars(count: number, offset: number, radius: number, size: number) {
-  return Array.from({ length: count }, (_, i) =>
-    <path key={i} transform={`translate(${point(i * 360 / count + offset, radius)}) scale(${size})`}
+  return Array.from({length:count},(_,i) => i).map(i =>
+    <path key={i*360/count+offset} transform={`translate(${point(i * 360 / count + offset, radius)}) scale(${size})`}
       d="M0 -1Q.08 -.08 .78 0Q.08 .08 0 1Q-.08 .08 -.78 0Q-.08 -.08 0 -1"/>);
 }
 
@@ -43,7 +43,7 @@ export function Wheel({ bodies, ascendant, selected, onSelect }: ChartProps) {
     {signs.map((_, i) => {
       const mid = i * 30 + 15;
       const sign = (i + ascendant) % 12;
-      return <g key={i}>
+      return <g key={signs[sign]}>
         <text className="zodiac" transform={`translate(${point(mid, 221)})`}>{String.fromCodePoint(9800 + sign)}︎</text>
         <text className="number" transform={`translate(${point(mid, 101)})`}>{i + 1}</text>
       </g>;
@@ -58,7 +58,9 @@ export function Wheel({ bodies, ascendant, selected, onSelect }: ChartProps) {
     </g>
     <g className="ornament">{stars(8, 0, 68, 5)}</g>
     <text className="focus-symbol" y="2">{selected.symbol}︎</text>
-    {bodies.map((body,i) => <g key={body.name}
+    {bodies.map((body,i) =>
+      // biome-ignore lint/a11y/noStaticElementInteractions: The graphic mirrors the keyboard-accessible planet buttons below.
+      <g key={body.name}
       className={`marker ${body.name} ${body === selected ? 'active' : ''}`}
       onClick={() => onSelect(body)}>
       <line x1={point(labels[i],150)[0]} y1={point(labels[i],150)[1]}
@@ -77,14 +79,13 @@ export function Positions({ bodies, selected, onSelect }: ChartProps) {
     <div className="columns line" aria-hidden="true">
       <span>Planet</span><span>Sign</span><span>Degree</span><span>House</span>
     </div>
-    <div className="positions" role="group" aria-label="Planet placements">
-      {bodies.map(body => <button key={body.name} className={'line ' + body.name}
-        aria-label={`${body.name}, ${body.sign}, ${body.position}, house ${body.house}`}
+    <fieldset className="positions" aria-label="Planet placements">
+      {bodies.map(body => <button type="button" key={body.name} className={'line ' + body.name}
         aria-pressed={body === selected} onClick={() => onSelect(body)}>
         <span><b aria-hidden="true">{body.symbol}︎</b>{body.name}</span>
         <span><i aria-hidden="true">{String.fromCodePoint(9800 + body.index)}︎</i>{body.sign}</span>
-        <span>{body.position}</span><span>{body.house}</span>
+        <span>{body.position}</span><span><span className="sr-only">House </span>{body.house}</span>
       </button>)}
-    </div>
+    </fieldset>
   </>;
 }

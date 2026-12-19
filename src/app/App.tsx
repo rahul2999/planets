@@ -7,7 +7,7 @@ import stars from '../assets/stars.svg';
 import { Modal } from '../components/Modal';
 import { Home } from '../features/birth/Home';
 import { Library } from '../features/library/SavedCharts';
-import { blank, describe, type Birth } from '../features/birth/birth';
+import { blank, describeBirth, type Birth } from '../features/birth/birth';
 import { deleteRecord, download, readLibrary, writeRecord, type RecordEntry } from '../features/library/library';
 import { Reading } from '../features/reading/Reading';
 import { Workspace } from '../features/charts/Workspace';
@@ -78,8 +78,8 @@ export function App() {
         {navigation.map(([hash, Icon, label]) => <a key={hash} href={hash}
           aria-current={page === hash ? 'page' : undefined}><Icon/>{label}</a>)}
       </nav>
-      <button className="guide" onClick={() => setGuide(true)}><BookOpen/>Chart guide</button>
-      <button className="icon theme" aria-label="Dark theme" aria-pressed={dark} onClick={() => setDark(!dark)}>
+      <button type="button" className="guide" onClick={() => setGuide(true)}><BookOpen/>Chart guide</button>
+      <button type="button" className="icon theme" aria-label="Dark theme" aria-pressed={dark} onClick={() => setDark(!dark)}>
         {dark ? <Sun/> : <Moon/>}
       </button>
     </div></header>
@@ -90,16 +90,16 @@ export function App() {
     {page === '#charts' && <main tabIndex={-1} className="workspace">
       <div className="row chart-title">
         <div><h1>{active?.name || (active ? 'Birth chart' : 'Sample chart')}</h1>
-          {active && <p>{describe(active)}</p>}
+          {active && <p>{describeBirth(active)}</p>}
         </div>
         {active ? <div className="actions">
-          <button onClick={() => { setDraft(blank); location.hash = 'home'; }}>New chart</button>
-          <button onClick={() => { setDraft(active); location.hash = 'home'; }}><Pencil/>Edit</button>
-          <button disabled={saving || !!savedId} onClick={() => save(active)}>
+          <button type="button" onClick={() => { setDraft(blank); location.hash = 'home'; }}>New chart</button>
+          <button type="button" onClick={() => { setDraft(active); location.hash = 'home'; }}><Pencil/>Edit</button>
+          <button type="button" disabled={saving || !!savedId} onClick={() => save(active)}>
             {savedId ? <><Check/>Saved</> : <><Bookmark/>Save</>}
           </button>
-          <button onClick={() => download(active)}><Download/>Export JSON</button>
-          <button onClick={() => window.print()} title="Print" aria-label="Print"><Printer/></button>
+          <button type="button" onClick={() => download(active)}><Download/>Export JSON</button>
+          <button type="button" onClick={() => window.print()} title="Print" aria-label="Print"><Printer/></button>
         </div> : <a className="text-btn" href="#home"><Pencil/>New chart</a>}
       </div>
       {active ? <Reading birth={active} entries={entries.filter(entry => entry.id !== savedId)}

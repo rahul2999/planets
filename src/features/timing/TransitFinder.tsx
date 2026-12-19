@@ -45,13 +45,13 @@ export function TransitFinder({data,start,inspect}: {data:Sky; start:number; ins
     {error ? <p role="alert">Transit search is unavailable. Try reloading the site.</p> :
       !filtered ? <p role="status">Finding events…</p> :
         <><p role="status">{filtered.length} events · Times are estimates. Very brief reversals may be missed.</p>
-          <div className="event-list" role="region" aria-label="Upcoming transits">
-            {filtered.map(e => <button key={[e.at,e.body,e.type,e.label].join('/')}
+          <section className="event-list" aria-label="Upcoming transits">
+            {filtered.map(e => <button type="button" key={[e.at,e.body,e.type,e.label].join('/')}
               disabled={dateISO(localDate(new Date(e.at),zone)) > '2100-12-31'}
               onClick={() => inspect(e.at)}>
               <span>{e.body} · {e.label}</span><small>{format(e.at)}</small>
             </button>)}
-          </div></>}
+          </section></>}
     {results && <>
       <h3>Next eclipses worldwide</h3>
       <dl>{results.peaks.map(e => <div key={e.body}><dt>{e.body} · {e.kind}</dt><dd>{format(e.at)}</dd></div>)}</dl>

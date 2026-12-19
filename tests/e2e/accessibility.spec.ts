@@ -1,0 +1,25 @@
+import AxeBuilder from '@axe-core/playwright';
+import { test,expect, type Page } from '@playwright/test';
+import { start,button } from './setup';
+
+test.beforeEach(start);
+
+async function audit(page:Page) {
+  const {violations} = await new AxeBuilder({page})
+    .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  expect.soft(violations.map(v => [v.id,v.nodes.slice(0,3).map(n => [n.target,n.failureSummary])])).toEqual([]);
+}
+
+test('check light and dark pages with automated accessibility rules', async ({page}) => {
+  await audit(page);
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page,'Calculate chart').click();
+  await audit(page);
+  await button(page,'Dark theme').click();
+  await audit(page);
+  await button(page,'Positions').click();
+  await audit(page);
+});

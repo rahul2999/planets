@@ -1,3 +1,4 @@
+import { ScrollRegion } from '../../components/ScrollRegion';
 import { useState } from 'react';
 import { signs } from '../../astrology/chart';
 import { arudhas, karakas, navatara, signAspects } from '../../astrology/indicators';
@@ -9,43 +10,40 @@ export function Indicators({data}: {data: Sky}) {
     <section className="panel report">
       <div className="row">
         <h2>Chara Karakas</h2>
-        <div className="segments" role="group" aria-label="Karaka scheme">
-          {[7,8].map(n => <button key={n} aria-pressed={eight === (n === 8)}
+        <fieldset className="segments" aria-label="Karaka scheme">
+          {[7,8].map(n => <button type="button" key={n} aria-pressed={eight === (n === 8)}
             onClick={() => setEight(n === 8)}>{n} bodies</button>)}
-        </div>
+        </fieldset>
       </div>
       <p>Ranked by degrees within a sign, highest first. {eight ? 'Rahu counts backwards from 30°.' : 'The seven-body scheme combines the parental roles.'} Exact ties are marked.</p>
-      <div className="matrix" tabIndex={0} role="region" aria-label="Karaka rankings">
+      <ScrollRegion label="Karaka rankings">
         <table><thead><tr><th>Role</th><th>Theme</th><th>Planet</th><th>Arc</th></tr></thead>
           <tbody>{karakas(data,eight).map(row => <tr key={row.code}>
             <th scope="row">{row.code} · {row.name}</th><td>{row.meaning}</td>
             <td>{row.planet}</td><td>{degrees(row.arc)}{row.tied && ' · tie'}</td>
           </tr>)}</tbody>
-        </table>
-      </div>
+        </table></ScrollRegion>
     </section>
     <section className="panel report">
       <h2>Arudha Padas</h2>
       <p>Each house projects as far from its ruler as the ruler is from the house. A star marks a result on the original axis, moved to the tenth sign from that result. AL is Arudha Lagna. UL is Upapada.</p>
-      <div className="matrix" tabIndex={0} role="region" aria-label="Arudha and sign aspects">
+      <ScrollRegion label="Arudha and sign aspects">
         <table><thead><tr><th>Pada</th><th>House sign</th><th>Lord</th><th>Projection</th><th>Sign aspects of house</th></tr></thead>
           <tbody>{arudhas(data).map(row => <tr key={row.code}>
             <th scope="row">{row.code}</th><td>{signs[row.source]}</td><td>{planets[row.lord]}</td>
             <td>{signs[row.index]} · H{row.house}{row.adjusted && ' *'}</td><td>{signAspects(row.source).join(', ')}</td>
           </tr>)}</tbody>
-        </table>
-      </div>
+        </table></ScrollRegion>
     </section>
     <section className="panel report">
       <h2>Navatara</h2>
       <p>Starting at the birth Moon, every ninth Nakshatra belongs to the same Tara. The Timing view shows the Tara for your selected day.</p>
-      <div className="matrix" tabIndex={0} role="region" aria-label="Tara Bala table">
+      <ScrollRegion label="Tara Bala table">
         <table><thead><tr><th>Tara</th><th>1–9</th><th>10–18</th><th>19–27</th></tr></thead>
           <tbody>{navatara(data.longitudes[1]).map(row => <tr key={row.name}>
             <th scope="row">{row.name}</th>{row.group.map(s => <td key={s}>{s}</td>)}
           </tr>)}</tbody>
-        </table>
-      </div>
+        </table></ScrollRegion>
     </section>
   </>;
 }

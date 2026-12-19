@@ -30,7 +30,7 @@ test('layout editing preserves the reading order, style and named copies', async
   await button(page, 'Jump to chart').click();
   await button(page, 'D9 · Navamsha').click();
   await expect(page.getByLabel('D9 chart style')).toBeInViewport();
-  await button(page, 'Replace D9').click();
+  await button(page, 'D9 Navamsha · Replace chart').click();
   await button(page, 'D3 · Drekkana').click();
   await expect(cards.last()).toHaveAttribute('id', 'view-D3');
   await button(page, 'Edit layout').click();

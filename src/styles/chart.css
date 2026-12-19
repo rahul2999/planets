@@ -55,7 +55,7 @@ svg text {
 .chart { scroll-margin: 72px; padding: 10px 12px; container-type: inline-size; }
 .chart h2 { min-width: 0; flex: 1; }
 .chart-name { font: 1.24rem var(--serif); text-align: left; overflow-wrap: anywhere; }
-.chart-name span { font: 650 .88rem system-ui; background: var(--wash); border-radius: 6px; color: var(--accent); padding: 6px 8px; }
+.chart-name > span:first-child { font: 650 .88rem system-ui; background: var(--wash); border-radius: 6px; color: var(--accent); padding: 6px 8px; }
 .chart-name svg { width: 15px; }
 .styles { display: grid; grid-template-columns: repeat(5,1fr); padding: 3px; margin: 4px 0 12px; border-radius: 12px; background: var(--canvas); border: 1px solid var(--rule); }
 .styles button { font-size: .84rem; border-radius: 9px; }

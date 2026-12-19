@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { describe, type Birth } from '../birth/birth';
+import { describeBirth, type Birth } from '../birth/birth';
 import type { RecordEntry } from '../library/library';
 import { birthWindow } from '../../locations/time';
 import { combinations } from '../../astrology/analysis';
@@ -71,7 +71,7 @@ export function Compare({data, entries}: {data: Sky; entries: RecordEntry[]}) {
     <h2>Compare charts</h2>
     {!entries.length ? <p>Save a chart, then open another one to compare them here.</p> :
       <label>Other chart<select value={id ?? ''} onChange={e => setId(e.target.value)}>
-        {entries.map(e => <option key={e.id} value={e.id}>{e.birth.name} {describe(e.birth)}</option>)}
+        {entries.map(e => <option key={e.id} value={e.id}>{e.birth.name} {describeBirth(e.birth)}</option>)}
       </select></label>}
     {other?.precision === 'Approximate' && <p>The other chart has an approximate birth time. Houses and divisions may change.</p>}
     {second ? <Pair first={data} second={second}/> : other &&

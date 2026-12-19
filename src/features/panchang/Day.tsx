@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react';
 import { findPlaces, places, type Place } from '../../locations/places';
 import { validPlace } from '../../locations/time';
@@ -19,13 +19,13 @@ function Horizon() {
       </linearGradient>
     </defs>
     <path d="M0 0H480V205H0Z" fill="url(#dawn)"/>
-    {Array.from({ length: 70 }, (_, i) =>
-      <circle key={i} cx={i * 157 % 480} cy={i * i * 31 % 158}
+    {Array.from({length:70},(_,i) => i).map(i =>
+      <circle key={i*157%480} cx={i * 157 % 480} cy={i * i * 31 % 158}
         r={i % 5 ? .6 : 1} fill="#fff5da" opacity=".62"/>)}
     <g transform="translate(375 118)" stroke="#e3bb75" strokeWidth=".7" fill="none">
       {[39, 44, 69, 90, 112].map(r => <circle key={r} r={r} opacity=".7"/>)}
-      {Array.from({length: 96}, (_, i) =>
-        <path key={i} transform={`rotate(${i * 3.75})`} d={`M0 -48V-${i % 4 ? 54 : 63}`}/>)}
+      {Array.from({length:96},(_,i) => i).map(i =>
+        <path key={i*3.75} transform={`rotate(${i * 3.75})`} d={`M0 -48V-${i % 4 ? 54 : 63}`}/>)}
       <path d="M0 -118V90M-150 0H110" opacity=".6"/>
       <circle r="35" stroke="none" fill="url(#sun)"/>
       <circle cx="69" r="3" fill="#e3bb75"/><circle cx="-90" r="3" fill="#e3bb75"/>
@@ -36,7 +36,7 @@ function Horizon() {
     <path fill="#30455b" d="M0 144L85 125L180 158L231 145L267 151L301 130L342 146L377 154L480 105V205H0Z"/>
     <path fill="#132d43" d="M0 148Q73 128 139 159T290 162Q324 153 360 168L424 151L480 122V205H0Z"/>
     <g fill="none" stroke="#c99556" strokeWidth=".7">
-      {Array.from({length: 12}, (_, i) => <path key={i} opacity={.68-i*.04}
+      {Array.from({length:12},(_,i) => i).map(i => <path key={i*4} opacity={.68-i*.04}
         transform={`translate(0 ${i * 4})`}
         d={`M0 155Q75 ${116+i*7} 158 164T320 174Q400 ${181-i*4} 480 132`}/>)}
     </g>
@@ -87,11 +87,12 @@ export function Day() {
       }, false);
     }, fail, { timeout: 8000, maximumAge: 300000 });
   }
+  const locateOnLoad = useEffectEvent(locate);
   useEffect(() => {
     const initial = request.current;
     const timer = setInterval(() => setNow(new Date()), 30000);
     navigator.permissions?.query({ name: 'geolocation' }).then(permission => {
-      if (initial === request.current && permission.state === 'granted' && !localStorage.getItem(preference)) locate();
+      if (initial === request.current && permission.state === 'granted' && !localStorage.getItem(preference)) locateOnLoad();
     }).catch(() => {});
     return () => { request.current++; clearInterval(timer); };
   }, []);
@@ -125,7 +126,7 @@ export function Day() {
       <div className="day-text">
         <small>{day}</small>
         <h2>Today’s Panchang</h2>
-        <button onClick={() => { setQuery(''); setOpen(true); }} aria-label={`Change city, ${place.name}`}>
+        <button type="button" onClick={() => { setQuery(''); setOpen(true); }} aria-label={`Change city, ${place.name}`}>
           <MapPin/>{place.name.split(',')[0]}<ChevronDown/>
         </button>
       </div>
@@ -144,15 +145,15 @@ export function Day() {
       <span><small>Rahu Kalam</small>{rahu ? time(rahu[1]) + ' – ' + time(rahu[2]) : '—'}</span>
       <span><small>Choghadiya · now</small>{hours.slot?.[0] ?? '—'}</span>
     </div>
-    <button className="wide text-btn" onClick={() => setFull(true)}>View Panchang · {place.zone.replaceAll('_', ' ')}</button>
+    <button type="button" className="wide text-btn" onClick={() => setFull(true)}>View Panchang · {place.zone.replaceAll('_', ' ')}</button>
     {full && <Modal title="Panchang" close={() => setFull(false)}><Almanac at={+now} site={place}/></Modal>}
     {open && <Modal title="Panchang location" close={() => { request.current++; setOpen(false); setStatus(''); }}>
       <p>Use your position for today’s solar times in your device time zone, or choose a city. Your birthplace stays separate.</p>
-      <button className="text-btn" onClick={locate}><LocateFixed/>Use current location</button>
+      <button type="button" className="text-btn" onClick={locate}><LocateFixed/>Use current location</button>
       {status && <p role="status">{status}</p>}
       <input type="search" placeholder="Search cities" aria-label="Search cities" value={query} onChange={e => setQuery(e.target.value)}/>
       <div className="choices">
-        {matches.map((p,i) => <button key={i} onClick={() => choose(p, true)}>{p.name}<small>{p.zone}</small></button>)}
+        {matches.map(p => <button type="button" key={[p.name,p.lat,p.lon].join('/')} onClick={() => choose(p, true)}>{p.name}<small>{p.zone}</small></button>)}
         {!matches.length && <p>No matches. Try another city or your current location.</p>}
       </div>
     </Modal>}

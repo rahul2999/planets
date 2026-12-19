@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight, ChevronRight, FolderOpen, Download, Trash2, Upload } from 'lucide-react';
-import { describe, type Birth } from '../birth/birth';
+import { describeBirth, type Birth } from '../birth/birth';
 import { saveFile } from '../../downloads/reports';
 import { addRecords, backup, download, exportFile, importData, type RecordEntry } from './library';
 import { Modal } from '../../components/Modal';
@@ -51,7 +51,7 @@ export function Library({ entries, open, remove, compact, append }: {
   return <section className="panel library">
     <div className="row">
       {compact ? <h2>Saved charts</h2> : <h1>Saved charts</h1>}
-      <button className="text-btn" onClick={() => input.current?.click()}><Upload/>Import JSON</button>
+      <button type="button" className="text-btn" onClick={() => input.current?.click()}><Upload/>Import JSON</button>
       <input type="file" accept=".json,application/json" hidden ref={input} aria-label="Import chart file"
         onChange={e => {
           const file = e.target.files?.[0];
@@ -64,18 +64,18 @@ export function Library({ entries, open, remove, compact, append }: {
       <span>Charts you save will appear here on this device.</span></div> : <>
       {!compact && <input type="search" aria-label="Find saved charts" placeholder="Search saved charts"
         value={query} onChange={event => setQuery(event.target.value)}/>}
-      {!compact && <button className="text-btn" onClick={() => {
+      {!compact && <button type="button" className="text-btn" onClick={() => {
         select(entries.map(e => e.id)); setPersonal(true); setExporting(true);
       }}><Download/>Back up charts</button>}
       {!records.length && <p>No matching charts.</p>}
       {records.map(entry => <div key={entry.id} className="saved-row">
-        <button onClick={() => open(entry.birth, entry.id)}>
-          <span>{entry.birth.name || entry.birth.place}<small>{describe(entry.birth)}</small></span>
+        <button type="button" onClick={() => open(entry.birth, entry.id)}>
+          <span>{entry.birth.name || entry.birth.place}<small>{describeBirth(entry.birth)}</small></span>
           <ChevronRight/>
         </button>
-        <button className="export-row" aria-label={'Export JSON for ' + (entry.birth.name || entry.birth.place)}
+        <button type="button" className="export-row" aria-label={'Export JSON for ' + (entry.birth.name || entry.birth.place)}
           onClick={() => download(entry.birth)}><Download/>Export</button>
-        {!compact && <button className="icon" aria-label={'Delete ' + (entry.birth.name || entry.birth.place)}
+        {!compact && <button type="button" className="icon" aria-label={'Delete ' + (entry.birth.name || entry.birth.place)}
           onClick={() => setPending(entry)}><Trash2/></button>}
       </div>)}
       {compact ? <a className="text-btn" href="#saved">View all<ArrowUpRight/></a>
@@ -83,18 +83,18 @@ export function Library({ entries, open, remove, compact, append }: {
     </>}
     {exporting && <Modal title="Back up charts" close={() => setExporting(false)}>
       <p>Choose which records to include. Keep the file private. Birth times and locations are always included.</p>
-      <div className="row"><button onClick={() => select(entries.map(e => e.id))}>Select all</button>
-        <button onClick={() => select([])}>Select none</button></div>
+      <div className="row"><button type="button" onClick={() => select(entries.map(e => e.id))}>Select all</button>
+        <button type="button" onClick={() => select([])}>Select none</button></div>
       <div className="choices">
         {entries.map(({id,birth}) => <label className="check" key={id}>
           <input type="checkbox" checked={selected.includes(id)} onChange={e =>
             select(e.target.checked ? [...selected,id] : selected.filter(k => k !== id))}/>
-          {birth.name} {describe(birth)}
+          {birth.name} {describeBirth(birth)}
         </label>)}
       </div>
       <label className="check"><input type="checkbox" checked={personal} onChange={e => setPersonal(e.target.checked)}/>
         Include names and notes</label>
-      <button className="primary" disabled={!selected.length} onClick={() => {
+      <button type="button" className="primary" disabled={!selected.length} onClick={() => {
         const data = backup(entries.filter(e => selected.includes(e.id)).map(e => e.birth),personal);
         if (new Blob([data]).size > 16000000) { setError('Select fewer charts to keep each backup under 16 MB.'); }
         else { setError(''); saveFile('planets-library.json', data, 'application/json'); }
@@ -103,14 +103,16 @@ export function Library({ entries, open, remove, compact, append }: {
     </Modal>}
     {batch && <Modal title="Restore backup" close={() => {if (!busy) setBatch(undefined);}}>
       <p>{batch.length} records found. Existing charts will stay in this browser.</p>
-      <div className="choices">{batch.slice(0,100).map((b,i) => <p key={i}>{b.name} {describe(b)}</p>)}
+      <div className="choices">{batch.slice(0,100).map((b,i) =>
+        // biome-ignore lint/suspicious/noArrayIndexKey: This read-only preview has fixed order and may contain identical records.
+        <p key={i}>{b.name} {describeBirth(b)}</p>)}
         {batch.length > 100 && <p>Showing the first 100 records.</p>}</div>
       <label className="check"><input type="checkbox" checked={keep} onChange={e => setKeep(e.target.checked)}/>Keep exact duplicates</label>
-      <button className="primary" disabled={busy || !additions.length} onClick={restore}>Save records ({additions.length})</button>
+      <button type="button" className="primary" disabled={busy || !additions.length} onClick={restore}>Save records ({additions.length})</button>
     </Modal>}
     {pending && <Modal title="Delete saved chart?" close={() => setPending(undefined)}>
       <p>This will delete {pending.birth.name || pending.birth.place} from this browser.</p>
-      <button className="primary" onClick={() => { remove(pending.id); setPending(undefined); }}>Delete chart</button>
+      <button type="button" className="primary" onClick={() => { remove(pending.id); setPending(undefined); }}>Delete chart</button>
     </Modal>}
   </section>;
 }

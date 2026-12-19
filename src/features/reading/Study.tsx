@@ -1,3 +1,4 @@
+import { ScrollRegion } from '../../components/ScrollRegion';
 import { useState } from 'react';
 import { Indicators } from './Indicators';
 import { bindus, combinations, conditions } from '../../astrology/analysis';
@@ -11,7 +12,7 @@ export function Study({ data }: {data: Sky}) {
   return <div className="study"><section className="panel report">
     <h2>Planetary relationships</h2>
     <p>Houses count from Lagna. The last two columns show exaltation strength and natural strength, each out of 60.</p>
-    <div className="matrix" tabIndex={0} role="region" aria-label="Planetary aspects">
+    <ScrollRegion label="Planetary aspects">
       <table><thead><tr><th>Planet</th><th>Condition</th><th>Aspects H</th><th>Aspected by</th>
         <th>Same sign</th><th>Uchcha</th><th>Natural</th></tr></thead>
         <tbody>{rows.map(row => <tr key={row.name}>
@@ -22,8 +23,7 @@ export function Study({ data }: {data: Sky}) {
           <td>{row.conjunction.join(', ') || '—'}</td>
           <td>{row.uccha.toFixed(1)}</td><td>{row.natural.toFixed(1)}</td>
         </tr>)}</tbody>
-      </table>
-    </div>
+      </table></ScrollRegion>
     </section>
     <Indicators data={data}/>
     <section className="panel report">
@@ -36,17 +36,16 @@ export function Study({ data }: {data: Sky}) {
     </section><section className="panel report">
     <h2>Ashtakavarga</h2>
     <p>Unreduced points by sign. Choose a score to see the contributing planets and Lagna.</p>
-    <div className="matrix" tabIndex={0} role="region" aria-label="Ashtakavarga scores">
+    <ScrollRegion label="Ashtakavarga scores">
       <table><thead><tr><th>Sign</th><th>Total</th>{planets.slice(0,7).map(p => <th key={p}>{p}</th>)}</tr></thead>
         <tbody>{matrix.map(row => <tr key={row.sign}>
           <th scope="row">{row.sign}</th><td><strong>{row.total}</strong></td>
-          {row.points.map((sources,i) => <td key={i}><button
+          {row.points.map((sources,i) => <td key={planets[i]}><button type="button"
             aria-pressed={detail?.sign === row.sign && detail.planet === planets[i]}
             aria-label={planets[i] + ' in ' + row.sign + ', ' + sources.length + ' points'}
             onClick={() => setDetail({sign:row.sign, planet:planets[i], sources})}>{sources.length}</button></td>)}
         </tr>)}</tbody>
-      </table>
-    </div>
+      </table></ScrollRegion>
     <p role="status">{detail && <><strong>{detail.planet} · {detail.sign}</strong> — {detail.sources.join(', ') || 'No contributors'}</>}</p>
   </section></div>;
 }

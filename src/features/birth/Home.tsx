@@ -82,10 +82,10 @@ export function Home({ birth, update, preview, children }: HomeProps) {
           <label>Notes<textarea rows={3} maxLength={2000} value={birth.notes} onChange={e => change({ notes: e.target.value })}/></label>
         </details>
         {error && <p role="alert">{error}</p>}
-        <button className="primary wide">Calculate chart <ArrowRight/></button>
+        <button type="submit" className="primary wide">Calculate chart <ArrowRight/></button>
         <p className="caption">{birth.settings?.zodiac ?? 'Lahiri'} · Whole-sign houses · 1900–2100</p>
       </form>
-      <button className="text-btn wide" onClick={() => preview(null)}><Orbit/>Explore sample chart</button>
+      <button type="button" className="text-btn wide" onClick={() => preview(null)}><Orbit/>Explore sample chart</button>
     </section>
     <div className="side"><Day/>{children}</div>
   </main>;
