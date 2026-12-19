@@ -5,7 +5,8 @@ import {
 } from 'lucide-react';
 import { exportGraphic } from '../../exports/graphic';
 import { chartFor } from '../../astrology/varga';
-import { mansion, type Sky } from '../../astrology/sky';
+import { BirthSummary } from './BirthSummary';
+import { lords, mansion, planets, type Sky } from '../../astrology/sky';
 import { signs } from '../../astrology/chart';
 import { Modal } from '../../components/Modal';
 import { Kundli } from './Kundli';
@@ -46,6 +47,7 @@ function ChartCard({ item, update, replace, natal, selection, choose }: {
   const { ascendant, bodies } = useMemo(() => natal ? chartFor(natal, division) :
     { ascendant: sampleAsc, bodies: placements(division) }, [natal, division, sampleAsc]);
   const selected = bodies[selection];
+  const star = natal && mansion(natal.longitudes[selection]);
   const chart = { bodies, ascendant, selected, onSelect: (body: typeof selected) => choose(bodies.indexOf(body)) };
   return <article className="chart panel" id={'view-' + division} tabIndex={-1} aria-label={title(division)}>
     <div className="row">
@@ -64,7 +66,7 @@ function ChartCard({ item, update, replace, natal, selection, choose }: {
         {collapsed ? <ChevronDown/> : <ChevronUp/>}
       </button>
     </div>
-    {!collapsed && <>
+    {!collapsed && <div className={natal && style !== 'Table' ? 'chart-grid' : undefined}>
       <div className="card-options">
         <select className="mobile-style" aria-label={division + ' chart style'} value={style}
           onChange={e => update({ style: e.target.value as Style })}>
@@ -81,14 +83,16 @@ function ChartCard({ item, update, replace, natal, selection, choose }: {
         <div className="reading" aria-live="polite">
           <h3>{selected.name}{selected.retrograde && ' ℞'} in {selected.sign} · House {selected.house}</h3>
           <p>{!natal && division === 'D1' ? selected.prompt : `${selected.position} · ${signs[ascendant]} Lagna`}</p>
+          {star && <p>Sign lord · {planets[lords[selected.index]]} · Birth star · {star.name} {star.pada} ({star.lord})</p>}
         </div>
       </div>
-      {style === 'Table' ? <Positions {...chart}/> :
+      {style === 'Table' ? <Positions {...chart}/> : natal ?
+        <div className="quick-positions"><Positions {...chart}/></div> :
         <details className="planet-list">
           <summary><List/>Planetary positions <ChevronDown/></summary>
           <Positions {...chart}/>
         </details>}
-    </>}
+    </div>}
   </article>;
 }
 
@@ -180,11 +184,11 @@ export function Workspace({ natal }: { natal?: Sky }) {
     close();
   }
   return <>
-    <div className="summary">
-      <div><small>Lagna</small>{natal ? signs[Math.floor(natal.asc / 30)] : 'Taurus'}</div>
-      <div><small>Moon sign</small>{natal ? signs[Math.floor(natal.longitudes[1] / 30)] : 'Pisces'}</div>
-      <div><small>Nakshatra</small>{natal ? mansion(natal.longitudes[1]).name : 'Revati'}</div>
-    </div>
+    {natal ? <BirthSummary data={natal}/> : <div className="summary">
+      <div><small>Lagna</small>Taurus</div>
+      <div><small>Moon sign</small>Pisces</div>
+      <div><small>Nakshatra</small>Revati</div>
+    </div>}
     <div className="toolbar">
       <button title="Choose or save a layout" onClick={() => show('layouts')}><LayoutList/>{current.name}{modified ? ' *' : ''}<ChevronDown/></button>
       <button onClick={() => show('jump')}>Jump to chart<ChevronDown/></button>

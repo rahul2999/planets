@@ -34,6 +34,7 @@ svg text {
 .line {
   width: 100%;
   display: grid;
+  gap: 0;
   grid-template-columns: 30% 33% 22% 15%;
   text-align: left;
   align-items: center;
@@ -43,7 +44,7 @@ svg text {
 }
 .columns { margin-top: 24px; height: 38px; color: var(--muted); }
 .line span:last-child { text-align: center; }
-.positions button { height: 46px; font-size: 15px; }
+.positions button { height: 42px; min-height: 40px; font-size: .92rem; }
 .positions button:hover { background: color-mix(in srgb, var(--wash) 55%, transparent); }
 .positions [aria-pressed=true] { background: var(--wash); box-shadow: inset 3px 0 var(--tone); }
 .positions span:nth-child(-n+2) { display: flex; align-items: center; gap: 9px; }
@@ -51,19 +52,19 @@ svg text {
 .line b, .line i { font: 23px var(--symbol); color: var(--tone); width: 24px; text-align: center; }
 .line i { font-size: 17px; color: var(--muted); width: 18px; }
 .columns { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; }
-.chart { scroll-margin: 72px; padding: 16px; container-type: inline-size; }
+.chart { scroll-margin: 72px; padding: 10px 12px; container-type: inline-size; }
 .chart h2 { min-width: 0; flex: 1; }
-.chart-name { font: 1.35rem var(--serif); text-align: left; overflow-wrap: anywhere; }
+.chart-name { font: 1.24rem var(--serif); text-align: left; overflow-wrap: anywhere; }
 .chart-name span { font: 650 .88rem system-ui; background: var(--wash); border-radius: 6px; color: var(--accent); padding: 6px 8px; }
 .chart-name svg { width: 15px; }
-.styles { display: grid; grid-template-columns: repeat(5,1fr); padding: 3px; margin: 8px 0 18px; border-radius: 12px; background: var(--canvas); border: 1px solid var(--rule); }
+.styles { display: grid; grid-template-columns: repeat(5,1fr); padding: 3px; margin: 4px 0 12px; border-radius: 12px; background: var(--canvas); border: 1px solid var(--rule); }
 .styles button { font-size: .84rem; border-radius: 9px; }
 .styles button[aria-pressed=true] { background: var(--action); color: var(--contrast); }
 .symbol-switch { font-size: 1.3rem; font-family: var(--symbol); }
 .symbol-switch[aria-pressed=true] { font: 1rem var(--serif); }
 .chart > .row { gap: 0; }
 .chart-body { margin: auto; text-align: center; }
-.kundli { width: 100%; max-width: 430px; }
+.kundli { width: 100%; max-width: 380px; }
 .lagna { fill: var(--wash); }
 .centre { fill: var(--ink); }
 .sign-tag { font: 500 16px system-ui; fill: var(--muted); }
@@ -71,8 +72,8 @@ svg text {
 .asc-label { font: 23px var(--serif); fill: var(--ink); }
 .abbrev { font: 600 18px system-ui; }
 .glyph { font-size: 22px; }
-.reading { margin: 16px auto; }
-.reading h3 { font: 1.28rem var(--serif); }
+.reading { margin: 9px auto; }
+.reading h3 { font: 1.14rem var(--serif); }
 .reading p { margin-top: 4px; font-size: .87rem; }
 .planet-list { margin: 0 auto; max-width: 530px; border-top: 1px solid var(--rule); }
 .planet-list summary { width: 100%; margin: 5px 0 -5px; }
@@ -88,7 +89,7 @@ svg text {
 }
 .summary small { display: block; font: 500 .75rem system-ui; color: var(--muted); margin-bottom: 4px; }
 .stack { display: grid; gap: 20px; align-items: start; grid-template-columns: minmax(0,1fr); }
-.stack, .toolbar, .summary { max-width: 600px; margin-inline: auto; }
+.stack, .toolbar, .summary { max-width: 620px; margin-inline: auto; }
 .toolbar, .stack-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .toolbar { margin: 10px auto; position: sticky; top: 0; background: var(--canvas); z-index: 2; }
 .toolbar button { max-width: 100%; overflow-wrap: anywhere; font-size: .84rem; }
@@ -113,7 +114,7 @@ svg text {
 @media (min-width: 840px) {
   .workspace:has(.compare) { max-width: 1080px; }
   .compare { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: none; }
-  .chart { padding: 20px 28px; }
+  .chart { padding: 14px 20px; }
 }
 @container (max-width: 330px) {
   .chart-name { font-size: 1.1rem; gap: 5px; }
@@ -125,4 +126,49 @@ svg text {
 @media (max-width: 839px) {
   .styles { display: none; }
   .mobile-style { display: block; border: 0; color: var(--muted); font-size: .88rem; padding: 0; width: auto; margin: 0 0 10px; }
+}
+.workspace:has(.overview) :is(.stack,.toolbar,.summary) { max-width: none; }
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-block: 12px;
+  padding: 9px 6px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  font: 550 .9rem/1.3 system-ui;
+  overflow-wrap: anywhere;
+  gap: 10px 2px;
+}
+.overview > div { padding-inline: 2px; }
+.overview small { font-size: .77rem; margin-bottom: 3px; }
+.overview > div:not(:nth-child(3n+1)) { border-left: 1px solid var(--rule); }
+.quick-positions { min-width: 0; }
+.quick-positions .columns { margin-top: 0; height: 32px; }
+.quick-positions .line { padding-inline: 4px; }
+.quick-positions .line i { display: none; }
+.quick-positions button { font-size: .87rem; min-height: 38px; height: auto; }
+.quick-positions .line span { gap: 4px; overflow-wrap: anywhere; min-width: 0; }
+@media (min-width: 840px) {
+  .overview { grid-template-columns: repeat(6,minmax(0,1fr)); padding-block: 12px; font-size: 1rem; }
+  .overview > div + div { border-left: 1px solid var(--rule); }
+  .toolbar { margin-block: 4px; }
+}
+@container (min-width: 686px) {
+  .chart-grid { display: grid; align-items: start; grid-template-columns: 1fr 1.07fr; gap: 0 24px; }
+  .chart-grid .card-options { grid-column: 1; }
+  .chart-grid .chart-body { grid-column: 1; width: 100%; }
+  .chart-grid .quick-positions { grid-column: 2; grid-row: 1 / 3; }
+  .quick-positions button { min-height: 44px; }
+  .quick-positions .line i { display: inline-block; }
+}
+@container (max-width: 360px) {
+  .quick-positions button { font-size: .81rem; }
+  .quick-positions .line { grid-template-columns: 29% 33% 23% 15%; padding: 0 2px; }
+}
+@media (max-width: 352px) {
+  .chart-title .actions svg:not(.lucide-printer) { display: none; }
+  .overview { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .overview > div:nth-child(odd) { border-left: none; }
+  .overview > div:nth-child(even) { border-left: 1px solid var(--rule); }
 }

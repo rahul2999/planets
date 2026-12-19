@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  BookOpen, Bookmark, History, Check, Download, FolderOpen, Home as House, Moon, Orbit, Pencil, Sun,
+  BookOpen, Bookmark, History, Check, Download, FolderOpen, Home as House, Moon, Orbit, Pencil, Printer, Sun,
 } from 'lucide-react';
 import { Changelog } from './Changelog';
 import stars from '../assets/stars.svg';
@@ -99,6 +99,7 @@ export function App() {
             {savedId ? <><Check/>Saved</> : <><Bookmark/>Save</>}
           </button>
           <button onClick={() => download(active)}><Download/>Export JSON</button>
+          <button onClick={() => window.print()} title="Print" aria-label="Print"><Printer/></button>
         </div> : <a className="text-btn" href="#home"><Pencil/>New chart</a>}
       </div>
       {active ? <Reading birth={active} entries={entries.filter(entry => entry.id !== savedId)}

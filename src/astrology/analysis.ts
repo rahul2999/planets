@@ -9,20 +9,25 @@ export const house = (sign: number, origin: number) => (sign + 12 - origin) % 12
 export const relative = (data: Sky) => data.longitudes.map(signOf);
 const angular = (sign: number, origin: number) => (sign - origin) % 3 === 0;
 
+export function dignity(i: number, sign: number) {
+  if (i >= 7) return '';
+  if (sign === exalted[i]) return 'Exalted';
+  if (sign === (exalted[i]+6)%12) return 'Debilitated';
+  return lords[sign] === i ? 'Own sign' : '';
+}
+
 export function conditions(data: Sky) {
   const positions = relative(data);
   const lagna = signOf(data.asc);
   const houses = positions.map(s => house(s, lagna));
   return data.longitudes.slice(0, 7).map((v, i) => {
     const sign = positions[i];
-    const dignity = sign === exalted[i] ? 'Exalted' : sign === (exalted[i] + 6) % 12 ?
-      'Debilitated' : lords[sign] === i ? 'Own sign' : signs[sign] + ' · ' + planets[lords[sign]];
     const aspects = [7, ...({2:[4,8],4:[5,9],6:[3,10]} as Record<number, number[]>)[i] ?? []]
       .map(n => ((houses[i] + n - 2) % 12) + 1);
     const conjunction = positions.flatMap((s,j) => s === sign && j !== i ? [planets[j]] : []);
     const combustion = [0, 12, 17, data.speed[i] < 0 ? 12 : 14, 11, data.speed[i] < 0 ? 8 : 10, 15][i];
     return {
-      name: planets[i], dignity, aspects, conjunction, house: houses[i],
+      name: planets[i], dignity: dignity(i,sign) || signs[sign] + " · " + planets[lords[sign]], aspects, conjunction, house: houses[i],
       combust: Math.abs(difference(v, data.longitudes[0])) < combustion,
       vargottama: sign === signOf(divide(v, 'D9')),
       uccha: 60 - Math.abs(difference(v, exaltation[i])) / 3,
