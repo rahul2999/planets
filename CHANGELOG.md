@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Organize charts with favourites, folders, tags and dated notes.
+- Start a private session and hide identifying labels.
+- Include layouts in JSON backups and review duplicates before restoring.
+
+## Calendar and timing
+
 - Search up to a year for conjunctions and retrograde dates. Check Saturn phases and re-entries.
 - Compare birth points with transits and see the remaining Dasha time.
 - See lunar observances and more local Panchang periods.

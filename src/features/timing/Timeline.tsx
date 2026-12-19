@@ -1,3 +1,4 @@
+import type { LifeEvent } from '../birth/birth';
 import { bindus } from '../../astrology/analysis';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { TransitFinder } from './TransitFinder';
@@ -84,7 +85,16 @@ function Periods({
   );
 }
 
-export function Timing({ data }: { data: Sky }) {
+export function Timing({
+  data,
+  events,
+  update,
+}: {
+  data: Sky;
+  events: LifeEvent[];
+  update?: (events: LifeEvent[]) => void;
+}) {
+  const [note, write] = useState('');
   const zone = data.site.zone;
   const [now, setNow] = useState(Date.now);
   const [inspect, setInspect] = useState<number>();
@@ -145,6 +155,53 @@ export function Timing({ data }: { data: Sky }) {
           <button type="button" className="text-btn" onClick={() => setInspect(undefined)}>
             Back to search date
           </button>
+        )}
+        {update && Number.isFinite(ms) && (
+          <details className="private-notes">
+            <summary>Private timeline notes ({events.length})</summary>
+            <p>
+              Notes use the selected date. Save the chart or export JSON to keep changes. Saving creates a
+              copy.
+            </p>
+            <label>
+              Note for {dateISO(localDate(new Date(ms), zone))}
+              <textarea value={note} maxLength={800} onChange={(e) => write(e.target.value)} />
+            </label>
+            <button
+              type="button"
+              className="text-btn"
+              disabled={!note.trim() || events.length >= 200}
+              onClick={() => {
+                update(
+                  [...events, { date: dateISO(localDate(new Date(ms), zone)), note: note.trim() }].sort(
+                    (a, b) => a.date.localeCompare(b.date),
+                  ),
+                );
+                write('');
+              }}
+            >
+              Add dated note
+            </button>
+            {events.map((e, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: Entries can have identical dates and text. Rows hold no local state.
+              <div className="row" key={i}>
+                <button
+                  type="button"
+                  className="text-btn"
+                  onClick={() => {
+                    setInspect(undefined);
+                    setDate(e.date);
+                  }}
+                >
+                  {e.date}
+                </button>
+                <span>{e.note}</span>
+                <button type="button" onClick={() => update(events.filter((_, j) => j !== i))}>
+                  Remove note
+                </button>
+              </div>
+            ))}
+          </details>
         )}
         <h3>
           {target && sub ? planets[target.lord] + ' / ' + planets[sub.lord] : 'Outside the displayed cycle'}

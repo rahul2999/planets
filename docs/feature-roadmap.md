@@ -137,7 +137,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 ### Dashas and transits
 
 - [x] Calculate the Vimshottari starting lord and balance at birth. Show the 120-year cycle with expandable Mahadasha, Antardasha, Pratyantardasha, Sookshma and Prana periods. Document the year-length convention.
-- [ ] Jump to today or any date, filter by planet, inspect exact period boundaries and remaining time, add private notes and export selected dates to a calendar.
+- [x] Jump to today or any date, filter by planet, inspect exact period boundaries and remaining time, add private notes and export selected dates to a calendar.
 - [x] Show Gochar positions beside or over the natal chart. Switch the reference between Lagna, Moon and natal planets. Step by day, month or year and compare with the active Dasha.
 - [x] List sign and Nakshatra changes, conjunctions, exact contacts, retrograde intervals and upcoming events. Include Sade Sati phases, Dhaiya, Ashtama Shani and Kantaka Shani with entry, exit and re-entry dates.
 
@@ -164,10 +164,10 @@ All sections in this checklist belong to the first release. The checkboxes track
 
 ### Library, backup and reports
 
-- [ ] Save charts explicitly in local browser storage using IndexedDB. Support search, favourites, tags, folders, recent charts, notes, dated events, editing, duplication, comparison and deletion. Provide a private session and a clear-all option with confirmation.
-- [ ] Export one chart, selected charts or the whole library to **versioned JSON**. Include original birth inputs, time precision, coordinates, time zone and offset, calculation settings, engine and data versions. Let the user choose whether to include names, notes and layouts.
-- [ ] Import JSON locally. Validate format, version, fields and ranges, preview records and offer skip, keep both or replace for duplicates. Leave existing records intact on failure. Recalculate from original inputs and flag version changes that may affect results.
-- [ ] Explain that browser data can be cleared and saved charts do not sync automatically. Offer backup before deletion and warn that exported files can contain sensitive information. Provide a way to hide personal details in views and reports.
+- [x] Save charts explicitly in local browser storage using IndexedDB. Support search, favourites, tags, folders, recent charts, notes, dated events, editing, duplication, comparison and deletion. Provide a private session and a clear-all option with confirmation.
+- [x] Export one chart, selected charts or the whole library to **versioned JSON**. Include original birth inputs, time precision, coordinates, time zone and offset, calculation settings, engine and data versions. Let the user choose whether to include names, notes and layouts.
+- [x] Import JSON locally. Validate format, version, fields and ranges, preview records and offer skip, keep both or replace for duplicates. Leave existing records intact on failure. Recalculate from original inputs and flag version changes that may affect results.
+- [x] Explain that browser data can be cleared and saved charts do not sync automatically. Offer backup before deletion and warn that exported files can contain sensitive information. Provide a way to hide personal details in views and reports.
 - [ ] Generate a one-page chart, detailed Kundli, divisional, Dasha, transit, Panchang and matching reports. Let users select sections, names, notes, chart style, paper size and orientation. Preview before printing or saving as PDF.
 - [x] Download SVG or PNG charts, CSV calculation tables and ICS events. Label JSON as the format to use for restoring charts.
 - [x] Include an in-context glossary and reading guides for Grahas, Rashis, Bhavas, Nakshatras, Vargas, Dashas, Yogas and Panchang. Let users inspect the underlying rule without leaving their chart.

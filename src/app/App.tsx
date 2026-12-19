@@ -13,6 +13,8 @@ import {
   Printer,
   Sun,
 } from 'lucide-react';
+import { inMemory, Session, persistent } from './session';
+import { Modal } from '../components/Modal';
 import { Changelog } from './Changelog';
 import stars from '../assets/stars.svg';
 import { ChartGuide } from '../features/charts/ChartGuide';
@@ -20,6 +22,7 @@ import { Home } from '../features/birth/Home';
 import { Library } from '../features/library/SavedCharts';
 import { blank, describeBirth, type Birth } from '../features/birth/birth';
 import {
+  clearRecords,
   deleteRecord,
   download,
   readLibrary,
@@ -41,6 +44,25 @@ function currentPage() {
 }
 
 export function App() {
+  const [storage, change] = useState(persistent);
+  const privateMode = storage !== persistent;
+  return (
+    <Session.Provider value={storage}>
+      <SessionApp
+        key={String(privateMode)}
+        privateMode={privateMode}
+        toggle={() => {
+          location.hash = 'home';
+          change(privateMode ? persistent : inMemory());
+        }}
+      />
+    </Session.Provider>
+  );
+}
+function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () => void }) {
+  const [confirm, ask] = useState(false);
+  const [hidden, hide] = useState(false);
+
   const [page, setPage] = useState(currentPage);
   const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches);
   const [guide, setGuide] = useState(false);
@@ -54,18 +76,20 @@ export function App() {
   useEffect(() => {
     const change = () => setPage(currentPage());
     window.addEventListener('hashchange', change);
-    void readLibrary()
-      .then(setEntries)
-      .catch(() => setWarning('Browser storage unavailable. Export a JSON copy to keep your chart.'));
+    if (!privateMode)
+      void readLibrary()
+        .then(setEntries)
+        .catch(() => setWarning('Browser storage unavailable. Export a JSON copy to keep your chart.'));
     return () => window.removeEventListener('hashchange', change);
-  }, []);
+  }, [privateMode]);
   useEffect(() => {
     document.title = 'Planets · ' + navigation.find(([hash]) => hash === page)?.[2];
     window.scrollTo(0, 0);
     document.querySelector('main')?.focus({ preventScroll: true });
   }, [page]);
 
-  function open(birth: Birth | null, id?: string) {
+  function open(birth: Birth | null, id?: string, notice = '') {
+    setWarning(notice);
     revision.current++;
     setActive(birth);
     setSavedId(id);
@@ -76,7 +100,7 @@ export function App() {
     setSaving(true);
     try {
       const entry = { id: crypto.randomUUID(), updated: Date.now(), birth };
-      await writeRecord(entry);
+      if (!privateMode) await writeRecord(entry);
       setEntries((rows) => [entry, ...rows]);
       if (revision.current === current) setSavedId(entry.id);
       setWarning('');
@@ -88,7 +112,7 @@ export function App() {
   }
   async function remove(id: string) {
     try {
-      await deleteRecord(id);
+      if (!privateMode) await deleteRecord(id);
       setEntries((rows) => rows.filter((row) => row.id !== id));
       if (savedId === id) setSavedId(undefined);
     } catch {
@@ -98,7 +122,21 @@ export function App() {
 
   const library = (
     <Library
-      append={(added) => setEntries((rows) => [...added, ...rows])}
+      append={(added) => {
+        const ids = new Set(added.map((e) => e.id));
+        setEntries((rows) => [...added, ...rows.filter((e) => !ids.has(e.id))]);
+        const current = added.find((e) => e.id === savedId);
+        if (current) setActive(current.birth);
+      }}
+      clear={async () => {
+        if (!privateMode) await clearRecords();
+        setEntries([]);
+        setSavedId(undefined);
+        revision.current++;
+        setActive(null);
+        setDraft(blank);
+      }}
+      hidden={hidden}
       compact={page === '#home'}
       entries={entries}
       open={open}
@@ -136,6 +174,14 @@ export function App() {
           </button>
         </div>
       </header>
+      {privateMode && (
+        <div className="notice no-print">
+          Private session · Charts and settings stay in this tab until reload.{' '}
+          <button type="button" className="text-btn" onClick={() => ask(true)}>
+            End session
+          </button>
+        </div>
+      )}
       {warning && <p role="alert">{warning}</p>}
       {page === '#home' && (
         <Home birth={draft} update={setDraft} preview={(birth) => open(birth)}>
@@ -145,6 +191,14 @@ export function App() {
       {page === '#changelog' && <Changelog />}
       {page === '#saved' && (
         <main tabIndex={-1} className="saved-page">
+          <div className="row">
+            <button type="button" className="text-btn" onClick={() => ask(true)}>
+              {privateMode ? 'Leave private session' : 'Start private session'}
+            </button>
+            <button type="button" className="text-btn" aria-pressed={hidden} onClick={() => hide(!hidden)}>
+              {hidden ? 'Show details' : 'Hide details'}
+            </button>
+          </div>
           {library}
         </main>
       )}
@@ -152,8 +206,8 @@ export function App() {
         <main tabIndex={-1} className="workspace">
           <div className="row chart-title">
             <div>
-              <h1>{active?.name || (active ? 'Birth chart' : 'Sample chart')}</h1>
-              {active && <p>{describeBirth(active)}</p>}
+              <h1>{(!hidden && active?.name) || (active ? 'Birth chart' : 'Sample chart')}</h1>
+              {active && !hidden && <p>{describeBirth(active)}</p>}
             </div>
             {active ? (
               <div className="actions">
@@ -189,6 +243,9 @@ export function App() {
                     </>
                   )}
                 </button>
+                <button type="button" aria-pressed={hidden} onClick={() => hide(!hidden)}>
+                  {hidden ? 'Show details' : 'Hide details'}
+                </button>
                 <button type="button" onClick={() => download(active)}>
                   <Download />
                   Export JSON
@@ -204,7 +261,7 @@ export function App() {
               </a>
             )}
           </div>
-          {active?.notes && (
+          {!hidden && active?.notes && (
             <details className="private-notes">
               <summary>Private notes</summary>
               <p>{active.notes}</p>
@@ -213,6 +270,12 @@ export function App() {
           {active ? (
             <Reading
               birth={active}
+              hidden={hidden}
+              updateEvents={(events) => {
+                revision.current++;
+                setActive({ ...active, events });
+                setSavedId(undefined);
+              }}
               entries={entries.filter((entry) => entry.id !== savedId)}
               setSettings={(settings) => {
                 revision.current++;
@@ -227,6 +290,21 @@ export function App() {
             </>
           )}
         </main>
+      )}
+      {confirm && (
+        <Modal
+          title={privateMode ? 'End private session?' : 'Start private session?'}
+          close={() => ask(false)}
+        >
+          <p>
+            {privateMode
+              ? 'This clears all private charts and preferences. Export any records you want to keep before leaving.'
+              : 'Your saved library stays on this device and will be hidden. This clears your open chart and unfinished form. New saves will stay in memory only until you leave or reload. Downloads remain on disk.'}
+          </p>
+          <button type="button" className="primary" onClick={toggle}>
+            {privateMode ? 'Clear private session' : 'Continue privately'}
+          </button>
+        </Modal>
       )}
       {guide && <ChartGuide close={() => setGuide(false)} />}
     </div>

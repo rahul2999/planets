@@ -1,3 +1,4 @@
+import { useSession, type StorageAccess } from '../../app/session';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, LayoutList, Plus, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { BirthSummary } from './BirthSummary';
@@ -20,9 +21,9 @@ import {
 
 const key = 'planets.layouts.1';
 
-function restore(): Preferences {
+function restore(storage: StorageAccess): Preferences {
   try {
-    const value = JSON.parse(localStorage.getItem(key) ?? 'null');
+    const value = JSON.parse(storage.getItem(key) ?? 'null');
     if (
       isLayout(value?.current) &&
       typeof value.defaultName === 'string' &&
@@ -48,8 +49,9 @@ function jump(id: Division) {
 type Dialog = 'add' | 'jump' | 'layouts' | 'edit' | Division;
 
 export function Workspace({ natal }: { natal?: Sky }) {
+  const { storage } = useSession();
   const [selection, choose] = useState(0);
-  const [prefs, setPrefs] = useState(restore);
+  const [prefs, setPrefs] = useState(() => restore(storage));
   const [error, setError] = useState(false);
   const [dialog, show] = useState<Dialog>();
   const [query, setQuery] = useState('');
@@ -63,11 +65,11 @@ export function Workspace({ natal }: { natal?: Sky }) {
   const remaining = options.filter((id) => !charts.some((chart) => chart.division === id));
   useEffect(() => {
     try {
-      localStorage.setItem(key, JSON.stringify(prefs));
+      storage.setItem(key, JSON.stringify(prefs));
     } catch {
       setError(true);
     }
-  }, [prefs]);
+  }, [prefs, storage]);
 
   function close() {
     show(undefined);

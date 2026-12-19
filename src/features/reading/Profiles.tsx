@@ -1,3 +1,4 @@
+import { useSession, type StorageAccess } from '../../app/session';
 import { useState } from 'react';
 import { houses, houseSystems } from '../../astrology/houses';
 import { options } from '../../astrology/divisions';
@@ -21,9 +22,9 @@ interface Profile {
   name: string;
   settings: Settings;
 }
-function restore(): Profile[] {
+function restore(storage: StorageAccess): Profile[] {
   try {
-    const list = JSON.parse(localStorage.getItem(key) ?? '[]');
+    const list = JSON.parse(storage.getItem(key) ?? '[]');
     if (Array.isArray(list))
       return list.filter((p) => typeof p?.name === 'string' && validSettings(p.settings));
   } catch {
@@ -64,7 +65,8 @@ function changes(s: Sky, b: Sky) {
   return rows;
 }
 export function Profiles({ data, set }: { data: Sky; set: (v: Settings) => void }) {
-  const [profiles, store] = useState(restore);
+  const { storage } = useSession();
+  const [profiles, store] = useState(() => restore(storage));
   const [name, rename] = useState('');
   const [index, pick] = useState(0);
   const [status, message] = useState('');
@@ -74,7 +76,7 @@ export function Profiles({ data, set }: { data: Sky; set: (v: Settings) => void 
   const rows = changes(data, sky(data.at, data.site, other.settings));
   function save(next: Profile[], chosen: number) {
     try {
-      localStorage.setItem(key, JSON.stringify(next));
+      storage.setItem(key, JSON.stringify(next));
       store(next);
       pick(chosen);
       rename('');

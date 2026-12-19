@@ -22,7 +22,7 @@ For a quick tour, choose **Explore sample chart**. The sample uses fictional pos
 | Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a seven-day Muhurta finder |
 | Analysis | Planetary and sign aspects, Chara Karakas, Arudha Padas, Navatara, Shadbala with six components, Bhava Bala, Yogas, Doshas and Ashtakavarga reductions |
 | Compare | D1 and D9 placements, seventh houses, Tara Bala, Ashtakoota out of 36, ten Tamil Poruthams, a matching report and overlapping Mahadashas |
-| Saved | Search by name, date, place or notes. Filter by Moon sign and Nakshatra. Back up selected charts or the full library. |
+| Saved | Organize with favourites, folders, tags and dated notes. Start a private session. Filter by Moon sign and Nakshatra. Back up selected charts or the full library. |
 
 On phones, use the dropdown on each chart to change its style. Wider screens offer direct buttons. Use **Add chart** to extend the stack and **Edit layout** to reorder it. Download charts as SVG or PNG, positions as CSV and Dasha periods as ICS, or print the current view.
 
@@ -30,7 +30,7 @@ On phones, use the dropdown on each chart to change its style. Wider screens off
 
 Calculations and city searches run locally. The browser loads static files from the host, including a city index on demand. Planets uses no remote calculation service or analytics. Location access is optional. The daily city and birthplace are separate.
 
-Saved charts live in IndexedDB. Clearing site data can remove them. **JSON is the restore format.** Single-chart exports include names and notes in plain text. Library backups can omit those fields, but birth times and locations remain sensitive. See [security and privacy](SECURITY.md).
+Saved charts live in IndexedDB. Clearing site data can remove them. **JSON is the restore format.** Single-chart exports include names and notes in plain text. Library backups can omit names, notes, events, tags and folders. Named layouts are opt-in. The private session under Saved uses memory until reload or exit. Downloads remain on disk. Hide details masks chart labels in the library and reading views. Use a private screen when entering data or opening detailed calculations. You can redact the optional fields, but birth times and locations remain sensitive. See [security and privacy](SECURITY.md).
 
 ## Calculation scope
 

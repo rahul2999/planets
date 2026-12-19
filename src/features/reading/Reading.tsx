@@ -93,6 +93,8 @@ function Unknown({ birth, site, start, end }: { birth: Birth; site: Place; start
 interface ReadingProps {
   birth: Birth;
   entries: RecordEntry[];
+  hidden: boolean;
+  updateEvents: (events: NonNullable<Birth['events']>) => void;
   setSettings: (settings: Settings) => void;
 }
 
@@ -102,6 +104,8 @@ function Results({
   site,
   start,
   setSettings,
+  hidden,
+  updateEvents,
 }: ReadingProps & { site: Place; start: number }) {
   const settings = birth.settings ?? defaults;
   const [tab, setTab] = useState('Charts');
@@ -152,24 +156,28 @@ function Results({
           </div>
           <Profiles data={data} set={setSettings} />
           <dl>
-            <div>
-              <dt>Coordinates</dt>
-              <dd>
-                {site.lat}°, {site.lon}°
-              </dd>
-            </div>
-            <div>
-              <dt>Birth zone</dt>
-              <dd>{site.zone}</dd>
-            </div>
-            <div>
-              <dt>UTC</dt>
-              <dd>{new Date(start).toISOString().slice(0, 19).replace('T', ' ')}</dd>
-            </div>
-            <div>
-              <dt>Julian day</dt>
-              <dd>{(2440587.5 + start / 86400000).toFixed(6)}</dd>
-            </div>
+            {!hidden && (
+              <>
+                <div>
+                  <dt>Coordinates</dt>
+                  <dd>
+                    {site.lat}°, {site.lon}°
+                  </dd>
+                </div>
+                <div>
+                  <dt>Birth zone</dt>
+                  <dd>{site.zone}</dd>
+                </div>
+                <div>
+                  <dt>UTC</dt>
+                  <dd>{new Date(start).toISOString().slice(0, 19).replace('T', ' ')}</dd>
+                </div>
+                <div>
+                  <dt>Julian day</dt>
+                  <dd>{(2440587.5 + start / 86400000).toFixed(6)}</dd>
+                </div>
+              </>
+            )}
             <div>
               <dt>ΔT · TT − UT1</dt>
               <dd>
@@ -223,9 +231,11 @@ function Results({
         ))}
       </fieldset>
       {tab === 'Charts' && <Workspace natal={data} />}
-      {tab === 'Compare' && <Compare data={data} entries={entries} />}
+      {tab === 'Compare' && <Compare hidden={hidden} data={data} entries={entries} />}
       {tab === 'Analysis' && <Study key={settings.zodiac + settings.trueNode} data={data} />}
-      {tab === 'Timing' && <Timing data={data} />}
+      {tab === 'Timing' && (
+        <Timing data={data} events={birth.events ?? []} update={hidden ? undefined : updateEvents} />
+      )}
       {tab === 'Panchang' && (
         <section className="panel">
           <Almanac at={data.at} site={site} birth settings={settings} />
@@ -239,7 +249,7 @@ function Results({
   );
 }
 
-export function Reading({ birth, entries, setSettings }: ReadingProps) {
+export function Reading({ birth, entries, setSettings, hidden, updateEvents }: ReadingProps) {
   const atlas = useAtlas(!birth.site);
   const site =
     birth.site ?? findPlaces(birth.place).find((p) => p.name === birth.place) ?? atlas?.byName(birth.place);
@@ -250,7 +260,17 @@ export function Reading({ birth, entries, setSettings }: ReadingProps) {
   try {
     const { start, end } = birthWindow(birth, site);
     if (end !== start) return <Unknown birth={birth} site={site} start={start} end={end} />;
-    return <Results setSettings={setSettings} entries={entries} birth={birth} site={site} start={start} />;
+    return (
+      <Results
+        hidden={hidden}
+        updateEvents={updateEvents}
+        setSettings={setSettings}
+        entries={entries}
+        birth={birth}
+        site={site}
+        start={start}
+      />
+    );
   } catch (e) {
     return <p role="alert">{(e as Error).message} Choose Edit to correct the details.</p>;
   }

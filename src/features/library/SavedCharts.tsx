@@ -1,8 +1,20 @@
+import { useSession } from '../../app/session';
+import { Organize } from './Organize';
+import { type SavedLayout, initial, isLayout, presets } from '../charts/layout';
 import { useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronRight, FolderOpen, Download, Trash2, Upload } from 'lucide-react';
 import { describeBirth, type Birth } from '../birth/birth';
 import { saveFile } from '../../downloads/reports';
-import { addRecords, backup, download, recordKey, importData, type RecordEntry } from './library';
+import {
+  addRecords,
+  backup,
+  download,
+  planImport,
+  type Policy,
+  backupInfo,
+  importData,
+  type RecordEntry,
+} from './library';
 import { stars } from '../../astrology/sky';
 import { signs } from '../../astrology/chart';
 import { summaryFor } from './summary';
@@ -14,31 +26,66 @@ export function Library({
   remove,
   compact,
   append,
+  clear,
+  hidden,
 }: {
   entries: RecordEntry[];
+  clear: () => Promise<void>;
+  hidden: boolean;
   append: (rows: RecordEntry[]) => void;
-  open: (birth: Birth, id?: string) => void;
+  open: (birth: Birth, id?: string, notice?: string) => void;
   remove: (id: string) => void;
   compact: boolean;
 }) {
   const [batch, setBatch] = useState<Birth[]>();
-  const [keep, setKeep] = useState(false);
+  const { privateMode, storage } = useSession();
+  const [policy, choosePolicy] = useState<Policy>('Skip');
+  const [edit, organize] = useState<RecordEntry>();
+  const [clearing, confirmClear] = useState(false);
+  const [favourites, filterFavourites] = useState(false);
+  const [folder, filterFolder] = useState('');
+  const [layouts, withLayouts] = useState(false);
+  const [incoming, preview] = useState<SavedLayout[]>([]);
+  const [changed, version] = useState(false);
+  const key = 'planets.layouts.1';
+  function preferences() {
+    try {
+      const p = JSON.parse(storage.getItem(key) ?? 'null');
+      if (p && isLayout(p.current) && Array.isArray(p.layouts) && p.layouts.every(isLayout))
+        return p as ReturnType<typeof initial>;
+    } catch {
+      /* Storage is optional. */
+    }
+    return initial();
+  }
   const [busy, setBusy] = useState(false);
   const [personal, setPersonal] = useState(true);
   const [selected, select] = useState<string[]>([]);
   const [exporting, setExporting] = useState(false);
-  const seen = new Set(batch ? entries.map((e) => recordKey(e.birth)) : []);
-  const additions =
-    batch?.filter((b) => {
-      const key = recordKey(b);
-      if (!keep && seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    }) ?? [];
+  const additions = useMemo(() => planImport(batch ?? [], entries, policy), [batch, entries, policy]);
+  const restoreLayouts = layouts && incoming.length > 0;
   async function restore() {
     setBusy(true);
     try {
-      append(await addRecords(additions));
+      append(await addRecords(additions, privateMode));
+      if (restoreLayouts) {
+        try {
+          const pref = preferences();
+          const names = new Set(
+            [...Object.keys(presets), ...pref.layouts.map((l) => l.name)].map((s) => s.toLowerCase()),
+          );
+          for (const l of incoming) {
+            const name = l.name.toLowerCase();
+            if (!names.has(name)) {
+              pref.layouts.push(l);
+              names.add(name);
+            }
+          }
+          storage.setItem(key, JSON.stringify(pref));
+        } catch {
+          setError('Charts restored. Could not save optional layouts.');
+        }
+      }
     } catch {
       setError('Could not restore this backup. Your existing records are unchanged.');
     } finally {
@@ -63,9 +110,21 @@ export function Library({
     : entries.filter(({ id, birth }) => {
         const summary = summaries.get(id);
         return (
+          (!favourites || !!birth.favourite) &&
+          (!folder || birth.folder === folder) &&
           (!sign || sign === summary?.moon) &&
           (!star || star === summary?.star) &&
-          [birth.name, birth.place, birth.date, birth.notes, summary?.star, summary?.moon]
+          [
+            birth.name,
+            birth.place,
+            birth.date,
+            birth.notes,
+            birth.tags,
+            birth.folder,
+            birth.events?.map((e) => e.note).join(' '),
+            summary?.star,
+            summary?.moon,
+          ]
             .join(' ')
             .toLowerCase()
             .includes(query.trim().toLowerCase())
@@ -76,12 +135,23 @@ export function Library({
   async function load(file: File) {
     try {
       if (file.size > 16000000) throw new Error();
-      const data = importData(await file.text());
+      const raw = await file.text();
+      const meta = backupInfo(raw);
+      const data = importData(raw);
+      preview(meta.layouts);
+      version(meta.changed);
+      withLayouts(false);
       setError('');
       if (Array.isArray(data)) {
-        setKeep(false);
+        choosePolicy('Skip');
         setBatch(data);
-      } else open(data);
+      } else {
+        open(
+          data,
+          undefined,
+          meta.changed ? 'This file used older or unknown methods. Results have been recalculated.' : '',
+        );
+      }
     } catch {
       setError('Choose a valid Planets chart or library JSON file up to 16 MB.');
     }
@@ -108,6 +178,34 @@ export function Library({
         />
       </div>
       {error && <p role="alert">{error}</p>}
+      {!compact && entries.length > 0 && (
+        <>
+          <div className="row">
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={favourites}
+                onChange={(e) => filterFavourites(e.target.checked)}
+              />
+              Favourites
+            </label>
+            <button type="button" className="text-btn" onClick={() => confirmClear(true)}>
+              Clear saved charts
+            </button>
+          </div>
+          {!hidden && (
+            <label>
+              Folder
+              <select value={folder} onChange={(e) => filterFolder(e.target.value)}>
+                <option value="">All folders</option>
+                {[...new Set(entries.map((e) => e.birth.folder).filter(Boolean))].map((n) => (
+                  <option key={n}>{n}</option>
+                ))}
+              </select>
+            </label>
+          )}
+        </>
+      )}
       {!entries.length ? (
         <div className="empty">
           <FolderOpen />
@@ -161,6 +259,7 @@ export function Library({
               className="text-btn"
               onClick={() => {
                 select(entries.map((e) => e.id));
+                withLayouts(false);
                 setPersonal(true);
                 setExporting(true);
               }}
@@ -170,12 +269,18 @@ export function Library({
             </button>
           )}
           {!records.length && <p>No matching charts.</p>}
-          {records.map((entry) => (
+          {records.map((entry, index) => (
             <div key={entry.id} className="saved-row">
               <button type="button" onClick={() => open(entry.birth, entry.id)}>
                 <span>
-                  {entry.birth.name || entry.birth.place}
-                  <small>{describeBirth(entry.birth)}</small>
+                  {entry.birth.favourite ? '★ ' : ''}
+                  {hidden ? 'Chart ' + (index + 1) : entry.birth.name || entry.birth.place}
+                  {!hidden && (
+                    <>
+                      <small>{describeBirth(entry.birth)}</small>
+                      <small>{[entry.birth.folder, entry.birth.tags].filter(Boolean).join(' · ')}</small>
+                    </>
+                  )}
                   {summaries.get(entry.id) && (
                     <small>
                       Moon in {summaries.get(entry.id)?.moon} · {summaries.get(entry.id)?.star}
@@ -187,17 +292,32 @@ export function Library({
               <button
                 type="button"
                 className="export-row"
-                aria-label={'Export JSON for ' + (entry.birth.name || entry.birth.place)}
+                aria-label={
+                  'Export JSON for ' +
+                  (hidden ? 'chart ' + (index + 1) : entry.birth.name || entry.birth.place)
+                }
                 onClick={() => download(entry.birth)}
               >
                 <Download />
                 Export
               </button>
+              {!compact && !hidden && (
+                <button
+                  type="button"
+                  className="text-btn"
+                  aria-label={'Organize ' + (entry.birth.name || entry.birth.place)}
+                  onClick={() => organize(entry)}
+                >
+                  Edit
+                </button>
+              )}
               {!compact && (
                 <button
                   type="button"
                   className="icon"
-                  aria-label={'Delete ' + (entry.birth.name || entry.birth.place)}
+                  aria-label={
+                    'Delete ' + (hidden ? 'chart ' + (index + 1) : entry.birth.name || entry.birth.place)
+                  }
                   onClick={() => setPending(entry)}
                 >
                   <Trash2 />
@@ -211,9 +331,52 @@ export function Library({
               <ArrowUpRight />
             </a>
           ) : (
-            <p className="caption">Saved in this browser only. Export JSON before clearing site data.</p>
+            <p className="caption">
+              {privateMode
+                ? 'These records disappear when you end the session or reload.'
+                : 'Saved only in this browser. No automatic sync. Clearing site data removes records.'}{' '}
+              Individual JSON exports include private information. Use Back up charts to omit it.
+            </p>
           )}
         </>
+      )}
+      {edit && <Organize entry={edit} done={append} close={() => organize(undefined)} />}
+      {clearing && (
+        <Modal title="Clear saved charts?" close={() => confirmClear(false)}>
+          <p>
+            All {entries.length} saved charts and the current draft will be removed. This cannot be undone.
+          </p>
+          <button
+            type="button"
+            className="text-btn"
+            onClick={() => {
+              confirmClear(false);
+              select(entries.map((e) => e.id));
+              withLayouts(false);
+              setExporting(true);
+            }}
+          >
+            Back up first
+          </button>
+          <button
+            type="button"
+            className="primary"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                await clear();
+              } catch {
+                setError('Could not clear charts.');
+              } finally {
+                setBusy(false);
+                confirmClear(false);
+              }
+            }}
+          >
+            Delete all charts
+          </button>
+        </Modal>
       )}
       {exporting && (
         <Modal title="Back up charts" close={() => setExporting(false)}>
@@ -230,7 +393,7 @@ export function Library({
             </button>
           </div>
           <div className="choices">
-            {entries.map(({ id, birth }) => (
+            {entries.map(({ id, birth }, i) => (
               <label className="check" key={id}>
                 <input
                   type="checkbox"
@@ -239,13 +402,17 @@ export function Library({
                     select(e.target.checked ? [...selected, id] : selected.filter((k) => k !== id))
                   }
                 />
-                {birth.name} {describeBirth(birth)}
+                {hidden ? 'Chart ' + (i + 1) : birth.name + ' ' + describeBirth(birth)}
               </label>
             ))}
           </div>
           <label className="check">
             <input type="checkbox" checked={personal} onChange={(e) => setPersonal(e.target.checked)} />
-            Include names and notes
+            Include names, notes, events, tags and folders
+          </label>
+          <label className="check">
+            <input type="checkbox" checked={layouts} onChange={(e) => withLayouts(e.target.checked)} />
+            Include named layouts and their names
           </label>
           <button
             type="button"
@@ -255,6 +422,7 @@ export function Library({
               const data = backup(
                 entries.filter((e) => selected.includes(e.id)).map((e) => e.birth),
                 personal,
+                layouts ? preferences().layouts : undefined,
               );
               if (new Blob([data]).size > 16000000) {
                 setError('Select fewer charts to keep each backup under 16 MB.');
@@ -276,7 +444,10 @@ export function Library({
             if (!busy) setBatch(undefined);
           }}
         >
-          <p>{batch.length} records found. Existing charts will stay in this browser.</p>
+          <p>
+            {batch.length} records found.{' '}
+            {changed && 'Older or unknown calculation versions. Positions will be recalculated.'}
+          </p>
           <div className="choices">
             {batch.slice(0, 100).map((b, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: This read-only preview has fixed order and may contain identical records.
@@ -286,18 +457,45 @@ export function Library({
             ))}
             {batch.length > 100 && <p>Showing the first 100 records.</p>}
           </div>
-          <label className="check">
-            <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} />
-            Keep exact duplicates
+          <label>
+            Duplicates
+            <select value={policy} onChange={(e) => choosePolicy(e.target.value as Policy)}>
+              <option>Skip</option>
+              <option>Keep both</option>
+              <option>Replace</option>
+            </select>
           </label>
-          <button type="button" className="primary" disabled={busy || !additions.length} onClick={restore}>
+          <p>
+            {policy === 'Replace'
+              ? additions.filter((a) => a.id).length +
+                ' matching records will be overwritten by name, time and place. The last copy in the file wins.'
+              : 'Skip omits exact duplicates only.'}
+          </p>
+          {incoming.length > 0 && (
+            <label className="check">
+              <input type="checkbox" checked={layouts} onChange={(e) => withLayouts(e.target.checked)} />
+              Add {incoming.length} layouts, skipping existing names
+            </label>
+          )}
+          <button
+            type="button"
+            className="primary"
+            disabled={busy || (!additions.length && !restoreLayouts)}
+            onClick={restore}
+          >
             Save records ({additions.length})
           </button>
         </Modal>
       )}
       {pending && (
         <Modal title="Delete saved chart?" close={() => setPending(undefined)}>
-          <p>This will delete {pending.birth.name || pending.birth.place} from this browser.</p>
+          <p>
+            This will delete {hidden ? 'this chart' : pending.birth.name || pending.birth.place} from this
+            browser.
+          </p>
+          <button type="button" className="text-btn" onClick={() => download(pending.birth)}>
+            Export before deleting
+          </button>
           <button
             type="button"
             className="primary"
