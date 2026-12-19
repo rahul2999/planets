@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Find returns, eclipses, ingresses and conjunctions before or after a date.
+- Cast event and sunrise charts and fit a Vimshottari cycle to an interval.
+- Open Dasha entry charts through the sixth level and choose a custom year length.
+
+## Monthly tables
+
 - Choose topocentric, geometric or tropical positions and change the sunrise definition.
 - See planetary distances and daily speeds.
 - Filter and download a month of Panchang, Hora, ephemeris or transit data.

@@ -102,7 +102,7 @@ export function validSettings(value: unknown): value is Settings {
     (s.houses === undefined || houseSystems.includes(s.houses)) &&
     (s.anchor === undefined || ['Start', 'Middle'].includes(s.anchor)) &&
     (s.reference === undefined || ['Lagna', 'Moon', 'Sun'].includes(s.reference)) &&
-    (s.year === undefined || [360, 365.25, 365.2422, 365.25636].includes(s.year)) &&
+    (s.year === undefined || (Number.isFinite(s.year) && s.year >= 1 && s.year <= 1000)) &&
     (s.month === undefined || s.month === 'Amanta' || s.month === 'Purnimanta')
   );
 }

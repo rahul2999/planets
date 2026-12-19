@@ -25,3 +25,11 @@ KP uses the selected anchor of each house. Vimshottari proportions subdivide eac
 Topocentric positions subtract a sea-level observer in the Earth equatorial frame. Geometric positions use simultaneous heliocentric vectors and the geometric Moon. Apparent positions use the existing light-time and aberration conventions. The node axis stays geocentric. Fagan-Bradley and Usha-Shashi use J2000 offsets of 24.740300° and 20.057541° with the same precession and nutation convention as the other fixed epochs. Tropical has zero offset. Sunrise choices use the apparent upper limb, geometric center, or a geometric upper limb with a fixed 16 arcminute radius. Phase searches for the month name and eclipse searches retain their astronomical definitions.
 
 Open a daily Panchang or choose Explore → Ephemeris. The monthly tables use the site's civil time zone. Exact transits refine changes bracketed three hours apart, including directed partial aspects. A short reversal can fall between samples. The filter applies to CSV downloads. The motion table uses centered differences five minutes on either side of the chart time.
+
+## Returns and event charts
+
+Choose **Explore → Events** and set a local date and time. The first occurrence of a repeated time is used. Select either neighbouring event to inspect the sky, a division or sunrise for its local date. The chart time itself anchors solar progression (30° divided by N) and life cycles (UTC calendar years). The date range remains 1900–2100. The worker searches bounded intervals and can miss short reversals.
+
+Tajaka intervals split a full solar revolution into successive twelfths. Mean mode uses 365.25636 days. Tithi, Yoga and Nakshatra returns repeat the natal difference, sum or Moon longitude. Annual returns require the same solar sign. Daily Tithi returns advance by 12°. A new year uses the new Moon with the Sun in Pisces, an annual full Moon uses the Sun in Aries, and the financial year begins on April 1. These are selected conventions.
+
+Expand a period under Timing through Deha and choose **Period start chart**. A compressed Vimshottari cycle fits the selected interval or a chosen number of days or years. The Moon or rising point can be taken at birth or the event.

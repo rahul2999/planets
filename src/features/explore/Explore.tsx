@@ -3,7 +3,8 @@ import type { Sky } from '../../astrology/sky';
 import { Divisions } from './Divisions';
 import { KP } from './KP';
 import { Ephemeris } from './Ephemeris';
-const tools = { Ephemeris: Ephemeris, Divisions, 'KP & Prasna': KP };
+import { Events } from './Events';
+const tools = { Events: Events, Ephemeris: Ephemeris, Divisions, 'KP & Prasna': KP };
 export default function Explore({ data }: { data: Sky }) {
   const [tool, choose] = useState<keyof typeof tools>('Divisions');
   const Tool = tools[tool];
