@@ -8,7 +8,9 @@ import { Points } from './Points';
 import { Periods } from './Periods';
 import { Transits } from './Transits';
 import { Learning } from './Learning';
+import { SignPeriods } from './SignPeriods';
 const tools = {
+  'Rasi Dashas': SignPeriods,
   Strengths: Learning,
   Gochar: Transits,
   Dashas: Periods,

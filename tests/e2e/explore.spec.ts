@@ -157,3 +157,20 @@ test('find a natal Saham and compare annual period starts', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'Lagna › Antardasha' })).toBeVisible();
   await fits(page);
 });
+
+test('change Narayana strengths and examine a Kalachakra period', async ({ page }) => {
+  await button(page, 'Rasi Dashas').click();
+  await page.getByLabel('Event date').fill('2001-03-01');
+  await page.getByLabel('Period division').selectOption('D10');
+  await page.getByText('Inspect or change strengths').click();
+  await page.getByLabel('D10 Scorpio lord').selectOption('Ketu');
+  await page.getByLabel('First sign').selectOption('Leo');
+  await expect(page.getByText(/Starts in Leo/)).toBeVisible();
+  await page.getByLabel('Sign system').selectOption('Kalachakra');
+  await expect(page.getByRole('region', { name: 'Running signs' })).toContainText('Deha');
+  await page.getByLabel('Inspect sign period').selectOption('Antardasha');
+  await page.getByText(/Sign entry ·/).click();
+  await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Major sign periods' }).getByRole('row')).toHaveCount(10);
+  await fits(page);
+});

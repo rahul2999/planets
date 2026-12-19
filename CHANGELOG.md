@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Follow sign periods in Narayana, Kalachakra and more.
+- Inspect sign strengths or change which sign or lord wins.
+- Find the periods running on an event date and open their charts.
+
+## Annual periods and Sahams
+
 - Check all 36 Sahams and search for transits close to them.
 - Use the next event’s own interval when scaling periods.
 - Inspect Patyayini periods or progress the natal Moon and Lagna.
