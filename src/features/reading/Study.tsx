@@ -1,3 +1,4 @@
+import { Relationships } from './Relationships';
 import { Strengths, Reductions } from './Strengths';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { useState } from 'react';
@@ -7,8 +8,11 @@ import { planets, type Sky } from '../../astrology/sky';
 
 export function Study({ data }: { data: Sky }) {
   const [detail, setDetail] = useState<{ sign: string; planet: string; sources: string[] }>();
+  const [search, find] = useState('');
   const rows = conditions(data);
-  const results = combinations(data);
+  const results = combinations(data).filter(([name, , rule]) =>
+    (name + ' ' + rule).toLowerCase().includes(search.toLowerCase()),
+  );
   const matrix = bindus(data);
   return (
     <div className="study">
@@ -58,6 +62,7 @@ export function Study({ data }: { data: Sky }) {
             </tbody>
           </table>
         </ScrollRegion>
+        <Relationships data={data} />
       </section>
       <Indicators data={data} />
       <section className="panel report">
@@ -66,6 +71,11 @@ export function Study({ data }: { data: Sky }) {
           These are basic traditional tests. Schools differ on exceptions and cancellations. A match does not
           predict an outcome.
         </p>
+        <label>
+          Find a rule
+          <input type="search" value={search} onChange={(e) => find(e.target.value)} />
+        </label>
+        <p>{rows.map((r) => r.name + ' H' + r.house).join(' · ')}</p>
         {[true, false].map((hit) => (
           <details key={String(hit)} open={hit}>
             <summary>
