@@ -1,0 +1,26 @@
+import { test, expect } from '@playwright/test';
+import { start, button, fits } from './setup';
+test.beforeEach(start);
+test('review all six strengths, export the table and reduce Saturn points', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+  await button(page, 'Analysis').click();
+  const grid = page.getByRole('region', { name: 'Shadbala components' });
+  await expect(grid.getByRole('row')).toHaveCount(8);
+  await grid.getByRole('button', { name: 'Mercury' }).click();
+  await expect(page.getByRole('heading', { name: /Mercury .*420 Virupas/ })).toBeVisible();
+  await page.getByText('How these strengths add up').click();
+  await page.getByText('Other planetary strengths and states').click();
+  await page.getByText(/Bhava Bala · twelve/).click();
+  await expect(page.getByRole('region', { name: 'House strengths' }).getByRole('row')).toHaveCount(13);
+  const download = page.waitForEvent('download');
+  await button(page, 'Strength CSV').click();
+  expect((await download).suggestedFilename()).toBe('shadbala.csv');
+  await page.getByText(/Trikona, Ekadhipatya/).click();
+  await page.getByLabel('Reduce scores for').selectOption('6');
+  await fits(page);
+});

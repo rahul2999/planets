@@ -48,3 +48,6 @@
 .window-list small { display: block; font-size: .8rem; color: var(--muted); }
 .almanac-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); column-gap: 18px; }
 .almanac-facts > div { border-bottom: 1px solid var(--rule); }
+
+.matrix .many-points {background:color-mix(in srgb, #209874 14%,transparent)}
+.matrix .few-points {background:color-mix(in srgb, #d88325 12%,transparent)}
