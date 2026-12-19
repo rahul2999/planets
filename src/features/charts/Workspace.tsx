@@ -3,7 +3,7 @@ import {
   ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, Download, GripVertical, LayoutList, List,
   Plus, RotateCcw, SlidersHorizontal, X,
 } from 'lucide-react';
-import { exportGraphic } from '../../exports/graphic';
+import { exportGraphic } from '../../downloads/graphic';
 import { chartFor } from '../../astrology/varga';
 import { BirthSummary } from './BirthSummary';
 import { lords, mansion, planets, type Sky } from '../../astrology/sky';

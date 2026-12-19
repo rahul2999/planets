@@ -1,4 +1,4 @@
-import { saveFile } from '../../exports/reports';
+import { saveFile } from '../../downloads/reports';
 import { blank, validBirth, type Birth } from '../birth/birth';
 
 export interface RecordEntry {

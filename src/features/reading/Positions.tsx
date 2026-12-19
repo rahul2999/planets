@@ -5,7 +5,7 @@ import { karakas } from '../../astrology/indicators';
 import { lords, mansion, norm, planets, position, type Sky } from '../../astrology/sky';
 import { chartFor } from '../../astrology/varga';
 import { dignity } from '../../astrology/analysis';
-import { positionsCSV, saveFile } from '../../exports/reports';
+import { positionsCSV, saveFile } from '../../downloads/reports';
 
 const sanskrit = ['Surya','Chandra','Mangala','Budha','Guru','Shukra','Shani','Rahu','Ketu'];
 

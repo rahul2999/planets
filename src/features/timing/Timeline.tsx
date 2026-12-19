@@ -4,7 +4,7 @@ import { children, current, dasha, type Period } from '../../astrology/timing';
 import { dateISO } from '../../astrology/calendar';
 import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
-import { calendarFile, saveFile } from '../../exports/reports';
+import { calendarFile, saveFile } from '../../downloads/reports';
 import { taraBala } from '../../astrology/indicators';
 import { DateStepper } from '../../components/DateStepper';
 import { signs } from '../../astrology/chart';
