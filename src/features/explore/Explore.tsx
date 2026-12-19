@@ -1,0 +1,22 @@
+import { useState } from 'react';
+import type { Sky } from '../../astrology/sky';
+import { Divisions } from './Divisions';
+const tools = { Divisions };
+export default function Explore({ data }: { data: Sky }) {
+  const [tool, choose] = useState<keyof typeof tools>('Divisions');
+  const Tool = tools[tool];
+  return (
+    <div className="explore">
+      {Object.keys(tools).length > 1 && (
+        <div className="tool-menu">
+          {(Object.keys(tools) as (keyof typeof tools)[]).map((t) => (
+            <button type="button" aria-pressed={tool === t} key={t} onClick={() => choose(t)}>
+              {t}
+            </button>
+          ))}
+        </div>
+      )}
+      <Tool data={data} />
+    </div>
+  );
+}

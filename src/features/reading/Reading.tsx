@@ -28,6 +28,7 @@ import { options } from '../../astrology/divisions';
 import { divide } from '../../astrology/varga';
 import { Workspace } from '../charts/Workspace';
 
+const Explore = lazy(() => import('../explore/Explore'));
 const Reports = lazy(() => import('../reports/Reports').then((m) => ({ default: m.Reports })));
 function Unknown({ birth, site, start, end }: { birth: Birth; site: Place; start: number; end: number }) {
   const samples = useMemo(
@@ -226,12 +227,19 @@ function Results({
         </p>
       )}
       <fieldset className="switcher" aria-label="Chart tools">
-        {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis', 'Compare', 'Reports'].map((t) => (
-          <button type="button" key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
-            {t}
-          </button>
-        ))}
+        {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis', 'Compare', 'Reports', 'Explore'].map(
+          (t) => (
+            <button type="button" key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
+              {t}
+            </button>
+          ),
+        )}
       </fieldset>
+      {tab === 'Explore' && (
+        <Suspense fallback={<p>Preparing tools…</p>}>
+          <Explore data={data} />
+        </Suspense>
+      )}
       {tab === 'Charts' && <Workspace natal={data} />}
       {tab === 'Compare' && (
         <Compare manual={manual} setManual={setManual} hidden={hidden} data={data} entries={entries} />
