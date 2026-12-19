@@ -34,3 +34,21 @@ test('subdivide, change Hora and inspect a custom chart', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Yogas and Doshas' })).toBeVisible();
   await fits(page);
 });
+
+test('KP subs, quadrant settings and numbered Prasna', async ({ page }) => {
+  await button(page, 'KP & Prasna').click();
+  await page.locator('.settings summary').first().click();
+  await page.getByLabel('House system').selectOption('Placidus');
+  await page.getByLabel('Ayanamsa').selectOption('KP');
+  await page.locator('.settings summary').first().click();
+  await page.getByLabel('Match level').selectOption('Sub 5');
+  await expect(page.getByRole('region', { name: 'Stars and five sub-levels' }).getByRole('row')).toHaveCount(
+    23,
+  );
+  await page.getByLabel('Question number').fill('250');
+  await expect(page.getByText(/Choose a whole number/)).toBeVisible();
+  await page.getByLabel('Number system').selectOption('1800');
+  await page.getByLabel('Question number').fill('1800');
+  await expect(page.getByRole('region', { name: 'Prasna divisions' }).getByRole('row')).toHaveCount(17);
+  await fits(page);
+});

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { Sky } from '../../astrology/sky';
 import { Divisions } from './Divisions';
-const tools = { Divisions };
+import { KP } from './KP';
+const tools = { Divisions, 'KP & Prasna': KP };
 export default function Explore({ data }: { data: Sky }) {
   const [tool, choose] = useState<keyof typeof tools>('Divisions');
   const Tool = tools[tool];
