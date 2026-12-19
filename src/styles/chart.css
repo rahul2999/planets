@@ -1,7 +1,7 @@
 .wheel { max-width: 480px; width: 100%; display: block; margin: auto; }
 .paper { fill: var(--paper); }
-.sky { fill: #1e354b; }
-.dark .sky { fill: #0e1c2c; }
+.sky { fill: var(--sky); }
+
 .grid, .brass { stroke: var(--grid); fill: none; }
 .brass { stroke: var(--brass); }
 .ornament { fill: var(--brass); }
@@ -11,18 +11,18 @@ svg text {
   font: 29px var(--symbol);
   user-select: none;
 }
-.zodiac { fill: #fff4d8; font-size: 24px; }
+.zodiac { fill: var(--zodiac); font-size: 24px; }
 .number { font: 16px var(--serif); fill: var(--muted); }
-.focus-symbol { font-size: 60px; fill: #f5cf8a; }
-.Sun { --tint: #ad6310; }
-.Moon { --tint: #516ca2; }
-.Mars { --tint: #ad4d3e; }
-.Mercury { --tint: #307165; }
-.Jupiter { --tint: #925f1b; }
-.Venus { --tint: #a34870; }
-.Saturn { --tint: #505981; }
-.Rahu { --tint: #306981; }
-.Ketu { --tint: #835984; }
+.focus-symbol { font-size: 60px; fill: var(--focus); }
+.Sun { --tint: var(--Sun); }
+.Moon { --tint: var(--Moon); }
+.Mars { --tint: var(--Mars); }
+.Mercury { --tint: var(--Mercury); }
+.Jupiter { --tint: var(--Jupiter); }
+.Venus { --tint: var(--Venus); }
+.Saturn { --tint: var(--Saturn); }
+.Rahu { --tint: var(--Rahu); }
+.Ketu { --tint: var(--Ketu); }
 .marker, .line { --tone: var(--tint); }
 .dark :is(.marker, .line) { --tone: color-mix(in srgb, var(--tint), white 50%); }
 .marker { cursor: pointer; fill: var(--tone); }
@@ -57,8 +57,8 @@ svg text {
 .chart-name { font: 1.24rem var(--serif); text-align: left; overflow-wrap: anywhere; }
 .chart-name > span:first-child { font: 650 .88rem system-ui; background: var(--wash); border-radius: 6px; color: var(--accent); padding: 6px 8px; }
 .chart-name svg { width: 15px; }
-.styles { display: grid; grid-template-columns: repeat(5,1fr); padding: 3px; margin: 4px 0 12px; border-radius: 12px; background: var(--canvas); border: 1px solid var(--rule); }
-.styles button { font-size: .84rem; border-radius: 9px; }
+.styles { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding: 3px; margin: 4px 0 12px; border-radius: 12px; background: var(--canvas); border: 1px solid var(--rule); }
+.styles button { min-width:0;overflow-wrap:anywhere;font-size: .8rem;padding-inline:2px; border-radius: 9px; }
 .styles button[aria-pressed=true] { background: var(--action); color: var(--contrast); }
 .symbol-switch { font-size: 1.3rem; font-family: var(--symbol); }
 .symbol-switch[aria-pressed=true] { font: 1rem var(--serif); }
@@ -172,3 +172,7 @@ svg text {
   .overview > div:nth-child(odd) { border-left: none; }
   .overview > div:nth-child(even) { border-left: 1px solid var(--rule); }
 }
+
+.chart-name {max-width:100%;flex-wrap:wrap}
+.line > span {overflow-wrap:anywhere;min-width:0}
+@container (max-width: 380px) { .styles {grid-template-columns:repeat(3,minmax(0,1fr))} }

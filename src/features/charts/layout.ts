@@ -5,7 +5,14 @@ export { divisions, options, type Division };
 
 export const title = (id: Division) => id + ' · ' + divisions[id][0];
 
-export const styles = ['North Indian', 'South Indian', 'East Indian', 'Wheel', 'Table'] as const;
+export const styles = [
+  'North Indian',
+  'South Indian',
+  'South Indian · Irregular',
+  'East Indian',
+  'Wheel',
+  'Table',
+] as const;
 export type Style = (typeof styles)[number];
 export interface View {
   division: Division;

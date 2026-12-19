@@ -4,10 +4,10 @@ import { exportGraphic } from '../../downloads/graphic';
 import { dasha } from '../../astrology/timing';
 import { chartFor, methods } from '../../astrology/varga';
 import { lords, mansion, planets, type Sky } from '../../astrology/sky';
-import { signs } from '../../astrology/chart';
+import { useNames } from './names';
 import { Kundli } from './Kundli';
 import { Positions, Wheel } from './Wheel';
-import { divisions, placements, styles, title, type Style, type View } from './layout';
+import { divisions, placements, styles, type Style, type View } from './layout';
 
 export function ChartCard({
   item,
@@ -25,7 +25,8 @@ export function ChartCard({
   replace: () => void;
 }) {
   const { division, collapsed, style, symbols } = item;
-  const [label, sampleAsc] = divisions[division];
+  const labels = useNames();
+  const [, sampleAsc] = divisions[division];
   const { ascendant, bodies } = useMemo(
     () => (natal ? chartFor(natal, division) : { ascendant: sampleAsc, bodies: placements(division) }),
     [natal, division, sampleAsc],
@@ -38,7 +39,7 @@ export function ChartCard({
       : [7, ...(i === 2 ? [4, 8] : i === 4 ? [5, 9] : i === 6 ? [3, 10] : [])].map(
           (n) => ((bodies[i].house + n - 2) % 12) + 1,
         );
-  const names = (items: typeof bodies) => items.map((b) => b.name).join(', ') || 'None';
+  const names = (items: typeof bodies) => items.map((b) => labels.planet(b.name)).join(', ') || 'None';
   const periods = natal
     ? dasha(natal.at, natal.longitudes[1], natal.settings.year).filter((p) => p.lord === selection)
     : [];
@@ -49,11 +50,16 @@ export function ChartCard({
     onSelect: (body: typeof selected) => choose(bodies.indexOf(body)),
   };
   return (
-    <article className="chart panel" id={'view-' + division} tabIndex={-1} aria-label={title(division)}>
+    <article
+      className="chart panel"
+      id={'view-' + division}
+      tabIndex={-1}
+      aria-label={labels.title(division)}
+    >
       <div className="row">
         <h2>
           <button type="button" className="chart-name" title="Replace chart" onClick={replace}>
-            <span>{division}</span> {label}
+            <span>{division}</span> {labels.division(division)}
             <span className="sr-only"> · Replace chart</span>
             <ChevronDown />
           </button>
@@ -72,7 +78,7 @@ export function ChartCard({
             <Download />
           </button>
         )}
-        {!collapsed && style.endsWith('Indian') && (
+        {!collapsed && style.includes('Indian') && (
           <button
             type="button"
             className="icon symbol-switch"
@@ -115,7 +121,7 @@ export function ChartCard({
                   aria-pressed={style === option}
                   onClick={() => update({ style: option })}
                 >
-                  {option.split(' ')[0]}
+                  {option.endsWith('Irregular') ? 'Uneven' : option.split(' ')[0]}
                 </button>
               ))}
             </fieldset>
@@ -128,7 +134,8 @@ export function ChartCard({
                 <Kundli
                   {...chart}
                   east={style === 'East Indian'}
-                  south={style === 'South Indian'}
+                  south={style.startsWith('South')}
+                  irregular={style.endsWith('Irregular')}
                   symbols={symbols}
                   lines={item.lines ? targets(selection) : undefined}
                   names={item.names}
@@ -138,18 +145,18 @@ export function ChartCard({
             )}
             <div className="reading" aria-live="polite">
               <h3>
-                {selected.name}
-                {selected.retrograde && ' ℞'} in {selected.sign} · House {selected.house}
+                {labels.planet(selected.name)}
+                {selected.retrograde && ' ℞'} in {labels.sign(selected.index)} · House {selected.house}
               </h3>
               <p>
                 {!natal && division === 'D1'
                   ? selected.prompt
-                  : `${selected.position} · ${signs[ascendant]} Lagna`}
+                  : `${selected.position} · ${labels.sign(ascendant)} Lagna`}
               </p>
               {star && (
                 <p>
-                  Sign lord · {planets[lords[selected.index]]} · Birth star · {star.name} {star.pada} (
-                  {star.lord})
+                  Sign lord · {labels.planet(planets[lords[selected.index]])} · Birth star · {star.name}{' '}
+                  {star.pada} ({labels.planet(star.lord)})
                 </p>
               )}
               {natal && (
@@ -175,7 +182,7 @@ export function ChartCard({
                       .map((p) => new Date(p.start).getUTCFullYear() + '–' + new Date(p.end).getUTCFullYear())
                       .join(', ')}
                   </p>
-                  {style.endsWith('Indian') &&
+                  {style.includes('Indian') &&
                     (
                       [
                         ['degrees', 'Degrees'],

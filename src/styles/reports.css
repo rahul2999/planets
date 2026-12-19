@@ -16,7 +16,7 @@
 @page planets-letter {size:letter portrait;margin:12mm}
 @page planets-letter-wide {size:letter landscape;margin:12mm}
 @media print {
- .no-print, .app:has(.reports) > :not(.workspace), .workspace:has(.reports) > :not(.reports) {display:none !important}
+ .no-print, .app:has(.reports) > :not(.workspace), .workspace:has(.reports) > :not(.reports,.print-heading) {display:none !important}
  .app:has(.reports) {background:white;min-height:0;--ink:#142d43;--muted:#344355;--brass:#84531c;--rule:#ccc;--paper:white;--wash:white}
  .workspace:has(.reports),.report-sheet {margin:0;max-width:none;width:100%;background:white;padding:0;border:none;break-inside:auto}
  body:has(.a4-tall){page:planets-a4}

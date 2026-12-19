@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Change text size and colors from Appearance.
+- Choose regional chart names or a second South Indian layout.
+- Add an optional heading to printed charts and reports.
+
+## Strengths and learning aids
+
 - Compare the four Vimsopaka scores and see each contribution.
 - Look up Amsa rulers and planetary states.
 - Highlight aspects, relationships and Argala in a division.

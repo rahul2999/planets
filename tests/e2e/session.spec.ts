@@ -91,3 +91,19 @@ test('dated notes follow a working chart and portable layouts skip name collisio
   await page.getByLabel('Find saved charts').fill('milestone');
   await expect(page.locator('.saved-row')).toHaveCount(1);
 });
+
+test('the print heading follows hide details and stays out of private sessions', async ({ page }) => {
+  await button(page, 'Appearance').click();
+  await page.getByLabel('Print heading').fill('Example heading');
+  await button(page, 'Apply').click();
+  await save(page, 'Test chart');
+  await page.getByRole('link', { name: 'Charts', exact: true }).click();
+  await expect(page.locator('.print-heading')).toHaveCount(1);
+  await button(page, 'Hide details').click();
+  await expect(page.locator('.print-heading')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Saved', exact: true }).click();
+  await button(page, 'Start private session').click();
+  await button(page, 'Continue privately').click();
+  await button(page, 'Appearance').click();
+  await expect(page.getByLabel('Print heading')).toHaveValue('');
+});

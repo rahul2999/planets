@@ -1,4 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { Display } from './Display';
+import { key, loadAppearance, variables, type Appearance } from './appearance';
+import { LanguageContext } from '../features/charts/names';
+import { useSession } from './session';
+import { useEffect, type CSSProperties, useRef, useState } from 'react';
 import {
   BookOpen,
   Bookmark,
@@ -9,6 +13,7 @@ import {
   Home as House,
   Moon,
   Orbit,
+  Palette,
   Pencil,
   Printer,
   Sun,
@@ -65,6 +70,25 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
 
   const [page, setPage] = useState(currentPage);
   const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches);
+  const { storage } = useSession();
+  const [appearance, apply] = useState(() => loadAppearance(storage));
+  const [display, show] = useState(false);
+  function saveAppearance(value: Appearance) {
+    apply(value);
+    show(false);
+    try {
+      storage.setItem(key, JSON.stringify(value));
+    } catch {
+      setWarning('Appearance is temporary because browser storage is unavailable.');
+    }
+  }
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.fontSize = String((93.75 * appearance.scale) / 100) + '%';
+    return () => {
+      root.style.fontSize = '';
+    };
+  }, [appearance.scale]);
   const [guide, setGuide] = useState(false);
   const [draft, setDraft] = useState(blank);
   const [active, setActive] = useState<Birth | null>(null);
@@ -144,169 +168,187 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
     />
   );
   return (
-    <div className={'app' + (dark ? ' dark' : '')}>
-      <header>
-        <div className="bar">
-          <a className="site-name" href="#home">
-            <img alt="" width="36" height="36" src={stars} />
-            Planets
-          </a>
-          <nav aria-label="Main">
-            {navigation.map(([hash, Icon, label]) => (
-              <a key={hash} href={hash} aria-current={page === hash ? 'page' : undefined}>
-                <Icon />
-                {label}
-              </a>
-            ))}
-          </nav>
-          <button type="button" className="guide" onClick={() => setGuide(true)}>
-            <BookOpen />
-            Chart guide
-          </button>
-          <button
-            type="button"
-            className="icon theme"
-            aria-label="Dark theme"
-            aria-pressed={dark}
-            onClick={() => setDark(!dark)}
-          >
-            {dark ? <Sun /> : <Moon />}
-          </button>
-        </div>
-      </header>
-      {privateMode && (
-        <div className="notice no-print">
-          Private session · Charts and settings stay in this tab until reload.{' '}
-          <button type="button" className="text-btn" onClick={() => ask(true)}>
-            End session
-          </button>
-        </div>
-      )}
-      {warning && <p role="alert">{warning}</p>}
-      {page === '#home' && (
-        <Home birth={draft} update={setDraft} preview={(birth) => open(birth)}>
-          {library}
-        </Home>
-      )}
-      {page === '#changelog' && <Changelog />}
-      {page === '#saved' && (
-        <main tabIndex={-1} className="saved-page">
-          <div className="row">
+    <LanguageContext.Provider value={appearance.language}>
+      <div
+        className={'app' + (dark ? ' dark' : '')}
+        style={variables(dark ? appearance.dark : appearance.light) as CSSProperties}
+      >
+        <header>
+          <div className="bar">
+            <a className="site-name" href="#home">
+              <img alt="" width="36" height="36" src={stars} />
+              Planets
+            </a>
+            <nav aria-label="Main">
+              {navigation.map(([hash, Icon, label]) => (
+                <a key={hash} href={hash} aria-current={page === hash ? 'page' : undefined}>
+                  <Icon />
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <button type="button" className="guide" aria-label="Chart guide" onClick={() => setGuide(true)}>
+              <BookOpen />
+              <span>Chart guide</span>
+            </button>
+            <button
+              type="button"
+              className="icon"
+              aria-label="Appearance"
+              title="Appearance"
+              onClick={() => show(true)}
+            >
+              <Palette />
+            </button>
+            <button
+              type="button"
+              className="icon theme"
+              aria-label="Dark theme"
+              aria-pressed={dark}
+              onClick={() => setDark(!dark)}
+            >
+              {dark ? <Sun /> : <Moon />}
+            </button>
+          </div>
+        </header>
+        {privateMode && (
+          <div className="notice no-print">
+            Private session · Charts and settings stay in this tab until reload.{' '}
             <button type="button" className="text-btn" onClick={() => ask(true)}>
-              {privateMode ? 'Leave private session' : 'Start private session'}
-            </button>
-            <button type="button" className="text-btn" aria-pressed={hidden} onClick={() => hide(!hidden)}>
-              {hidden ? 'Show details' : 'Hide details'}
+              End session
             </button>
           </div>
-          {library}
-        </main>
-      )}
-      {page === '#charts' && (
-        <main tabIndex={-1} className="workspace">
-          <div className="row chart-title">
-            <div>
-              <h1>{(!hidden && active?.name) || (active ? 'Birth chart' : 'Sample chart')}</h1>
-              {active && !hidden && <p>{describeBirth(active)}</p>}
+        )}
+        {warning && <p role="alert">{warning}</p>}
+        {page === '#home' && (
+          <Home birth={draft} update={setDraft} preview={(birth) => open(birth)}>
+            {library}
+          </Home>
+        )}
+        {page === '#changelog' && <Changelog />}
+        {page === '#saved' && (
+          <main tabIndex={-1} className="saved-page">
+            <div className="row">
+              <button type="button" className="text-btn" onClick={() => ask(true)}>
+                {privateMode ? 'Leave private session' : 'Start private session'}
+              </button>
+              <button type="button" className="text-btn" aria-pressed={hidden} onClick={() => hide(!hidden)}>
+                {hidden ? 'Show details' : 'Hide details'}
+              </button>
             </div>
-            {active ? (
-              <div className="actions">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDraft(blank);
-                    location.hash = 'home';
-                  }}
-                >
-                  New chart
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDraft(active);
-                    location.hash = 'home';
-                  }}
-                >
-                  <Pencil />
-                  Edit
-                </button>
-                <button type="button" disabled={saving || !!savedId} onClick={() => save(active)}>
-                  {savedId ? (
-                    <>
-                      <Check />
-                      Saved
-                    </>
-                  ) : (
-                    <>
-                      <Bookmark />
-                      Save
-                    </>
-                  )}
-                </button>
-                <button type="button" aria-pressed={hidden} onClick={() => hide(!hidden)}>
-                  {hidden ? 'Show details' : 'Hide details'}
-                </button>
-                <button type="button" onClick={() => download(active)}>
-                  <Download />
-                  Export JSON
-                </button>
-                <button type="button" onClick={() => window.print()} title="Print" aria-label="Print">
-                  <Printer />
-                </button>
+            {library}
+          </main>
+        )}
+        {page === '#charts' && (
+          <main tabIndex={-1} className="workspace">
+            {!hidden && appearance.heading && <div className="print-heading">{appearance.heading}</div>}
+            <div className="row chart-title">
+              <div>
+                <h1>{(!hidden && active?.name) || (active ? 'Birth chart' : 'Sample chart')}</h1>
+                {active && !hidden && <p>{describeBirth(active)}</p>}
               </div>
-            ) : (
-              <a className="text-btn" href="#home">
-                <Pencil />
-                New chart
-              </a>
+              {active ? (
+                <div className="actions">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDraft(blank);
+                      location.hash = 'home';
+                    }}
+                  >
+                    New chart
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDraft(active);
+                      location.hash = 'home';
+                    }}
+                  >
+                    <Pencil />
+                    Edit
+                  </button>
+                  <button type="button" disabled={saving || !!savedId} onClick={() => save(active)}>
+                    {savedId ? (
+                      <>
+                        <Check />
+                        Saved
+                      </>
+                    ) : (
+                      <>
+                        <Bookmark />
+                        Save
+                      </>
+                    )}
+                  </button>
+                  <button type="button" aria-pressed={hidden} onClick={() => hide(!hidden)}>
+                    {hidden ? 'Show details' : 'Hide details'}
+                  </button>
+                  <button type="button" onClick={() => download(active)}>
+                    <Download />
+                    Export JSON
+                  </button>
+                  <button type="button" onClick={() => window.print()} title="Print" aria-label="Print">
+                    <Printer />
+                  </button>
+                </div>
+              ) : (
+                <a className="text-btn" href="#home">
+                  <Pencil />
+                  New chart
+                </a>
+              )}
+            </div>
+            {!hidden && active?.notes && (
+              <details className="private-notes">
+                <summary>Private notes</summary>
+                <p>{active.notes}</p>
+              </details>
             )}
-          </div>
-          {!hidden && active?.notes && (
-            <details className="private-notes">
-              <summary>Private notes</summary>
-              <p>{active.notes}</p>
-            </details>
-          )}
-          {active ? (
-            <Reading
-              birth={active}
-              hidden={hidden}
-              updateEvents={(events) => {
-                revision.current++;
-                setActive({ ...active, events });
-                setSavedId(undefined);
-              }}
-              entries={entries.filter((entry) => entry.id !== savedId)}
-              setSettings={(settings) => {
-                revision.current++;
-                setActive({ ...active, settings });
-                setSavedId(undefined);
-              }}
-            />
-          ) : (
-            <>
-              <div className="notice">Fictional example · Use New chart for your own birth details.</div>
-              <Workspace />
-            </>
-          )}
-        </main>
-      )}
-      {confirm && (
-        <Modal
-          title={privateMode ? 'End private session?' : 'Start private session?'}
-          close={() => ask(false)}
-        >
-          <p>
-            {privateMode
-              ? 'This clears all private charts and preferences. Export any records you want to keep before leaving.'
-              : 'Your saved library stays on this device and will be hidden. This clears your open chart and unfinished form. New saves will stay in memory only until you leave or reload. Downloads remain on disk.'}
-          </p>
-          <button type="button" className="primary" onClick={toggle}>
-            {privateMode ? 'Clear private session' : 'Continue privately'}
-          </button>
-        </Modal>
-      )}
-      {guide && <ChartGuide close={() => setGuide(false)} />}
-    </div>
+            {active ? (
+              <Reading
+                birth={active}
+                hidden={hidden}
+                updateEvents={(events) => {
+                  revision.current++;
+                  setActive({ ...active, events });
+                  setSavedId(undefined);
+                }}
+                entries={entries.filter((entry) => entry.id !== savedId)}
+                setSettings={(settings) => {
+                  revision.current++;
+                  setActive({ ...active, settings });
+                  setSavedId(undefined);
+                }}
+              />
+            ) : (
+              <>
+                <div className="notice">Fictional example · Use New chart for your own birth details.</div>
+                <Workspace />
+              </>
+            )}
+          </main>
+        )}
+        {confirm && (
+          <Modal
+            title={privateMode ? 'End private session?' : 'Start private session?'}
+            close={() => ask(false)}
+          >
+            <p>
+              {privateMode
+                ? 'This clears all private charts and preferences. Export any records you want to keep before leaving.'
+                : 'Your saved library stays on this device and will be hidden. This clears your open chart and unfinished form. New saves will stay in memory only until you leave or reload. Downloads remain on disk.'}
+            </p>
+            <button type="button" className="primary" onClick={toggle}>
+              {privateMode ? 'Clear private session' : 'Continue privately'}
+            </button>
+          </Modal>
+        )}
+        {guide && <ChartGuide close={() => setGuide(false)} />}
+        {display && (
+          <Display current={appearance} dark={dark} close={() => show(false)} save={saveAppearance} />
+        )}
+      </div>
+    </LanguageContext.Provider>
   );
 }
