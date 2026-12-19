@@ -68,3 +68,20 @@ test('downloads a positions table and a calendar event locally', async ({page}) 
   expect((await ics).suggestedFilename()).toBe('planets-Mahadasha.ics');
   await fits(page);
 });
+
+test('loads the local index only on demand and filters saved charts by Moon and star', async ({page}) => {
+  expect(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('/atlas-')))).toBe(false);
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page,'Calculate chart').click();
+  await button(page,'Save').click();
+  await expect(button(page,'Saved')).toBeVisible();
+  await page.getByRole('link',{name:'Saved'}).click();
+  await page.getByLabel('Moon sign').selectOption('Aries');
+  await expect(page.getByText('No matching charts.')).toBeVisible();
+  await page.getByLabel('Moon sign').selectOption('Libra');
+  await page.getByLabel('Nakshatra').selectOption('Swati');
+  await expect(page.locator('.saved-row')).toContainText('Libra · Swati');
+});

@@ -102,6 +102,7 @@ export function App() {
           <button type="button" onClick={() => window.print()} title="Print" aria-label="Print"><Printer/></button>
         </div> : <a className="text-btn" href="#home"><Pencil/>New chart</a>}
       </div>
+      {active?.notes && <details className="private-notes"><summary>Private notes</summary><p>{active.notes}</p></details>}
       {active ? <Reading birth={active} entries={entries.filter(entry => entry.id !== savedId)}
         setSettings={settings => {
           revision.current++;

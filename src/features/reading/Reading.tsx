@@ -15,8 +15,8 @@ import { Timing } from '../timing/Timeline';
 import { Workspace } from '../charts/Workspace';
 
 function Unknown({ birth, site, start, end }: {birth: Birth; site: Place; start: number; end: number}) {
-  const samples = useMemo(() => Array.from({length: 25}, (_, i) => sky(start + (end - start) * i / 24, site)),
-    [start, end, site]);
+  const samples = useMemo(() => Array.from({length: 25}, (_, i) => sky(start + (end - start) * i / 24, site, birth.settings)),
+    [start, end, site, birth.settings]);
   const possibilities = (values: string[]) => [...new Set(values)].join(' → ');
   return <section className="panel report">
     <h2>{birth.precision === 'Unknown' ? 'Birth time unknown' : 'Possible placements'}</h2>
@@ -88,7 +88,7 @@ function Results({ birth, entries, site, start, setSettings }: ReadingProps & {s
 }
 
 export function Reading({ birth, entries, setSettings }: ReadingProps) {
-  const atlas = useAtlas();
+  const atlas = useAtlas(!birth.site);
   const site = birth.site ?? findPlaces(birth.place).find(p => p.name === birth.place) ?? atlas?.byName(birth.place);
   if (!site) return <p className="notice">Choose Edit to confirm the birthplace and time zone for this earlier record.</p>;
   try {

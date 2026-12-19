@@ -109,7 +109,11 @@ export function Day() {
     hour: 'numeric', minute: '2-digit', timeZone: place.zone,
   }) ?? '—';
   const rahu = periods[0];
-  const atlas = useAtlas();
+  const [restoreCity] = useState(() => {
+    try {return !!localStorage.getItem(preference);}
+    catch {return false;}
+  });
+  const atlas = useAtlas(open || restoreCity);
   useEffect(() => {
     try {
       const name = localStorage.getItem(preference);

@@ -1,8 +1,11 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronRight, FolderOpen, Download, Trash2, Upload } from 'lucide-react';
 import { describeBirth, type Birth } from '../birth/birth';
 import { saveFile } from '../../downloads/reports';
-import { addRecords, backup, download, exportFile, importData, type RecordEntry } from './library';
+import { addRecords, backup, download, recordKey, importData, type RecordEntry } from './library';
+import { stars } from '../../astrology/sky';
+import { signs } from '../../astrology/chart';
+import { summaryFor } from './summary';
 import { Modal } from '../../components/Modal';
 
 export function Library({ entries, open, remove, compact, append }: {
@@ -18,9 +21,9 @@ export function Library({ entries, open, remove, compact, append }: {
   const [personal, setPersonal] = useState(true);
   const [selected, select] = useState<string[]>([]);
   const [exporting, setExporting] = useState(false);
-  const seen = new Set(batch ? entries.map(e => exportFile(e.birth)) : []);
+  const seen = new Set(batch ? entries.map(e => recordKey(e.birth)) : []);
   const additions = batch?.filter(b => {
-    const key = exportFile(b);
+    const key = recordKey(b);
     if (!keep && seen.has(key)) return false;
     seen.add(key);
     return true;
@@ -35,8 +38,18 @@ export function Library({ entries, open, remove, compact, append }: {
   const [pending, setPending] = useState<RecordEntry>();
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
-  const records = compact ? entries.slice(0, 3) : entries.filter(({birth}) =>
-    [birth.name, birth.place, birth.date].join(' ').toLowerCase().includes(query.toLowerCase()));
+  const [sign,setSign] = useState('');
+  const [star,setStar] = useState('');
+  const [order,setOrder] = useState('Recently saved');
+  const summaries = useMemo(() => new Map((compact ? entries.slice(0,3) : entries).map(entry =>
+    [entry.id,summaryFor(entry.birth)])),[compact,entries]);
+  const records = compact ? entries.slice(0,3) : entries.filter(({id,birth}) => {
+    const summary = summaries.get(id);
+    return (!sign || sign===summary?.moon) && (!star || star === summary?.star) &&
+      [birth.name, birth.place, birth.date, birth.notes, summary?.star, summary?.moon].join(' ').toLowerCase().includes(query.trim().toLowerCase());
+  });
+  if (order === 'Birthday') records.sort((a,b) => a.birth.date.localeCompare(b.birth.date));
+  if (order === 'Name') records.sort((a,b) => a.birth.name.localeCompare(b.birth.name));
   async function load(file: File) {
     try {
       if (file.size > 16000000) throw new Error();
@@ -64,13 +77,25 @@ export function Library({ entries, open, remove, compact, append }: {
       <span>Charts you save will appear here on this device.</span></div> : <>
       {!compact && <input type="search" aria-label="Find saved charts" placeholder="Search saved charts"
         value={query} onChange={event => setQuery(event.target.value)}/>}
+      {!compact && <div className="fields library-filters">
+        <label>Moon sign<select value={sign} onChange={e => setSign(e.target.value)}>
+          <option value="">All signs</option>{signs.map(s => <option key={s}>{s}</option>)}
+        </select></label>
+        <label>Nakshatra<select value={star} onChange={e => setStar(e.target.value)}>
+          <option value="">All stars</option>{stars.map(s => <option key={s}>{s}</option>)}
+        </select></label>
+        <label>Sort by<select value={order} onChange={e => setOrder(e.target.value)}>
+          {['Recently saved','Birthday','Name'].map(s => <option key={s}>{s}</option>)}
+        </select></label>
+      </div>}
       {!compact && <button type="button" className="text-btn" onClick={() => {
         select(entries.map(e => e.id)); setPersonal(true); setExporting(true);
       }}><Download/>Back up charts</button>}
       {!records.length && <p>No matching charts.</p>}
       {records.map(entry => <div key={entry.id} className="saved-row">
         <button type="button" onClick={() => open(entry.birth, entry.id)}>
-          <span>{entry.birth.name || entry.birth.place}<small>{describeBirth(entry.birth)}</small></span>
+          <span>{entry.birth.name || entry.birth.place}<small>{describeBirth(entry.birth)}</small>
+            {summaries.get(entry.id) && <small>Moon in {summaries.get(entry.id)?.moon} · {summaries.get(entry.id)?.star}</small>}</span>
           <ChevronRight/>
         </button>
         <button type="button" className="export-row" aria-label={'Export JSON for ' + (entry.birth.name || entry.birth.place)}

@@ -34,7 +34,7 @@ export function validBirth(data: unknown): data is Birth {
     && (value.fold === undefined || value.fold === 'first' || value.fold === 'second')
     && precisions.includes(value.precision)
     && (value.precision === 'Unknown' ? !value.time : clock.test(value.time))
-    && (value.precision === 'Time range' ? clock.test(value.end) && value.end > value.time : !value.end)
+    && (value.precision === 'Time range' ? clock.test(value.end) && value.end.padEnd(8,':00') > value.time.padEnd(8,':00') : !value.end)
     && value.name.length <= 80 && value.notes.length <= 2000
     && value.place.trim().length > 0 && value.place.length <= 150;
 }

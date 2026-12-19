@@ -11,6 +11,11 @@ export function exportFile(birth: Birth) {
   return JSON.stringify({ format: 'planets-birth', version: 1, birth }, null, 2);
 }
 
+// Normalize optional fields and object key order before comparing imports.
+export function recordKey(birth: Birth) {
+  return JSON.stringify(parseFile(exportFile(birth)));
+}
+
 export function parseFile(raw: string): Birth {
   return readChart(JSON.parse(raw));
 }

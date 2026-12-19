@@ -14,7 +14,7 @@ interface HomeProps {
 }
 
 export function Home({ birth, update, preview, children }: HomeProps) {
-  const atlas = useAtlas();
+  const atlas = useAtlas(!!birth.place && !birth.site);
   const [repeated, setRepeated] = useState(false);
   const [error, setError] = useState('');
   const change = (patch: Partial<Birth>) => {

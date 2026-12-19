@@ -5,7 +5,6 @@ import { findPlaces, type Place } from '../../locations/places';
 import { useAtlas } from '../../locations/useAtlas';
 
 export function Location({ birth, change }: {birth: Birth; change: (patch: Partial<Birth>) => void}) {
-  const atlas = useAtlas();
   const request = useRef(0);
   const latest = useRef(change);
   latest.current = change;
@@ -13,6 +12,7 @@ export function Location({ birth, change }: {birth: Birth; change: (patch: Parti
   const [manual, setManual] = useState(false);
   const [focused, setFocused] = useState(false);
   const [progress, setProgress] = useState('');
+  const atlas = useAtlas(focused || manual);
   const matches = (atlas?.search ?? findPlaces)(birth.place).slice(0, 7);
   const site = birth.site;
   const validSite = !!site && Number.isFinite(site.lat) && Number.isFinite(site.lon) && !!site.zone;
