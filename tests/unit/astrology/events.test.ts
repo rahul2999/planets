@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { eventPair, type Query } from '../../../src/astrology/events';
+import { eventWindow, eventPair, type Query } from '../../../src/astrology/events';
 import { sky, day, difference, longitudeAt } from '../../../src/astrology/sky';
 const data = sky(Date.UTC(2000, 0, 1, 12), { name: 'Test', lat: 28.61, lon: 77.2, zone: 'Asia/Kolkata' });
 const q: Query = {
@@ -48,4 +48,13 @@ test('previous and next eclipses and returns choose separate times', () => {
 test('a D30 solar progression advances one degree', () => {
   const [, t] = eventPair({ ...q, kind: 'Solar progression', division: 'D30' });
   expect(difference(longitudeAt(t ?? 0, 0, data.settings), data.longitudes[0])).toBeCloseTo(1, 5);
+});
+
+test('the next lunar day uses its own duration and the last boundary has no invented successor', () => {
+  const [a, b, c] = eventWindow({ ...q, kind: 'Lunar day' });
+  if (!a || !b || !c) throw Error();
+  expect(c).toBeGreaterThan(b);
+  expect(c - b).not.toBe(b - a);
+  expect(eventWindow({ ...q, kind: 'Financial year', at: Date.UTC(2100, 0, 1) })).toHaveLength(2);
+  expect(eventWindow({ ...q, kind: 'Solar progression' })).toHaveLength(2);
 });

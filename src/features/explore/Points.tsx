@@ -1,3 +1,4 @@
+import { Sahams } from './Sahams';
 import { useState } from 'react';
 import { points, specialStars, taraRows, timeParts, varnada, type Clock } from '../../astrology/points';
 import { lords, mansion, planets, position, norm, type Sky } from '../../astrology/sky';
@@ -78,6 +79,7 @@ export function Points({ data: s }: { data: Sky }) {
           retains the Moon’s degree.
         </p>
         {x.Gulika === undefined && <p>No usable solar day. Choose a fixed clock for timed points.</p>}
+        <Sahams data={s} />
         <Grid
           title="Special longitudes"
           headers={['Point', 'D1', id + ' result', 'Star']}

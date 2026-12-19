@@ -1,3 +1,4 @@
+import { Sahams } from './Sahams';
 import { useState } from 'react';
 import { planets, position, sky, day, type Sky } from '../../astrology/sky';
 import { events, calendar, limbs } from '../../astrology/calendar';
@@ -81,6 +82,7 @@ function Snapshot({
           position(i ? chart.longitudes[i - 1] : chart.asc),
         ])}
       />
+      <Sahams data={s} />
       {scale && (
         <details>
           <summary>Compressed Vimshottari · {(scale / day).toFixed(5)} days</summary>
