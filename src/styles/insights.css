@@ -25,8 +25,11 @@
   .study > :first-child, .study > :last-child { grid-column: 1 / -1; }
   .study .report { margin-top: 0; }
 }
-@media (max-width: 839px) {
-  .matrix th:first-child { position: static; }
+.matrix th:first-child { border-right: 1px solid var(--rule); }
+.matrix { scroll-padding-inline-start: 7rem; }
+@media (max-width: 450px) {
+  .matrix th:first-child { max-width: 7rem; white-space: normal; overflow-wrap: anywhere; }
+  .matrix th, .matrix td { padding-inline: 6px; }
 }
 .event-list { max-height: 330px; overflow-y: auto; overscroll-behavior: contain; }
 .event-list button { display: flex; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; border-bottom: 1px solid var(--rule); text-align: left; padding: 6px 4px; }

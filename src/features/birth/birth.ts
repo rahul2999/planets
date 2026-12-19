@@ -1,6 +1,6 @@
 import { bases, type Settings } from '../../astrology/sky';
-import { validPlace } from '../../locations/time';
-import type { Place } from '../../locations/places';
+import { resolveWall, validPlace } from '../../locations/time';
+import { localDate, type Place } from '../../locations/places';
 
 export const precisions = ['Exact', 'Approximate', 'Time range', 'Unknown'] as const;
 export interface Birth {
@@ -46,4 +46,17 @@ export function describeBirth(birth: Birth) {
   const time = birth.time ? (birth.precision === 'Approximate' ? '~' : '') +
     birth.time + (birth.end ? '–' + birth.end : '') : 'Time unknown';
   return [date, time, birth.place].join(' · ');
+}
+
+// Save a reproducible snapshot in the chosen city's civil time. During a
+// fall-back hour the same clock reading can identify two different charts.
+export function skySnapshot(site: Place, instant = Date.now()): Birth {
+  const at = Math.floor(instant / 1000) * 1000;
+  const date = new Date(localDate(new Date(at),site.zone)).toISOString().slice(0,10);
+  const time = new Intl.DateTimeFormat('en-GB', {
+    timeZone:site.zone,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit',
+  }).format(at);
+  const choices = resolveWall(date,time,site.zone);
+  const fold = choices.length > 1 ? (at === choices[0] ? 'first' : 'second') : undefined;
+  return {...blank, date, time, fold, name:'Sky snapshot', place:site.name, site};
 }

@@ -141,7 +141,7 @@ summary::-webkit-details-marker { display: none; }
 .day { padding: 0; overflow: hidden; }
 .skyline { position: relative; background: #142d43; color: #fff8e7; }
 .horizon { position: absolute; width: 100%; height: 100%; }
-.day-text { position: relative; min-height: 126px; padding: 14px 18px; background: linear-gradient(90deg,#142d43 0%,transparent 72%); }
+.day-text { position: relative; min-height: 126px; padding: 14px 18px; }
 .day-text small { color: #f0d5a5; font-weight: 500; }
 .day-text h2 { margin-top: 5px; }
 .day-text button { font-size: .84rem; }
@@ -267,7 +267,12 @@ dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; font-v
 .daily-limbs span { font-weight: 550; font-size: .89rem; padding: 7px 5px; text-align: center; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
 .daily-limbs span:nth-child(even) { border-left: 1px solid var(--rule); }
 .daily-limbs small, dd small { display: block; color: var(--muted); font-size: .8rem; font-weight: normal; }
-.day > .text-btn { margin: 2px 0 3px; font-size: .83rem; border-top: 1px solid var(--rule); }
+.day-actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 3px; border-top: 1px solid var(--rule); }
+.day-actions button { font-size: .86rem; }
+.day-actions button + button { border-left: 1px solid var(--rule); }
+.day-text button { max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.day-text { background: linear-gradient(90deg,#142d43 0%,#142d43cf 42%,transparent 82%); }
+html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .calendar-date { display: flex; }
 .calendar-date button { min-width: 44px; }
 .calendar-date input { margin: 0; }

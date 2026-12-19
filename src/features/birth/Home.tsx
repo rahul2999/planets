@@ -87,6 +87,6 @@ export function Home({ birth, update, preview, children }: HomeProps) {
       </form>
       <button type="button" className="text-btn wide" onClick={() => preview(null)}><Orbit/>Explore sample chart</button>
     </section>
-    <div className="side"><Day/>{children}</div>
+    <div className="side"><Day preview={preview}/>{children}</div>
   </main>;
 }

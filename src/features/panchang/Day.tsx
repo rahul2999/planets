@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react';
-import { findPlaces, places, type Place } from '../../locations/places';
+import { skySnapshot, type Birth } from '../birth/birth';
+import { localDate, findPlaces, places, type Place } from '../../locations/places';
 import { validPlace } from '../../locations/time';
 import { Almanac } from './Almanac';
 import { defaults } from '../../astrology/sky';
@@ -53,7 +54,7 @@ function initialPlace() {
   return places.find(p => p.zone === deviceZone) ?? places[0];
 }
 
-export function Day() {
+export function Day({preview}: {preview: (data: Birth) => void}) {
   const [place, setPlace] = useState(initialPlace);
   const [now, setNow] = useState(() => new Date());
   const [open, setOpen] = useState(false);
@@ -130,8 +131,8 @@ export function Day() {
       <div className="day-text">
         <small>{day}</small>
         <h2>Today’s Panchang</h2>
-        <button type="button" onClick={() => { setQuery(''); setOpen(true); }} aria-label={`Change city, ${place.name}`}>
-          <MapPin/>{place.name.split(',')[0]}<ChevronDown/>
+        <button type="button" onClick={() => { setQuery(''); setOpen(true); }} title={place.name}><span className="sr-only">Change city, </span>
+          <MapPin/>{place.name.split(',')[0]} · {place.zone.replaceAll('_',' ')}<ChevronDown/>
         </button>
       </div>
     </div>
@@ -140,7 +141,7 @@ export function Day() {
       <div><Sunset/><div>Sunset<strong>{time(times.Sunset)}</strong></div></div>
     </div>
     <div className="daily-limbs">
-      <span><small>Tithi · ends {time(until)}</small>{limbs.Tithi}</span>
+      <span><small>Tithi · ends {time(until)}{localDate(new Date(until),place.zone)>localDate(now,place.zone) && ' (+1)'}</small>{limbs.Tithi}</span>
       <span><small>Nakshatra</small>{limbs.Nakshatra}</span>
       <span><small>Vara</small>{vara}</span>
       <span><small>Yoga</small>{limbs.Yoga}</span>
@@ -149,7 +150,10 @@ export function Day() {
       <span><small>Rahu Kalam</small>{rahu ? time(rahu[1]) + ' – ' + time(rahu[2]) : '—'}</span>
       <span><small>Choghadiya · now</small>{hours.slot?.[0] ?? '—'}</span>
     </div>
-    <button type="button" className="wide text-btn" onClick={() => setFull(true)}>View Panchang · {place.zone.replaceAll('_', ' ')}</button>
+    <div className="day-actions">
+      <button type="button" className="text-btn" onClick={() => setFull(true)}>View Panchang</button>
+      <button type="button" className="text-btn" onClick={() => preview(skySnapshot(place))}>Chart for now</button>
+    </div>
     {full && <Modal title="Panchang" close={() => setFull(false)}><Almanac at={+now} site={place}/></Modal>}
     {open && <Modal title="Panchang location" close={() => { request.current++; setOpen(false); setStatus(''); }}>
       <p>Use your position for today’s solar times in your device time zone, or choose a city. Your birthplace stays separate.</p>

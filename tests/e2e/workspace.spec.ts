@@ -59,3 +59,12 @@ test('keyboard and touch selection work at phone and desktop widths', async ({ p
     await button(page, 'Dark theme').click();
   }
 });
+
+test('a chart for the current sky leaves the unfinished form intact', async ({page}) => {
+  await page.getByLabel('Birth date').fill('1999-03-15');
+  await button(page,'Chart for now').click();
+  await expect(page.locator('h1')).toHaveText('Sky snapshot');
+  await expect(page.locator('#view-D1')).toBeVisible();
+  await page.getByRole('link',{name:'Home'}).click();
+  await expect(page.getByLabel('Birth date')).toHaveValue('1999-03-15');
+});
