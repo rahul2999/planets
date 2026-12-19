@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Search up to a year for conjunctions and retrograde dates. Check Saturn phases and re-entries.
+- Compare birth points with transits and see the remaining Dasha time.
+- See lunar observances and more local Panchang periods.
+
+## Calculation profiles
+
 - Compare calculation profiles, inspect houses and switch lunar months.
 - Choose chart labels and aspects, or download a PNG.
 - Enter coordinates in degrees and minutes and explore more Yoga rules.

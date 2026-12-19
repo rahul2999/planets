@@ -6,11 +6,13 @@ export interface SearchInput {
   start: number;
   settings: Settings;
   natal: number[];
+  days?: 31 | 90 | 366;
 }
 export interface Transit {
   at: number;
   body: string;
-  type: 'Sign' | 'Nakshatra' | 'Station' | 'Natal contact' | 'Lunar phase';
+  type: 'Sign' | 'Nakshatra' | 'Station' | 'Natal contact' | 'Lunar phase' | 'Conjunction';
+  other?: string;
   label: string;
 }
 
@@ -25,10 +27,10 @@ function refine(from: number, to: number, changed: (t: number) => boolean) {
 
 // Six-hour brackets keep even the Moon's motion below a single Nakshatra.
 // Reject jumps through the opposite point when testing signed separations.
-export function searchTransits({ start, settings, natal }: SearchInput) {
+export function searchTransits({ start, settings, natal, days = 31 }: SearchInput) {
   const events: Transit[] = [];
   const step = day / 4;
-  const end = start + 31 * day;
+  const end = start + days * day;
   const targets = [...planets, 'Lagna'];
   planets.forEach((body, i) => {
     const at = (t: number) => longitudeAt(t, i, settings);
@@ -85,6 +87,29 @@ export function searchTransits({ start, settings, natal }: SearchInput) {
       prev = next;
     }
   });
+  let last = planets.map((_, i) => longitudeAt(start, i, settings));
+  for (let ms = start + step; ms <= end; ms += step) {
+    const next = planets.map((_, i) => longitudeAt(ms, i, settings));
+    for (let i = 0; i < 7; i++)
+      for (let j = i + 1; j < 9; j++) {
+        const a = difference(last[i], last[j]),
+          b = difference(next[i], next[j]);
+        if (Math.abs(a - b) >= 180 || a < 0 === b < 0) continue;
+        const at = refine(
+          ms - step,
+          ms,
+          (t) => difference(longitudeAt(t, i, settings), longitudeAt(t, j, settings)) < 0 !== a < 0,
+        );
+        events.push({
+          at,
+          body: planets[i],
+          other: planets[j],
+          type: 'Conjunction',
+          label: 'Meets ' + planets[j],
+        });
+      }
+    last = next;
+  }
   return events.sort((a, b) => a.at - b.at);
 }
 
@@ -93,4 +118,75 @@ export function eclipsePeaks(start: number) {
     ['Solar', SearchGlobalSolarEclipse(new Date(start))],
     ['Lunar', SearchLunarEclipse(new Date(start))],
   ] as const;
+}
+
+export function retrogrades(start: number, end: number, events: Transit[], settings: Settings) {
+  return planets
+    .slice(2, 7)
+    .flatMap((name, j) => {
+      const times = events.filter((e) => e.body === name && e.type === 'Station').map((e) => e.at);
+      const cuts = [start, ...times, end];
+      return cuts.slice(1).flatMap((to, k) => {
+        const from = cuts[k];
+        const mid = (from + to) / 2;
+        const speed = difference(
+          longitudeAt(mid + day / 48, j + 2, settings),
+          longitudeAt(mid - day / 48, j + 2, settings),
+        );
+        return speed < 0 ? [{ from, to, name }] : [];
+      });
+    })
+    .sort((a, b) => a.from - b.from);
+}
+export function saturnCycles({ start, settings, natal }: SearchInput) {
+  const base = Math.floor(natal[1] / 30);
+  const origin = Math.max(Date.UTC(1900, 0), start - 3 * 365.25 * day);
+  const end = Math.min(Date.UTC(2101, 0), start + 31 * 365.25 * day);
+  const signAt = (t: number) => Math.floor(longitudeAt(t, 6, settings) / 30);
+  const intervals: {
+    from: number;
+    to: number;
+    sign: string;
+    phase: string;
+    again: boolean;
+    partial: boolean;
+  }[] = [];
+  const seen = new Set<number>();
+  let from = origin;
+  let sign = signAt(from);
+  for (let at = origin; at < end; ) {
+    const next = Math.min(at + 2 * day, end);
+    const after = signAt(next);
+    if (after !== sign || next === end) {
+      const to = after === sign ? end : refine(at, next, (t) => signAt(t) !== sign);
+      const n = ((sign + 12 - base) % 12) + 1;
+      const phase = (
+        {
+          12: 'Sade Sati · rising',
+          1: 'Sade Sati · peak / Kantaka',
+          2: 'Sade Sati · setting',
+          4: 'Dhaiya / Kantaka',
+          7: 'Kantaka',
+          8: 'Ashtama Shani / Dhaiya',
+          10: 'Kantaka',
+        } as Record<number, string>
+      )[n];
+      if (phase && to > start)
+        intervals.push({
+          from,
+          to,
+          sign: signs[sign],
+          phase,
+          again: seen.has(sign),
+          partial: from === origin || to === end,
+        });
+      // Only a return from a neighbouring sign within this local pass is a re-entry.
+      seen.delete((sign + 6) % 12);
+      seen.add(sign);
+      sign = after;
+      from = to;
+    }
+    at = next;
+  }
+  return intervals;
 }

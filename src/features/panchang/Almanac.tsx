@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { observance } from '../../astrology/observance';
 import { WindowFinder } from './WindowFinder';
 import { DateStepper } from '../../components/DateStepper';
 import { remaining } from '../../astrology/indicators';
@@ -31,6 +32,7 @@ export function Almanac({
     const daily = calendar(ms, site, settings);
     return {
       ...daily,
+      ...observance(ms, site, settings, daily.horas),
       ...activeHours(ms, site, settings, daily),
       rows: keys.map((k) => ({
         key: k,
@@ -43,7 +45,12 @@ export function Almanac({
   const time = (n: number) =>
     new Date(n).toLocaleTimeString('en-GB', { timeZone: site.zone, hour: '2-digit', minute: '2-digit' });
   const clock = (n: number) =>
-    time(n) + (localDate(new Date(n), site.zone) > Date.parse(date) ? ' (+1)' : '');
+    time(n) +
+    (localDate(new Date(n), site.zone) > Date.parse(date)
+      ? ' (+1)'
+      : localDate(new Date(n), site.zone) < Date.parse(date)
+        ? ' (−1)'
+        : '');
   return (
     <div className="report">
       <div className="row">
@@ -67,6 +74,11 @@ export function Almanac({
           <p>
             {site.name} · {time(ms)} · {settings.zodiac}
           </p>
+          {result.marks.length > 0 && (
+            <p className="notice">
+              {result.marks.join(' · ')} · touches this local day. Regional fasting dates can differ.
+            </p>
+          )}
           <dl className="almanac-facts">
             <div>
               <dt>Vara</dt>
@@ -117,15 +129,31 @@ export function Almanac({
                 <dd>{value ? time(value) : 'None today'}</dd>
               </div>
             ))}
-            {result.periods.map(([name, from, to]) => (
-              <div key={name}>
+            {Object.entries(result.facts).map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+            {[...result.periods, ...result.windows].map(([name, from, to]) => (
+              <div key={name + from}>
                 <dt>{name}</dt>
                 <dd>
-                  {time(from)} – {time(to)}
+                  {clock(from)} – {clock(to)}
                 </dd>
               </div>
             ))}
           </dl>
+          <details>
+            <summary>Calendar conventions</summary>
+            <p>
+              Ritu and Ayana follow the sidereal Sun. The southern year cycle starts at the Chaitra new moon.
+              Dur Muhurta divides daylight or night into fifteen parts. Varjyam and Amrit Kalam each span four
+              sixtieths of a Nakshatra. Intervals belong to the date they start, with solar periods grouped by
+              sunrise. A missing rise or set omits dependent periods. +1 and −1 mean the next and previous
+              civil dates.
+            </p>
+          </details>
           <WindowFinder
             date={date}
             site={site}

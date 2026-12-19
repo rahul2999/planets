@@ -8,7 +8,7 @@ Planets is a free, MIT-licensed Vedic astrology website. Someone opening their f
 
 The prototype calculates charts from birth inputs. A separate fictional sample is available for learning the controls. The [README](../README.md) lists the tools visitors can use now.
 
-The latest update adds compact chart and Panchang views, a 31-day transit search, a seven-day Muhurta finder, Chara Karakas, Arudha Padas, Tara Bala and saved-chart filters. The checklist keeps partially implemented items open. Remaining work includes more calculation methods, longer event searches, reports and verification on physical phones. CI stays off and Pages publication is manual.
+The latest update adds compact chart and Panchang views, a transit search of up to 366 days, a seven-day Muhurta finder, Chara Karakas, Arudha Padas, Tara Bala and saved-chart filters. The checklist keeps partially implemented items open. Remaining work includes reports, library management and verification on physical phones. CI stays off and Pages publication is manual.
 
 ## Product commitments
 
@@ -139,14 +139,14 @@ All sections in this checklist belong to the first release. The checkboxes track
 - [x] Calculate the Vimshottari starting lord and balance at birth. Show the 120-year cycle with expandable Mahadasha, Antardasha, Pratyantardasha, Sookshma and Prana periods. Document the year-length convention.
 - [ ] Jump to today or any date, filter by planet, inspect exact period boundaries and remaining time, add private notes and export selected dates to a calendar.
 - [x] Show Gochar positions beside or over the natal chart. Switch the reference between Lagna, Moon and natal planets. Step by day, month or year and compare with the active Dasha.
-- [ ] List sign and Nakshatra changes, conjunctions, exact contacts, retrograde intervals and upcoming events. Include Sade Sati phases, Dhaiya, Ashtama Shani and Kantaka Shani with entry, exit and re-entry dates.
+- [x] List sign and Nakshatra changes, conjunctions, exact contacts, retrograde intervals and upcoming events. Include Sade Sati phases, Dhaiya, Ashtama Shani and Kantaka Shani with entry, exit and re-entry dates.
 
 ### Panchang and calendar
 
 - [x] Make Panchang available without a birth chart. Provide daily, weekly, monthly and yearly navigation for the selected location, with previous, next and today controls.
-- [ ] Show Tithi, Vara, Nakshatra, Yoga and Karana with local transition times. Include sunrise, sunset, moonrise, moonset, phase, illumination, signs, Paksha, lunar and solar months, Ritu, Ayana, Samvatsara and calendar years.
-- [ ] Include Rahu Kalam, Yamaganda, Gulika Kalam, Brahma and Abhijit Muhurta, Dur Muhurta, Varjyam, Amrit Kalam, Pradosh, Nishita, Horas and day and night Choghadiya.
-- [ ] Mark Ekadashi, Purnima, Amavasya and Sankranti. Expose the lunar month convention. Explain missing rise or set events and dates spanning midnight.
+- [x] Show Tithi, Vara, Nakshatra, Yoga and Karana with local transition times. Include sunrise, sunset, moonrise, moonset, phase, illumination, signs, Paksha, lunar and solar months, Ritu, Ayana, Samvatsara and calendar years.
+- [x] Include Rahu Kalam, Yamaganda, Gulika Kalam, Brahma and Abhijit Muhurta, Dur Muhurta, Varjyam, Amrit Kalam, Pradosh, Nishita, Horas and day and night Choghadiya.
+- [x] Mark Ekadashi, Purnima, Amavasya and Sankranti. Expose the lunar month convention. Explain missing rise or set events and dates spanning midnight.
 
 ### Interpretation, relationships and strengths
 
@@ -154,7 +154,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 - [ ] Begin the Yoga library with Gaja Kesari, Budha Aditya, Chandra Mangala, Neecha Bhanga, Viparita Raja, Dharma Karmadhipati, Adhi, Amala, Saraswati, Lakshmi and the five Mahapurusha Yogas. Group related Raja, Dhana, lunar, solar and exchange combinations.
 - [ ] Check Manglik, Kala Sarpa, Pitru, Grahan, Guru Chandal, Kemadruma and Shakata combinations. For each rule show the selected definition, matched and missing conditions, exceptions, chart highlights and an original explanation. Avoid deterministic predictions.
 - [x] Break Shadbala into Sthana, Dig, Kala, Cheshta, Naisargika and Drik Bala. Show units, component arithmetic, totals and thresholds. Include Bhava Bala, Vimshopaka Bala, Ishta and Kashta Phala and planetary Avasthas. Include Harsha Bala, Pancha Vargeeya Bala and Rashmi calculations.
-- [ ] Provide Bhinnashtakavarga, Sarvashtakavarga, Prastara contributions, sign-wise Bindu totals, Trikona and Ekadhipatya reductions and Shodhya Pinda. Link the charts, numerical heatmap and transit comparison.
+- [x] Provide Bhinnashtakavarga, Sarvashtakavarga, Prastara contributions, sign-wise Bindu totals, Trikona and Ekadhipatya reductions and Shodhya Pinda. Link the charts, numerical heatmap and transit comparison.
 
 ### Compatibility
 
