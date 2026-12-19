@@ -1,5 +1,6 @@
 @import './chart.css';
 @import './insights.css';
+@import './reports.css';
 
 :root {
   --serif: Georgia, 'Times New Roman', serif;

@@ -92,7 +92,7 @@ function Pair({ first, second }: { first: Sky; second: Sky }) {
   );
 }
 
-function calculate(birth: Birth, data: Sky) {
+export function calculate(birth: Birth, data: Sky) {
   if (birth.site) {
     try {
       const { start, end } = birthWindow(birth, birth.site);
@@ -103,10 +103,22 @@ function calculate(birth: Birth, data: Sky) {
   }
 }
 
-export function Compare({ data, entries, hidden }: { data: Sky; entries: RecordEntry[]; hidden: boolean }) {
-  const [id, setId] = useState(entries[0]?.id);
-  const [draft, setDraft] = useState<Birth>(blank);
-  const [manual, setManual] = useState<Birth | null>(null);
+export function Compare({
+  data,
+  entries,
+  hidden,
+  manual,
+  setManual,
+}: {
+  data: Sky;
+  entries: RecordEntry[];
+  hidden: boolean;
+  manual: Birth | null;
+  setManual: (b: Birth | null) => void;
+}) {
+  const [id, setId] = useState(manual ? '' : entries[0]?.id);
+  const [draft, setDraft] = useState<Birth>(manual ?? blank);
+
   const other = id ? entries.find((e) => e.id === id)?.birth : manual;
   const second = other && calculate(other, data);
   return (

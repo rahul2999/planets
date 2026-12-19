@@ -1,0 +1,163 @@
+import { signs } from '../../astrology/chart';
+import { calendar, limbs } from '../../astrology/calendar';
+import { type Division, divisions } from '../../astrology/divisions';
+import { matching } from '../../astrology/matching';
+import { houses } from '../../astrology/houses';
+import { mansion, planets, position, type Sky } from '../../astrology/sky';
+import { shadbala } from '../../astrology/strength';
+import { dasha } from '../../astrology/timing';
+import { chartFor } from '../../astrology/varga';
+import { ScrollRegion } from '../../components/ScrollRegion';
+import { Kundli } from '../charts/Kundli';
+import { Wheel } from '../charts/Wheel';
+import type { Style } from '../charts/layout';
+
+export function Grid({ title, headers, rows }: { title: string; headers: string[]; rows: string[][] }) {
+  return (
+    <>
+      <h3>{title}</h3>
+      <ScrollRegion label={title}>
+        <table>
+          <thead>
+            <tr>
+              {headers.map((s) => (
+                <th key={s}>{s}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, ...cells]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {cells.map((v, i) => (
+                  <td key={headers[i + 1]}>{v}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollRegion>
+    </>
+  );
+}
+export function Diagram({ data, id, style }: { data: Sky; id: Division; style: Style }) {
+  const chart = chartFor(data, id);
+  const props = { ...chart, selected: chart.bodies[0], onSelect: () => {} };
+  return (
+    <figure>
+      <figcaption>
+        {id} · {divisions[id][0]} · {signs[chart.ascendant]} Lagna
+      </figcaption>
+      {style === 'Wheel' ? (
+        <Wheel {...props} />
+      ) : (
+        style !== 'Table' && (
+          <Kundli
+            {...props}
+            south={style === 'South Indian'}
+            east={style === 'East Indian'}
+            symbols={false}
+          />
+        )
+      )}
+      <div className={style === 'Table' ? '' : 'sr-only'}>
+        {chart.bodies.map((b) => (
+          <div key={b.name}>
+            {b.name} · {b.sign} {b.position} · H{b.house}
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+}
+export function PositionsReport({ data }: { data: Sky }) {
+  const h = houses(data, data.settings.houses);
+  return (
+    <Grid
+      title="Planetary positions"
+      headers={['Planet', 'Longitude', 'House', 'Birth star', 'Pada']}
+      rows={data.longitudes.map((v, i) => [
+        planets[i] + (data.speed[i] < 0 ? ' ℞' : ''),
+        position(v),
+        String(h.find((x) => x.occupants.includes(i))?.number ?? '—'),
+        mansion(v).name,
+        String(mansion(v).pada),
+      ])}
+    />
+  );
+}
+export function StrengthReport({ data }: { data: Sky }) {
+  const rows = shadbala(data);
+  return rows ? (
+    <Grid
+      title="Shadbala · Virupas"
+      headers={['Planet', 'Position', 'Direction', 'Time', 'Motion', 'Natural', 'Aspect', 'Total', 'Min']}
+      rows={rows.map((r) => [
+        r.name,
+        ...[r.sthana, r.dig, r.kala, r.cheshta, r.natural, r.drik, r.total, r.minimum].map((v) =>
+          v.toFixed(1),
+        ),
+      ])}
+    />
+  ) : (
+    <p>Missing solar crossings prevent a complete strength calculation.</p>
+  );
+}
+export function PeriodReport({ data }: { data: Sky }) {
+  const at = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+  const rows = dasha(data.at, data.longitudes[1], data.settings.year);
+  return (
+    <Grid
+      title="Vimshottari Mahadashas · UTC"
+      headers={['Period', 'Start', 'End']}
+      rows={rows.map((r, i) => [i + 1 + ' · ' + planets[r.lord], at(r.start), at(r.end)])}
+    />
+  );
+}
+export function CalendarReport({ data }: { data: Sky }) {
+  const c = calendar(data.at, data.site, data.settings);
+  const times = Object.entries(c.times).map(([k, t]) => [
+    k,
+    t === undefined
+      ? 'Unavailable'
+      : new Date(t).toLocaleTimeString('en-GB', {
+          timeZone: data.site.zone,
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+  ]);
+  return (
+    <Grid
+      title="Birth Panchang"
+      headers={['Element', 'Value · local time']}
+      rows={[
+        ...Object.entries({ ...limbs(data.longitudes[0], data.longitudes[1]), Vara: c.vara, Month: c.month }),
+        ...times,
+      ]}
+    />
+  );
+}
+export function MatchingReport({ first, second }: { first: Sky; second: Sky }) {
+  const r = matching(first.longitudes[1], second.longitudes[1]);
+  return (
+    <>
+      <p>
+        {r.a.name} {r.a.pada} → {r.b.name} {r.b.pada} · first chart supplies the traditional bride row. The
+        score is a study aid.
+      </p>
+      <Grid
+        title={'Ashtakoota · ' + r.total + ' / 36'}
+        headers={['Factor', 'Details', 'Points']}
+        rows={r.rows.map(([k, v, pair], i) => [k, pair, v + ' / ' + (i + 1)])}
+      />
+      {r.exceptions.map((t) => (
+        <p key={t}>{t}</p>
+      ))}
+      <Grid
+        title="Tamil Porutham"
+        headers={['Check', 'Result', 'Rule']}
+        rows={r.tamil.map(([k, v, rule]) => [k, v ? 'Met' : 'Not met', rule])}
+      />
+    </>
+  );
+}

@@ -25,6 +25,10 @@ test('compare without storing either birth, reverse the order and export both tr
   await button(page, 'Export matching report').click();
   expect((await download).suggestedFilename()).toBe('planets-matching.txt');
   await fits(page);
+  await button(page, 'Reports').click();
+  await page.getByLabel('Report type').selectOption('Matching');
+  await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
+  await fits(page);
   await page.getByRole('link', { name: 'Saved' }).click();
   await expect(page.getByText('No saved charts yet')).toBeVisible();
 });

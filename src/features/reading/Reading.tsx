@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { deltaT } from '../../astrology/deltaT';
 import { Settings2 } from 'lucide-react';
 import type { Birth } from '../birth/birth';
@@ -28,6 +28,7 @@ import { options } from '../../astrology/divisions';
 import { divide } from '../../astrology/varga';
 import { Workspace } from '../charts/Workspace';
 
+const Reports = lazy(() => import('../reports/Reports').then((m) => ({ default: m.Reports })));
 function Unknown({ birth, site, start, end }: { birth: Birth; site: Place; start: number; end: number }) {
   const samples = useMemo(
     () => Array.from({ length: 25 }, (_, i) => sky(start + ((end - start) * i) / 24, site, birth.settings)),
@@ -108,6 +109,7 @@ function Results({
   updateEvents,
 }: ReadingProps & { site: Place; start: number }) {
   const settings = birth.settings ?? defaults;
+  const [manual, setManual] = useState<Birth | null>(null);
   const [tab, setTab] = useState('Charts');
   const data = useMemo(() => sky(start, site, settings), [start, site, settings]);
   const star = mansion(data.longitudes[1]);
@@ -224,14 +226,16 @@ function Results({
         </p>
       )}
       <fieldset className="switcher" aria-label="Chart tools">
-        {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis', 'Compare'].map((t) => (
+        {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis', 'Compare', 'Reports'].map((t) => (
           <button type="button" key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
             {t}
           </button>
         ))}
       </fieldset>
       {tab === 'Charts' && <Workspace natal={data} />}
-      {tab === 'Compare' && <Compare hidden={hidden} data={data} entries={entries} />}
+      {tab === 'Compare' && (
+        <Compare manual={manual} setManual={setManual} hidden={hidden} data={data} entries={entries} />
+      )}
       {tab === 'Analysis' && <Study key={settings.zodiac + settings.trueNode} data={data} />}
       {tab === 'Timing' && (
         <Timing data={data} events={birth.events ?? []} update={hidden ? undefined : updateEvents} />
@@ -240,6 +244,11 @@ function Results({
         <section className="panel">
           <Almanac at={data.at} site={site} birth settings={settings} />
         </section>
+      )}
+      {tab === 'Reports' && (
+        <Suspense fallback={<p>Preparing preview…</p>}>
+          <Reports data={data} birth={birth} entries={entries} hidden={hidden} manual={manual ?? undefined} />
+        </Suspense>
       )}
       {tab === 'Positions' && <Details data={data} />}
       <p className="caption">
