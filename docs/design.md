@@ -8,13 +8,13 @@ Planets has one static entry point, [index.html](../index.html). Vite builds rel
 
 The rising sign fills house 1. Count forward from it, wrapping at twelve signs. The wheel starts the first house at the left and counts counterclockwise. For example, a Sun at 12° 24′ Leo appears in house 4 when Taurus rises.
 
-[Workspace](../src/features/charts/Workspace.tsx) renders one ordered list of cards. [Sample divisions](../src/astrology/divisions.ts) supplies fictional examples for the sixteen divisions and a Moon chart. These examples exercise the views independently. They are not derived from one astronomical instant. [Kundli](../src/features/charts/Kundli.tsx), the [wheel and list](../src/features/charts/Wheel.tsx) share each card's selection.
+[Workspace](../src/features/charts/Workspace.tsx) renders one ordered list of cards. The [sample divisions](../src/astrology/divisions.ts) supply fictional examples for the sixteen divisions and the Sun and Moon reference charts. These examples exercise the views independently. They are not derived from one astronomical instant. [Kundli](../src/features/charts/Kundli.tsx), the [wheel and list](../src/features/charts/Wheel.tsx) share each card's selection.
 
 ## Local state
 
 [App](../src/app/App.tsx) keeps unsaved details in memory and routes with fixed fragments. [Library](../src/features/library/library.ts) stores records in IndexedDB on explicit save. Only validated version 1 birth inputs enter from JSON. Layouts and the chosen daily city use local storage separately. Storage is scoped to the browser origin. Other pages served on the same origin can access that storage.
 
-[Day](../src/features/panchang/Day.tsx) uses a city time zone or, with permission, device coordinates and the device time zone. An explicit daily city takes precedence. The [local city index](../src/locations/atlas.ts) uses a reduced [GeoNames snapshot](../CITY_DATA.txt). Coverage is incomplete. Enter coordinates and a zone for smaller places or to correct city centres. The city index loads in a separate static JavaScript file of about 848 KB compressed. No search query leaves the page.
+[Day](../src/features/panchang/Day.tsx) uses a city time zone or, with permission, device coordinates and the device time zone. An explicit daily city takes precedence. The [local city index](../src/locations/atlas.ts) uses a reduced [GeoNames snapshot](../CITY_DATA.txt). Coverage is incomplete. Enter coordinates and a zone for smaller places or to correct city centres. The index is a separate static JavaScript file of about 848 KB compressed. It loads for city entry, location selection or restoration of an earlier place. A new visitor can see the home page without loading the index. No search query leaves the page.
 
 ## Calculation scope
 
@@ -24,6 +24,14 @@ The rising sign fills house 1. Count forward from it, wrapping at twelve signs. 
 - [Vimshottari](../src/astrology/timing.ts) starts with the lord of the birth Moon's Nakshatra. Elapsed fraction determines the first balance. Each 365.25-day year contributes to a 120-year cycle. Subperiods start with the parent lord and split in proportion to the nine durations. The end of a period belongs to the next one.
 - [Panchang](../src/astrology/calendar.ts) uses the Sun and Moon for Tithi, Nakshatra, Yoga and Karana. Vara starts at local sunrise with civil date fallback at polar locations. Amanta months begin at conjunction. Rise and set assume a sea-level observer. Missing events can occur at high latitudes or across date boundaries.
 - [Analysis](../src/astrology/analysis.ts) shows explicit traditional rules, two individual strength components and unreduced Ashtakavarga points. Schools differ on exceptions. Comparison uses the same settings for both charts. Full Shadbala, Ashtakoota and Porutham remain open.
+
+## Interactive tools
+
+- [Chart cards](../src/features/charts/ChartCard.tsx) share one planet selection. Each card keeps its own division, display style and collapsed state. The [layout editor](../src/features/charts/LayoutEditor.tsx) supports dragging and explicit move buttons. The [guide](../src/features/charts/ChartGuide.tsx) is available from every page.
+- [Chara Karakas](../src/astrology/indicators.ts) rank by degrees within a sign. The seven-body scheme combines the parental roles. The eight-body scheme counts Rahu backwards. Exact ties are flagged. Arudha Padas project the distance to the classical sign lord from that lord. If the result lands on the source sign or its opposite, use the tenth sign from that result. Tara Bala counts inclusively from the birth Moon's Nakshatra in a repeating nine-star sequence.
+- The [transit finder](../src/astrology/transits.ts) runs in a [dedicated worker](../src/workers/transits.ts). It compares positions six hours apart for 31 days and narrows a detected crossing to a one-second interval. This is a search tolerance. Model uncertainty still applies, and brief changes between samples can be missed. Contacts are conjunctions in longitude with a natal planet or Lagna. Stations cover Mars through Saturn in the displayed planet order. Eclipse times are global peaks shown in the chart's time zone.
+- [Muhurta search](../src/astrology/windows.ts) intersects planetary hours and Choghadiya windows for seven local dates. Daylight and night are each divided into twelve Horas and eight Choghadiya periods. Filters can remove overlaps with Rahu Kalam, Yamaganda and Gulika. Lunar details refer to the midpoint of the intersection. A date with missing solar events can have fewer windows.
+- A current-sky snapshot uses the selected city's local date and time, including which occurrence of a repeated hour corresponds to the instant. Opening a snapshot leaves the unfinished home form intact.
 
 ## Measured differences
 
