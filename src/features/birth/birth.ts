@@ -1,0 +1,49 @@
+import { bases, type Settings } from '../../astrology/sky';
+import { validPlace } from '../../locations/time';
+import type { Place } from '../../locations/places';
+
+export const precisions = ['Exact', 'Approximate', 'Time range', 'Unknown'] as const;
+export interface Birth {
+  settings?: Settings;
+  site?: Place;
+  fold?: 'first' | 'second';
+  name: string;
+  date: string;
+  time: string;
+  end: string;
+  precision: typeof precisions[number];
+  place: string;
+  notes: string;
+}
+
+export const blank: Birth = {
+  name: '', date: '', time: '', end: '', place: '', notes: '', precision: 'Exact',
+};
+
+export function validBirth(data: unknown): data is Birth {
+  if (!data || typeof data !== 'object') return false;
+  const value = data as Birth;
+  if (!Object.keys(blank).every(k => typeof value[k as keyof Birth] === 'string')) return false;
+  const clock = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/;
+  const date = new Date(value.date);
+  return /^\d{4}-\d\d-\d\d$/.test(value.date) && Number.isFinite(date.getTime())
+    && date.toISOString().slice(0, 10) === value.date
+    && (value.site === undefined || (validPlace(value.site) && value.site.name === value.place))
+    && (value.settings === undefined || (value.settings !== null && typeof value.settings.zodiac === 'string'
+      && Object.hasOwn(bases, value.settings.zodiac) && typeof value.settings.trueNode === 'boolean'))
+    && (value.fold === undefined || value.fold === 'first' || value.fold === 'second')
+    && precisions.includes(value.precision)
+    && (value.precision === 'Unknown' ? !value.time : clock.test(value.time))
+    && (value.precision === 'Time range' ? clock.test(value.end) && value.end > value.time : !value.end)
+    && value.name.length <= 80 && value.notes.length <= 2000
+    && value.place.trim().length > 0 && value.place.length <= 150;
+}
+
+export function describe(birth: Birth) {
+  const date = new Date(birth.date).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  });
+  const time = birth.time ? (birth.precision === 'Approximate' ? '~' : '') +
+    birth.time + (birth.end ? '–' + birth.end : '') : 'Time unknown';
+  return [date, time, birth.place].join(' · ');
+}
