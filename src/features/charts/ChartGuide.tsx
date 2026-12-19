@@ -62,7 +62,16 @@ export function ChartGuide({ close }: { close: () => void }) {
         independent calculation. Check your birth time, coordinates and time zone, especially near sign and
         division boundaries. Traditional interpretations cannot predict individual outcomes.
       </p>
+      <h3>Customize your reading</h3>
+      <p>
+        Under the last chart, open Edit layout and choose Reading panels. Add or reorder the tables you want
+        to see below your charts.
+      </p>
       <h3>Keep a copy</h3>
+      <p>
+        Open Reports to choose sections, preview the pages and print or save a PDF. Names, birth details and
+        notes start hidden. Review dates and positions before sharing.
+      </p>
       <p>
         Save stores your chart in this browser. Export JSON to restore it later. Single-chart exports include
         names and notes. Under Saved, use Back up charts to leave those fields out.
