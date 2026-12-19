@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { ChevronDown, ChevronUp, Download, List } from 'lucide-react';
 import { exportGraphic } from '../../downloads/graphic';
 import { dasha } from '../../astrology/timing';
-import { chartFor } from '../../astrology/varga';
+import { chartFor, methods } from '../../astrology/varga';
 import { lords, mansion, planets, type Sky } from '../../astrology/sky';
 import { signs } from '../../astrology/chart';
 import { Kundli } from './Kundli';
@@ -155,6 +155,9 @@ export function ChartCard({
               {natal && (
                 <details>
                   <summary>Planet details and display</summary>
+                  <p>
+                    {division} · {methods[division]}
+                  </p>
                   <p>
                     Rules houses ·{' '}
                     {lords

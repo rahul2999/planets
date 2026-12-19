@@ -250,7 +250,7 @@ function Results({
           <Reports data={data} birth={birth} entries={entries} hidden={hidden} manual={manual ?? undefined} />
         </Suspense>
       )}
-      {tab === 'Positions' && <Details data={data} />}
+      {tab === 'Positions' && <Details data={data} approximate={birth.precision === 'Approximate'} />}
       <p className="caption">
         {position(data.asc)} Lagna · {degrees(data.offset)} {settings.zodiac}
       </p>

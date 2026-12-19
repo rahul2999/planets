@@ -1,18 +1,19 @@
 import { houses } from '../../astrology/houses';
 import { outerPositions } from '../../astrology/sky';
 import { ScrollRegion } from '../../components/ScrollRegion';
+import { horizon } from '../../astrology/sky';
 import { useState } from 'react';
 import { signs } from '../../astrology/chart';
 import { options, divisions } from '../../astrology/divisions';
 import { karakas } from '../../astrology/indicators';
 import { lords, mansion, norm, planets, position, type Sky } from '../../astrology/sky';
-import { chartFor } from '../../astrology/varga';
-import { dignity } from '../../astrology/analysis';
+import { chartFor, divide, methods } from '../../astrology/varga';
+import { conditions, dignity } from '../../astrology/analysis';
 import { positionsCSV, saveFile } from '../../downloads/reports';
 
 const sanskrit = ['Surya', 'Chandra', 'Mangala', 'Budha', 'Guru', 'Shukra', 'Shani', 'Rahu', 'Ketu'];
 
-export function Details({ data }: { data: Sky }) {
+export function Details({ data, approximate = false }: { data: Sky; approximate?: boolean }) {
   const [sort, setSort] = useState('Planet');
   const [traditional, setTraditional] = useState(false);
   const cusps = houses(data, data.settings.houses);
@@ -20,13 +21,18 @@ export function Details({ data }: { data: Sky }) {
   const [outer, show] = useState(false);
   const [columns, columnsOpen] = useState(true);
   const selected = cusps[houseNumber - 1];
+  const nearby = [-1, 1].map(
+    (d) => horizon(data.at + d * (approximate ? 15 : 1) * 60000, data.site, data.settings).asc,
+  );
+  const relations = conditions(data);
   const roles = karakas(data);
   const names = traditional ? sanskrit : planets;
   const rows = chartFor(data, 'D1').bodies.map((body, i) => {
     const v = data.longitudes[i];
-    return { body, i, v, star: mansion(v), k: roles.find((row) => row.i === i) };
+    const bhava = cusps.find((h) => h.occupants.includes(i))?.number;
+    return { body, bhava, i, v, star: mansion(v), k: roles.find((row) => row.i === i) };
   });
-  if (sort === 'House') rows.sort((a, b) => a.body.house - b.body.house || a.v - b.v);
+  if (sort === 'House') rows.sort((a, b) => (a.bhava ?? 0) - (b.bhava ?? 0) || a.v - b.v);
   if (sort === 'Longitude') rows.sort((a, b) => a.v - b.v);
   if (sort === 'Karaka') rows.sort((a, b) => (b.k?.arc ?? -1) - (a.k?.arc ?? -1));
   return (
@@ -86,7 +92,7 @@ export function Details({ data }: { data: Sky }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ body, i, v, star, k }) => (
+              {rows.map(({ body, bhava, i, v, star, k }) => (
                 <tr key={i}>
                   <th scope="row">
                     {names[i]}
@@ -94,7 +100,7 @@ export function Details({ data }: { data: Sky }) {
                     {i >= 2 && i < 7 && Math.abs(data.speed[i]) < 0.01 && ' · Stationary'}
                   </th>
                   <td>{position(v)}</td>
-                  <td>{cusps.find((h) => h.occupants.includes(i))?.number ?? '—'}</td>
+                  <td>{bhava ?? '—'}</td>
                   <td>
                     {star.name} · {star.pada}
                   </td>
@@ -149,7 +155,10 @@ export function Details({ data }: { data: Sky }) {
                 </thead>
                 <tbody>
                   {cusps.map((h) => (
-                    <tr key={h.number}>
+                    <tr
+                      key={h.number}
+                      className={selected.number === h.number ? 'selected-house' : undefined}
+                    >
                       <th scope="row">
                         <button
                           type="button"
@@ -170,7 +179,16 @@ export function Details({ data }: { data: Sky }) {
             </ScrollRegion>
             <p>
               H{houseNumber} · {names[lords[Math.floor(selected.center / 30)]]} rules the midpoint. Occupants
-              · {selected.occupants.map((i) => names[i]).join(', ') || 'None'}.
+              · {selected.occupants.map((i) => names[i]).join(', ') || 'None'}. Sign aspects received from{' '}
+              {relations
+                .filter((r) =>
+                  r.aspects.includes(
+                    ((Math.floor(selected.center / 30) + 12 - Math.floor(data.asc / 30)) % 12) + 1,
+                  ),
+                )
+                .map((r) => r.name)
+                .join(', ') || 'none'}
+              .
             </p>
           </>
         ) : (
@@ -183,6 +201,23 @@ export function Details({ data }: { data: Sky }) {
           Exalted, debilitated and own signs are marked below. D30 uses unequal parts. D60 counts from the
           natal sign.
         </p>
+        <p>
+          Δ marks a different rising sign at either end of a ±{approximate ? 15 : 1} minute check. Shorter
+          changes within the interval can be missed.
+        </p>
+        <details>
+          <summary>How the divisions are calculated</summary>
+          {options
+            .filter((k) => k.startsWith('D'))
+            .map((k) => (
+              <p key={k}>
+                <strong>
+                  {k} · {divisions[k][0]}
+                </strong>{' '}
+                {methods[k]}
+              </p>
+            ))}
+        </details>
         <ScrollRegion label="Divisional signs">
           <table>
             <thead>
@@ -204,7 +239,12 @@ export function Details({ data }: { data: Sky }) {
                       <th scope="row" title={divisions[id][0]}>
                         {id}
                       </th>
-                      <td>{signs[chart.ascendant]}</td>
+                      <td>
+                        {signs[chart.ascendant]}
+                        {nearby.some((a) => Math.floor(divide(a, id) / 30) !== chart.ascendant) && (
+                          <strong> Δ</strong>
+                        )}
+                      </td>
                       {chart.bodies.map((b, i) => (
                         <td key={b.name}>
                           {b.sign}

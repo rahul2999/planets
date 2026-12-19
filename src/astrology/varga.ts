@@ -53,3 +53,24 @@ export function chartFor(sky: Sky, id: Division) {
   });
   return { ascendant, bodies };
 }
+
+export const methods: Record<Division, string> = {
+  D1: 'Each 30° sign occupies a house, beginning at the rising sign.',
+  Moon: 'The Moon’s sign becomes the first house. Planetary degrees stay unchanged.',
+  Sun: 'The Sun’s sign becomes the first house. Planetary degrees stay unchanged.',
+  D2: 'Two equal halves. Odd signs start with Leo then Cancer. Even signs reverse the order.',
+  D3: 'The three parts take the sign itself, the fifth and the ninth from it.',
+  D4: 'Count in steps of three signs from the natal sign for the four quarters.',
+  D7: 'Count seven parts forward from the sign itself for odd signs or its opposite for even signs.',
+  D9: 'Count nine parts forward. Movable signs start at themselves, fixed signs at the ninth and dual signs at the fifth.',
+  D10: 'Count ten parts from the sign itself for odd signs or the ninth for even signs.',
+  D12: 'Count twelve parts forward from the occupied sign.',
+  D16: 'Start at Aries, Leo or Sagittarius for movable, fixed or dual signs and count sixteen parts.',
+  D20: 'Start at Aries, Sagittarius or Leo for movable, fixed or dual signs and count twenty parts.',
+  D24: 'Count twenty-four parts from Leo for odd signs and Cancer for even signs.',
+  D27: 'Count twenty-seven parts from Aries, Cancer, Libra or Capricorn for fire, earth, air or water.',
+  D30: 'Odd signs split at 5°, 10°, 18° and 25° into Aries, Aquarius, Sagittarius, Gemini and Libra. Even signs split at 5°, 12°, 20° and 25° into Taurus, Virgo, Pisces, Capricorn and Scorpio.',
+  D40: 'Count forty parts from Aries for odd signs and Libra for even signs.',
+  D45: 'Count forty-five parts from Aries, Leo or Sagittarius for movable, fixed or dual signs.',
+  D60: 'Count sixty half-degree parts forward from the natal sign, wrapping every twelve parts.',
+};

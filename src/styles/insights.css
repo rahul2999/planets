@@ -55,3 +55,5 @@
 .short-table tr > :nth-child(n+8){display:none}
 
 .rule-chart {pointer-events:none;text-align:center}
+
+.matrix .selected-house td {background:var(--wash)}
