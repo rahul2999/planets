@@ -107,7 +107,7 @@ All sections in this checklist belong to the first release. The checkboxes track
 ### Birth chart and planetary detail
 
 - [x] Calculate the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu and Lagna. Start with the sidereal zodiac, Lahiri ayanamsa, whole-sign houses and mean nodes. Offer true nodes and documented alternative settings. Keep optional outer planets hidden by default.
-- [ ] Show Lagna, Moon and Sun signs, ruling planets, birth Nakshatra and Pada, current Mahadasha and Antardasha. Include birth Panchang, local sunrise and sunset, lunar month, Paksha, Gana, Nadi, Yoni, Varna, Vashya and naming syllables.
+- [x] Show Lagna, Moon and Sun signs, ruling planets, birth Nakshatra and Pada, current Mahadasha and Antardasha. Include birth Panchang, local sunrise and sunset, lunar month, Paksha, Gana, Nadi, Yoni, Varna, Vashya and naming syllables.
 - [ ] Provide North Indian, South Indian, East Indian, circular and table views. Default to North Indian. Include Moon and Sun reference charts and Bhava Chalit.
 - [ ] Show precise longitude, sign, house, Nakshatra, Pada, sign and Nakshatra lords, latitude, declination, daily motion, retrograde and stationary states. Handle several bodies in one house without overlapping labels.
 - [ ] Select a planet or house to highlight occupants, lordship, conjunctions, aspects given and received, related divisions and periods. Toggle degrees, aspect lines, symbols, abbreviations and full names.
@@ -158,9 +158,9 @@ All sections in this checklist belong to the first release. The checkboxes track
 
 ### Compatibility
 
-- [ ] Select two saved charts or enter either person's details without saving. Compare D1 and D9, Moon signs, Nakshatras, seventh houses, Manglik conditions and overlapping Dashas.
-- [ ] Show the Ashtakoota score out of 36 with each component and maximum. Cover Varna (1), Vashya (2), Tara (3), Yoni (4), Graha Maitri (5), Gana (6), Bhakoot (7) and Nadi (8). Explain exceptions and incomplete inputs.
-- [ ] Provide a separate South Indian Porutham view and exportable report. Describe the selected tradition and its limits. Avoid a pass or fail verdict on a relationship.
+- [x] Select two saved charts or enter either person's details without saving. Compare D1 and D9, Moon signs, Nakshatras, seventh houses, Manglik conditions and overlapping Dashas.
+- [x] Show the Ashtakoota score out of 36 with each component and maximum. Cover Varna (1), Vashya (2), Tara (3), Yoni (4), Graha Maitri (5), Gana (6), Bhakoot (7) and Nadi (8). Explain exceptions and incomplete inputs.
+- [x] Provide a separate South Indian Porutham view and exportable report. Describe the selected tradition and its limits. Avoid a pass or fail verdict on a relationship.
 
 ### Library, backup and reports
 

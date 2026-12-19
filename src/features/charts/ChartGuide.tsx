@@ -35,9 +35,15 @@ export function ChartGuide({ close }: { close: () => void }) {
         <strong>Panchang</strong> shows the weekday, lunar day, lunar mansion, Yoga and Karana. The Muhurta
         finder matches planetary hours with the time windows you choose.
       </p>
+      <h3>Compare two charts</h3>
+      <p>
+        Open Compare, choose a saved chart or enter a second birth. Ashtakoota scores eight Moon-based
+        factors. Tamil Porutham uses ten checks. Change the order with Swap roles. The text report omits names
+        and notes.
+      </p>
       <h3>How precise is my chart?</h3>
       <p>
-        In a test of 804 dates from 1900 to 2100, the Moon differed by up to 1.17 arcminutes from an
+        In a test of 804 dates from 1900 to 2100, the Moon differed by up to 0.17 arcminutes from an
         independent calculation. Check your birth time, coordinates and time zone, especially near sign and
         division boundaries. Traditional interpretations cannot predict individual outcomes.
       </p>

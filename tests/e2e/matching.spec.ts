@@ -1,0 +1,30 @@
+import { test, expect } from '@playwright/test';
+import { start, button, fits } from './setup';
+
+test.beforeEach(start);
+test('compare without storing either birth, reverse the order and export both traditions', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  for (const date of ['2000-01-01', '1998-02-03']) {
+    await page.getByLabel('Birth date').fill(date);
+    await page.getByLabel('Birth time').fill('17:30');
+    await page.getByLabel('Birthplace').fill('New Delhi');
+    await page.locator('.suggestions button').first().click();
+    if (date === '2000-01-01') {
+      await button(page, 'Calculate chart').click();
+      await button(page, 'Compare').click();
+    } else await button(page, 'Compare without saving').click();
+  }
+  await expect(page.getByRole('heading', { name: /Ashtakoota .*36/ })).toBeVisible();
+  await fits(page);
+  await button(page, 'Swap roles').click();
+  await button(page, 'Tamil Porutham').click();
+  await expect(page.getByText(/Rajju ·/)).toBeVisible();
+  const download = page.waitForEvent('download');
+  await button(page, 'Export matching report').click();
+  expect((await download).suggestedFilename()).toBe('planets-matching.txt');
+  await fits(page);
+  await page.getByRole('link', { name: 'Saved' }).click();
+  await expect(page.getByText('No saved charts yet')).toBeVisible();
+});
