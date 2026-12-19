@@ -11,6 +11,7 @@ import {
   SiderealTime,
   e_tilt,
 } from 'astronomy-engine';
+import { houseSystems } from './houses';
 import { signs } from './chart';
 import type { Place } from '../locations/places';
 
@@ -62,6 +63,8 @@ export type Settings = {
   trueNode: boolean;
   custom?: number;
   houses?: import('./houses').System;
+  anchor?: 'Start' | 'Middle';
+  reference?: 'Lagna' | 'Moon' | 'Sun';
   year?: number;
   month?: 'Amanta' | 'Purnimanta';
 };
@@ -75,14 +78,16 @@ export function validSettings(value: unknown): value is Settings {
     (s.custom === undefined
       ? s.zodiac !== 'Custom'
       : Number.isFinite(s.custom) && s.custom >= -180 && s.custom <= 180) &&
-    (s.houses === undefined || ['Whole sign', 'Equal', 'Sripati'].includes(s.houses)) &&
+    (s.houses === undefined || houseSystems.includes(s.houses)) &&
+    (s.anchor === undefined || ['Start', 'Middle'].includes(s.anchor)) &&
+    (s.reference === undefined || ['Lagna', 'Moon', 'Sun'].includes(s.reference)) &&
     (s.year === undefined || [360, 365.25, 365.2422, 365.25636].includes(s.year)) &&
     (s.month === undefined || s.month === 'Amanta' || s.month === 'Purnimanta')
   );
 }
 export function cleanSettings(s: Settings) {
-  const { zodiac, trueNode, custom, houses, year, month } = s;
-  return { zodiac, trueNode, custom, houses, year, month };
+  const { zodiac, trueNode, custom, houses, anchor, reference, year, month } = s;
+  return { zodiac, trueNode, custom, houses, anchor, reference, year, month };
 }
 // Spica ICRS at J2000 and Hipparcos proper motion in milliarcseconds/year.
 // Rotate the propagated vector to the true ecliptic of date.

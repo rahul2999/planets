@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Compare five levels of KP sub-lords for planets and houses.
+- Explore Prasna numbers and uniform or unequal Nadi divisions.
+- Choose more house systems and count from Lagna, the Moon or the Sun.
+
+## Divisions
+
 - Add seven charts, including D81, D108 and D144.
 - Use Explore to compare alternative methods, split a chart again or choose up to 300 parts.
 - Study Yogas, Arudhas and Ashtakavarga in the chosen division.

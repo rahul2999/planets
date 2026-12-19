@@ -1,6 +1,6 @@
 import { useSession, type StorageAccess } from '../../app/session';
 import { useState } from 'react';
-import { houses, houseSystems } from '../../astrology/houses';
+import { chartHouses, defaultAnchor, houseSystems } from '../../astrology/houses';
 import { options } from '../../astrology/divisions';
 import { signs } from '../../astrology/chart';
 import { signOf } from '../../astrology/analysis';
@@ -35,7 +35,7 @@ function restore(storage: StorageAccess): Profile[] {
 function changes(s: Sky, b: Sky) {
   const details = (v: Sky, i: number) => {
     const angle = i < 0 ? v.asc : v.longitudes[i];
-    const h = houses(v, v.settings.houses).find((h) => h.occupants.includes(i))?.number;
+    const h = chartHouses(v).find((h) => h.occupants.includes(i))?.number;
     return [
       signs[signOf(angle)],
       i < 0 ? 'Lagna' : h ? 'H' + h : 'Unavailable',
@@ -110,13 +110,36 @@ export function Profiles({ data, set }: { data: Sky; set: (v: Settings) => void 
           House system
           <select
             value={s.houses ?? 'Whole sign'}
-            onChange={(e) => set({ ...s, houses: e.target.value as Settings['houses'] })}
+            onChange={(e) => set({ ...s, houses: e.target.value as Settings['houses'], anchor: undefined })}
           >
             {houseSystems.map((h) => (
               <option key={h}>{h}</option>
             ))}
           </select>
         </label>
+        <label>
+          House reference
+          <select
+            value={s.reference ?? 'Lagna'}
+            onChange={(e) => set({ ...s, reference: e.target.value as Settings['reference'] })}
+          >
+            <option>Lagna</option>
+            <option>Moon</option>
+            <option>Sun</option>
+          </select>
+        </label>
+        {s.houses && s.houses !== 'Whole sign' && (
+          <label>
+            House anchor
+            <select
+              value={s.anchor ?? defaultAnchor(s.houses)}
+              onChange={(e) => set({ ...s, anchor: e.target.value as Settings['anchor'] })}
+            >
+              <option>Start</option>
+              <option>Middle</option>
+            </select>
+          </label>
+        )}
         <label>
           Dasha year in days
           <select value={s.year ?? 365.25} onChange={(e) => set({ ...s, year: +e.target.value })}>

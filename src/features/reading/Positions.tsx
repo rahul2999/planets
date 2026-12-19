@@ -1,4 +1,4 @@
-import { houses } from '../../astrology/houses';
+import { chartHouses } from '../../astrology/houses';
 import { outerPositions } from '../../astrology/sky';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { horizon } from '../../astrology/sky';
@@ -16,7 +16,7 @@ const sanskrit = ['Surya', 'Chandra', 'Mangala', 'Budha', 'Guru', 'Shukra', 'Sha
 export function Details({ data, approximate = false }: { data: Sky; approximate?: boolean }) {
   const [sort, setSort] = useState('Planet');
   const [traditional, setTraditional] = useState(false);
-  const cusps = houses(data, data.settings.houses);
+  const cusps = chartHouses(data);
   const [houseNumber, focus] = useState(1);
   const [outer, show] = useState(false);
   const [columns, columnsOpen] = useState(true);
@@ -139,8 +139,9 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
       <section className="panel report">
         <h2>Bhava Chalit · {data.settings.houses ?? 'Whole sign'}</h2>
         <p>
-          Choose a house to inspect its ruler and occupants. Change house system in chart settings. Equal
-          houses center the first house on Lagna. Sripati divides the arcs between four angles into thirds.
+          Choose a house to inspect its ruler and occupants. Change the house system and first house anchor in
+          chart settings. Reference · {data.settings.reference ?? 'Lagna'}. Signs and aspects still count from
+          Lagna.
         </p>
         {selected ? (
           <>

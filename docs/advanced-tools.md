@@ -13,3 +13,9 @@ In this view, studying a division uses its positions for the existing Yoga rules
 ## Scope to verify
 
 The larger feature list spans several independent calculation traditions. This page records implemented methods as they land. Do not infer support from the availability of a similarly named chart. In particular the existing astronomical engine, city catalogue and date range do not imply a modern NASA ephemeris, the Makaranda tables, 2.5 million places or dates from 5400 BCE to 5400 CE. The full catalogue of 184 named Yogas and the two historical Nadi name tables require reference definitions.
+
+## House references and KP
+
+Chart settings apply to the position table, report, CSV and KP. Sripati uses the quadrant trisectors as centers, Porphyry as starts. Equal houses default to centers. Nine Padas aligns to the containing quarter of a Nakshatra. When switching to a solar or lunar reference, the quadrant widths are preserved and the first point is rotated to the chosen longitude. Whole signs always start at the sign boundary. Axial rotation uses the equatorial grid, whose first point can differ from the ascendant. Unordered or undefined cusps are withheld. A check of eight systems used 216 combinations of meridian angle and latitude from 60° south to 60° north. The maximum cusp difference at common obliquity was below 0.000001°.
+
+KP uses the selected anchor of each house. Vimshottari proportions subdivide each star recursively. The 249 intervals split the 243 first-level subs at sign boundaries. Comparisons require the same physical interval. Prasna uses the midpoint of a selected interval. Choose 108 equal Navamshas, 249 KP intervals, or 1,800 intervals made from 150 parts per sign. Unequal Nadi parts use the union of the sixteen grids. The numeric Nadi ordinals do not supply the two historical lists of names.

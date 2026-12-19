@@ -1,6 +1,6 @@
 import { cycle, day } from './sky';
 
-const years = [7, 20, 6, 10, 7, 18, 16, 19, 17];
+export const years = [7, 20, 6, 10, 7, 18, 16, 19, 17];
 
 export interface Period {
   start: number;

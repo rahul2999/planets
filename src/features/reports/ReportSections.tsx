@@ -4,7 +4,7 @@ import { signs } from '../../astrology/chart';
 import { calendar, limbs } from '../../astrology/calendar';
 import { type Division, divisions } from '../../astrology/divisions';
 import { matching } from '../../astrology/matching';
-import { houses } from '../../astrology/houses';
+import { chartHouses } from '../../astrology/houses';
 import { mansion, planets, position, type Sky } from '../../astrology/sky';
 import { shadbala } from '../../astrology/strength';
 import { dasha } from '../../astrology/timing';
@@ -73,7 +73,7 @@ export function Diagram({ data, id, style }: { data: Sky; id: Division; style: S
   );
 }
 export function PositionsReport({ data }: { data: Sky }) {
-  const h = houses(data, data.settings.houses);
+  const h = chartHouses(data);
   return (
     <Grid
       title="Planetary positions"
