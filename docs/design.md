@@ -68,3 +68,11 @@ Dasha years can use 360, 365.2422, 365.25 or 365.25636 days. The Purnimanta dark
 The timing worker compares moving longitudes for conjunctions, groups station boundaries into retrograde intervals clipped to the search, and checks Saturn's sign every two days from three years before the selected time to 31 years afterwards, within 1900–2100. A return before reaching the opposite sign is marked as re-entry. Phase labels use the birth Moon. Ashtakavarga transit columns read unreduced natal planet and sign points.
 
 [Observances](../src/astrology/observance.ts) flag lunar days touching the local date. These markers do not determine religious fast dates. The southern Samvatsara cycle starts with Chaitra (Prabhava in 1987). Shaka and Vikrama use this same lunar year boundary. Ritu and Ayana use the sidereal solar sign. Pradosh spans the first fifth of night, Nishita the middle fifteenth, Brahma the 48 minutes starting 96 minutes before sunrise. The star-based windows use four of sixty proportional parts, including both Varjyam intervals in Mula.
+
+## Reading a chart and preparing a report
+
+The [rule viewer](../src/features/reading/Rules.tsx) groups the implemented definitions, shows the chart evidence for a selected rule and highlights the planets involved in D1. A planet exactly on the node axis does not satisfy the strict Kala Sarpa enclosure test. A matching placement describes a traditional condition. It cannot establish an outcome.
+
+For a single time, Positions compares the divisional rising signs with the signs one minute before and after the birth. An approximate time uses 15 minutes on either side. For a range, Planets compares 25 evenly spaced samples including the endpoints. It omits Lagna when the time is unknown. These checks can miss short changes between samples.
+
+[Reports](../src/features/reports/Reports.tsx) uses the working chart. Matching can use the second birth entered in Compare without saving it. Transit reports sample local noon on the chosen date. The browser handles printing and PDF output. The default one-page layout uses D1, D9 and positions. Custom selections, print scaling and browser headers can change pagination. Names, birth details and notes are opt-in. Chart positions, periods and dates can still identify someone.

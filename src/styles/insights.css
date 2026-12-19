@@ -53,3 +53,7 @@
 .matrix .few-points {background:color-mix(in srgb, #d88325 12%,transparent)}
 
 .short-table tr > :nth-child(n+8){display:none}
+
+.rule-chart {pointer-events:none;text-align:center}
+
+.matrix .selected-house td {background:var(--wash)}

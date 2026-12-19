@@ -35,3 +35,10 @@ test('every sample assigns all nine bodies to valid whole-sign houses', () => {
   }
   expect(placements('Moon')[1].house).toBe(1);
 });
+
+test('named layouts can reorder panels and reject duplicates', async () => {
+  const { layoutPanels } = await import('../../../src/features/charts/layout');
+  expect(layoutPanels(preset('Timing'))).toEqual(['Dashas', 'Transits']);
+  expect(isLayout({ ...preset('Career'), panels: ['Transits', 'Transits'] })).toBe(false);
+  expect(isLayout({ ...preset('Career'), panels: ['Strengths', 'Positions'] })).toBe(true);
+});

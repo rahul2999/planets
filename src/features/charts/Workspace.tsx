@@ -1,6 +1,7 @@
 import { useSession, type StorageAccess } from '../../app/session';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, LayoutList, Plus, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { ReadingPanels } from './ReadingPanels';
 import { BirthSummary } from './BirthSummary';
 import { ChartCard } from './ChartCard';
 import { LayoutEditor } from './LayoutEditor';
@@ -8,6 +9,7 @@ import type { Sky } from '../../astrology/sky';
 import { Modal } from '../../components/Modal';
 import {
   initial,
+  layoutPanels,
   isLayout,
   options,
   preset,
@@ -164,6 +166,7 @@ export function Workspace({ natal }: { natal?: Sky }) {
           Edit layout
         </button>
       </div>
+      {natal && <ReadingPanels data={natal} included={layoutPanels(current)} selected={selection} />}
       {dialog === 'edit' ? (
         <LayoutEditor layout={current} close={close} apply={change} />
       ) : dialog === 'layouts' ? (

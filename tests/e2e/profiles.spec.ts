@@ -24,6 +24,12 @@ test('compare profiles, inspect houses and download a chart with aspects', async
   const file = page.waitForEvent('download');
   await button(page, 'Download D1 PNG').click();
   expect((await file).suggestedFilename()).toBe('planets-D1.png');
+  await button(page, 'Edit layout').click();
+  await page.getByText('Reading panels', { exact: true }).click();
+  await page.getByRole('dialog').getByLabel('Strengths', { exact: true }).check();
+  await button(page, 'Apply changes').click();
+  await expect(page.getByText(/Strengths · Rupas/)).toBeVisible();
+  await fits(page);
   await button(page, 'Positions').click();
   await expect(page.getByRole('heading', { name: /Bhava Chalit · Sripati/ })).toBeVisible();
   await fits(page);

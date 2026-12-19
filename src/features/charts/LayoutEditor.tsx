@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, X } from 'lucide-react';
 import { Modal } from '../../components/Modal';
-import { reorder, title, type SavedLayout } from './layout';
+import { panels, layoutPanels, reorder, title, type SavedLayout } from './layout';
 
 export function LayoutEditor({
   layout,
@@ -15,6 +15,7 @@ export function LayoutEditor({
   const [draft, setDraft] = useState(layout);
   const dragging = useRef<number | null>(null);
   const { charts } = draft;
+  const included = layoutPanels(draft);
   function move(from: number, to: number) {
     setDraft((current) => ({ ...current, charts: reorder(current.charts, from, to) }));
   }
@@ -80,6 +81,52 @@ export function LayoutEditor({
           </div>
         ))}
       </div>
+      <details>
+        <summary>Reading panels</summary>
+        <p>
+          Show extra details after the charts for a calculated birth. Uncheck and add a panel again to put it
+          last.
+        </p>
+        {[...included, ...panels.filter((p) => !included.includes(p))].map((p) => {
+          const i = included.indexOf(p);
+          return (
+            <div key={p} className="row">
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={i >= 0}
+                  onChange={() =>
+                    setDraft({ ...draft, panels: i < 0 ? [...included, p] : included.filter((k) => k !== p) })
+                  }
+                />
+                {p}
+              </label>
+              {i >= 0 && (
+                <div>
+                  <button
+                    type="button"
+                    className="icon"
+                    disabled={!i}
+                    aria-label={'Move ' + p + ' up'}
+                    onClick={() => setDraft({ ...draft, panels: reorder(included, i, i - 1) })}
+                  >
+                    <ArrowUp />
+                  </button>
+                  <button
+                    type="button"
+                    className="icon"
+                    disabled={i === included.length - 1}
+                    aria-label={'Move ' + p + ' down'}
+                    onClick={() => setDraft({ ...draft, panels: reorder(included, i, i + 1) })}
+                  >
+                    <ArrowDown />
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </details>
       <label className="check">
         <input
           type="checkbox"

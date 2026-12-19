@@ -38,3 +38,15 @@ test('a common ninth and tenth lord alone cannot form a conjunction', () => {
   expect(hit(0, 'Adhi')).toBe(true);
   expect(hit(0, 'Pitru')).toBe(false);
 });
+
+test('Dosha explanations agree with their combined test, including the node axis', async () => {
+  const { groupOf, evidence } = await import('../../../src/astrology/rules');
+  const axis = { ...chart, longitudes: [180, 220, 230, 240, 250, 260, 270, 0, 180] };
+  expect(combinations(axis).find(([n]) => n === 'Kala Sarpa')?.[1]).toBe(false);
+  for (const s of [chart, axis, { ...chart, asc: 235 }])
+    for (const [name, hit] of combinations(s)) {
+      if (groupOf(name) !== 'Dosha checks') continue;
+      const checks = evidence(s, name)?.checks.map(([, v]) => v);
+      expect(name === 'Kemadruma' ? checks?.every(Boolean) : checks?.some(Boolean)).toBe(hit);
+    }
+});

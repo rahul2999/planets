@@ -62,7 +62,10 @@ export function Library({
   const [personal, setPersonal] = useState(true);
   const [selected, select] = useState<string[]>([]);
   const [exporting, setExporting] = useState(false);
-  const additions = useMemo(() => planImport(batch ?? [], entries, policy), [batch, entries, policy]);
+  const additions = useMemo(
+    () => (batch ? planImport(batch, entries, policy) : []),
+    [batch, entries, policy],
+  );
   const restoreLayouts = layouts && incoming.length > 0;
   async function restore() {
     setBusy(true);

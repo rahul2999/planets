@@ -48,6 +48,7 @@ export function Kundli({
   bodies,
   ascendant,
   selected,
+  highlight,
   onSelect,
   south,
   east,
@@ -61,6 +62,7 @@ export function Kundli({
   symbols: boolean;
   lines?: number[];
   names?: boolean;
+  highlight?: number[];
   degrees?: boolean;
 }) {
   const place = (h: number) =>
@@ -172,7 +174,7 @@ export function Kundli({
                 // biome-ignore lint/a11y/noStaticElementInteractions: The graphic mirrors the keyboard-accessible planet buttons below.
                 <g
                   key={body.name}
-                  className={`marker ${body.name} ${body === selected ? 'active' : ''}`}
+                  className={`marker ${body.name} ${(highlight ? highlight.includes(bodies.indexOf(body)) : body === selected) ? 'active' : ''}`}
                   onClick={() => onSelect(body)}
                   transform={`translate(${dx} ${dy}) scale(${pitch / 38})`}
                 >

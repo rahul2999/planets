@@ -1,0 +1,32 @@
+
+.report-choices {display:flex;flex-wrap:wrap;gap:0 18px}
+.report-sheet {overflow-wrap:anywhere;margin-block:14px}
+.report-sheet h3 {margin-top:18px;break-after:avoid}
+.report-sheet p {margin-block:6px;white-space:pre-line}
+.report-figures {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-block:14px}
+.report-sheet figure {break-inside:avoid;margin:0;text-align:center;font-size:.86rem}
+.report-sheet figcaption {font-weight:600;margin-bottom:6px}
+.report-sheet figure svg {max-width:340px;pointer-events:none}
+.report-sheet .matrix td {white-space:normal;overflow-wrap:normal}
+.report-sheet tr {break-inside:avoid}
+@page planets-a4 {size:A4 portrait;margin:12mm}
+@page planets-a4-wide {size:A4 landscape;margin:12mm}
+@page planets-letter {size:letter portrait;margin:12mm}
+@page planets-letter-wide {size:letter landscape;margin:12mm}
+@media print {
+ .no-print, .app:has(.reports) > :not(.workspace), .workspace:has(.reports) > :not(.reports) {display:none !important}
+ .app:has(.reports) {background:white;min-height:0;--ink:#142d43;--muted:#344355;--brass:#84531c;--rule:#ccc;--paper:white;--wash:white}
+ .workspace:has(.reports),.report-sheet {margin:0;max-width:none;width:100%;background:white;padding:0;border:none;break-inside:auto}
+ body:has(.a4-tall){page:planets-a4}
+ body:has(.a4-wide){page:planets-a4-wide}
+ body:has(.letter-tall){page:planets-letter}
+ body:has(.letter-wide){page:planets-letter-wide}
+ .report-figures {display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin:2mm 0}
+ .report-sheet figure svg {width:100%;max-width:74mm}
+ .report-sheet .matrix {overflow:visible;max-height:none}
+ .report-sheet .matrix td, .report-sheet .matrix th {padding:1mm;font-size:9pt;position:static;white-space:normal}
+ .report-sheet h3 {margin-top:2mm}
+ .report-sheet p {font-size:9pt}
+ .report-sheet.brief:is(.a4-wide,.letter-wide) figure svg {max-width:62mm}
+ .report-sheet.brief:is(.a4-wide,.letter-wide) .matrix :is(th,td) {padding:.6mm}
+}
