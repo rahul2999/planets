@@ -1,3 +1,4 @@
+import { Strengths, Reductions } from './Strengths';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { useState } from 'react';
 import { Indicators } from './Indicators';
@@ -11,6 +12,7 @@ export function Study({ data }: { data: Sky }) {
   const matrix = bindus(data);
   return (
     <div className="study">
+      <Strengths data={data} />
       <section className="panel report">
         <h2>Planetary relationships</h2>
         <p>
@@ -101,7 +103,12 @@ export function Study({ data }: { data: Sky }) {
                     <strong>{row.total}</strong>
                   </td>
                   {row.points.map((sources, i) => (
-                    <td key={planets[i]}>
+                    <td
+                      key={planets[i]}
+                      className={
+                        sources.length >= 5 ? 'many-points' : sources.length < 3 ? 'few-points' : undefined
+                      }
+                    >
                       <button
                         type="button"
                         aria-pressed={detail?.sign === row.sign && detail.planet === planets[i]}
@@ -117,6 +124,7 @@ export function Study({ data }: { data: Sky }) {
             </tbody>
           </table>
         </ScrollRegion>
+        <Reductions data={data} />
         <p role="status">
           {detail && (
             <>
