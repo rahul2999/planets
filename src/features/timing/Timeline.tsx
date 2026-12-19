@@ -1,3 +1,4 @@
+import { bindus } from '../../astrology/analysis';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { TransitFinder } from './TransitFinder';
 import { useRef, useState } from 'react';
@@ -100,6 +101,8 @@ export function Timing({ data }: { data: Sky }) {
   const target = current(ms, list);
   const sub = target && current(ms, children(target));
   const live = Number.isFinite(ms) ? sky(ms, data.site, data.settings) : null;
+  const [filter, byPlanet] = useState('');
+  const matrix = bindus(data);
   const [origin, setOrigin] = useState(-1);
   const reference = origin < 0 ? data.asc : data.longitudes[origin];
   const saturn =
@@ -147,6 +150,12 @@ export function Timing({ data }: { data: Sky }) {
           {target && sub ? planets[target.lord] + ' / ' + planets[sub.lord] : 'Outside the displayed cycle'}
         </h3>
         <p>
+          {target && sub && (
+            <>
+              Remaining · {((target.end - ms) / day).toFixed(1)} days in the major period,{' '}
+              {((sub.end - ms) / day).toFixed(1)} in the subperiod.{' '}
+            </>
+          )}
           Vimshottari balance at birth ·{' '}
           {((list[0].end - data.at) / day / (data.settings.year ?? 365.25)).toFixed(2)} years of{' '}
           {planets[list[0].lord]}.
@@ -191,6 +200,7 @@ export function Timing({ data }: { data: Sky }) {
                     <th>H</th>
                     <th>Birth</th>
                     <th>Star · Pada</th>
+                    <th>Bindus · BAV / SAV</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -205,21 +215,39 @@ export function Timing({ data }: { data: Sky }) {
                       <td>
                         {mansion(v).name} · {mansion(v).pada}
                       </td>
+                      <td>
+                        {matrix[Math.floor(v / 30)].points[i]?.length ?? '—'} /{' '}
+                        {matrix[Math.floor(v / 30)].total}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </ScrollRegion>
             <p>
-              Houses counted from natal {signs[Math.floor(reference / 30)]}{' '}
-              {origin < 0 ? 'Lagna' : planets[origin]}.
+              BAV and SAV are the planet and total birth points in the transited sign. Houses counted from
+              natal {signs[Math.floor(reference / 30)]} {origin < 0 ? 'Lagna' : planets[origin]}.
             </p>
           </details>
         )}
       </section>
       {Number.isFinite(start) && <TransitFinder data={data} start={start} inspect={viewEvent} />}
       <section className="panel report">
-        <Periods list={list} selected={ms} level={0} zone={zone} />
+        <label>
+          Mahadasha lord
+          <select value={filter} onChange={(e) => byPlanet(e.target.value)}>
+            <option value="">All planets</option>
+            {planets.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+        </label>
+        <Periods
+          list={filter ? list.filter((p) => planets[p.lord] === filter) : list}
+          selected={ms}
+          level={0}
+          zone={zone}
+        />
         <p>
           Open a period for its subdivisions. Dates use {zone} and {data.settings.year ?? 365.25} days per
           year. Full periods at the edges extend beyond the 120-year window.

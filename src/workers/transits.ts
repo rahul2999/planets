@@ -1,4 +1,11 @@
-import { eclipsePeaks, searchTransits, type SearchInput } from '../astrology/transits';
+import { day } from '../astrology/sky';
+import {
+  retrogrades,
+  saturnCycles,
+  eclipsePeaks,
+  searchTransits,
+  type SearchInput,
+} from '../astrology/transits';
 
 self.onmessage = (message: MessageEvent<SearchInput>) => {
   const events = searchTransits(message.data);
@@ -7,5 +14,8 @@ self.onmessage = (message: MessageEvent<SearchInput>) => {
     kind: e.kind,
     at: +e.peak.date,
   }));
-  self.postMessage({ events, peaks });
+  const { start, days = 31, settings } = message.data;
+  const retro = retrogrades(start, start + days * day, events, settings);
+  const periods = saturnCycles(message.data);
+  self.postMessage({ events, peaks, retro, periods });
 };
