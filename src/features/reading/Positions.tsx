@@ -1,3 +1,5 @@
+import { houses } from '../../astrology/houses';
+import { outerPositions } from '../../astrology/sky';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { useState } from 'react';
 import { signs } from '../../astrology/chart';
@@ -13,6 +15,11 @@ const sanskrit = ['Surya', 'Chandra', 'Mangala', 'Budha', 'Guru', 'Shukra', 'Sha
 export function Details({ data }: { data: Sky }) {
   const [sort, setSort] = useState('Planet');
   const [traditional, setTraditional] = useState(false);
+  const cusps = houses(data, data.settings.houses);
+  const [houseNumber, focus] = useState(1);
+  const [outer, show] = useState(false);
+  const [columns, columnsOpen] = useState(true);
+  const selected = cusps[houseNumber - 1];
   const roles = karakas(data);
   const names = traditional ? sanskrit : planets;
   const rows = chartFor(data, 'D1').bodies.map((body, i) => {
@@ -47,12 +54,16 @@ export function Details({ data }: { data: Sky }) {
             <input type="checkbox" checked={traditional} onChange={(e) => setTraditional(e.target.checked)} />
             Sanskrit names
           </label>
+          <label className="check">
+            <input type="checkbox" checked={columns} onChange={() => columnsOpen(!columns)} />
+            Coordinates
+          </label>
         </div>
         <p>
           Ascendant · {position(data.asc)} · {mansion(data.asc).name}, Pada {mansion(data.asc).pada}. Scroll
           across for motion, coordinates and lords.
         </p>
-        <ScrollRegion label="Planetary details">
+        <ScrollRegion label="Planetary details" className={columns ? 'matrix' : 'matrix short-table'}>
           <table>
             <thead>
               <tr>
@@ -80,9 +91,10 @@ export function Details({ data }: { data: Sky }) {
                   <th scope="row">
                     {names[i]}
                     {body.retrograde && ' ℞'}
+                    {i >= 2 && i < 7 && Math.abs(data.speed[i]) < 0.01 && ' · Stationary'}
                   </th>
                   <td>{position(v)}</td>
-                  <td>{body.house}</td>
+                  <td>{cusps.find((h) => h.occupants.includes(i))?.number ?? '—'}</td>
                   <td>
                     {star.name} · {star.pada}
                   </td>
@@ -103,6 +115,67 @@ export function Details({ data }: { data: Sky }) {
           </table>
         </ScrollRegion>
         <p>℞ means retrograde. Karaka ranks use seven planets. See Analysis for both schemes.</p>
+        <label className="check">
+          <input type="checkbox" checked={outer} onChange={() => show(!outer)} />
+          Outer planets
+        </label>
+        {outer && (
+          <dl>
+            {outerPositions(data).map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </section>
+      <section className="panel report">
+        <h2>Bhava Chalit · {data.settings.houses ?? 'Whole sign'}</h2>
+        <p>
+          Choose a house to inspect its ruler and occupants. Change house system in chart settings. Equal
+          houses center the first house on Lagna. Sripati divides the arcs between four angles into thirds.
+        </p>
+        {selected ? (
+          <>
+            <ScrollRegion label="Bhava Chalit">
+              <table>
+                <thead>
+                  <tr>
+                    {['House', 'Start', 'Middle', 'End', 'Occupants'].map((k) => (
+                      <th key={k}>{k}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {cusps.map((h) => (
+                    <tr key={h.number}>
+                      <th scope="row">
+                        <button
+                          type="button"
+                          aria-pressed={h.number === houseNumber}
+                          onClick={() => focus(h.number)}
+                        >
+                          H{h.number}
+                        </button>
+                      </th>
+                      <td>{position(h.start)}</td>
+                      <td>{position(h.center)}</td>
+                      <td>{position(h.end)}</td>
+                      <td>{h.occupants.map((i) => names[i]).join(', ') || '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollRegion>
+            <p>
+              H{houseNumber} · {names[lords[Math.floor(selected.center / 30)]]} rules the midpoint. Occupants
+              · {selected.occupants.map((i) => names[i]).join(', ') || 'None'}.
+            </p>
+          </>
+        ) : (
+          <p>No ordered quadrants at this latitude. Choose whole signs or equal houses.</p>
+        )}
       </section>
       <section className="panel report">
         <h2>All divisions</h2>

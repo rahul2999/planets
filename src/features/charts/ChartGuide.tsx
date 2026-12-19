@@ -26,6 +26,21 @@ export function ChartGuide({ close }: { close: () => void }) {
         Scroll sideways for more columns. A Nakshatra is one of 27 divisions of the zodiac. Each has four
         quarters called Padas. Positions lists the Nakshatra and Pada of each planet.
       </p>
+      <h3>What the terms mean</h3>
+      <p>
+        A Graha is a planet, luminary or lunar node. A Rashi is a sign. A Bhava is a house. A Varga is a
+        division of the birth chart. A Yoga here is a traditional combination of placements. Open Analysis to
+        see the rule behind each result.
+      </p>
+      <p>
+        Open chart settings to change the zodiac offset, node calculation, house system, Dasha year or lunar
+        month. Save a named profile to compare two methods on the same birth. Positions shows house
+        boundaries. Chart cards keep sign placements.
+      </p>
+      <p>
+        In Analysis, Shadbala measures position, direction, time, motion, natural strength and aspects. Choose
+        a planet to inspect each part. One Rupa equals 60 Virupas.
+      </p>
       <h3>Explore a date</h3>
       <p>
         <strong>Timing</strong> shows Dashas, or periods ruled by planets. Open any period to see its

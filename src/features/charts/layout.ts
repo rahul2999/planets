@@ -11,6 +11,9 @@ export interface View {
   division: Division;
   style: Style;
   symbols: boolean;
+  lines?: boolean;
+  degrees?: boolean;
+  names?: boolean;
   collapsed: boolean;
 }
 
@@ -80,6 +83,7 @@ export function isLayout(value: SavedLayout) {
         options.includes(c.division) &&
         styles.includes(c.style) &&
         typeof c.symbols === 'boolean' &&
+        [c.lines, c.degrees, c.names].every((flag) => flag === undefined || typeof flag === 'boolean') &&
         typeof c.collapsed === 'boolean',
     ) &&
     new Set(value.charts.map((c) => c.division)).size === value.charts.length

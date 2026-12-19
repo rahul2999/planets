@@ -32,8 +32,8 @@ function profile(data: Sky) {
 function Pair({ first, second }: { first: Sky; second: Sky }) {
   const a = profile(first);
   const b = profile(second);
-  const periods = (s: Sky) => dasha(s.at, s.longitudes[1]);
-  const endOfWindow = Math.min(first.at, second.at) + 120 * 365.25 * 86400000;
+  const periods = (s: Sky) => dasha(s.at, s.longitudes[1], s.settings.year);
+  const endOfWindow = Math.min(first.at, second.at) + 120 * (first.settings.year ?? 365.25) * 86400000;
   const date = (ms: number) => new Date(ms).toISOString().slice(0, 10);
   const overlap = periods(first).flatMap((x) =>
     periods(second).flatMap((y) => {

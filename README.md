@@ -17,14 +17,14 @@ For a quick tour, choose **Explore sample chart**. The sample uses fictional pos
 | View | Features |
 | --- | --- |
 | Charts | Sixteen divisional charts, Sun and Moon references, five display styles, linked planet selection and saved layouts |
-| Positions | Sidereal and tropical coordinates, motion, Nakshatras, Padas, sign rulers and a sortable planet table |
+| Positions | Bhava Chalit, named profiles, sidereal and tropical coordinates, motion, Nakshatras, Padas, sign rulers and a sortable planet table |
 | Timing | Five levels of Vimshottari Dasha, a 31-day transit finder, natal contacts, stations, Moon phases and upcoming global eclipses |
 | Panchang | Daily elements and transitions, rise and set times, Hora, Choghadiya and a seven-day Muhurta finder |
 | Analysis | Planetary and sign aspects, Chara Karakas, Arudha Padas, Navatara, Shadbala with six components, Bhava Bala, Yogas, Doshas and Ashtakavarga reductions |
 | Compare | D1 and D9 placements, seventh houses, Tara Bala, Ashtakoota out of 36, ten Tamil Poruthams, a matching report and overlapping Mahadashas |
 | Saved | Search by name, date, place or notes. Filter by Moon sign and Nakshatra. Back up selected charts or the full library. |
 
-On phones, use the dropdown on each chart to change its style. Wider screens offer direct buttons. Use **Add chart** to extend the stack and **Edit layout** to reorder it. Download charts as SVG, positions as CSV and Dasha periods as ICS, or print the current view.
+On phones, use the dropdown on each chart to change its style. Wider screens offer direct buttons. Use **Add chart** to extend the stack and **Edit layout** to reorder it. Download charts as SVG or PNG, positions as CSV and Dasha periods as ICS, or print the current view.
 
 ## Privacy and portability
 

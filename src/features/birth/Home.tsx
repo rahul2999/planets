@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { ArrowRight, ChevronDown, Plus, Orbit } from 'lucide-react';
 import { precisions, validBirth, type Birth } from './birth';
+import { clockValue } from './entry';
 import { Location } from './Location';
 import { birthWindow, validPlace } from '../../locations/time';
 import { useAtlas } from '../../locations/useAtlas';
@@ -49,18 +50,37 @@ export function BirthForm({
     update({ ...birth, ...(reset && { fold: undefined }), ...patch });
     setError('');
   };
-  const clock = (key: 'time' | 'end', label: string) => (
-    <label>
-      {label}
-      <input
-        type="time"
-        step="1"
-        required
-        value={birth[key]}
-        onChange={(e) => change({ [key]: e.target.value })}
-      />
-    </label>
-  );
+  const [typed, type] = useState(false);
+  const clock = (key: 'time' | 'end', label: string) =>
+    typed ? (
+      <label>
+        {label}
+        <input
+          required
+          type="text"
+          placeholder="5:30 pm or 17:30"
+          defaultValue={birth[key]}
+          onChange={(e) => {
+            const value = clockValue(e.target.value);
+            e.target.setCustomValidity(
+              value ? '' : 'Enter a time like 5:30 pm or 17:30. Seconds are optional.',
+            );
+            change({ [key]: value });
+          }}
+        />
+      </label>
+    ) : (
+      <label>
+        {label}
+        <input
+          type="time"
+          step="1"
+          required
+          value={birth[key]}
+          onChange={(e) => change({ [key]: e.target.value })}
+        />
+      </label>
+    );
   return (
     <form
       onSubmit={(event) => {
@@ -154,6 +174,10 @@ export function BirthForm({
           <Plus />
           Optional details
         </summary>
+        <label className="check">
+          <input type="checkbox" checked={typed} onChange={(e) => type(e.target.checked)} />
+          Type a 12- or 24-hour time
+        </label>
         <label>
           Name
           <input maxLength={80} value={birth.name} onChange={(e) => change({ name: e.target.value })} />
@@ -172,7 +196,9 @@ export function BirthForm({
       <button type="submit" className="primary wide">
         {compare ? 'Compare without saving' : 'Calculate chart'} <ArrowRight />
       </button>
-      <p className="caption">{birth.settings?.zodiac ?? 'Lahiri'} · Whole-sign houses · 1900–2100</p>
+      <p className="caption">
+        {birth.settings?.zodiac ?? 'Lahiri'} · {birth.settings?.houses ?? 'Whole sign'} houses · 1900–2100
+      </p>
     </form>
   );
 }

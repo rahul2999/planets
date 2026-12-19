@@ -1,3 +1,4 @@
+import { cleanSettings } from '../../astrology/sky';
 import { saveFile } from '../../downloads/reports';
 import { blank, validBirth, type Birth } from '../birth/birth';
 
@@ -31,8 +32,7 @@ function readChart(data: { format: string; version: number; birth: Birth }) {
     result.site = { name, zone, lat, lon };
   }
   if (data.birth.settings) {
-    const { zodiac, trueNode } = data.birth.settings;
-    result.settings = { zodiac, trueNode };
+    result.settings = cleanSettings(data.birth.settings);
   }
   if (data.birth.fold) result.fold = data.birth.fold;
   return result;

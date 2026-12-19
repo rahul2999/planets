@@ -182,7 +182,12 @@ export function calendar(ms: number, site: Place, settings: Settings) {
     vara,
     periods,
     horas,
-    month: lunarMonth(ms, settings),
+    month: lunarMonth(
+      settings.month === 'Purnimanta' && norm(moon - sun) >= 180
+        ? (SearchMoonPhase(0, new Date(ms), 32)?.date.getTime() ?? ms) + 60000
+        : ms,
+      settings,
+    ),
     sun: signs[Math.floor(sun / 30)],
     moon: signs[Math.floor(moon / 30)],
     illumination: Math.round(50 * (1 - Math.cos((moon - sun) * rad))),

@@ -1,7 +1,6 @@
 import { cycle, day } from './sky';
 
 const years = [7, 20, 6, 10, 7, 18, 16, 19, 17];
-const year = 365.25 * day;
 
 export interface Period {
   start: number;
@@ -20,7 +19,8 @@ function periods(first: number, start: number, duration: number, count: number) 
   });
 }
 
-export function dasha(at: number, moon: number) {
+export function dasha(at: number, moon: number, days = 365.25) {
+  const year = days * day;
   const star = (moon * 27) / 360;
   const first = Math.floor(star) % 9;
   const start = at - (star % 1) * years[first] * year;

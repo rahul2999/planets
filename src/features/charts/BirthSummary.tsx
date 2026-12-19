@@ -10,7 +10,7 @@ import { children, current, dasha } from '../../astrology/timing';
 export function BirthSummary({ data }: { data: Sky }) {
   const [sun, moon] = data.longitudes;
   const today = Date.now();
-  const major = current(today, dasha(data.at, moon));
+  const major = current(today, dasha(data.at, moon, data.settings.year));
   const minor = major && current(today, children(major));
   const star = mansion(moon);
   const details = birthStar(moon);

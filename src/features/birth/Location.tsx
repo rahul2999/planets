@@ -1,3 +1,4 @@
+import { coordinate } from './entry';
 import { useEffect, useRef, useState } from 'react';
 import { LocateFixed, MapPin } from 'lucide-react';
 import type { Birth } from './birth';
@@ -37,13 +38,13 @@ export function Location({ birth, change }: { birth: Birth; change: (patch: Part
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         if (request.current !== id) return;
+        setManual(false);
         select({
           name: 'Current location',
           lat: +coords.latitude.toFixed(5),
           lon: +coords.longitude.toFixed(5),
           zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         });
-        setManual(true);
       },
       fail,
       { timeout: 8000 },
@@ -120,13 +121,12 @@ export function Location({ birth, change }: { birth: Birth; change: (patch: Part
               <label key={k}>
                 {k === 'lat' ? 'Latitude' : 'Longitude'}
                 <input
-                  type="number"
+                  type="text"
                   required
-                  step="any"
-                  min={k === 'lat' ? -89.99999 : -180}
-                  max={k === 'lat' ? 89.99999 : 180}
-                  value={site && Number.isFinite(site[k]) ? site[k] : ''}
-                  onChange={(e) => override({ [k]: e.currentTarget.valueAsNumber })}
+                  key={String(manual) + k}
+                  placeholder={k === 'lat' ? '28 36 50 N' : '77.21'}
+                  defaultValue={site && Number.isFinite(site[k]) ? site[k] : ''}
+                  onChange={(e) => override({ [k]: coordinate(e.target.value, k) })}
                 />
               </label>
             ))}
@@ -146,7 +146,10 @@ export function Location({ birth, change }: { birth: Birth; change: (patch: Part
               <option key={z}>{z}</option>
             ))}
           </datalist>
-          <p className="coords">North and east are positive. Use negative values for south and west.</p>
+          <p className="coords">
+            Enter decimal degrees or degrees, minutes and seconds, for example 28 36 50 N. South and west are
+            negative. A fixed offset such as +05:30 can replace the time zone when supported by your browser.
+          </p>
         </>
       )}
     </div>

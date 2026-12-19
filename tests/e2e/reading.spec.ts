@@ -14,7 +14,7 @@ test('calculates a known chart, switches reference settings and shows the change
   await expect(page.locator('.summary')).toContainText('Swati');
   await button(page, 'Positions').click();
   await expect(page.locator('main')).toContainText('Sagittarius 16° 30');
-  await page.locator('.settings summary').click();
+  await page.locator('.settings summary').first().click();
   await page.getByLabel('Ayanamsa').selectOption('Raman');
   await expect(page.locator('main')).not.toContainText('Sagittarius 16° 30');
   await page.getByRole('link', { name: 'Changelog' }).click();

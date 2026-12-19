@@ -52,11 +52,20 @@ export function Kundli({
   south,
   east,
   symbols,
+  lines,
+  names,
+  degrees,
 }: ChartProps & {
   south: boolean;
   east: boolean;
   symbols: boolean;
+  lines?: number[];
+  names?: boolean;
+  degrees?: boolean;
 }) {
+  const place = (h: number) =>
+    (east ? eastern : south ? southern : northern)[south || east ? (h - 1 + ascendant) % 12 : h - 1];
+  const [x1, y1] = place(selected.house);
   return (
     <svg className="kundli" viewBox="-6 -6 412 412" aria-hidden="true">
       <rect x="-4" y="-4" width="408" height="408" rx="5" className="brass" />
@@ -92,6 +101,22 @@ export function Kundli({
           />
         </>
       )}
+      {lines?.map((h) => {
+        const [x2, y2] = place(h);
+        return (
+          <line
+            key={h}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeDasharray="5 4"
+            opacity=".6"
+          />
+        );
+      })}
       {signs.map((_, i) => {
         const index = south || east ? i : (i + ascendant) % 12;
         const [x, y] = (east ? eastern : south ? southern : northern)[i];
@@ -152,9 +177,23 @@ export function Kundli({
                   transform={`translate(${dx} ${dy}) scale(${pitch / 38})`}
                 >
                   <circle r={18} className="disc" />
-                  <text className={symbols ? 'glyph' : 'abbrev'}>
-                    {symbols ? body.symbol + '\ufe0e' : body.name.slice(0, 2)}
+                  <text
+                    className={symbols && !names ? 'glyph' : 'abbrev'}
+                    y={degrees ? -5 : 0}
+                    transform={names ? 'scale(.56)' : degrees ? 'scale(.78)' : undefined}
+                    textLength={names ? 54 : undefined}
+                    lengthAdjust="spacingAndGlyphs"
+                  >
+                    {names ? body.name : symbols ? body.symbol + '︎' : body.name.slice(0, 2)}
                   </text>
+                  {degrees && (
+                    <text className="abbrev" transform="translate(0 9) scale(.55)">
+                      {body.position.split(' ')[0]}
+                    </text>
+                  )}
+                  <title>
+                    {body.name} {body.position}
+                  </title>
                 </g>
               );
             })}

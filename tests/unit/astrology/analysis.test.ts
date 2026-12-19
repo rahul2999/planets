@@ -28,3 +28,13 @@ test('the benefic houses include the correct individual contributors', () => {
   expect(rows[4].points[3]).toEqual(['Sun', 'Mercury', 'Venus']);
   expect(rows[4].points[5]).toContain('Mars');
 });
+
+test('a common ninth and tenth lord alone cannot form a conjunction', () => {
+  const hit = (asc: number, name: string) =>
+    combinations({ ...chart, asc, longitudes: [0, 30, 60, 180, 210, 240, 270, 90, 270] }).find(
+      ([n]) => n === name,
+    )?.[1];
+  expect(hit(30, 'Dharma Karmadhipati')).toBe(false);
+  expect(hit(0, 'Adhi')).toBe(true);
+  expect(hit(0, 'Pitru')).toBe(false);
+});

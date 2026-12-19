@@ -51,3 +51,5 @@
 
 .matrix .many-points {background:color-mix(in srgb, #209874 14%,transparent)}
 .matrix .few-points {background:color-mix(in srgb, #d88325 12%,transparent)}
+
+.short-table tr > :nth-child(n+8){display:none}

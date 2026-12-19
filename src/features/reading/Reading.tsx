@@ -23,6 +23,9 @@ import { Details } from './Positions';
 import { Compare } from './Compare';
 import { Study } from './Study';
 import { Timing } from '../timing/Timeline';
+import { Profiles } from './Profiles';
+import { options } from '../../astrology/divisions';
+import { divide } from '../../astrology/varga';
 import { Workspace } from '../charts/Workspace';
 
 function Unknown({ birth, site, start, end }: { birth: Birth; site: Place; start: number; end: number }) {
@@ -56,6 +59,33 @@ function Unknown({ birth, site, start, end }: { birth: Birth; site: Place; start
           </div>
         ))}
       </dl>
+      <details>
+        <summary>Division sensitivity</summary>
+        <p>Changes among samples. High divisions can change between observations.</p>
+        <dl>
+          {options
+            .filter((id) => id.startsWith('D'))
+            .map((id) => {
+              const labels = birth.precision === 'Unknown' ? planets : ['Lagna', ...planets];
+              const changes = labels.filter(
+                (label) =>
+                  new Set(
+                    samples.map((x) =>
+                      Math.floor(
+                        divide(label === 'Lagna' ? x.asc : x.longitudes[planets.indexOf(label)], id) / 30,
+                      ),
+                    ),
+                  ).size > 1,
+              );
+              return (
+                <div key={id}>
+                  <dt>{id}</dt>
+                  <dd>{changes.join(', ') || 'Stable in samples'}</dd>
+                </div>
+              );
+            })}
+        </dl>
+      </details>
     </section>
   );
 }
@@ -96,7 +126,13 @@ function Results({
               Ayanamsa
               <select
                 value={settings.zodiac}
-                onChange={(e) => setSettings({ ...settings, zodiac: e.target.value as Settings['zodiac'] })}
+                onChange={(e) =>
+                  setSettings({
+                    ...settings,
+                    zodiac: e.target.value as Settings['zodiac'],
+                    custom: e.target.value === 'Custom' ? (settings.custom ?? 23.85709235) : undefined,
+                  })
+                }
               >
                 {Object.keys(bases).map((name) => (
                   <option key={name}>{name}</option>
@@ -114,6 +150,7 @@ function Results({
               </select>
             </label>
           </div>
+          <Profiles data={data} set={setSettings} />
           <dl>
             <div>
               <dt>Coordinates</dt>
@@ -160,9 +197,9 @@ function Results({
             </div>
           </dl>
           <p>
-            Whole-sign houses. Save or export JSON to keep these settings. Saving changes creates a separate
-            copy. Historical time zones depend on the browser. Small time or position errors can change
-            divisions near a boundary.
+            Save or export JSON to keep these settings. Saving changes creates a separate copy. Historical
+            time zones depend on the browser. Small time or position errors can change divisions near a
+            boundary.
           </p>
         </div>
       </details>

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { ChevronDown, ChevronUp, Download, List } from 'lucide-react';
 import { exportGraphic } from '../../downloads/graphic';
+import { dasha } from '../../astrology/timing';
 import { chartFor } from '../../astrology/varga';
 import { lords, mansion, planets, type Sky } from '../../astrology/sky';
 import { signs } from '../../astrology/chart';
@@ -31,6 +32,16 @@ export function ChartCard({
   );
   const selected = bodies[selection];
   const star = natal && mansion(natal.longitudes[selection]);
+  const targets = (i: number) =>
+    i > 6
+      ? []
+      : [7, ...(i === 2 ? [4, 8] : i === 4 ? [5, 9] : i === 6 ? [3, 10] : [])].map(
+          (n) => ((bodies[i].house + n - 2) % 12) + 1,
+        );
+  const names = (items: typeof bodies) => items.map((b) => b.name).join(', ') || 'None';
+  const periods = natal
+    ? dasha(natal.at, natal.longitudes[1], natal.settings.year).filter((p) => p.lord === selection)
+    : [];
   const chart = {
     bodies,
     ascendant,
@@ -119,6 +130,9 @@ export function ChartCard({
                   east={style === 'East Indian'}
                   south={style === 'South Indian'}
                   symbols={symbols}
+                  lines={item.lines ? targets(selection) : undefined}
+                  names={item.names}
+                  degrees={item.degrees}
                 />
               )
             )}
@@ -137,6 +151,59 @@ export function ChartCard({
                   Sign lord · {planets[lords[selected.index]]} · Birth star · {star.name} {star.pada} (
                   {star.lord})
                 </p>
+              )}
+              {natal && (
+                <details>
+                  <summary>Planet details and display</summary>
+                  <p>
+                    Rules houses ·{' '}
+                    {lords
+                      .flatMap((lord, i) => (lord === selection ? [((i + 12 - ascendant) % 12) + 1] : []))
+                      .join(', ') || 'None'}{' '}
+                    · Same sign · {names(bodies.filter((b) => b !== selected && b.index === selected.index))}
+                  </p>
+                  <p>
+                    Aspects houses · {targets(selection).join(', ') || 'None'} · Receives from ·{' '}
+                    {names(bodies.filter((_, i) => targets(i).includes(selected.house)))}
+                  </p>
+                  <p>
+                    Mahadasha ·{' '}
+                    {periods
+                      .map((p) => new Date(p.start).getUTCFullYear() + '–' + new Date(p.end).getUTCFullYear())
+                      .join(', ')}
+                  </p>
+                  {style.endsWith('Indian') &&
+                    (
+                      [
+                        ['degrees', 'Degrees'],
+                        ['lines', 'Aspect lines'],
+                        ['names', 'Full names'],
+                      ] as const
+                    ).map(([key, name]) => (
+                      <label className="check" key={key}>
+                        <input
+                          type="checkbox"
+                          checked={!!item[key]}
+                          onChange={() => update({ [key]: !item[key] })}
+                        />
+                        {name}
+                      </label>
+                    ))}
+                  {style !== 'Table' && (
+                    <button
+                      type="button"
+                      className="text-btn"
+                      onClick={() => {
+                        const svg = document.querySelector<SVGSVGElement>(
+                          '#view-' + division + ' .chart-body svg',
+                        );
+                        if (svg) exportGraphic(svg, division, true);
+                      }}
+                    >
+                      Download {division} PNG
+                    </button>
+                  )}
+                </details>
               )}
             </div>
           </div>
