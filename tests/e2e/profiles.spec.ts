@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, radio, button, fits } from './setup';
 test.beforeEach(start);
 test('compare profiles, inspect houses and download a chart with aspects', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
@@ -19,14 +19,14 @@ test('compare profiles, inspect houses and download a chart with aspects', async
   await fits(page);
   await page.locator('.settings summary').first().click();
   await page.locator('#view-D1 summary').first().click();
-  await page.locator('#view-D1').getByLabel('Aspect lines').check();
+  await radio(page.locator('#view-D1'), 'Aspect lines').check();
   await expect(page.locator('#view-D1 .kundli line')).toHaveCount(1);
   const file = page.waitForEvent('download');
   await button(page, 'Download D1 PNG').click();
   expect((await file).suggestedFilename()).toBe('planets-D1.png');
   await button(page, 'Edit layout').click();
   await page.getByText('Reading panels', { exact: true }).click();
-  await page.getByRole('dialog').getByLabel('Strengths', { exact: true }).check();
+  await radio(page.getByRole('dialog'), 'Strengths').check();
   await button(page, 'Apply changes').click();
   await expect(page.getByText(/Strengths · Rupas/)).toBeVisible();
   await fits(page);

@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../components/BinaryChoice';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { LocateFixed } from 'lucide-react';
 import { useSession } from '../app/session';
@@ -127,23 +128,20 @@ export function useSkyLocation() {
         <LocateFixed />
         Use current location
       </button>
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={auto}
-          onChange={(e) => {
-            const next = e.target.checked;
-            request.current++;
-            setAuto(next);
-            try {
-              storage.setItem(automatic, next ? 'on' : 'off');
-            } catch {
-              setStatus('Location choice could not be saved.');
-            }
-          }}
-        />
+      <BinaryChoice
+        value={auto}
+        set={(enabled) => {
+          request.current++;
+          setAuto(enabled);
+          try {
+            storage.setItem(automatic, enabled ? 'on' : 'off');
+          } catch {
+            setStatus('Location choice could not be saved.');
+          }
+        }}
+      >
         Use a permitted location automatically when no city is saved
-      </label>
+      </BinaryChoice>
       {status && <p role="status">{status}</p>}
       <input
         type="search"

@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { ButtonRow } from '../../components/ButtonRow';
 import { useReference, FirstHouse } from './References';
 import { readFrom } from './reference';
@@ -189,14 +190,9 @@ export function ChartCard({
                       ['names', 'Full names'],
                     ] as const
                   ).map(([key, name]) => (
-                    <label className="check" key={key}>
-                      <input
-                        type="checkbox"
-                        checked={!!item[key]}
-                        onChange={() => update({ [key]: !item[key] })}
-                      />
+                    <BinaryChoice key={key} value={!!item[key]} set={(enabled) => update({ [key]: enabled })}>
                       {name}
-                    </label>
+                    </BinaryChoice>
                   ))}
                 {style !== 'Table' && (
                   <button

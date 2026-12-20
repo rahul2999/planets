@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits, option } from './setup';
+import { start, radio, button, fits, option } from './setup';
 test.beforeEach(start);
 test('preview omits identifying text by default and fits one page on both paper sizes', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
@@ -41,13 +41,26 @@ test('preview omits identifying text by default and fits one page on both paper 
   await expect(preview.getByText('Gaja Kesari', { exact: true })).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
   await option(page, 'Report type', 'One-page chart').click();
+  await page.getByText('Choose report sections and charts').tap();
+  await radio(page, 'D9 · Navamsha', 'Off').tap();
+  await expect(radio(page, 'D1 · Rashi')).toBeChecked();
+  await radio(page, 'D10 · Dashamsha').tap();
+  await expect(radio(page, 'D9 · Navamsha', 'Off')).toBeChecked();
+  await expect(radio(page, 'D10 · Dashamsha')).toBeChecked();
+  await fits(page);
+  await page.getByText('Choose report sections and charts').tap();
   await expect(preview).not.toContainText('Gaja Kesari');
-  await page.getByLabel('Include names', { exact: true }).check();
+  await radio(page, 'Include names').check();
   await expect(preview).toContainText('Example person');
   await option(page, 'Report type', 'Detailed Kundli').click();
   await expect(preview).toContainText('Shadbala');
   await expect(preview).not.toContainText('Private example');
-  await page.getByLabel('Notes and events').check();
+  await radio(page, 'Notes and events').check();
+  await expect(radio(page, 'Include names')).toBeChecked();
+  await expect(radio(page, 'Birth details', 'Off')).toBeChecked();
+  await radio(page, 'Include names', 'Off').tap();
+  await expect(preview).not.toContainText('Example person');
+  await expect(radio(page, 'Notes and events')).toBeChecked();
   await expect(preview).toContainText('Private example');
   await fits(page);
   await button(page, 'Hide details').click();

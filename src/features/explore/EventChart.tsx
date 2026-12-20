@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { progressed, shares, patyayini, type Interval } from '../../astrology/annual';
 import { levels } from '../../astrology/dashas';
 import { Sahams } from './Sahams';
@@ -22,10 +23,9 @@ export function EventChart({ data, at, duration }: { data: Sky; at: number; dura
   const time = rise ? events(at, data.site, data.settings).Sunrise : at;
   return (
     <div className="report">
-      <label className="check">
-        <input type="checkbox" checked={rise} onChange={(e) => toggle(e.target.checked)} />
+      <BinaryChoice value={rise} set={toggle}>
         Use sunrise on this local date
-      </label>
+      </BinaryChoice>
       {time === undefined ? (
         <p>No sunrise on this date.</p>
       ) : (

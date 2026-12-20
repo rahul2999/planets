@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { useState } from 'react';
 import { instantFor, levels, schemes, seeds, type Basis, type Segment } from '../../astrology/dashas';
 import { planetarySystems, planetaryPeriods, moolaSeeds } from '../../astrology/planetaryPeriods';
@@ -103,10 +104,9 @@ export function Periods({ data: s, system, pick }: { data: Sky; system: string; 
           )}
         </div>
         {!grouped && (
-          <label className="check">
-            <input type="checkbox" checked={third} onChange={(e) => split(e.target.checked)} />
+          <BinaryChoice value={third} set={split}>
             Tribhagi · three cycles at one-third length
-          </label>
+          </BinaryChoice>
         )}
         <p>
           {total} nominal years · {help} {grouped && 'The sequence starts with ' + label(rows[0], 0) + '.'}{' '}

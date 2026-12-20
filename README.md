@@ -37,6 +37,8 @@ Tap a style above the diagram to switch views. On narrow screens, swipe the row 
 
 ### Appearance
 
+Each On/Off setting has its own pair of radio buttons. Tap a choice or use the arrow keys to change it. You can turn on several reading panels, report sections or charts for export at once.
+
 Open the palette icon in the header. Use the size buttons or adjust the slider from **50% to 125%** in steps of five percentage points. The sample rows preview the result before you tap **Apply**. Closing the panel discards pending changes. Use the **100%** preset to restore the default size while keeping your other preferences.
 
 - Choose a system, serif or monospaced table font. Set row spacing to Compact, Standard or Roomy and optionally shade alternate rows. These table settings apply on screen.

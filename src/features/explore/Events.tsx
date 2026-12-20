@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { sahams } from '../../astrology/sahams';
 import { useEffect, useMemo, useState } from 'react';
 import { dateISO } from '../../astrology/calendar';
@@ -165,10 +166,9 @@ export function Events({ data }: { data: Sky }) {
         )}
       </div>
       {solar && (
-        <label className="check">
-          <input type="checkbox" checked={mean} onChange={(e) => model(e.target.checked)} />
+        <BinaryChoice value={mean} set={model}>
           Mean solar motion · 365.25636 days per year
-        </label>
+        </BinaryChoice>
       )}
       <p>
         {data.site.zone} ·{' '}

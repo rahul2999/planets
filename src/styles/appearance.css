@@ -38,8 +38,7 @@
 .appearance-preview table { font-size: .86em; }
 .appearance-preview caption { color: var(--accent); background: var(--canvas); text-align: left; font-weight: 600; padding: 5px 8px; }
 .appearance-preview td:last-child { text-align: right; }
-.appearance-settings .check { margin-block: -9px; }
-.appearance-settings .check input { accent-color: var(--action); }
+.appearance-settings .binary-choice { margin-block: -9px; font-size: 1em; }
 @media (max-width: 360px) {
   .modal-body:has(> .appearance-settings) > .row, .appearance-settings { padding-inline: 12px; }
 }

@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { useSession } from '../../app/session';
 import { Organize } from './Organize';
 import { type SavedLayout, initial, isLayout, presets } from '../charts/layout';
@@ -184,14 +185,9 @@ export function Library({
       {!compact && entries.length > 0 && (
         <>
           <div className="row">
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={favourites}
-                onChange={(e) => filterFavourites(e.target.checked)}
-              />
+            <BinaryChoice value={favourites} set={filterFavourites}>
               Favourites
-            </label>
+            </BinaryChoice>
             <button type="button" className="text-btn" onClick={() => confirmClear(true)}>
               Clear saved charts
             </button>
@@ -397,26 +393,21 @@ export function Library({
           </div>
           <div className="choices">
             {entries.map(({ id, birth }, i) => (
-              <label className="check" key={id}>
-                <input
-                  type="checkbox"
-                  checked={selected.includes(id)}
-                  onChange={(e) =>
-                    select(e.target.checked ? [...selected, id] : selected.filter((k) => k !== id))
-                  }
-                />
+              <BinaryChoice
+                key={id}
+                value={selected.includes(id)}
+                set={(enabled) => select(enabled ? [...selected, id] : selected.filter((k) => k !== id))}
+              >
                 {hidden ? 'Chart ' + (i + 1) : birth.name + ' ' + describeBirth(birth)}
-              </label>
+              </BinaryChoice>
             ))}
           </div>
-          <label className="check">
-            <input type="checkbox" checked={personal} onChange={(e) => setPersonal(e.target.checked)} />
+          <BinaryChoice value={personal} set={setPersonal}>
             Include names, notes, events, tags and folders
-          </label>
-          <label className="check">
-            <input type="checkbox" checked={layouts} onChange={(e) => withLayouts(e.target.checked)} />
+          </BinaryChoice>
+          <BinaryChoice value={layouts} set={withLayouts}>
             Include named layouts and their names
-          </label>
+          </BinaryChoice>
           <button
             type="button"
             className="primary"
@@ -475,10 +466,9 @@ export function Library({
               : 'Skip omits exact duplicates only.'}
           </p>
           {incoming.length > 0 && (
-            <label className="check">
-              <input type="checkbox" checked={layouts} onChange={(e) => withLayouts(e.target.checked)} />
+            <BinaryChoice value={layouts} set={withLayouts}>
               Add {incoming.length} layouts, skipping existing names
-            </label>
+            </BinaryChoice>
           )}
           <button
             type="button"

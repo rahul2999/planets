@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits, option } from './setup';
+import { start, radio, button, fits, option } from './setup';
 
 test.beforeEach(start);
 
@@ -41,7 +41,15 @@ test('the preview matches saved table choices and the first column stays readabl
   const preview = dialog.getByRole('table');
   await option(page, 'Table font', 'Mono').tap();
   await option(page, 'Row spacing', 'Compact').tap();
-  await dialog.getByLabel('Shade alternate rows').check();
+  const on = radio(dialog, 'Shade alternate rows');
+  const off = radio(dialog, 'Shade alternate rows', 'Off');
+  await expect(off).toBeChecked();
+  await on.tap();
+  await expect(off).not.toBeChecked();
+  await on.press('ArrowRight');
+  await expect(off).toBeChecked();
+  await off.press('ArrowLeft');
+  await expect(on).toBeChecked();
   await option(page, 'Text size presets', '50%').tap();
   await expect(preview).toHaveCSS('font-family', /monospace/);
   await expect(preview.locator('td').first()).toHaveCSS('padding-top', '3px');
@@ -76,7 +84,7 @@ test('the preview matches saved table choices and the first column stays readabl
   await fits(page);
   await button(page, 'Appearance').click();
   await button(page, 'Reset all').click();
-  await expect(dialog.getByLabel('Shade alternate rows')).not.toBeChecked();
+  await expect(radio(dialog, 'Shade alternate rows')).not.toBeChecked();
   await button(page, 'Apply').click();
   await expect(label).toHaveCSS('padding-top', '6px');
 });

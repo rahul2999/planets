@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { useState, useMemo } from 'react';
 import { house, signOf } from '../../astrology/analysis';
 import { dateISO } from '../../astrology/calendar';
@@ -245,14 +246,9 @@ export function SignPeriods({
       ) : (
         <>
           {system === 'Drig' && (
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={!!opt.reverseDual}
-                onChange={(e) => edit({ ...opt, reverseDual: e.target.checked })}
-              />
+            <BinaryChoice value={!!opt.reverseDual} set={(enabled) => edit({ ...opt, reverseDual: enabled })}>
               For dual rising signs, use houses 9, 8 and 7 instead of 9, 10 and 11
-            </label>
+            </BinaryChoice>
           )}
           {new Set(r.order).size < 12 && <p>This Drig sequence repeats two signs.</p>}
           <p>

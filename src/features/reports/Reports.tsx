@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
 import { dateISO } from '../../astrology/calendar';
@@ -78,9 +79,9 @@ export function Reports({
     (!has('Matching') || !!second) &&
     (!has('Transits') || !!transit) &&
     (!has('Charts') || chosen.length > 0);
-  const toggle = (s: string) => {
+  const setSection = (s: string, enabled: boolean) => {
     pick('Custom');
-    include(has(s) ? included.filter((k) => k !== s) : [...included, s]);
+    include(enabled ? [...included, s] : included.filter((k) => k !== s));
   };
   const page = paper.toLowerCase() + (horizontal ? '-wide' : '-tall');
   const labels = [birth, ...(has('Matching') && secondBirth ? [secondBirth] : [])];
@@ -141,26 +142,24 @@ export function Reports({
           <summary>Choose report sections and charts</summary>
           <div className="report-choices">
             {sections.map((k) => (
-              <label key={k} className="check">
-                <input type="checkbox" checked={has(k)} onChange={() => toggle(k)} />
+              <BinaryChoice key={k} value={has(k)} set={(enabled) => setSection(k, enabled)}>
                 {k}
-              </label>
+              </BinaryChoice>
             ))}
           </div>
           {has('Charts') && (
             <div className="report-choices">
               {options.map((id) => (
-                <label key={id} className="check">
-                  <input
-                    type="checkbox"
-                    checked={chosen.includes(id)}
-                    onChange={() => {
-                      pick('Custom');
-                      choose(chosen.includes(id) ? chosen.filter((x) => x !== id) : [...chosen, id]);
-                    }}
-                  />
+                <BinaryChoice
+                  key={id}
+                  value={chosen.includes(id)}
+                  set={(enabled) => {
+                    pick('Custom');
+                    choose(enabled ? [...chosen, id] : chosen.filter((x) => x !== id));
+                  }}
+                >
                   {title(id)}
-                </label>
+                </BinaryChoice>
               ))}
             </div>
           )}
@@ -191,35 +190,30 @@ export function Reports({
                   ))}
                 </select>
               </label>
-              <label className="check">
-                <input type="checkbox" checked={swap} onChange={() => reverse(!swap)} />
+              <BinaryChoice value={swap} set={reverse}>
                 Reverse scoring order
-              </label>
+              </BinaryChoice>
             </>
           ) : (
             <p>Enter another birth in Compare or save a second chart.</p>
           ))}
         {!hidden && (
           <div className="report-choices">
-            <label className="check">
-              <input type="checkbox" checked={names} onChange={() => name(!names)} />
+            <BinaryChoice value={names} set={name}>
               Include names
-            </label>
-            <label className="check">
-              <input type="checkbox" checked={details} onChange={() => show(!details)} />
+            </BinaryChoice>
+            <BinaryChoice value={details} set={show}>
               Birth details
-            </label>
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={notes}
-                onChange={() => {
-                  note(!notes);
-                  pick('Custom');
-                }}
-              />
+            </BinaryChoice>
+            <BinaryChoice
+              value={notes}
+              set={(enabled) => {
+                note(enabled);
+                pick('Custom');
+              }}
+            >
               Notes and events
-            </label>
+            </BinaryChoice>
           </div>
         )}
         <p>

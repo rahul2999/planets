@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, radio, button, fits } from './setup';
 test.beforeEach(start);
 async function save(page: Page, name: string) {
   await page.getByLabel('Birth date').fill('1999-03-31');
@@ -19,10 +19,10 @@ test('a private session isolates charts and settings from the normal library', a
   await button(page, 'Organize Public example').click();
   await page.getByRole('dialog').getByLabel('Folder').fill('Example');
   await page.getByLabel('Tags').fill('test');
-  await page.getByLabel('Favourite', { exact: true }).check();
+  await radio(page, 'Favourite').check();
   await button(page, 'Update chart').click();
   await expect(page.locator('.saved-row')).toContainText('Example · test');
-  await page.getByLabel('Favourites', { exact: true }).check();
+  await radio(page, 'Favourites').check();
   await fits(page);
   const storage = await page.evaluate(() => JSON.stringify(localStorage));
   await button(page, 'Start private session').click();
@@ -74,14 +74,20 @@ test('dated notes follow a working chart and portable layouts skip name collisio
   await expect(button(page, 'Saved')).toBeVisible();
   await page.getByRole('link', { name: 'Saved' }).click();
   await button(page, 'Back up charts').click();
-  await page.getByLabel(/Include named layouts/).check();
+  const charts = page.getByRole('dialog').locator('.choices').getByRole('radiogroup');
+  await expect(charts).toHaveCount(2);
+  await charts.first().getByRole('radio', { name: 'Off' }).tap();
+  await expect(button(page, 'Export JSON (1)')).toBeEnabled();
+  await expect(charts.last().getByRole('radio', { name: 'On' })).toBeChecked();
+  await charts.first().getByRole('radio', { name: 'On' }).tap();
+  await radio(page, /Include named layouts/).check();
   const dl = page.waitForEvent('download');
   await button(page, 'Export JSON (2)').click();
   const file = await (await dl).path();
   for (let i = 0; i < 2; i++) {
     if (i === 0) await page.evaluate(() => localStorage.removeItem('planets.layouts.1'));
     await page.locator('input[type=file]').setInputFiles(file);
-    await page.getByLabel(/Add 1 layouts/).check();
+    await radio(page, /Add 1 layouts/).check();
     await button(page, 'Save records (0)').click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     expect(

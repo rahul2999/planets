@@ -288,8 +288,40 @@ html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .pair { border-collapse: collapse; width: 100%; table-layout: fixed; overflow-wrap: anywhere; font-size: .88rem; }
 .pair th, .pair td { padding: var(--cell-pad, 10px) 4px; text-align: left; border-top: 1px solid var(--rule); }
 .pair th { color: var(--muted); font-weight: 550; }
-.check { display: flex; align-items: center; gap: 10px; min-height: 44px; overflow-wrap: anywhere; }
-.check input { width: 19px; height: 19px; min-height: 0; flex: none; margin: 0; }
+.binary-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: .86rem;
+  font-weight: 550;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.binary-choice label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 48px;
+  gap: 5px;
+  margin: 0;
+  font-size: inherit;
+  cursor: pointer;
+}
+.binary-choice input[type=radio] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--action);
+  cursor: pointer;
+}
+.row > .binary-choice { flex: 1 1 175px; }
+.fields > .binary-choice { flex-basis: 100%; }
 @media (max-width: 839px) {
   .workspace .summary { margin-block: 8px; }
   .workspace .toolbar { margin-block: 4px; }

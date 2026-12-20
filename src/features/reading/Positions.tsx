@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { chartHouses } from '../../astrology/houses';
 import { outerPositions } from '../../astrology/sky';
 import { ScrollRegion } from '../../components/ScrollRegion';
@@ -58,14 +59,12 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
               </button>
             ))}
           </fieldset>
-          <label className="check">
-            <input type="checkbox" checked={traditional} onChange={(e) => setTraditional(e.target.checked)} />
+          <BinaryChoice value={traditional} set={setTraditional}>
             Sanskrit names
-          </label>
-          <label className="check">
-            <input type="checkbox" checked={columns} onChange={() => columnsOpen(!columns)} />
+          </BinaryChoice>
+          <BinaryChoice value={columns} set={columnsOpen}>
             Coordinates
-          </label>
+          </BinaryChoice>
         </div>
         <p>
           Ascendant · {position(data.asc)} · {mansion(data.asc).name}, Pada {mansion(data.asc).pada}. Scroll
@@ -123,10 +122,9 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
           </table>
         </ScrollRegion>
         <p>℞ means retrograde. Karaka ranks use seven planets. See Analysis for both schemes.</p>
-        <label className="check">
-          <input type="checkbox" checked={outer} onChange={() => show(!outer)} />
+        <BinaryChoice value={outer} set={show}>
           Outer planets
-        </label>
+        </BinaryChoice>
         {outer && (
           <dl>
             {outerPositions(data).map(([k, v]) => (
