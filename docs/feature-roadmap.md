@@ -62,7 +62,7 @@ Offer **Exact**, **Approximate**, **Time range** and **Unknown**. For uncertain 
 
 ## The chart workspace
 
-Open directly to a short summary followed by full-width charts. Start with D1 above D9, including on phones. The page scrolls vertically. Keep the selected person and birth details consistent across views.
+Open directly to a short summary followed by full-width charts. Start with D1 above D9, including on phones. The page scrolls vertically. Keep the selected person and birth details consistent across views. Refreshing Charts should reopen the same reading in that tab. A private session clears on reload, and a live sky snapshot uses the new time.
 
 ```text
 Chart name                 Edit · Save · Export

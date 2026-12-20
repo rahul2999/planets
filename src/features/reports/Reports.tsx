@@ -2,7 +2,9 @@ import { BinaryChoice } from '../../components/BinaryChoice';
 import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
 import { dateISO } from '../../astrology/calendar';
-import { options, type Division } from '../../astrology/divisions';
+import { options } from '../../astrology/divisions';
+import { useViewOption } from '../../app/chartReload';
+import { sections, presets } from './presets';
 import { planets, position, sky, type Sky } from '../../astrology/sky';
 import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
@@ -21,27 +23,6 @@ import {
   YogaReport,
 } from './ReportSections';
 
-const sections = [
-  'Charts',
-  'Positions',
-  'Panchang',
-  'Strengths',
-  'Dashas',
-  'Transits',
-  'Matching',
-  'Yogas and Doshas',
-];
-const presets: Record<string, string[]> = {
-  'One-page chart': ['Charts', 'Positions'],
-  'Detailed Kundli': sections.slice(0, 5),
-  'Divisional charts': ['Charts'],
-  Dashas: ['Dashas'],
-  Transits: ['Transits'],
-  Panchang: ['Panchang'],
-  Matching: ['Matching'],
-  'Yogas and Doshas': ['Yogas and Doshas'],
-};
-
 export function Reports({
   partnerId,
   data,
@@ -57,23 +38,20 @@ export function Reports({
   partnerId: string;
   hidden: boolean;
 }) {
-  const [preset, pick] = useState('One-page chart');
-  const [included, include] = useState(presets[preset]);
-  const [chosen, choose] = useState<Division[]>(['D1', 'D9']);
-  const [style, draw] = useState<Style>('North Indian');
+  const [preset, pick] = useViewOption('report', 'One-page chart');
+  const [included, include] = useViewOption('sections', presets[preset] ?? []);
+  const [chosen, choose] = useViewOption('divisions', ['D1', 'D9']);
+  const [style, draw] = useViewOption('format', 'North Indian');
   const [names, name] = useState(false);
   const [notes, note] = useState(false);
   const [details, show] = useState(false);
-  const [paper, size] = useState('A4');
-  const [horizontal, orient] = useState(false);
-  const [date, when] = useState(() => dateISO(localDate(new Date(), data.site.zone)));
-  const [other, pair] = useState(() => {
-    const index = entries.findIndex((entry) => entry.id === partnerId);
-    return index < 0 ? 0 : index + Number(!!manual);
-  });
-  const [swap, reverse] = useState(false);
-  const others = [...(manual ? [manual] : []), ...entries.map((e) => e.birth)];
-  const secondBirth = others[other];
+  const [paper, size] = useViewOption('paper', 'A4');
+  const [horizontal, orient] = useViewOption('landscape', false);
+  const [date, when] = useViewOption('reportDate', dateISO(localDate(new Date(), data.site.zone)));
+  const [selected, pair] = useViewOption('partnerId', partnerId);
+  const [swap, reverse] = useViewOption('reverseReport', false);
+  const others = [...(manual ? [{ id: '', birth: manual }] : []), ...entries];
+  const secondBirth = others.find((entry) => entry.id === selected)?.birth;
   const second = secondBirth && calculate(secondBirth, data);
   const at = resolveWall(date, '12:00', data.site.zone)[0];
   const transit = Number.isFinite(at) ? sky(at, data.site, data.settings) : undefined;
@@ -186,10 +164,14 @@ export function Reports({
             <>
               <label>
                 Second chart
-                <select value={other} onChange={(e) => pair(+e.target.value)}>
-                  {others.map((b, i) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: The active comparison can intentionally include duplicate records.
-                    <option key={i} value={i}>
+                <select value={selected} onChange={(e) => pair(e.target.value)}>
+                  {!secondBirth && (
+                    <option value={selected} disabled>
+                      Choose a chart
+                    </option>
+                  )}
+                  {others.map(({ id, birth: b }, i) => (
+                    <option key={id} value={id}>
                       {hidden ? 'Chart ' + (i + 1) : b.name || describeBirth(b)}
                     </option>
                   ))}

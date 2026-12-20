@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, type Dispatch, type SetStateAction } from 'react';
 import { options, type Division } from '../astrology/divisions';
+import { styles, type Style } from '../features/charts/layout';
+import { sections, presets } from '../features/reports/presets';
 import { validBirth, type Birth } from '../features/birth/birth';
 import { directory, type Destination } from '../features/reading/destinations';
 import type { ChartChoice } from '../features/reading/comparison';
@@ -15,6 +17,14 @@ type View = {
   division: 'D1' | 'D9';
   tamil: boolean;
   swap: boolean;
+  report: string;
+  sections: string[];
+  divisions: Division[];
+  format: Style;
+  paper: string;
+  landscape: boolean;
+  reportDate: string;
+  reverseReport: boolean;
 };
 export type ReadingView = Partial<View>;
 export const ViewContext = createContext<[ReadingView, Dispatch<SetStateAction<ReadingView>>] | null>(null);
@@ -71,6 +81,26 @@ function restoreView(input: ReadingView): ReadingView {
     division: input.division === 'D9' ? 'D9' : 'D1',
     tamil: input.tamil === true,
     swap: input.swap === true,
+    report:
+      typeof input.report === 'string' && (Object.hasOwn(presets, input.report) || input.report === 'Custom')
+        ? input.report
+        : undefined,
+    sections: Array.isArray(input.sections)
+      ? [...new Set(input.sections.filter((s) => sections.includes(s)))]
+      : undefined,
+    divisions: Array.isArray(input.divisions)
+      ? [...new Set(input.divisions.filter((id) => options.includes(id)))]
+      : undefined,
+    format: styles.find((s) => s === input.format),
+    paper: input.paper === 'Letter' ? 'Letter' : 'A4',
+    landscape: input.landscape === true,
+    reportDate:
+      typeof input.reportDate === 'string' &&
+      /^\d{4}-\d\d-\d\d$/.test(input.reportDate) &&
+      Number.isFinite(Date.parse(input.reportDate))
+        ? input.reportDate
+        : undefined,
+    reverseReport: input.reverseReport === true,
   };
 }
 

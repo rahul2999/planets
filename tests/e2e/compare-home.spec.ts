@@ -57,9 +57,13 @@ test('choose both saved charts on Home and keep the selected pair in Compare and
   await expect(page.getByLabel('Other chart').locator('option:checked')).toContainText('Second example');
   await button(page, 'Reports').tap();
   await option(page, 'Report type', 'Matching').tap();
+  await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
+  await page.reload();
+  await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
   await expect(page.getByLabel('Second chart').locator('option:checked')).toContainText('Second example');
   await page.getByRole('link', { name: 'Home', exact: true }).tap();
   await expect(home(page)).toContainText('First example');
+  await expect(home(page)).toContainText('Second example');
   await button(page, 'Clear pair').tap();
   await expect(button(page, 'Compare charts')).toBeDisabled();
   await fits(page);

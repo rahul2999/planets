@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { button, fits, start } from './setup';
+import { button, fits, option, radio, start } from './setup';
 
 test.beforeEach(start);
 
@@ -43,7 +43,7 @@ test('refresh an unsaved reading with the same planet, house, scroll position an
   await fits(page);
 });
 
-test('refresh a saved record by ID and use a current record after deletion in another tab', async ({
+test('refresh a saved record by ID and fall back to the sky if another tab deletes it', async ({
   page,
   context,
 }) => {
@@ -78,4 +78,21 @@ test('private sessions never restore a birth on reload', async ({ page }) => {
   await page.reload();
   await expect(page.locator('h1')).toHaveText('Sky snapshot');
   await expect(page.locator('main')).not.toContainText('Reload example');
+});
+
+test('refresh a custom report without re-enabling identifying fields', async ({ page }) => {
+  await calculate(page);
+  await button(page, 'Reports').tap();
+  await option(page, 'Report type', 'Divisional charts').tap();
+  await page.getByText('Choose report sections and charts').tap();
+  await radio(page, 'D10 · Dashamsha').tap();
+  await page.getByRole('combobox', { name: 'Paper', exact: true }).selectOption('Letter');
+  await radio(page, 'Include names').tap();
+  const preview = page.getByRole('region', { name: 'Printable report' });
+  await expect(preview).toContainText('Reload example');
+  await page.reload();
+  await expect(preview).toContainText('D10 · Dashamsha');
+  await expect(page.getByRole('combobox', { name: 'Paper', exact: true })).toHaveValue('Letter');
+  await expect(preview).not.toContainText('Reload example');
+  await expect(radio(page, 'Include names', 'Off')).toBeChecked();
 });

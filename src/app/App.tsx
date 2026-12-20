@@ -112,7 +112,12 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   }, [appearance.scale]);
   const [guide, setGuide] = useState(false);
   const [draft, setDraft] = useState(blank);
-  const [homePair, setHomePair] = useState<HomePair>([null, null]);
+  const [homePair, setHomePair] = useState<HomePair>(() => {
+    if (!reload?.chart) return [null, null];
+    const { partnerId, manual } = reload.view;
+    const other = partnerId ? { id: partnerId } : manual ? { birth: manual } : null;
+    return other ? [reload.chart, other] : [null, null];
+  });
   const skyLocation = useSkyLocation();
   const [record, setActive] = useState<Birth | null>(
     reload?.chart && 'birth' in reload.chart ? reload.chart.birth : null,
@@ -151,6 +156,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
               setSavedId(undefined);
               setView({});
               pendingScroll.current = 0;
+              setHomePair([null, null]);
               setWarning('That saved chart is no longer available. Showing the current sky.');
             }
           }
