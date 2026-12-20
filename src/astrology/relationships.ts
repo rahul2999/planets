@@ -1,4 +1,4 @@
-import { house, relative } from './analysis';
+import { house, relative } from './placements';
 import type { Sky } from './sky';
 
 const allies = [

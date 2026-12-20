@@ -6,7 +6,7 @@ import { groupOf, evidence } from '../../astrology/rules';
 import { chartFor } from '../../astrology/varga';
 import { mansion, type Sky } from '../../astrology/sky';
 import { Kundli } from '../charts/Kundli';
-import { interpretations } from './interpretations';
+import { matchesQuery, normalizeSearch } from './ruleSearch';
 import { ReadingNote, RuleMeaning } from './RuleMeaning';
 
 const houseThemes = [
@@ -138,17 +138,11 @@ export function Rules({
   switcher?: ReactNode;
   title?: string;
 }) {
-  const baseline = useMemo(
-    () =>
-      natal && natal !== data
-        ? new Set(
-            combinations(natal)
-              .filter((r) => r[1])
-              .map((r) => r[0]),
-          )
-        : null,
-    [data, natal],
+  const natalHits = useMemo(
+    () => (natal && natal !== data ? combinations(natal).filter((r) => r[1]) : null),
+    [natal, data],
   );
+  const baseline = natalHits && new Set(natalHits.map((r) => r[0]));
   const [mode, compare] = useState('All');
   const [expanded, unfold] = useState(false);
   const matches = all.filter((r) => r[1]);
@@ -165,17 +159,10 @@ export function Rules({
   const scope = comparingD1 ? 'D1' : label;
   const [search, find] = useState('');
   const [group, show] = useState('');
-  const query = search.trim().toLowerCase();
-  const selected = comparingD1
-    ? combinations(source).filter((r) => active.some((a) => a[0] === r[0]))
-    : active;
-  const results = selected.filter(([name, , rule]) => {
-    const { benefit, challenge } = interpretations[name];
-    return (
-      (!group || groupOf(name) === group) &&
-      [name, rule, benefit, challenge].some((text) => text.toLowerCase().includes(query))
-    );
-  });
+  const query = normalizeSearch(search);
+  const selected =
+    comparingD1 && natalHits ? natalHits.filter((r) => active.some((a) => a[0] === r[0])) : active;
+  const results = selected.filter((r) => (!group || groupOf(r[0]) === group) && matchesQuery(r, query));
   const chart = chartFor(source, 'D1');
   return (
     <section className="panel report rule-list">
@@ -221,7 +208,7 @@ export function Rules({
           Find a rule
           <input
             type="search"
-            placeholder="Name or theme"
+            placeholder="Name, theme or source"
             value={search}
             onChange={(e) => find(e.target.value)}
           />

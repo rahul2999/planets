@@ -223,7 +223,7 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 - [x] **Strengths.** Shadbala, Ishta and Kashta, Vimsopaka and Vaiseshikamsa with six, seven, ten and sixteen divisions. Include Tajaka Pancha Vargeeya, Dwadasa Vargeeya and Harsha Bala.
 - [x] **Avasthas.** Age, alertness, mood and Sayanadi activity. Select a division for alertness and mood. Compare D1 or divisional relationships and permanent or compound friendship.
 - [x] **Yoga study.** Check D1 and divisional charts, compare their matches, inspect evidence, read benefits and challenges and print a selected division. Include Nabhasa patterns, house Yogas, exchanges and exact conjunctions.
-- [ ] **Partial** · **Yoga catalogue.** The [rule library](yoga-rules.md) has 307 D1 checks including variants and Doshas. The original target of 184 types did not specify their names. Reconcile individual definitions and add tests for any gaps when an itemized list is available.
+- [ ] **Partial** · **Yoga catalogue.** The [rule library](yoga-rules.md) has 331 D1 checks including variants and Doshas. The original target of 184 types did not specify their names. Reconcile individual definitions and add tests for any gaps when an itemized list is available.
 - [x] **Learning aids.** Marana Karaka Sthana with occupied and owned houses, color-coded permanent, temporary and compound relationships, Pachakadi relationships, own signs, exaltation, debilitation, Moolatrikona, Graha and Rasi Drishti, Argala and Virodha Argala.
 
 ### Dasha systems

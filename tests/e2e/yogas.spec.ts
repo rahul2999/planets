@@ -28,6 +28,12 @@ test('read both sides of a Yoga, inspect D1 and distinguish unmatched examples',
   await expect(match).toContainText('Friends, gains and goals');
   await fits(page);
   const search = page.getByLabel('Find a rule');
+  await search.fill('Gajakesarī Yoga');
+  await expect(match).toContainText('Phaladipika 6.14');
+  await search.fill('Vasi Yoga');
+  await expect(page.getByRole('article', { name: 'Voshi', exact: true })).toBeVisible();
+  await search.fill('Phaladipika 6.35');
+  await expect(page.getByRole('article', { name: 'Parvata · Phaladipika', exact: true })).toBeVisible();
   await search.fill('Reassuring');
   await expect(match).toBeVisible();
   await expect(page.getByRole('article', { name: 'Budha Aditya' })).toHaveCount(0);
@@ -56,7 +62,7 @@ test('compare Yoga evidence by division and restore the report selection on a ph
   await button(page, 'Calculate chart').click();
   await button(page, 'Yogas in D9').click();
   const section = page.locator('.rule-list');
-  await expect(section.locator('.yoga-count')).toContainText(/D9 · Navamsha · 18 matches across 306 rules/);
+  await expect(section.locator('.yoga-count')).toContainText(/D9 · Navamsha · 20 matches across 330 rules/);
   const select = (name: string) => option(page, 'Compare with D1', name).click();
   await select('D9 only');
   const mars = section.getByRole('article', { name: 'Ruchaka', exact: true });
@@ -71,7 +77,7 @@ test('compare Yoga evidence by division and restore the report selection on a ph
   await expect(jupiter).toContainText('D1 · Moon H5 · Jupiter H11');
   await expect(mars).toHaveCount(0);
   await option(page, 'Yoga chart', 'D1 · Rashi').click();
-  await expect(section.locator('.yoga-count')).toContainText('18 matches across 307 rules');
+  await expect(section.locator('.yoga-count')).toContainText('20 matches across 331 rules');
   await expect(page.getByRole('group', { name: 'Compare with D1' })).toHaveCount(0);
   await option(page, 'Yoga chart', 'D10 · Dashamsha').click();
   await page.reload();

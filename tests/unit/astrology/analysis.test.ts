@@ -73,5 +73,6 @@ test('multiple links include each planet once and exclude the nodes', () => {
   const rows = combinations(sample);
   expect(rows.find(([n]) => n === 'Sunapha')?.[3]).toEqual([]);
   expect(rows.find(([n]) => n === 'Dhana')?.[3]).toEqual([5, 0, 4, 6]);
-  expect(rows.find(([n]) => n === 'Neecha Bhanga')?.[3]).toEqual([6, 2]);
+  // Saturn falls in Aries. Mars rules Aries and Venus rules Libra, Saturn’s exaltation sign.
+  expect(rows.find(([n]) => n === 'Neecha Bhanga')?.[3]).toEqual([6, 2, 5]);
 });

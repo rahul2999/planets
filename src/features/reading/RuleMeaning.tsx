@@ -1,5 +1,5 @@
 import type { Combination } from '../../astrology/analysis';
-import { definitionByName } from '../../astrology/yogas/catalogue';
+import { referenceFor } from './ruleSearch';
 import { groupOf } from '../../astrology/rules';
 import { interpretations } from './interpretations';
 
@@ -16,7 +16,7 @@ export function RuleMeaning({ result }: { result: Combination }) {
   const [name, , rule] = result;
   const { benefit, challenge } = interpretations[name];
   const group = groupOf(name);
-  const source = definitionByName.get(name)?.source;
+  const source = referenceFor(name);
   return (
     <>
       <p className="rule-definition">{rule}</p>

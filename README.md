@@ -56,7 +56,7 @@ Use **Add chart** to extend the stack and **Edit layout** to reorder it. Under *
 
 ### Understanding a Yoga
 
-Select **Yogas** on a chart, or go to **Analysis → Yogas and Doshas**. Choose a division to show its matches, the matches it shares with D1 or those found in only one chart. Open a planet row for the houses, signs and Nakshatras behind a match. Search by name or theme, such as leadership. Unmatched rules have their own section.
+Select **Yogas** on a chart, or go to **Analysis → Yogas and Doshas**. Choose a division to show its matches, the matches it shares with D1 or those found in only one chart. Open a planet row for the houses, signs and Nakshatras behind a match. Search by name, theme or source. Try **Mahabhagya**, **leadership** or **Phaladipika 6.35**. Unmatched rules have their own section.
 
 The [rule library](docs/yoga-rules.md) includes named Yogas, house exchanges and exact conjunctions. Each entry explains the condition, a potential benefit or constructive response, and a possible challenge. In **Compare**, switching D1 and D9 also updates the list of shared Yogas.
 
