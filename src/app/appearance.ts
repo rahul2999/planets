@@ -29,14 +29,31 @@ export const palette = [
   ...planets,
 ];
 export const textSize = { min: 50, max: 125, step: 5 };
+export const themes = ['System', 'Light', 'Dark'] as const;
+export const tableFonts = ['System', 'Serif', 'Mono'] as const;
+export const rowSpacings = ['Compact', 'Standard', 'Roomy'] as const;
 export type Appearance = {
+  theme: (typeof themes)[number];
+  tableFont: (typeof tableFonts)[number];
+  spacing: (typeof rowSpacings)[number];
+  stripes: boolean;
   scale: number;
   language: Language;
   light: Record<string, string>;
   dark: Record<string, string>;
   heading: string;
 };
-export const standard: Appearance = { scale: 100, language: 'English', light: {}, dark: {}, heading: '' };
+export const standard: Appearance = {
+  theme: 'System',
+  tableFont: 'System',
+  spacing: 'Standard',
+  stripes: false,
+  scale: 100,
+  language: 'English',
+  light: {},
+  dark: {},
+  heading: '',
+};
 export const key = 'planets.appearance.1';
 function safeColors(raw: Record<string, unknown>) {
   const colors: Record<string, string> = {};
@@ -51,6 +68,10 @@ export function loadAppearance(store: StorageAccess): Appearance {
     const raw = JSON.parse(store.getItem(key) ?? 'null');
     if (!raw) return standard;
     return {
+      theme: themes.includes(raw.theme) ? raw.theme : standard.theme,
+      tableFont: tableFonts.includes(raw.tableFont) ? raw.tableFont : standard.tableFont,
+      spacing: rowSpacings.includes(raw.spacing) ? raw.spacing : standard.spacing,
+      stripes: raw.stripes === true,
       scale:
         Number.isInteger(raw.scale) && raw.scale >= textSize.min && raw.scale <= textSize.max
           ? raw.scale
@@ -66,4 +87,16 @@ export function loadAppearance(store: StorageAccess): Appearance {
 }
 export function variables(colors: Record<string, string>) {
   return Object.fromEntries(Object.entries(colors).map(([name, color]) => ['--' + name, color]));
+}
+
+export function isDark(theme: Appearance['theme'], systemDark: boolean) {
+  return theme === 'System' ? systemDark : theme === 'Dark';
+}
+
+export function tableOptions(settings: Appearance) {
+  return {
+    'data-table-font': settings.tableFont,
+    'data-spacing': settings.spacing,
+    'data-stripes': settings.stripes,
+  };
 }

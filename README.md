@@ -33,7 +33,15 @@ Tap a style above the diagram to switch views. On narrow screens, swipe the row 
 
 **Read from any house.** Tap an empty part of a house or its sign, or pick the original house number and Rashi in the chart selector. The diagram, planet table and aspect houses update together. **Asc** stays on the division’s original rising sign. **H1** marks the selected first house. The caption gives the ascendant’s house number from that reference. Reset restores the original reference. Each division keeps its choice as you switch tools in the open chart. Saved birth data, other divisions, calculations and reports keep their original reference.
 
-Use **Appearance** to change text size, customize light and dark colors separately, set an optional print heading or choose chart labels. The chart stack supports English, Sanskrit in Latin script, Hindi, Marathi, Bengali, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam. Controls and interpretations remain in English. Device fonts determine script support. Shared Sanskrit chart terms use regional scripts.
+### Appearance
+
+Open the palette icon in the header. Use the size buttons or adjust the slider from **50% to 125%** in steps of five percentage points. The sample rows preview the result before you tap **Apply**. Closing the panel discards pending changes. Use the **100%** preset to restore the default size while keeping your other preferences.
+
+- Choose a system, serif or monospaced table font. Set row spacing to Compact, Standard or Roomy and optionally shade alternate rows. These table settings apply on screen.
+- Choose **System** to follow your device theme. **Light** and **Dark** stay selected across visits. The sun and moon shortcut also saves your choice. You can customize each theme’s colors separately.
+- Choose chart labels and set an optional print heading. **Reset all** restores the original appearance, including colors, language and print heading, after you apply it.
+
+The chart stack supports English, Sanskrit in Latin script, Hindi, Marathi, Bengali, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam. Controls and interpretations remain in English. Device fonts determine script support. Shared Sanskrit chart terms use regional scripts.
 
 Appearance settings stay in the current browser or private session and are excluded from chart exports. A saved heading appears when printing charts or reports. Check the print preview before sharing, or select **Hide details** to omit it.
 

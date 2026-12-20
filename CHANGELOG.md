@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Choose text sizes from 50% to 125% and preview them before applying.
+- Adjust table fonts, row spacing and alternate row shading.
+- Save a light or dark theme or follow your device.
+
+## Ascendant labels
+
 - Keep Asc on the original ascendant when you choose a new first house.
 - See the new first house marked H1 and the ascendant’s updated house number.
 

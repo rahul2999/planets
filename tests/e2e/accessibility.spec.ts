@@ -15,6 +15,9 @@ async function audit(page: Page) {
 
 test('check light and dark pages with automated accessibility rules', async ({ page }) => {
   await audit(page);
+  await button(page, 'Appearance').click();
+  await audit(page);
+  await button(page, 'Close').click();
   await page.getByLabel('Birth date').fill('2000-01-01');
   await page.getByLabel('Birth time').fill('17:30');
   await page.getByLabel('Birthplace').fill('New Delhi');

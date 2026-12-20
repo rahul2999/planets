@@ -33,7 +33,30 @@
 .display-choices legend { padding: 0 0 5px; }
 .display-choices .segments { display: flex; flex-wrap: nowrap; }
 .display-choices .segments button { flex: 1 1 0; font-size: .93em; padding: 0 1px; min-width: 0; }
-.appearance-preview { padding: 10px; background: var(--canvas); border-radius: 10px; }
+.display-choices .segments button[aria-pressed=true] { color: var(--contrast); }
+.appearance-preview { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; color: var(--ink); }
+.appearance-preview table { font-size: .86em; }
+.appearance-preview caption { color: var(--accent); background: var(--canvas); text-align: left; font-weight: 600; padding: 5px 8px; }
+.appearance-preview td:last-child { text-align: right; }
+.appearance-settings .check { margin-block: -9px; }
+.appearance-settings .check input { accent-color: var(--action); }
 @media (max-width: 360px) {
   .modal-body:has(> .appearance-settings) > .row, .appearance-settings { padding-inline: 12px; }
+}
+
+/* The same table preferences drive the sample and the screen. Leave printed report sizing alone. */
+@media screen {
+  [data-table-font="System"] { --table-font: system-ui, sans-serif; }
+  [data-table-font="Serif"] { --table-font: var(--serif); }
+  [data-table-font="Mono"] { --table-font: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+  [data-spacing="Standard"] { --cell-pad: initial; --planet-row-height: initial; }
+  [data-spacing="Compact"] { --cell-pad: 3px; --planet-row-height: 36px; }
+  [data-spacing="Roomy"] { --cell-pad: 11px; --planet-row-height: 50px; }
+  [data-stripes="true"] { --stripe: color-mix(in srgb, var(--ink) 5%, var(--paper)); }
+  [data-stripes="false"] { --stripe: initial; }
+
+  .matrix table, .matrix button, table.pair, .positions .line { font-family: var(--table-font); }
+  .matrix tbody tr:where(:nth-child(even):not(:hover)), .pair tbody tr:where(:nth-child(even)),
+  .positions .line:where(:nth-child(even):not(:hover, [aria-pressed=true])) {background-color: var(--stripe, transparent);}
+  .matrix tbody tr:where(:nth-child(even):not(:hover)) th:first-child { background-color: var(--stripe, var(--paper)); }
 }
