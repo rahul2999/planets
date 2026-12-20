@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, button, fits, option } from './setup';
 
 test.beforeEach(start);
 
@@ -31,19 +31,19 @@ test('read both sides of a Yoga, inspect D1 and distinguish unmatched examples',
   await search.fill('Reassuring');
   await expect(match).toBeVisible();
   await expect(page.getByRole('article', { name: 'Budha Aditya' })).toHaveCount(0);
-  await page.getByLabel('Rule group').selectOption('Solar');
+  await option(page, 'Rule group', 'Solar').click();
   await expect(page.getByText('No matching rules.')).toBeVisible();
   await search.clear();
   const solar = page.getByRole('article', { name: 'Budha Aditya' });
   await solar.getByRole('button').click();
   await expect(solar).toContainText('Combust means close to the Sun');
-  await page.getByLabel('Rule group').selectOption('Lunar');
+  await option(page, 'Rule group', 'Lunar').click();
   const other = page.getByRole('article', { name: 'Chandra Mangala' });
   await expect(other).toContainText('Reference only');
   await expect(other.getByRole('button')).toHaveCount(0);
   await fits(page);
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.getByLabel('Rule group').selectOption('');
+  await option(page, 'Rule group', 'All groups').click();
   await expect(match).toBeVisible();
   await fits(page);
 });

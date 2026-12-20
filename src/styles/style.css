@@ -442,3 +442,8 @@ dialog:has(.historical) {width:min(94%,650px)}
 .card-options > div {gap:0;background:var(--canvas);border-radius:9px;padding:2px}
 .card-options button {background:transparent;border:none;min-width:40px;flex:1 0 auto;font-size:.8rem;min-height:38px;padding-inline:3px}
 .workspace :is(h2,h3)[id] {scroll-margin-top:56px}
+
+.fields > .button-row {flex:1 0 100%;grid-column:1/-1}
+.button-row:has(legend) {margin-block:4px 8px}
+.fields > .button-row:has(legend) {margin-block:0}
+.button-row:has(legend) button {min-height:38px;font-size:.84rem;padding-inline:11px}

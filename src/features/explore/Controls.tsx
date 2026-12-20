@@ -1,3 +1,4 @@
+import { ButtonRow } from '../../components/ButtonRow';
 import { vargas, type Division } from '../../astrology/divisions';
 import { title } from '../charts/layout';
 import { chartFor } from '../../astrology/varga';
@@ -9,13 +10,17 @@ export function Choice<T extends string>({
   items,
   set,
   display,
+  buttons = false,
 }: {
   label: string;
   value: T;
   items: readonly T[];
   set: (v: T) => void;
   display?: (v: T) => string;
+  buttons?: boolean;
 }) {
+  if (buttons)
+    return <ButtonRow caption label={label} value={value} items={items} set={set} display={display} />;
   return (
     <label>
       {label}

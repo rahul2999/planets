@@ -69,7 +69,7 @@ export function Periods({ data: s, system, pick }: { data: Sky; system: string; 
       <section className="panel report">
         <h2>Planetary periods</h2>
         <div className="fields">
-          <Choice label="Dasha system" items={planetarySystems} value={system} set={pick} />
+          <Choice buttons label="Dasha system" items={planetarySystems} value={system} set={pick} />
           {system === 'Moola' && (
             <Choice label="Moola reference" items={moolaSeeds} value={origin} set={reference} />
           )}
@@ -181,6 +181,7 @@ export function Periods({ data: s, system, pick }: { data: Sky; system: string; 
               />
             )}
             <Choice
+              buttons
               label="Inspect period"
               items={levels}
               value={levels[shown]}

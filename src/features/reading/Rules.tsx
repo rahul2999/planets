@@ -1,3 +1,4 @@
+import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { conditions, dignity, type Combination } from '../../astrology/analysis';
@@ -145,15 +146,14 @@ export function Rules({ data, all, natal }: { data: Sky; all: Combination[]; nat
             onChange={(e) => find(e.target.value)}
           />
         </label>
-        <label>
-          Rule group
-          <select value={group} onChange={(e) => show(e.target.value)}>
-            <option value="">All groups</option>
-            {[...new Set(all.map(([name]) => groupOf(name)))].map((g) => (
-              <option key={g}>{g}</option>
-            ))}
-          </select>
-        </label>
+        <ButtonRow
+          caption
+          label="Rule group"
+          value={group}
+          set={show}
+          items={['', ...new Set(all.map(([name]) => groupOf(name)))]}
+          display={(v) => v || 'All groups'}
+        />
       </div>
       {!results.length && <p role="status">No matching rules.</p>}
       {[true, false].map((hit) => {

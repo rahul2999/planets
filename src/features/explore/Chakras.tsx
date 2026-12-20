@@ -32,6 +32,7 @@ export function Chakras({ data }: { data: Sky }) {
       <h2>Chakras</h2>
       <div className="fields">
         <Choice
+          buttons
           label="Chakra"
           value={mode}
           items={modes}
@@ -42,6 +43,7 @@ export function Chakras({ data }: { data: Sky }) {
         />
         {mode !== 'Tripataki' && (
           <Choice
+            buttons
             label="Chart moment"
             value={basis}
             items={['Birth', 'Local noon', 'Solar return']}

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, button, fits, option } from './setup';
 test.beforeEach(start);
 test('review all six strengths, export the table and reduce Saturn points', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
@@ -24,8 +24,8 @@ test('review all six strengths, export the table and reduce Saturn points', asyn
   await button(page, 'Strength CSV').click();
   expect((await download).suggestedFilename()).toBe('shadbala.csv');
   await page.getByText(/Trikona, Ekadhipatya/).click();
-  await page.getByLabel('Reduce scores for').selectOption('6');
-  await page.getByLabel('Rule group').selectOption('Dosha checks');
+  await option(page, 'Reduce scores for', 'Saturn').click();
+  await option(page, 'Rule group', 'Dosha checks').click();
   await button(page, 'Show Kemadruma in D1').click();
   await expect(page.getByText(/Inspect Kemadruma/)).toBeVisible();
   await expect(page.locator('.rule-chart .active')).toHaveCount(6);

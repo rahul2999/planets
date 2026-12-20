@@ -1,3 +1,4 @@
+import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
 import { shadbala } from '../../astrology/strength';
 import { bhavaBala, measures, reductions } from '../../astrology/measures';
@@ -217,16 +218,13 @@ export function Reductions({ data }: { data: Sky }) {
   return (
     <details>
       <summary>Trikona, Ekadhipatya and Shodhya Pinda</summary>
-      <label>
-        Reduce scores for
-        <select value={i} onChange={(e) => set(+e.target.value)}>
-          {planets.slice(0, 7).map((name, j) => (
-            <option key={name} value={j}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
+      <ButtonRow
+        caption
+        label="Reduce scores for"
+        items={planets.slice(0, 7)}
+        value={planets[i]}
+        set={(n) => set(planets.indexOf(n))}
+      />
       <p>
         Subtract the lowest score in each trine, then reduce paired signs of the same ruler according to
         occupancy. Weighted sign and planet totals give Shodhya Pinda.

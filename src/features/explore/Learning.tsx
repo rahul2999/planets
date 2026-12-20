@@ -45,6 +45,7 @@ function Aids({ d, i }: { d: Sky; i: number }) {
       <h3>Learn with {seven[i]}</h3>
       <div className="fields">
         <Choice
+          buttons
           label="Highlight"
           items={['Dignity', 'Drishti', 'Argala', 'Relationships']}
           value={view}
@@ -181,7 +182,13 @@ export function Learning({ data: s }: { data: Sky }) {
         rows={scores.map((list, j) => [seven[j], ...list.map((x) => x.count + ' · ' + x.title)])}
       />
       <p>Counts own, exalted and Moolatrikona placements. The titles start at two.</p>
-      <Choice label="Inspect weights" items={scores[i].map((x) => x.name)} set={setScheme} value={scheme} />
+      <Choice
+        buttons
+        label="Inspect weights"
+        items={scores[i].map((x) => x.name)}
+        set={setScheme}
+        value={scheme}
+      />
       <Grid
         title={planet + ' · ' + scheme + ' · ' + selected.total.toFixed(2)}
         headers={['Varga', 'Amsa ruler', 'Sign', 'Lord', 'Status', 'Points', 'Weight', 'Adds']}

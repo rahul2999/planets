@@ -77,6 +77,7 @@ export function Events({ data }: { data: Sky }) {
       <h2>Returns and event charts</h2>
       <div className="fields">
         <Choice
+          buttons
           label="Find event"
           items={kinds}
           value={kind}

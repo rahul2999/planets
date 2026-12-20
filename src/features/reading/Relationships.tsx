@@ -1,3 +1,4 @@
+import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
 import { lords, planets, difference, type Sky } from '../../astrology/sky';
 import { relative } from '../../astrology/analysis';
@@ -40,16 +41,13 @@ export function Relationships({ data: s }: { data: Sky }) {
   return (
     <details>
       <summary>Friendship, special degrees and dispositor chain</summary>
-      <label>
-        Inspect planet
-        <select value={i} onChange={(e) => pick(+e.target.value)}>
-          {planets.slice(0, 7).map((v, j) => (
-            <option key={v} value={j}>
-              {v}
-            </option>
-          ))}
-        </select>
-      </label>
+      <ButtonRow
+        caption
+        label="Inspect planet"
+        items={planets.slice(0, 7)}
+        value={planets[i]}
+        set={(n) => pick(planets.indexOf(n))}
+      />
       <p>
         {markers.join(' · ') || 'No special degree or war in this rule set.'}{' '}
         {role !== i ? name(relationship(s, i, role).compound) + ' sign.' : 'Own sign.'}
