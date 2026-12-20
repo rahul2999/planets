@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { compress, type ScaledPeriod } from '../../astrology/compression';
 import { levels } from '../../astrology/dashas';
 import { signChoices } from '../../astrology/signSystems';
@@ -147,6 +147,13 @@ function FindPeriod({ event, cycle, start, duration, entry, system }: Study) {
 function Browse({ cycle, system, event, entry }: Study) {
   const [trail, set] = useState<number[]>([]);
   const [selected, inspect] = useState<number>();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (selected === undefined) return;
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.scrollIntoView({ block: 'start' });
+  }, [selected]);
   const pat = system === 'Patyayini';
   const fmt = (n: number) => timestampAt(n, event.site.zone);
   const path: ScaledPeriod[] = [];
@@ -186,7 +193,7 @@ function Browse({ cycle, system, event, entry }: Study) {
         </button>
       )}
       <p>Choose a period to see its subdivisions or select a start time to cast the entry chart.</p>
-      <ScrollRegion label={title}>
+      <ScrollRegion label={title} className="matrix period-table">
         <table>
           <thead>
             <tr>
@@ -224,8 +231,11 @@ function Browse({ cycle, system, event, entry }: Study) {
                   <button
                     type="button"
                     className="text-btn"
-                    aria-pressed={selected === i}
-                    onClick={() => inspect(selected === i ? undefined : i)}
+                    aria-expanded={selected === i}
+                    onClick={(e) => {
+                      trigger.current = e.currentTarget;
+                      inspect(selected === i ? undefined : i);
+                    }}
                   >
                     {splitTime(r.from)}
                   </button>
@@ -239,7 +249,22 @@ function Browse({ cycle, system, event, entry }: Study) {
       </ScrollRegion>
       {period && (
         <>
-          <h3>Entry chart · {period.name}</h3>
+          <div className="row">
+            <h3 ref={heading} tabIndex={-1} className="period-entry">
+              Entry chart · {period.name}
+            </h3>
+            <button
+              type="button"
+              className="text-btn"
+              onClick={() => {
+                inspect(undefined);
+                trigger.current?.focus({ preventScroll: true });
+                trigger.current?.scrollIntoView({ block: 'center', inline: 'nearest' });
+              }}
+            >
+              Back to periods
+            </button>
+          </div>
           {period.first < 0 && (
             <p>The opening period was already in progress. Showing the start of this interval.</p>
           )}

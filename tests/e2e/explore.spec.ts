@@ -105,7 +105,17 @@ test('find a solar return, switch the D9 event view and cast a Dasha entry', asy
   await option(page, 'Event division', 'D9 · Navamsha').click();
   await expect(page.getByRole('region', { name: 'Event positions' })).toContainText('Event D9');
   await page.getByText(/Compressed Vimshottari/).click();
-  await expect(page.getByRole('region', { name: 'One cycle' })).toBeVisible();
+  const cycle = page.getByRole('region', { name: 'One cycle' });
+  await expect(cycle).toBeVisible();
+  expect(await cycle.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  const startButton = cycle.locator('td button').first();
+  await startButton.click();
+  const heading = page.getByRole('heading', { name: /Entry chart · / });
+  await expect(heading).toBeFocused();
+  await expect(heading).toBeInViewport();
+  await button(page, 'Back to periods').click();
+  await expect(startButton).toBeFocused();
+  await expect(startButton).toBeInViewport();
   await fits(page);
   await button(page, 'Timing').click();
   await page.locator('.periods button').first().click();

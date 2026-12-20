@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- See the date above the time on narrow screens.
+- Jump from a start time to its chart and back to the same row.
+
+## More named Yogas
+
 - Check 24 more Yoga rules in the birth chart and other divisions.
 - See which ruler supports a Neecha Bhanga match.
 - Find readings by alternate spellings or book and verse.
