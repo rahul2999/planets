@@ -2,7 +2,7 @@ import { ButtonRow } from '../../components/ButtonRow';
 import { useReference, FirstHouse } from './References';
 import { readFrom } from './reference';
 import { useMemo } from 'react';
-import { ChevronDown, ChevronUp, Download, List } from 'lucide-react';
+import { ChevronDown, ChevronUp, Download } from 'lucide-react';
 import { exportGraphic } from '../../downloads/graphic';
 import { house } from '../../astrology/analysis';
 import { dasha } from '../../astrology/timing';
@@ -11,7 +11,7 @@ import { lords, mansion, planets, type Sky } from '../../astrology/sky';
 import { useNames } from './names';
 import { Kundli } from './Kundli';
 import { Positions, Wheel } from './Wheel';
-import { divisions, placements, styles, type View } from './layout';
+import { styles, type View } from './layout';
 
 export function ChartCard({
   item,
@@ -21,7 +21,7 @@ export function ChartCard({
   selection,
   choose,
 }: {
-  natal?: Sky;
+  natal: Sky;
   selection: number;
   choose: (index: number) => void;
   item: View;
@@ -30,17 +30,13 @@ export function ChartCard({
 }) {
   const { division, collapsed, style, symbols } = item;
   const labels = useNames();
-  const [, sampleAsc] = divisions[division];
-  const original = useMemo(
-    () => (natal ? chartFor(natal, division) : { ascendant: sampleAsc, bodies: placements(division) }),
-    [natal, division, sampleAsc],
-  );
+  const original = useMemo(() => chartFor(natal, division), [natal, division]);
   const reference = useReference(division, original.ascendant);
   const view = readFrom(original, reference.value);
   const { bodies, ascendant, firstHouse = ascendant } = view;
   const shifted = firstHouse !== ascendant;
   const selected = bodies[selection];
-  const star = natal && mansion(natal.longitudes[selection]);
+  const star = mansion(natal.longitudes[selection]);
   const targets = (i: number) =>
     i > 6
       ? []
@@ -48,9 +44,9 @@ export function ChartCard({
           (n) => ((bodies[i].house + n - 2) % 12) + 1,
         );
   const names = (items: typeof bodies) => items.map((b) => labels.planet(b.name)).join(', ') || 'None';
-  const periods = natal
-    ? dasha(natal.at, natal.longitudes[1], natal.settings.year).filter((p) => p.lord === selection)
-    : [];
+  const periods = dasha(natal.at, natal.longitudes[1], natal.settings.year).filter(
+    (p) => p.lord === selection,
+  );
   const chart = {
     ...view,
     selected,
@@ -108,7 +104,7 @@ export function ChartCard({
         </button>
       </div>
       {!collapsed && (
-        <div className={natal && style !== 'Table' ? 'chart-grid' : undefined}>
+        <div className={style !== 'Table' ? 'chart-grid' : undefined}>
           <ButtonRow
             className="card-options"
             label={division + ' display options'}
@@ -148,88 +144,74 @@ export function ChartCard({
                 {selected.retrograde && ' ℞'} in {labels.sign(selected.index)} · House {selected.house}
               </h3>
               <p>
-                {!shifted && !natal && division === 'D1'
-                  ? selected.prompt
-                  : `${selected.position} · ${labels.sign(firstHouse)} ${shifted ? 'first house' : 'Lagna'}`}
+                {selected.position} · {labels.sign(firstHouse)} {shifted ? 'first house' : 'Lagna'}
               </p>
-              {star && (
+              <p>
+                Sign lord · {labels.planet(planets[lords[selected.index]])} · Birth star · {star.name}{' '}
+                {star.pada} ({labels.planet(star.lord)})
+              </p>
+              <details>
+                <summary>Planet details and display</summary>
                 <p>
-                  Sign lord · {labels.planet(planets[lords[selected.index]])} · Birth star · {star.name}{' '}
-                  {star.pada} ({labels.planet(star.lord)})
+                  {division} · {methods[division]}
                 </p>
-              )}
-              {natal && (
-                <details>
-                  <summary>Planet details and display</summary>
-                  <p>
-                    {division} · {methods[division]}
-                  </p>
-                  <p>
-                    Rules houses ·{' '}
-                    {lords
-                      .flatMap((lord, i) => (lord === selection ? [house(i, firstHouse)] : []))
-                      .join(', ') || 'None'}{' '}
-                    · Same sign · {names(bodies.filter((b) => b !== selected && b.index === selected.index))}
-                  </p>
-                  <p>
-                    Aspects houses · {targets(selection).join(', ') || 'None'} · Receives from ·{' '}
-                    {names(bodies.filter((_, i) => targets(i).includes(selected.house)))}
-                  </p>
-                  <p>
-                    Mahadasha ·{' '}
-                    {periods
-                      .map((p) => new Date(p.start).getUTCFullYear() + '–' + new Date(p.end).getUTCFullYear())
-                      .join(', ')}
-                  </p>
-                  {style.includes('Indian') &&
-                    (
-                      [
-                        ['degrees', 'Degrees'],
-                        ['lines', 'Aspect lines'],
-                        ['names', 'Full names'],
-                      ] as const
-                    ).map(([key, name]) => (
-                      <label className="check" key={key}>
-                        <input
-                          type="checkbox"
-                          checked={!!item[key]}
-                          onChange={() => update({ [key]: !item[key] })}
-                        />
-                        {name}
-                      </label>
-                    ))}
-                  {style !== 'Table' && (
-                    <button
-                      type="button"
-                      className="text-btn"
-                      onClick={() => {
-                        const svg = document.querySelector<SVGSVGElement>(
-                          '#view-' + division + ' .chart-body svg',
-                        );
-                        if (svg) exportGraphic(svg, division, true);
-                      }}
-                    >
-                      Download {division} PNG
-                    </button>
-                  )}
-                </details>
-              )}
+                <p>
+                  Rules houses ·{' '}
+                  {lords
+                    .flatMap((lord, i) => (lord === selection ? [house(i, firstHouse)] : []))
+                    .join(', ') || 'None'}{' '}
+                  · Same sign · {names(bodies.filter((b) => b !== selected && b.index === selected.index))}
+                </p>
+                <p>
+                  Aspects houses · {targets(selection).join(', ') || 'None'} · Receives from ·{' '}
+                  {names(bodies.filter((_, i) => targets(i).includes(selected.house)))}
+                </p>
+                <p>
+                  Mahadasha ·{' '}
+                  {periods
+                    .map((p) => new Date(p.start).getUTCFullYear() + '–' + new Date(p.end).getUTCFullYear())
+                    .join(', ')}
+                </p>
+                {style.includes('Indian') &&
+                  (
+                    [
+                      ['degrees', 'Degrees'],
+                      ['lines', 'Aspect lines'],
+                      ['names', 'Full names'],
+                    ] as const
+                  ).map(([key, name]) => (
+                    <label className="check" key={key}>
+                      <input
+                        type="checkbox"
+                        checked={!!item[key]}
+                        onChange={() => update({ [key]: !item[key] })}
+                      />
+                      {name}
+                    </label>
+                  ))}
+                {style !== 'Table' && (
+                  <button
+                    type="button"
+                    className="text-btn"
+                    onClick={() => {
+                      const svg = document.querySelector<SVGSVGElement>(
+                        '#view-' + division + ' .chart-body svg',
+                      );
+                      if (svg) exportGraphic(svg, division, true);
+                    }}
+                  >
+                    Download {division} PNG
+                  </button>
+                )}
+              </details>
             </div>
           </div>
           {style === 'Table' ? (
             <Positions {...chart} />
-          ) : natal ? (
+          ) : (
             <div className="quick-positions">
               <Positions {...chart} />
             </div>
-          ) : (
-            <details className="planet-list">
-              <summary>
-                <List />
-                Planetary positions <ChevronDown />
-              </summary>
-              <Positions {...chart} />
-            </details>
           )}
         </div>
       )}

@@ -4,7 +4,7 @@ import { start, button, fits, option } from './setup';
 test.beforeEach(start);
 
 test('layout editing preserves the reading order, style and named copies', async ({ page }) => {
-  await button(page, 'Explore sample chart').tap();
+  await page.getByRole('button', { name: /^Sky snapshot/ }).tap();
   const cards = page.locator('article');
   await expect(cards).toHaveCount(2);
   await expect(cards.first()).toHaveAttribute('id', 'view-D1');
@@ -40,17 +40,17 @@ test('layout editing preserves the reading order, style and named copies', async
 });
 
 test('keyboard and touch selection work at phone and desktop widths', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2000-01-01T12:00:00Z'));
   for (const width of [320, 390, 430, 844, 1280]) {
     await page.setViewportSize({ width, height: 820 });
     await page.getByRole('link', { name: 'Home' }).click();
     await fits(page);
-    await button(page, 'Explore sample chart').click();
+    await page.getByRole('button', { name: /^Sky snapshot/ }).click();
     await option(page, 'D1 display options', 'Wheel').tap();
     await page.locator('#view-D1 .Moon .disc').tap();
-    await expect(page.locator('#view-D1 .reading')).toContainText('Moon in Pisces');
-    await page.locator('#view-D1 summary').click();
+    await expect(page.locator('#view-D1 .reading')).toContainText('Moon in Libra');
     await page.locator('#view-D1 button.Jupiter').press('Enter');
-    await expect(page.locator('#view-D1 .reading')).toContainText('Jupiter in Sagittarius');
+    await expect(page.locator('#view-D1 .reading')).toContainText(/Jupiter (℞ )?in Aries/);
     await fits(page);
     await button(page, 'Chart guide').click();
     await page.keyboard.press('Escape');
@@ -78,7 +78,7 @@ test('chart language, larger text and the uneven layout survive a reload', async
   await dialog.getByText(/Customize .* colors/).click();
   await dialog.getByLabel('accent', { exact: true }).fill('#883311');
   await button(page, 'Apply').click();
-  await button(page, 'Explore sample chart').click();
+  await page.getByRole('button', { name: /^Sky snapshot/ }).click();
   await option(page, 'D1 display options', 'South Indian · Irregular').click();
   await page.reload();
   await expect(option(page, 'D1 display options', 'South Indian · Irregular')).toHaveAttribute(
