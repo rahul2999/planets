@@ -24,6 +24,7 @@ import {
 } from './ReportSections';
 
 export function Reports({
+  fixedPair = false,
   partnerId,
   data,
   birth,
@@ -36,9 +37,10 @@ export function Reports({
   entries: RecordEntry[];
   manual?: Birth;
   partnerId: string;
+  fixedPair?: boolean;
   hidden: boolean;
 }) {
-  const [preset, pick] = useViewOption('report', 'One-page chart');
+  const [preset, pick] = useViewOption('report', fixedPair ? 'Matching' : 'One-page chart');
   const [included, include] = useViewOption('sections', presets[preset] ?? []);
   const [chosen, choose] = useViewOption('divisions', ['D1', 'D9']);
   const [style, draw] = useViewOption('format', 'North Indian');
@@ -162,21 +164,23 @@ export function Reports({
         {has('Matching') &&
           (others.length ? (
             <>
-              <label>
-                Second chart
-                <select value={selected} onChange={(e) => pair(e.target.value)}>
-                  {!secondBirth && (
-                    <option value={selected} disabled>
-                      Choose a chart
-                    </option>
-                  )}
-                  {others.map(({ id, birth: b }, i) => (
-                    <option key={id} value={id}>
-                      {hidden ? 'Chart ' + (i + 1) : b.name || describeBirth(b)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              {!fixedPair && (
+                <label>
+                  Second chart
+                  <select value={selected} onChange={(e) => pair(e.target.value)}>
+                    {!secondBirth && (
+                      <option value={selected} disabled>
+                        Choose a chart
+                      </option>
+                    )}
+                    {others.map(({ id, birth: b }, i) => (
+                      <option key={id} value={id}>
+                        {hidden ? 'Chart ' + (i + 1) : b.name || describeBirth(b)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <BinaryChoice value={swap} set={reverse}>
                 Reverse scoring order
               </BinaryChoice>

@@ -13,8 +13,9 @@ test('compare without storing either birth, reverse the order and export both tr
     await page.locator('.suggestions button').first().click();
     if (date === '2000-01-01') {
       await button(page, 'Calculate chart').click();
-      await button(page, 'Compare').click();
-    } else await button(page, 'Compare without saving').click();
+      await page.getByRole('link', { name: 'Compare', exact: true }).click();
+      await page.getByRole('button', { name: /^Second chart/ }).tap();
+    } else await button(page, 'Use second chart').click();
   }
   await expect(page.getByRole('heading', { name: /Ashtakoota .*36/ })).toBeVisible();
   await fits(page);

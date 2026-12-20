@@ -10,7 +10,7 @@ The prototype calculates charts from birth inputs. Sky snapshot calculates a cha
 
 The 0.1 feature groups are available in the prototype. Filled circles mark available features. See the [advanced feature inventory](#advanced-feature-inventory) for partial and open items. Release verification remains open, including independent checks of complete Shadbala examples, physical phone and screen reader tests, and performance measurements on a mid-range phone. The acceptance table below describes the release criteria.
 
-The current navigation keeps Home, Charts, Saved and Changelog. The daily Panchang opens from Home. After calculating a chart, use Analysis for strengths and rules, Compare for matching, and Reports for print previews. CI stays off and Pages publication is manual.
+The current navigation keeps Home, Charts, Compare, Saved and Changelog. The daily Panchang opens from Home. After calculating a chart, use Analysis for strengths and rules, Compare for matching, and Reports for print previews. CI stays off and Pages publication is manual.
 
 ## Product commitments
 
@@ -160,7 +160,7 @@ All sections in this checklist belong to the first release. Checked items are av
 
 ### Compatibility
 
-- [x] Choose both charts on Home or start from an open chart. Search saved charts or enter either birth without saving. Show the D1 and D9 diagrams side by side with a shared division switch and a larger view for each chart. Compare Moon signs, Nakshatras, seventh houses, Manglik conditions and overlapping Dashas.
+- [x] Use the standalone Compare page or choose both charts on Home. Leave the individual chart open with its own house Profile. Search saved charts or enter either birth without saving. Show the D1 and D9 diagrams side by side with a shared division switch and a larger view for each chart. Compare Moon signs, Nakshatras, seventh houses, Manglik conditions and overlapping Dashas.
 - [x] Show the Ashtakoota score out of 36 with each component and maximum. Cover Varna (1), Vashya (2), Tara (3), Yoni (4), Graha Maitri (5), Gana (6), Bhakoot (7) and Nadi (8). Explain exceptions and incomplete inputs.
 - [x] Provide a separate South Indian Porutham view and exportable report. Describe the selected tradition and its limits. Avoid a pass or fail verdict on a relationship.
 

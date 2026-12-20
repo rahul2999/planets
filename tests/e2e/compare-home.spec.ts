@@ -49,18 +49,29 @@ test('choose both saved charts on Home and keep the selected pair in Compare and
   await dialog.getByRole('button', { name: /Second example/ }).tap();
   await expect(home(page)).toContainText('Second example');
   await button(page, 'Compare charts').tap();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('First example');
-  await expect(button(page, 'Saved')).toBeVisible();
+  await expect(page).toHaveURL(/#compare$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Compare charts');
+  await expect(page.getByRole('group', { name: 'Chart tools' })).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Chart connections' })).toContainText('Cross-chart aspects');
   await expect(page.getByRole('heading', { name: /Ashtakoota .*36/ })).toBeVisible();
-  await button(page, 'Charts').tap();
-  await button(page, 'Compare').tap();
-  await expect(page.getByLabel('Other chart').locator('option:checked')).toContainText('Second example');
+  await button(page, 'Open first chart').tap();
+  await expect(button(page, 'Saved')).toBeVisible();
+  await button(page, 'Profile').tap();
+  await option(page, 'House to study', 'H7').click();
+  await expect(page.getByRole('region', { name: 'Personal profile' })).toContainText(
+    'Partnership and agreements',
+  );
+  await page.getByRole('link', { name: 'Compare', exact: true }).tap();
+  await expect(home(page)).toContainText('Second example');
   await button(page, 'Reports').tap();
   await option(page, 'Report type', 'Matching').tap();
   await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
   await page.reload();
   await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
-  await expect(page.getByLabel('Second chart').locator('option:checked')).toContainText('Second example');
+  await expect(home(page)).toContainText('Second example');
+  await page.getByRole('link', { name: 'Charts', exact: true }).tap();
+  await expect(page.locator('h1')).toContainText('First example');
+  await expect(option(page, 'House to study', 'H7')).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('link', { name: 'Home', exact: true }).tap();
   await expect(home(page)).toContainText('First example');
   await expect(home(page)).toContainText('Second example');

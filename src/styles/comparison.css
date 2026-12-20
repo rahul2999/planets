@@ -57,3 +57,18 @@
 .pair-diagrams .report-stars, .chart-zoom .report-stars { color: var(--muted); margin-top: 4px; font-size: .94em; }
 .modal-body:has(.chart-zoom) { grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere; }
 .chart-zoom .text-btn { margin-top: 6px; }
+
+.compare-actions {margin: 3px 0; gap: 4px}
+.compare-page .pair-results {margin-top: 0}
+.compare-page .home-compare h1 {font-size:1.6rem}
+.compare-page .chart-comparison {margin-top:0}
+.compare-page .open-individual button {text-align:center;padding:4px;justify-content:center}
+.compare-page .home-compare .compare-slots button {padding:7px 10px}
+@media(max-width:380px){
+ nav a {font-size:min(.75rem,10px);min-width:0;gap:3px}
+ .compare-actions button {font-size:.85rem}
+}
+@media(min-width:840px) and (max-width:1050px){
+ .app nav a {font-size:.85rem}
+ .app nav {gap:8px}
+}

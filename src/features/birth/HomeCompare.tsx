@@ -138,7 +138,7 @@ export function HomeCompare({
 }: LibraryProps & {
   pair: HomePair;
   setPair: (pair: HomePair) => void;
-  open: (birth: Birth, id: string | undefined, partner: ChartChoice) => void;
+  open?: () => void;
 }) {
   const [slot, pick] = useState<0 | 1 | null>(null);
   const [first, second] = pair.map((choice) => selectedBirth(choice, entries));
@@ -147,14 +147,14 @@ export function HomeCompare({
   return (
     <section className="panel home-compare" aria-labelledby="compare-title">
       <div className="row">
-        <h2 id="compare-title">Compare charts</h2>
+        {open ? <h2 id="compare-title">Compare charts</h2> : <h1 id="compare-title">Compare charts</h1>}
         {(pair[0] || pair[1]) && (
           <button type="button" className="text-btn" onClick={() => setPair([null, null])}>
             Clear pair
           </button>
         )}
       </div>
-      <p>Choose saved charts or enter two births for matching.</p>
+      {(open || !valid) && <p>Choose a saved chart or enter a birth for each person.</p>}
       <div className="compare-slots">
         {slots.map((label, i) => {
           const birth = i === 0 ? first : second;
@@ -185,17 +185,11 @@ export function HomeCompare({
       {first && second && !valid && (
         <p role="alert">Choose two charts with a single time and a confirmed location.</p>
       )}
-      <button
-        type="button"
-        className="primary wide"
-        disabled={!valid}
-        onClick={() => {
-          if (first && pair[0] && pair[1] && valid)
-            open(first, 'id' in pair[0] ? pair[0].id : undefined, pair[1]);
-        }}
-      >
-        Compare charts <ArrowRight />
-      </button>
+      {open && (
+        <button type="button" className="primary wide" disabled={!valid} onClick={open}>
+          Compare charts <ArrowRight />
+        </button>
+      )}
       {slot !== null && (
         <Picker
           entries={entries}

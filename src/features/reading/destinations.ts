@@ -7,7 +7,7 @@ export const tabs = [
   'Analysis',
   'Positions',
   'Panchang',
-  'Compare',
+  'Profile',
   'Reports',
   'Explore',
 ] as const;
@@ -60,7 +60,7 @@ const guides: Record<Tab, string> = {
   Analysis: 'Strengths, combinations and aspects',
   Positions: 'Signs, degrees and houses',
   Panchang: 'Tithi, sunrise, Hora and Muhurta calendar',
-  Compare: 'Compatibility, Ashtakoota and Porutham',
+  Profile: 'Read the twelve houses, their lords, aspects and placements',
   Reports: 'Print, save a PDF and choose sections',
   Explore: 'Advanced chart tools',
 };

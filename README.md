@@ -12,7 +12,7 @@
 
 Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts without a working record does the same. The snapshot uses your Panchang city, or an already permitted device location when enabled. London is the fallback. **Refresh sky** takes a new snapshot. Saving freezes that instant. Your birthplace stays separate. The **Chart guide** explains the terminology and controls inside the app.
 
-**Compare two charts.** On Home, choose **First chart** and **Second chart**. Search the saved library or enter either birth without saving it. Choose **Compare charts** to see both diagrams and the analysis. Switch both diagrams between D1 and D9, or tap one to enlarge it. The first chart supplies the calculation settings. Matching always uses the D1 Moon positions. You can also start from **Compare** inside an open chart.
+**Compare two charts.** On Home, choose **First chart** and **Second chart**. Search the saved library or enter either birth without saving it. Choose **Compare charts** to see both diagrams and the analysis. Switch both diagrams between D1 and D9, or tap one to enlarge it. The first chart supplies the calculation settings. Matching always uses the D1 Moon positions. **Compare** has its own page. Open it from Charts to start with the current person, or return to an existing pair. Your single chart stays open under **Charts**. Choose **Profile** there to study one house at a time.
 
 **Historical dates.** Open **Home → Optional details → Julian and historical dates**, or find **Historical chart** in Tools. Explore Gregorian and Julian dates from 5400 BCE to 5400 CE. The historical chart is temporary. Distant positions are estimates, and you choose the time convention yourself.
 
@@ -26,7 +26,8 @@ Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts
 | Timing | Six levels of Vimshottari Dasha, transits up to 366 days, Saturn phases, natal contacts, stations, Moon phases and upcoming global eclipses |
 | Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a seven-day Muhurta finder |
 | Analysis | Planetary and sign aspects, Chara Karakas, Arudha Padas, Navatara, Shadbala with six components, Bhava Bala, Yogas, Doshas and Ashtakavarga reductions |
-| Compare | D1 and D9 placements, seventh houses, Tara Bala, Ashtakoota out of 36, ten Tamil Poruthams, a matching report and overlapping Mahadashas |
+| Profile | House rulers, aspects, occupants, D9 placements and the chain of sign rulers |
+| Compare | House overlays, cross-chart aspects, shared Yogas, D1 and D9 placements, seventh houses, Tara Bala, Ashtakoota out of 36, ten Tamil Poruthams, a matching report and overlapping Mahadashas |
 | Reports | Preview a one-page chart, a detailed Kundli, divisions, Dashas, transits, Panchang or matching. Choose sections, paper size and orientation. |
 | Explore | [Advanced tools](docs/advanced-tools.md) for custom divisions, KP, return charts, ephemerides, Dasha options, Gochar calendars and strength comparisons |
 | Saved | Organize with favourites, folders, tags and dated notes. Start a private session. Filter by Moon sign and Nakshatra. Back up selected charts or the full library. |
@@ -65,7 +66,7 @@ Calculations and city searches run locally. The browser loads static files from 
 
 **Reports** leaves names, birth details and notes out of the preview by default. Check the preview for identifying dates or placements before printing or saving a PDF. Change automatic location use in the daily Panchang location picker.
 
-**Refreshing Charts** restores the active chart, reading tab, comparison and chart selections when tab storage is available. Unsaved births stay separate from Saved. Reloading a live sky snapshot updates the time. Private sessions clear on reload. Open dialogs, unfinished forms and some tool filters reset. Print previews require you to opt back in to identifying fields.
+**Refreshing Charts or Compare** restores the active chart, reading tab, comparison and chart selections when tab storage is available. Unsaved births stay separate from Saved. Reloading a live sky snapshot updates the time. Private sessions clear on reload. Open dialogs, unfinished forms and some tool filters reset. Print previews require you to opt back in to identifying fields.
 
 Saved charts live in IndexedDB. Clearing site data can remove them. **JSON is the restore format.** Single-chart exports include names and notes in plain text. Library backups can omit names, notes, events, tags and folders. Named layouts are opt-in. The private session under Saved uses memory until reload or exit. Downloads remain on disk. Hide details masks chart labels in the library and reading views. Use a private screen when entering data or opening detailed calculations. You can redact the optional fields, but birth times and locations remain sensitive. See [security and privacy](SECURITY.md).
 

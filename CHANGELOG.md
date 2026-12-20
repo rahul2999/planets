@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Compare two charts on a separate page without replacing your open chart.
+- See shared Yogas, house placements and aspects between charts.
+- Open Profile to study the ruler and planets of each house.
+
+## Refreshing a chart
+
 - Refresh Charts to reopen the same reading and scroll position.
 - Keep your planet, first house, comparison and report choices.
 - Private sessions still clear on refresh.
