@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, button, fits, option } from './setup';
 
 test.beforeEach(start);
 
@@ -13,7 +13,7 @@ test('layout editing preserves the reading order, style and named copies', async
   await page.getByPlaceholder('Search by name or division').fill('D10');
   await button(page, 'D10 · Dashamsha').click();
   await expect(cards.last()).toBeInViewport();
-  await page.getByLabel('D10 chart style').selectOption('South Indian');
+  await option(page, 'D10 display options', 'South Indian').click();
   await button(page, 'Edit layout').click();
   await button(page, 'Move D10 up').click();
   await page.getByLabel('Two columns on wider screens').check();
@@ -23,13 +23,13 @@ test('layout editing preserves the reading order, style and named copies', async
   await button(page, 'Save copy').click();
   await page.reload();
   await expect(cards.nth(1)).toHaveAttribute('id', 'view-D10');
-  await expect(page.getByLabel('D10 chart style')).toHaveValue('South Indian');
+  await expect(option(page, 'D10 display options', 'South Indian')).toHaveAttribute('aria-pressed', 'true');
   await button(page, 'Custom').click();
   await page.getByRole('dialog').getByText('Career').click();
   await button(page, 'Collapse D9').click();
   await button(page, 'Jump to chart').click();
   await button(page, 'D9 · Navamsha').click();
-  await expect(page.getByLabel('D9 chart style')).toBeInViewport();
+  await expect(page.getByRole('group', { name: 'D9 display options' })).toBeInViewport();
   await button(page, 'D9 Navamsha · Replace chart').click();
   await button(page, 'D3 · Drekkana').click();
   await expect(cards.last()).toHaveAttribute('id', 'view-D3');
@@ -45,8 +45,7 @@ test('keyboard and touch selection work at phone and desktop widths', async ({ p
     await page.getByRole('link', { name: 'Home' }).click();
     await fits(page);
     await button(page, 'Explore sample chart').click();
-    if (width < 840) await page.getByLabel('D1 chart style').selectOption('Wheel');
-    else await page.locator('#view-D1').getByRole('button', { name: 'Wheel' }).click();
+    await option(page, 'D1 display options', 'Wheel').tap();
     await page.locator('#view-D1 .Moon .disc').tap();
     await expect(page.locator('#view-D1 .reading')).toContainText('Moon in Pisces');
     await page.locator('#view-D1 summary').click();
@@ -80,9 +79,12 @@ test('chart language, larger text and the uneven layout survive a reload', async
   await dialog.getByLabel('accent', { exact: true }).fill('#883311');
   await button(page, 'Apply').click();
   await button(page, 'Explore sample chart').click();
-  await page.getByLabel('D1 chart style').selectOption('South Indian · Irregular');
+  await option(page, 'D1 display options', 'South Indian · Irregular').click();
   await page.reload();
-  await expect(page.getByLabel('D1 chart style')).toHaveValue('South Indian · Irregular');
+  await expect(option(page, 'D1 display options', 'South Indian · Irregular')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await expect(page.locator('#view-D9 h2')).toContainText('नवांश');
   await expect(page.locator('#view-D1 button.line').first()).toContainText('सूर्य');
   await expect(page.locator('html')).toHaveCSS('font-size', '18.75px');

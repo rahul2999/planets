@@ -57,9 +57,7 @@ svg text {
 .chart-name { font: 1.24rem var(--serif); text-align: left; overflow-wrap: anywhere; }
 .chart-name > span:first-child { font: 650 .88rem system-ui; background: var(--wash); border-radius: 6px; color: var(--accent); padding: 6px 8px; }
 .chart-name svg { width: 15px; }
-.styles { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); padding: 3px; margin: 4px 0 12px; border-radius: 12px; background: var(--canvas); border: 1px solid var(--rule); }
-.styles button { min-width:0;overflow-wrap:anywhere;font-size: .8rem;padding-inline:2px; border-radius: 9px; }
-.styles button[aria-pressed=true] { background: var(--action); color: var(--contrast); }
+
 .symbol-switch { font-size: 1.3rem; font-family: var(--symbol); }
 .symbol-switch[aria-pressed=true] { font: 1rem var(--serif); }
 .chart > .row { gap: 0; }
@@ -122,11 +120,6 @@ svg text {
   .line b { width: 15px; font-size: 16px; }
 }
 .marker text { pointer-events: none; }
-.mobile-style { display: none; }
-@media (max-width: 839px) {
-  .styles { display: none; }
-  .mobile-style { display: block; border: 0; color: var(--muted); font-size: .88rem; padding: 0; width: auto; margin: 0 0 10px; }
-}
 .workspace:has(.overview) :is(.stack,.toolbar,.summary) { max-width: none; }
 .overview {
   display: grid;
@@ -175,16 +168,16 @@ svg text {
 
 .chart-name {max-width:100%;flex-wrap:wrap}
 .line > span {overflow-wrap:anywhere;min-width:0}
-@container (max-width: 380px) { .styles {grid-template-columns:repeat(3,minmax(0,1fr))} }
+
 
 .house-hit {fill:transparent;stroke:none;cursor:pointer}
 .kundli .sign-tag,.wheel :is(.zodiac,.number) {pointer-events:none}
 @media (hover:hover) { .house-hit:hover {fill:var(--brass);fill-opacity:.13} }
-.card-options {display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.card-options {min-width:0;max-width:100%;margin-bottom:6px}
+.chart-body .first-house {margin:6px 0}
 .first-house {display:flex;align-items:center;max-width:100%;min-width:0;flex:1;gap:1px}
-.first-house select,.card-options .mobile-style {background:var(--canvas);margin:0;min-width:0;min-height:38px;width:100%;font-size:.84rem;border:1px solid var(--rule);padding:5px 6px;border-radius:8px}
+.first-house select {background:var(--canvas);margin:0;min-width:0;min-height:38px;width:100%;font-size:.84rem;border:1px solid var(--rule);padding:5px 6px;border-radius:8px}
 .first-house select {color:var(--accent)}
 .first-house .icon {width:32px}
-.card-options .styles {flex:1 0 100%;min-width:0;margin:0 0 6px}
+
 .reference-note {font-size:.81rem;margin-block:6px;color:var(--accent)}
-@media (max-width:839px){ .card-options .mobile-style {width:41%}.card-options {margin-bottom:6px} }

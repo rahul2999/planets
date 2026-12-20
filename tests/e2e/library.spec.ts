@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, button, fits, option } from './setup';
 
 test.beforeEach(start);
 
@@ -53,7 +53,7 @@ test('downloads a positions table and a calendar event locally', async ({ page }
   await page.getByLabel('Birthplace').fill('New Delhi');
   await page.locator('.suggestions button').first().click();
   await button(page, 'Calculate chart').click();
-  await page.getByLabel('D1 chart style').selectOption('East Indian');
+  await option(page, 'D1 display options', 'East Indian').click();
   const svg = page.waitForEvent('download');
   await button(page, 'Download D1 SVG').click();
   expect((await svg).suggestedFilename()).toBe('planets-D1.svg');
