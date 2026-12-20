@@ -154,8 +154,7 @@ export function PointTable({ data }: { data: Sky }) {
           </tbody>
         </table>
       </ScrollRegion>
-      <Reductions data={data} />
-      <p role="status">
+      <p role="status" hidden={!detail}>
         {detail && (
           <>
             <strong>
@@ -165,6 +164,7 @@ export function PointTable({ data }: { data: Sky }) {
           </>
         )}
       </p>
+      <Reductions data={data} />
     </section>
   );
 }

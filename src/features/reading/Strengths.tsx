@@ -67,10 +67,7 @@ export function Strengths({ data }: { data: Sky }) {
           Strength CSV
         </button>
       </div>
-      <p>
-        Six strengths for the seven classical planets. One Rupa is 60 Virupas. A ratio of 1 reaches the
-        traditional minimum. Select a planet for its arithmetic.
-      </p>
+      <p>1 Rupa = 60 Virupas. A ratio of 1 meets the minimum. Tap a planet to inspect its calculation.</p>
       <ScrollRegion label="Shadbala components">
         <table>
           <thead>
@@ -96,26 +93,11 @@ export function Strengths({ data }: { data: Sky }) {
           </tbody>
         </table>
       </ScrollRegion>
-      <h3>
-        {r.name} · {f(r.total)} / {r.minimum} Virupas
-      </h3>
-      <dl>
-        {Object.entries({
-          Sthana: r.sthana,
-          Dig: r.dig,
-          Kala: r.kala,
-          Cheshta: r.cheshta,
-          Naisargika: r.natural,
-          Drik: r.drik,
-        }).map(([key, v]) => (
-          <div key={key}>
-            <dt>{key}</dt>
-            <dd>{f(v)}</dd>
-          </div>
-        ))}
-      </dl>
       <details>
-        <summary>How these strengths add up</summary>
+        <summary>How these strengths add up · {r.name}</summary>
+        <p>
+          {r.name} requires {r.minimum} Virupas.
+        </p>
         <p>
           Position · {terms(r.parts)}. Seven divisions in D1, D2, D3, D7, D9, D12 and D30 order ·{' '}
           {r.vargas.join(' + ')}.

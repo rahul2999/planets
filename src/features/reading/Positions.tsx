@@ -143,9 +143,8 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
           Bhava Chalit · {data.settings.houses ?? 'Whole sign'}
         </h2>
         <p>
-          Choose a house to inspect its ruler and occupants. Change the house system and first house anchor in
-          chart settings. Reference · {data.settings.reference ?? 'Lagna'}. Signs and aspects still count from
-          Lagna.
+          Reference · {data.settings.reference ?? 'Lagna'}. Tap a house for its ruler and aspects from Lagna.
+          Change the reference in chart settings.
         </p>
         {selected ? (
           <>
@@ -183,8 +182,7 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
               </table>
             </ScrollRegion>
             <p>
-              H{houseNumber} · {names[lords[Math.floor(selected.center / 30)]]} rules the midpoint. Occupants
-              · {selected.occupants.map((i) => names[i]).join(', ') || 'None'}. Sign aspects received from{' '}
+              H{houseNumber} midpoint lord · {names[lords[Math.floor(selected.center / 30)]]}. Aspected by{' '}
               {relations
                 .filter((r) =>
                   r.aspects.includes(

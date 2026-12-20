@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Read Arudha Padas and other row labels without stacked letters.
+- Check Shadbala calculations without a second list of scores.
+- See just the extra details when you tap a house.
+
+## Historical charts
+
 - Explore Gregorian and Julian charts from 5400 BCE to 5400 CE.
 - Enter Universal Time, local mean time or a fixed offset.
 - Try the approximate Deva-datta setting.

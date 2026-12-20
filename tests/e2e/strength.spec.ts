@@ -12,8 +12,11 @@ test('review all six strengths, export the table and reduce Saturn points', asyn
   const grid = page.getByRole('region', { name: 'Shadbala components' });
   await expect(grid.getByRole('row')).toHaveCount(8);
   await grid.getByRole('button', { name: 'Mercury' }).click();
-  await expect(page.getByRole('heading', { name: /Mercury .*420 Virupas/ })).toBeVisible();
-  await page.getByText('How these strengths add up').click();
+  const arithmetic = page.getByText(/How these strengths add up · Mercury/);
+  await expect(arithmetic).toBeVisible();
+  await expect(grid.locator('..').locator('dl')).toHaveCount(0);
+  await arithmetic.click();
+  await expect(page.getByText(/Mercury requires 420 Virupas/)).toBeVisible();
   await page.getByText('Other planetary strengths and states').click();
   await page.getByText(/Bhava Bala · twelve/).click();
   await expect(page.getByRole('region', { name: 'House strengths' }).getByRole('row')).toHaveCount(13);
