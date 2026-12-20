@@ -42,7 +42,9 @@ export function rasiDasha(s: Sky, id: Division, system: SignSystem, options: Cho
   const narayana = id === 'D1' ? lagna : p[natal.rulers[anchor]];
   const sree = mapping(id)(norm(s.asc + s.longitudes[1] * 27));
   const sc = system === 'Sudarsana Chakra',
-    chara = system.startsWith('Chara');
+    chara = system.startsWith('Chara ·');
+  const paryaaya = system.endsWith('Paryaaya');
+  const nth = wrap(lagna + Number(division.slice(1)) - 1);
   const followsNarayana = ['Narayana', 'Lagnaamsaka', 'Padanaathaamsa'].includes(system);
   let note = '';
   let hora: number | undefined;
@@ -67,6 +69,21 @@ export function rasiDasha(s: Sky, id: Division, system: SignSystem, options: Cho
           signs[via] +
           '.';
         return axis(via);
+      }
+      case 'Chara Paryaaya':
+      case 'Sthira Paryaaya':
+      case 'Ubhaya Paryaaya': {
+        const rule = ['Ubhaya', 'Sthira', 'Chara'][nth % 3];
+        note =
+          division +
+          ' reference in ' +
+          signs[nth] +
+          '. Its modality suggests ' +
+          rule +
+          ' Paryaaya. You can compare all three orders.';
+        if (system === 'Sthira Paryaaya') return axis(nth);
+        const group = system === 'Chara Paryaaya' ? [0, 4, 8] : [0, 3, 6, 9];
+        return group.map((k) => wrap(nth + k)).reduce(stronger);
       }
       case 'Atmakaraka Kendradi':
         return axis(p[karakas(s, true)[0].i]);
@@ -99,8 +116,8 @@ export function rasiDasha(s: Sky, id: Division, system: SignSystem, options: Cho
       }
       case 'Rudramsa Mandooka':
         note =
-          'D11 only. Jump by two signs from the stronger end of the Lagna axis, then repeat from the adjacent sign.';
-        return axis(lagna);
+          'D11 only. Jump by two signs from the stronger end of the eleventh-house axis, then repeat from the adjacent sign.';
+        return axis(nth);
       case 'Navamsa':
         note = 'Nine years per sign. Start at Lagna for odd signs and its facing sign for even signs.';
         return parity(lagna) > 0 ? lagna : wrap(lagna + [7, 5, 6][lagna % 3]);
@@ -125,6 +142,11 @@ export function rasiDasha(s: Sky, id: Division, system: SignSystem, options: Cho
   const start = system === 'Drig' || sc ? seed : (options.start ?? seed);
   let direction = parity(start),
     steps = sequence;
+  if (paryaaya) {
+    direction = foot(start);
+    const size = system === 'Chara Paryaaya' ? 3 : system === 'Sthira Paryaaya' ? 2 : 4;
+    steps = sequence.map((k) => Math.floor(k / size) + ((k % size) * 12) / size);
+  }
   if (system === 'Varnada' || system === 'Navamsa') direction = parity(lagna);
   if (system === 'Rudramsa Mandooka') steps = [0, 2, 4, 6, 8, 10, 1, 3, 5, 7, 9, 11];
   if (chara || followsNarayana) direction = foot(start + 8);
@@ -160,7 +182,7 @@ export function rasiDasha(s: Sky, id: Division, system: SignSystem, options: Cho
   }
   const rows: Segment[] = [];
   let first = system === 'Sudasa' ? (-years(start) * (sree % 30)) / 30 : 0;
-  const cycles = followsNarayana ? 2 : sc ? 10 : 1;
+  const cycles = followsNarayana || paryaaya ? 2 : sc ? 10 : 1;
   for (let k = 0; k < cycles; k++) {
     for (const lord of order) {
       const n = k === 1 && !sc ? 12 - years(lord) : years(lord);
@@ -174,7 +196,13 @@ export function rasiDasha(s: Sky, id: Division, system: SignSystem, options: Cho
     const x = parent.lord;
     let from = x,
       dir = parity(x);
-    if (followsNarayana || system.includes('Kendradi') || system === 'Sudasa' || system === 'Drig') {
+    if (
+      followsNarayana ||
+      paryaaya ||
+      system.includes('Kendradi') ||
+      system === 'Sudasa' ||
+      system === 'Drig'
+    ) {
       from = p[rulers[axis(x)]];
       dir = parity(from);
     } else if (chara) {

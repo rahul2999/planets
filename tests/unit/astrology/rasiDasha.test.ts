@@ -67,3 +67,16 @@ test('Varnada follows natal parity, with inclusive counts between 1 and 12', () 
     expect(r.rows.every((x) => x.last - x.first >= 1 && x.last - x.first <= 12)).toBe(true);
   }
 });
+
+test('Paryaaya starts successive groups from trines, opposites or quadrants', () => {
+  for (const [name, first] of [
+    ['Chara Paryaaya', [0, 4, 8, 1]],
+    ['Sthira Paryaaya', [0, 6, 1, 7]],
+    ['Ubhaya Paryaaya', [0, 3, 6, 9]],
+  ] as const) {
+    const x = rasiDasha(s, 'D6', name, { start: 0 });
+    expect(x.order.slice(0, 4)).toEqual(first);
+    expect(x.rows.at(-1)?.last).toBe(144);
+    expect(rasiDasha(s, 'D6', name, { start: 3 }).direction).toBe(-1);
+  }
+});

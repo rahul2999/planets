@@ -2,6 +2,9 @@ export const systems = [
   'Narayana',
   'Lagnaamsaka',
   'Padanaathaamsa',
+  'Chara Paryaaya',
+  'Sthira Paryaaya',
+  'Ubhaya Paryaaya',
   'Chara · Parasara',
   'Chara · K.N. Rao',
   'Lagna Kendradi',
@@ -24,6 +27,7 @@ export const signChoices = ['Kalachakra', ...systems] as const;
 export type SignChoice = (typeof signChoices)[number];
 export function defaultDivision(system: SignChoice) {
   if (system === 'Lagnaamsaka' || system === 'Padanaathaamsa') return 'D9';
+  if (system.endsWith('Paryaaya')) return 'D6';
   if (system === 'Rudramsa Mandooka') return 'D11';
   return 'D1';
 }
