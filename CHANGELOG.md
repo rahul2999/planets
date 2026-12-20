@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Track when Jupiter, Saturn, Rahu or Ketu visits a house during a period.
+- Fit a Dasha to a term or the time between two events.
+- Look up a date and open the chart at the start of any of six levels.
+
+## Yoga study
+
 - Choose Yogas on a chart to see what matches and why.
 - Compare a division with D1 and print its matches.
 - Explore more named Yogas, house exchanges and groups of planets.

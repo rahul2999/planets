@@ -233,7 +233,7 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 - [x] **Nakshatra systems.** Vimshottari, Ashtottari, Kalachakra, Yogini, Dwisaptati Sama, Shattrimsa Sama, Dwadasottari, Chaturaseeti Sama, Satabdika, Shodasottari, Panchottari and Shashtihayani. Explain applicability and support Tribhagi where defined.
 - [ ] **Partial** · **Rasi systems.** Narayana with strength overrides, Lagnamsaka, Padanathamsa, Sudasa, Drig, Lagna and Atmakaraka Kendradi, Trikona, Parashara and K. N. Rao Chara, Yogardha, Sthira/Chara/Ubhaya Paryaaya, twelve-house Shoola, Niryana Shoola, Brahma, Sthira, Rudramsa Mandooka, Navamsa and Varnada. Verify school-specific orders and the full set of manual strength overrides.
 - [x] **Other systems.** Moola from Lagna, Lagna/Moon or Lagna/Moon/Sun, Tara, Atmakaraka Kendradi Graha, Patyayini, Sudarsana Chakra, Rasi-Bhukta Vimshottari, Tithi Ashtottari and Tithi Yogini.
-- [ ] **Partial** · **Event timing.** Find Maha, Antar, Pratyantar, Sookshma, Prana and Deha by date, time and zone. Inspect entry charts, Vargas, longitudes and Panchang. Check depth and entry coverage across systems. Track Jupiter, Saturn, Rahu and Ketu from each major and minor sign or its lord’s natal sign.
+- [x] **Event timing.** Find Maha, Antar, Pratyantar, Sookshma, Prana and Deha by date, time and zone. Inspect entry charts, Vargas, longitudes and Panchang. Track Jupiter, Saturn, Rahu and Ketu from each major and minor sign or its lord’s natal sign.
 
 ### Transits and Chakras
 
@@ -246,8 +246,8 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 
 - [x] **Tajaka.** Year, month, approximately 2½ days, 5 hours, 25 minutes and 2 minutes. Compare mean and true solar motion and inspect sunrise charts. Use natal or progressed Lagna and Moon-star seeds for compression.
 - [x] **Pravesha.** Annual, monthly and daily Tithi returns. Annual and monthly Yoga and Nakshatra returns.
-- [ ] **Partial** · **Mundane charts.** Swearing-in terms in days or years, Aries and Capricorn solar years, solar months, annual and monthly full Moons, lunar year/month/day and financial year. Extend event-interval compression to all requested Dashas.
-- [ ] **Partial** · **Event boundaries.** Previous and next conjunction, opposition, sign, Nakshatra, Navamsha or other Varga change. Compress periods between successive events or across the stay in a sign. Verify coverage beyond the implemented systems.
+- [x] **Mundane charts.** Swearing-in terms in days or years, Aries and Capricorn solar years, solar months, annual and monthly full Moons, lunar year/month/day and financial year. Fit all 41 supported Dasha systems to event intervals.
+- [x] **Event boundaries.** Previous and next conjunction, opposition, sign, Nakshatra, Navamsha or other Varga change. Compress periods between successive events or across the stay in a sign. Test consecutive event windows with every supported schedule.
 - [x] **Eclipses and progressions.** Previous and next lunar, local solar and global solar eclipses. Progress the Sun by one divisional unit or advance a chart by a custom number of years for a new life cycle.
 
 ### KP and Prasna
