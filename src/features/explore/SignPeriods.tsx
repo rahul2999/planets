@@ -13,6 +13,7 @@ import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
 import { Grid } from '../reports/ReportSections';
 import { Choice, Varga } from './Controls';
+import { PeriodVisits } from './PeriodVisits';
 import { EventChart, instant } from './EventChart';
 
 const auto = 'Automatic';
@@ -310,6 +311,12 @@ export function SignPeriods({
               planets[i],
               ...path.slice(0, 2).map((x) => 'H' + house(signOf(transit.longitudes[i]), x.lord)),
             ])}
+          />
+          <PeriodVisits
+            at={t}
+            zone={zone}
+            settings={s.settings}
+            ranges={path.slice(0, 2).map((p) => ({ ...p, origin: p.lord, name: signs[p.lord] }))}
           />
           <Choice
             buttons

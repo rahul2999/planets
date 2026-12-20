@@ -96,3 +96,7 @@ export function birthWindow(birth: CivilTime, site: Place) {
   const end = birth.end ? resolve(birth.end) : start;
   return { start, end };
 }
+
+export function instant(at: number, zone: string) {
+  return new Date(at).toLocaleString('en-GB', { timeZone: zone, hourCycle: 'h23' });
+}

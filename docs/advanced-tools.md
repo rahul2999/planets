@@ -32,7 +32,11 @@ Choose **Explore → Events** and set a local date and time. The first occurrenc
 
 Tajaka intervals split a full solar revolution into successive twelfths. Mean mode uses 365.25636 days. Tithi, Yoga and Nakshatra returns repeat the natal difference, sum or Moon longitude. Annual returns require the same solar sign. Daily Tithi returns advance by 12°. A new year uses the new Moon with the Sun in Pisces, an annual full Moon uses the Sun in Aries, and the financial year begins on April 1. These are selected conventions.
 
-Expand a period under Timing through Deha and choose **Period start chart**. A compressed Vimshottari cycle fits the selected interval or a chosen number of days or years. The Moon or rising point can be taken at birth or the event.
+Expand a period under Timing through Deha and choose **Period start chart**. Open **Compressed Vimshottari** on an event chart to choose another planetary or sign system. Patyayini has its own section. The 17 planetary schedules, 23 sign schedules and Patyayini can use the interval from a selected event to the next occurrence. **Swearing-in** uses the open chart time and a term in days or years. A year uses the chart’s fixed day count.
+
+**Browse** shows the full schedule. Select a lord or sign for subdivisions. Select a start time to inspect the sky, division, positions and Panchang at that boundary. **Find by time** looks up all six levels at once. Enter a local date, time and IANA zone. The lookup distinguishes the first and second occurrence of a repeated time. Switch systems to compare the same instant. All ranges include the start and exclude the end.
+
+The calculation uses event placements, the system’s standard division and automatic strengths. For star-based systems and Kalachakra, the Moon or Lagna can be taken at birth, at the event or by progression. Choosing sunrise changes the reference positions while preserving the original interval. A partly elapsed opening period keeps its balance. Any elapsed portion wraps to the end of the cycle. The opening entry chart shows the first instant inside the selected interval. Very short subdivisions can fall below clock precision. Millisecond display helps distinguish close times and does not indicate astronomical accuracy.
 
 ## Special points
 
@@ -45,6 +49,10 @@ Daylight and night each have eight time portions starting with the weekday lord 
 Explore → Dashas keeps the standard Timing view intact. The selected star and its fractional progress set the first period and its balance. Kshema, Utpanna and Adhana offset the Moon by three, four and eighteen stars. Ashtottari and Shashtihayani use 28 stars with Abhijit, weighting each star in a group equally. The other systems use 27 stars. Each subperiod starts the sequence from its parent and uses proportional shares. Tribhagi repeats a third-length cycle three times. Applicability notes describe the selection rules. They do not suppress alternatives.
 
 Solar years use 360° of Sun motion, and lunar years use 4,320° of Moon–Sun elongation. Fixed-day years use the chart profile. The term option rescales the entire nominal cycle from birth, including fractional first and last periods. The table shows full periods at the edges. Times far outside the tested date range are extrapolations. Use an IANA time zone for an event. The two transit columns count from the signs of the natal major and minor period lords.
+
+In **Dashas** or **Rasi Dashas**, open **Track transits through a period**. Choose the major or minor period, a planet and optionally one house. Each row is a continuous visit within that period. A retrograde return produces another row. The reference is the period sign for sign systems and the natal sign of the lord for planetary systems. Compressed lookups use the corresponding event chart. Patyayini uses the event Lagna when it leads.
+
+The local worker samples Jupiter, Saturn, Rahu or Ketu daily, then every two hours within a degree of a boundary. It refines bracketed changes by bisection. Very brief reversals can be missed. Times are clipped to 1900–2100 UTC and displayed in the lookup zone.
 
 ## Gochar and sign boundaries
 

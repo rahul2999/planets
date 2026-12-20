@@ -9,6 +9,7 @@ import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
 import { Grid } from '../reports/ReportSections';
 import { Choice } from './Controls';
+import { PeriodVisits } from './PeriodVisits';
 import { EventChart, instant } from './EventChart';
 
 function lookup(date: string, time: string, zone: string) {
@@ -180,6 +181,12 @@ export function Periods({ data: s, system, pick }: { data: Sky; system: string; 
                 ])}
               />
             )}
+            <PeriodVisits
+              at={at}
+              zone={zone}
+              settings={s.settings}
+              ranges={path.slice(0, 2).map((p, i) => ({ ...p, origin: originOf(p, i), name: label(p, i) }))}
+            />
             <Choice
               buttons
               label="Inspect period"
