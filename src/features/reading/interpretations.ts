@@ -1,3 +1,4 @@
+import { catalogue } from '../../astrology/yogas/catalogue';
 // Interpretive text stays independent of the rules used to calculate a match.
 export interface Interpretation {
   benefit: string;
@@ -5,6 +6,7 @@ export interface Interpretation {
 }
 
 export const interpretations: Record<string, Interpretation> = {
+  ...Object.fromEntries(catalogue.map(({ name, benefit, challenge }) => [name, { benefit, challenge }])),
   'Gaja Kesari': {
     benefit: 'Jupiter’s link with the Moon suggests sound judgment and a gift for giving reassuring advice.',
     challenge: 'Confidence in a familiar answer can make it easy to miss what someone is actually asking.',

@@ -27,6 +27,7 @@ type View = {
   reverseReport: boolean;
   comparisonReport: boolean;
   profileHouse: number;
+  yogaDivision: Division;
 };
 export type ReadingView = Partial<View>;
 export const ViewContext = createContext<[ReadingView, Dispatch<SetStateAction<ReadingView>>] | null>(null);
@@ -104,6 +105,7 @@ function restoreView(input: ReadingView): ReadingView {
         : undefined,
     reverseReport: input.reverseReport === true,
     comparisonReport: input.comparisonReport === true,
+    yogaDivision: options.find((d) => d.startsWith('D') && d === input.yogaDivision) ?? 'D1',
     profileHouse:
       typeof input.profileHouse === 'number' &&
       Number.isInteger(input.profileHouse) &&

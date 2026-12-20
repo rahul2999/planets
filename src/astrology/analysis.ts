@@ -1,21 +1,11 @@
+import { evaluateYogas } from './yogas/catalogue';
 import { signs } from './chart';
 import { difference, lords, planets, type Sky } from './sky';
 import { divide } from './varga';
 
-const exalted = [0, 1, 9, 5, 3, 11, 6];
+import { angular, relative, exalted, signOf, house, dignity } from './placements';
+export { relative, signOf, house, dignity } from './placements';
 const exaltation = [10, 33, 298, 165, 95, 357, 200];
-export const signOf = (angle: number) => Math.floor(angle / 30);
-export const house = (sign: number, origin: number) => ((sign + 12 - origin) % 12) + 1;
-export const relative = (data: Sky) => data.longitudes.map(signOf);
-const angular = (sign: number, origin: number) => (sign - origin) % 3 === 0;
-
-export function dignity(i: number, sign: number) {
-  if (i >= 7) return '';
-  if (sign === exalted[i]) return 'Exalted';
-  if (sign === (exalted[i] + 6) % 12) return 'Debilitated';
-  return lords[sign] === i ? 'Own sign' : '';
-}
-
 export function conditions(data: Sky) {
   const positions = relative(data);
   const lagna = signOf(data.asc);
@@ -43,7 +33,7 @@ export function conditions(data: Sky) {
 
 export type Combination = [name: string, matched: boolean, rule: string, participants?: number[]];
 
-export function combinations(data: Sky) {
+export function combinations(data: Sky, natal: Sky = data) {
   const p = relative(data);
   const first = signOf(data.asc);
   const [sun, moon, mars, mercury, jupiter] = p;
@@ -222,7 +212,16 @@ export function combinations(data: Sky) {
   for (const entry of matches) {
     if (entry[3]) entry[3] = entry[1] ? [...new Set(entry[3])] : [];
   }
-  return matches;
+  const projected = data !== natal;
+  const base = projected ? matches.filter(([name]) => name !== 'Kala Sarpa') : matches;
+  return [
+    ...base,
+    ...evaluateYogas(
+      data,
+      natal,
+      conditions(natal).map((p) => p.combust),
+    ),
+  ];
 }
 
 // Positive contributions to the twelve relative signs. Each digit identifies

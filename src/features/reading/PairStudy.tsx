@@ -1,4 +1,5 @@
 import { combinations, conditions, house } from '../../astrology/analysis';
+import { yogaSky } from '../../astrology/yogas/division';
 import { chartFor } from '../../astrology/varga';
 import { planets, type Sky } from '../../astrology/sky';
 import { groupOf } from '../../astrology/rules';
@@ -13,7 +14,7 @@ export function PairStudy({ first, second }: { first: Sky; second: Sky }) {
     .filter((body, i) => body.index === b.bodies[i].index)
     .map((body) => body.name + ' in ' + body.sign);
   const yogas = (s: Sky) =>
-    combinations(s)
+    combinations(yogaSky(s, division), s)
       .filter(([n, hit]) => hit && groupOf(n) !== 'Dosha checks')
       .map(([n]) => n);
   const other = new Set(yogas(second));
@@ -41,7 +42,8 @@ export function PairStudy({ first, second }: { first: Sky; second: Sky }) {
         <strong>Same planet and sign</strong> · {same.join(', ') || 'None'}
       </p>
       <p>
-        <strong>Shared D1 Yogas</strong> · {shared.join(', ') || 'None of the same rules match both charts.'}
+        <strong>Shared {division} Yogas</strong> ·{' '}
+        {shared.join(', ') || 'None of the same rules match both charts.'}
       </p>
       <p>
         Each column places one person’s planets in the other person’s whole-sign houses. Switch D1 and D9

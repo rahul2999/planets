@@ -1,3 +1,4 @@
+import { yogaSky } from '../../astrology/yogas/division';
 import { combinations } from '../../astrology/analysis';
 import { ReadingNote, RuleMeaning } from '../reading/RuleMeaning';
 import { useNames } from '../charts/names';
@@ -173,11 +174,13 @@ export function MatchingReport({ first, second }: { first: Sky; second: Sky }) {
   );
 }
 
-export function YogaReport({ data }: { data: Sky }) {
-  const matches = combinations(data).filter(([, hit]) => hit);
+export function YogaReport({ data, division }: { data: Sky; division: Division }) {
+  const matches = combinations(yogaSky(data, division), data).filter(([, hit]) => hit);
   return (
     <>
-      <h3>Matched Yogas and Doshas · {matches.length}</h3>
+      <h3>
+        Matched Yogas and Doshas · {matches.length} · {division}
+      </h3>
       <ReadingNote />
       {!matches.length && <p>None of the included rules match this chart.</p>}
       {matches.map((result) => (

@@ -1,7 +1,10 @@
+import { definitionByName } from './yogas/catalogue';
 import { house, relative, signOf } from './analysis';
 import { difference, planets, type Sky } from './sky';
 
 export function groupOf(name: string) {
+  const definition = definitionByName.get(name);
+  if (definition) return definition.group;
   if (
     ['Manglik', 'Guru Chandal', 'Grahan combination', 'Shakata', 'Kala Sarpa', 'Pitru', 'Kemadruma'].includes(
       name,

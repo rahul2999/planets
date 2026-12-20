@@ -1,10 +1,10 @@
 import { ButtonRow } from '../../components/ButtonRow';
-import { useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { conditions, dignity, type Combination } from '../../astrology/analysis';
+import { combinations, conditions, dignity, type Combination } from '../../astrology/analysis';
 import { groupOf, evidence } from '../../astrology/rules';
 import { chartFor } from '../../astrology/varga';
-import type { Sky } from '../../astrology/sky';
+import { mansion, type Sky } from '../../astrology/sky';
 import { Kundli } from '../charts/Kundli';
 import { interpretations } from './interpretations';
 import { ReadingNote, RuleMeaning } from './RuleMeaning';
@@ -25,13 +25,14 @@ const houseThemes = [
 ];
 
 interface RuleProps {
+  label: string;
   natal?: Sky;
   data: Sky;
   result: Combination;
   chart: ReturnType<typeof chartFor>;
 }
 
-function RuleDetail({ data, result, chart, natal }: RuleProps) {
+function RuleDetail({ data, result, chart, natal, label }: RuleProps) {
   const [name, hit, , participants] = result;
   const info = participants ? undefined : evidence(data, name);
   const bodies = participants ?? info?.bodies ?? [];
@@ -62,6 +63,7 @@ function RuleDetail({ data, result, chart, natal }: RuleProps) {
         {bodies.map((i) => {
           const body = chart.bodies[i];
           const state = dignity(i, body.index);
+          const star = mansion(data.longitudes[i]);
           return (
             <div key={body.name}>
               <dt>
@@ -71,14 +73,16 @@ function RuleDetail({ data, result, chart, natal }: RuleProps) {
                 {body.sign} {body.position}
                 {state && ' · ' + state}
                 {positions[i]?.combust && ' · Combust'}
-                <small>{houseThemes[body.house - 1]}</small>
+                <small>
+                  {star.name} · Pada {star.pada} · {houseThemes[body.house - 1]}
+                </small>
               </dd>
             </div>
           );
         })}
       </dl>
       <p>
-        H means house, counted from the rising sign in D1. Planet strength, aspects and Dasha periods can
+        H means house, counted from the rising sign in {label}. Planet strength, aspects and Dasha periods can
         change how astrologers interpret a match.
       </p>
       {bodies.some((i) => positions[i]?.combust) && (
@@ -89,7 +93,7 @@ function RuleDetail({ data, result, chart, natal }: RuleProps) {
 }
 
 function RuleCard(props: RuleProps) {
-  const { result, chart } = props;
+  const { result, chart, label } = props;
   const [name, hit, , participants] = result;
   const [open, expand] = useState(false);
   const group = groupOf(name);
@@ -105,10 +109,11 @@ function RuleCard(props: RuleProps) {
           {participants ? (
             <span>
               <span className="sr-only">{name} · </span>
-              D1 · {participants.map((i) => chart.bodies[i].name + ' H' + chart.bodies[i].house).join(' · ')}
+              {label} ·{' '}
+              {participants.map((i) => chart.bodies[i].name + ' H' + chart.bodies[i].house).join(' · ')}
             </span>
           ) : (
-            (open ? 'Hide ' : 'Show ') + name + ' in D1'
+            (open ? 'Hide ' : 'Show ') + name + ' in ' + label
           )}
           {open ? <ChevronUp /> : <ChevronDown />}
         </button>
@@ -118,24 +123,99 @@ function RuleCard(props: RuleProps) {
   );
 }
 
-export function Rules({ data, all, natal }: { data: Sky; all: Combination[]; natal?: Sky }) {
+export function Rules({
+  data,
+  all,
+  natal,
+  label,
+  switcher,
+  title,
+}: {
+  data: Sky;
+  all: Combination[];
+  natal?: Sky;
+  label: string;
+  switcher?: ReactNode;
+  title?: string;
+}) {
+  const baseline = useMemo(
+    () =>
+      natal && natal !== data
+        ? new Set(
+            combinations(natal)
+              .filter((r) => r[1])
+              .map((r) => r[0]),
+          )
+        : null,
+    [data, natal],
+  );
+  const [mode, compare] = useState('All');
+  const [expanded, unfold] = useState(false);
+  const matches = all.filter((r) => r[1]);
+  const changes = baseline
+    ? {
+        [label + ' only']: matches.filter(([name]) => !baseline.has(name)),
+        Both: matches.filter(([name]) => baseline.has(name)),
+        'D1 only': all.filter(([name, hit]) => !hit && baseline.has(name)),
+      }
+    : null;
+  const active = changes?.[mode] ?? all;
+  const comparingD1 = !!changes && mode === 'D1 only';
+  const source = comparingD1 && natal ? natal : data;
+  const scope = comparingD1 ? 'D1' : label;
   const [search, find] = useState('');
   const [group, show] = useState('');
   const query = search.trim().toLowerCase();
-  const results = all.filter(([name, , rule]) => {
+  const selected = comparingD1
+    ? combinations(source).filter((r) => active.some((a) => a[0] === r[0]))
+    : active;
+  const results = selected.filter(([name, , rule]) => {
     const { benefit, challenge } = interpretations[name];
     return (
       (!group || groupOf(name) === group) &&
       [name, rule, benefit, challenge].some((text) => text.toLowerCase().includes(query))
     );
   });
-  const chart = chartFor(data, 'D1');
+  const chart = chartFor(source, 'D1');
   return (
     <section className="panel report rule-list">
       <h2 id="yoga-title" tabIndex={-1}>
         Yogas and Doshas
       </h2>
-      <ReadingNote />
+      {switcher}
+      <p className="yoga-count">
+        <strong>
+          {title ?? label} · {matches.length} matches
+        </strong>{' '}
+        across {all.length} rules.
+      </p>
+      {changes && (
+        <>
+          <ButtonRow
+            label="Compare with D1"
+            items={['All', ...Object.keys(changes)]}
+            value={mode in changes ? mode : 'All'}
+            set={compare}
+            display={(v) => (v === 'All' ? 'All' : v + ' · ' + changes[v].length)}
+            accessible={(v) => v}
+          />
+          {comparingD1 && <p role="status">Showing birth chart evidence for matches absent in {label}.</p>}
+        </>
+      )}
+      <details className="rule-help">
+        <summary>How these rules work</summary>
+        <p>
+          Houses use the original Lagna of this chart. Changing the first house on a diagram leaves these
+          results unchanged.
+        </p>
+        {changes && (
+          <p>
+            Compare sign patterns with D1. Combustion and any required natal D9 placements stay tied to the
+            birth chart. Kala Sarpa uses the natal node axis and is excluded here.
+          </p>
+        )}
+        <ReadingNote />
+      </details>
       <div className="fields">
         <label>
           Find a rule
@@ -160,16 +240,31 @@ export function Rules({ data, all, natal }: { data: Sky; all: Combination[]; nat
         const items = results.filter((r) => r[1] === hit);
         if (!items.length) return null;
         return (
-          <details key={String(hit) + group + query} open={hit || !!query || !!group}>
+          <details
+            key={String(hit) + group + query + scope + mode}
+            open={hit || !!query || !!group}
+            onToggle={(e) => {
+              if (!hit) unfold(e.currentTarget.open);
+            }}
+          >
             <summary>
               {hit ? 'Matched' : 'Unmatched'} ({items.length})
             </summary>
             {!hit && <p>These rules do not match this chart. Their meanings are included for comparison.</p>}
-            <div className="rule-grid">
-              {items.map((result) => (
-                <RuleCard natal={natal} key={result[0]} data={data} chart={chart} result={result} />
-              ))}
-            </div>
+            {(hit || expanded || !!query || !!group) && (
+              <div className="rule-grid">
+                {items.map((result) => (
+                  <RuleCard
+                    natal={natal}
+                    key={result[0]}
+                    label={scope}
+                    data={source}
+                    chart={chart}
+                    result={result}
+                  />
+                ))}
+              </div>
+            )}
           </details>
         );
       })}

@@ -2,7 +2,11 @@ import { JumpRow } from './JumpRow';
 import { Relationships } from './Relationships';
 import { Strengths, Reductions } from './Strengths';
 import { ScrollRegion } from '../../components/ScrollRegion';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useViewOption } from '../../app/chartReload';
+import { useNames } from '../charts/names';
+import { YogaDivision } from './YogaDivision';
+import { yogaSky } from '../../astrology/yogas/division';
 import { Indicators } from './Indicators';
 import { Rules } from './Rules';
 import { bindus, combinations, conditions } from '../../astrology/analysis';
@@ -11,7 +15,10 @@ import { planets, type Sky } from '../../astrology/sky';
 export function Study({ data }: { data: Sky }) {
   const rows = conditions(data);
 
-  const rules = combinations(data);
+  const names = useNames();
+  const [division] = useViewOption('yogaDivision', 'D1');
+  const projected = useMemo(() => yogaSky(data, division), [data, division]);
+  const rules = useMemo(() => combinations(projected, data), [projected, data]);
   const count = rules.filter(([, hit]) => hit).length;
   return (
     <>
@@ -68,7 +75,14 @@ export function Study({ data }: { data: Sky }) {
           <Relationships data={data} />
         </section>
         <Indicators data={data} />
-        <Rules data={data} all={rules} />
+        <Rules
+          data={projected}
+          natal={data}
+          label={division}
+          title={names.title(division)}
+          all={rules}
+          switcher={<YogaDivision />}
+        />
         <PointTable data={data} />
       </div>
     </>

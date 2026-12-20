@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Choose Yogas on a chart to see what matches and why.
+- Compare a division with D1 and print its matches.
+- Explore more named Yogas, house exchanges and groups of planets.
+
+## Compare and Profile
+
 - Compare two charts on a separate page without replacing your open chart.
 - See shared Yogas, house placements and aspects between charts.
 - Open Profile to study the ruler and planets of each house.

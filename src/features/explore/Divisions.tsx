@@ -29,11 +29,11 @@ export function Divisions({ data }: { data: Sky }) {
   const first = mapping(id, mode);
   const map = (x: number) =>
     isCustom && valid ? custom(x, +n, base, pattern) : nested ? divide(first(x), next) : first(x);
-  const chart = project(data, map);
+  const chart = !nested && !isCustom && id === 'D1' ? data : project(data, map);
   const refs = [chart.asc, chart.longitudes[1], chart.longitudes[0]].map((asc) =>
     arudhas({ ...chart, asc, longitudes: source === 'Natal' ? data.longitudes : chart.longitudes }),
   );
-  const label = isCustom ? 'D' + n : nested ? id + ' × ' + next : id;
+  const label = isCustom ? 'Custom D' + n : nested ? id + ' × ' + next : id;
   return (
     <>
       <section className="panel report">
@@ -150,19 +150,15 @@ export function Divisions({ data }: { data: Sky }) {
                 <Graha data={source === 'Natal' ? data : chart} />
               </>
             )}
-            {scope === 'Yogas and Doshas' && (
-              <p>
-                Here D1 means the selected division used as a new base chart. These are sign-based tests.
-                Combustion uses the actual sky.
-              </p>
-            )}
           </>
         )}
       </section>
       {valid && scope === 'Ashtakavarga' && (
         <PointTable key={JSON.stringify(chart.longitudes)} data={chart} />
       )}
-      {valid && scope === 'Yogas and Doshas' && <Rules data={chart} all={combinations(chart)} natal={data} />}
+      {valid && scope === 'Yogas and Doshas' && (
+        <Rules data={chart} label={label} all={combinations(chart, data)} natal={data} />
+      )}
     </>
   );
 }

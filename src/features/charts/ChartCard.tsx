@@ -5,6 +5,7 @@ import { readFrom } from './reference';
 import { useMemo } from 'react';
 import { ChevronDown, ChevronUp, Download } from 'lucide-react';
 import { exportGraphic } from '../../downloads/graphic';
+import { useViewOption } from '../../app/chartReload';
 import { house } from '../../astrology/analysis';
 import { dasha } from '../../astrology/timing';
 import { StarPair } from './StarPair';
@@ -32,6 +33,8 @@ export function ChartCard({
 }) {
   const { division, collapsed, style, symbols } = item;
   const labels = useNames();
+  const [, divisionForYoga] = useViewOption('yogaDivision', 'D1');
+  const [, go] = useViewOption('destination', { tab: 'Charts' });
   const original = useMemo(() => chartFor(natal, division), [natal, division]);
   const reference = useReference(division, original.ascendant);
   const view = readFrom(original, reference.value);
@@ -143,7 +146,22 @@ export function ChartCard({
                 />
               )
             )}
-            <FirstHouse {...reference} />
+            <div className="house-and-yogas">
+              <FirstHouse {...reference} />
+              {division.startsWith('D') && (
+                <button
+                  className="text-btn"
+                  type="button"
+                  aria-label={'Yogas in ' + division}
+                  onClick={() => {
+                    divisionForYoga(division);
+                    go({ tab: 'Analysis', anchor: 'yoga-title' });
+                  }}
+                >
+                  Yogas
+                </button>
+              )}
+            </div>
             <div className="reading" aria-live="polite">
               <h3>
                 {labels.planet(selected.name)}

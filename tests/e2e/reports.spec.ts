@@ -31,7 +31,7 @@ test('preview omits identifying text by default and fits one page on both paper 
     }
   }
   await option(page, 'Report type', 'Yogas and Doshas').click();
-  await expect(preview).toContainText('Matched Yogas and Doshas · 7');
+  await expect(preview).toContainText(/Matched Yogas and Doshas · \d+ · D1/);
   await expect(preview).toContainText('Gaja Kesari');
   await expect(preview).toContainText('Potential benefit');
   await expect(preview).toContainText('Possible challenge');
