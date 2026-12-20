@@ -42,7 +42,7 @@ export function FirstHouse({ id, original, value, set }: ReturnType<typeof useRe
           const index = (original + i) % 12;
           return (
             <option key={index} value={index}>
-              {'H' + (i + 1) + ' · ' + names.sign(index) + (i === 0 ? ' (original)' : '')}
+              {'H' + (i + 1) + ' · ' + names.sign(index) + (i === 0 ? ' (Ascendant)' : '')}
             </option>
           );
         })}

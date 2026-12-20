@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Keep Asc on the original ascendant when you choose a new first house.
+- See the new first house marked H1 and the ascendant’s updated house number.
+
+## Chart navigation
+
 - See all chart sections together on a phone.
 - Tap a topic to switch screens or use Tools to search.
 - Jump to a table with its heading in view.

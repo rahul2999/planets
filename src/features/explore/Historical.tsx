@@ -28,7 +28,6 @@ function HistoricalView({ data }: { data: Sky }) {
         <FirstHouse {...ref} />
         <Kundli
           {...chart}
-          shifted={ref.value !== ref.original}
           onReference={ref.set}
           selected={current}
           highlight={[]}

@@ -2,11 +2,15 @@ import type { Placement } from '../../astrology/chart';
 import { house } from '../../astrology/analysis';
 
 export type Chart = { ascendant: number; bodies: Placement[] };
-export function readFrom(original: Chart, sign: number) {
+// Only house numbers and wheel angles follow a new first house. The original
+// ascendant remains a fixed sign in every rendering of this division.
+export type ChartView = Chart & { firstHouse?: number };
+export function readFrom(original: Chart, sign: number): ChartView {
   if (sign === original.ascendant) return original;
   if (!Number.isInteger(sign) || sign < 0 || sign > 11) throw new RangeError('Invalid reference sign');
   return {
-    ascendant: sign,
+    ascendant: original.ascendant,
+    firstHouse: sign,
     bodies: original.bodies.map((b) => ({
       ...b,
       house: house(b.index, sign),

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { start, button, fits, option } from './setup';
 
@@ -54,9 +55,14 @@ test('downloads a positions table and a calendar event locally', async ({ page }
   await page.locator('.suggestions button').first().click();
   await button(page, 'Calculate chart').click();
   await option(page, 'D1 display options', 'East Indian').click();
+  await page.getByLabel('D1 first house or Rashi').selectOption('4');
   const svg = page.waitForEvent('download');
   await button(page, 'Download D1 SVG').click();
-  expect((await svg).suggestedFilename()).toBe('planets-D1.svg');
+  const diagram = await svg;
+  expect(diagram.suggestedFilename()).toBe('planets-D1.svg');
+  const content = await readFile(await diagram.path(), 'utf8');
+  expect(content).toContain('Asc · Gem');
+  expect(content).toContain('H1 · Leo');
   await button(page, 'Positions').click();
   const csv = page.waitForEvent('download');
   await button(page, 'Export CSV').click();

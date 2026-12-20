@@ -236,13 +236,19 @@ test('set a first house by sign or chart tap and return to the natal view', asyn
   const original = await d1.locator('button.Sun').innerText();
   const other = await d9.locator('button.Sun').innerText();
   await expect(select).toHaveValue('2');
+  const asc = d1.locator('.asc-marker');
+  await expect(asc).toHaveText('Asc · 3');
   await select.selectOption({ label: 'H7 · Sagittarius' });
+  await expect(asc).toHaveText('Asc · 3');
+  await expect(d1.locator('.sign-tag').first()).toHaveText('H1 · 9');
+  await expect(d1.locator('.sign-tag').nth(6)).toHaveText('Asc · 3');
   await expect(d1.locator('button.Sun')).toContainText('Sagittarius');
   await expect(d1.locator('button.Sun > span').last()).toContainText('1');
   await expect(d9.locator('button.Sun')).toHaveText(other, { useInnerText: true });
   await button(page, 'Timing').click();
   await button(page, 'Charts').click();
   await expect(select).toHaveValue('8');
+  await expect(asc).toHaveText('Asc · 3');
   await button(page, 'Reset D1 first house').click();
   await expect(d1.locator('button.Sun')).toHaveText(original, { useInnerText: true });
   for (const style of ['North Indian', 'South Indian', 'South Indian · Irregular', 'East Indian', 'Wheel']) {
@@ -251,14 +257,23 @@ test('set a first house by sign or chart tap and return to the natal view', asyn
     const target = d1.locator('.house-hit[data-sign="4"]');
     await target.evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     await expect(select).toHaveValue('4');
+    const wheel = style === 'Wheel';
+    const north = style === 'North Indian';
+    await expect(asc).toHaveText(wheel ? 'Asc 11' : north ? 'Asc · 3' : 'Asc · Gem');
+    await expect(d1.locator('.reference-note')).toContainText('Ascendant · Gemini (H11)');
+    await expect(d1.locator('.sign-tag, .number').filter({ hasText: /^H1/ })).toHaveText(
+      wheel ? 'H1' : north ? 'H1 · 5' : 'H1 · Leo',
+    );
     await button(page, 'Reset D1 first house').click();
+    await expect(asc).toHaveText(wheel ? 'Asc 1' : north ? 'Asc · 3' : 'Asc · Gem');
+    await expect(d1.locator('.sign-tag, .number').filter({ hasText: /^H1/ })).toHaveCount(0);
     await fits(page);
   }
   await option(page, 'D1 display options', 'South Indian').click();
   await d1.locator('.house-hit[data-sign="4"]').tap();
   await expect(select).toHaveValue('4');
   await option(page, 'D1 display options', 'Table').click();
-  await expect(d1.locator('.reference-note')).toContainText('Leo');
+  await expect(d1.locator('.reference-note')).toHaveText('H1 · Leo · Ascendant · Gemini (H11)');
   await expect(page.locator('.summary')).toContainText('Gemini');
   await fits(page);
 });
