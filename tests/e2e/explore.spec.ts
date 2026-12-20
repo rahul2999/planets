@@ -286,3 +286,24 @@ test('compare degree traditions and inspect ten-degree sectors on a phone', asyn
   await expect(page.getByRole('region', { name: 'Drekkana by placement' }).getByRole('row')).toHaveCount(11);
   await fits(page);
 });
+
+test('track visits through a planetary or sign period and switch the reference on a phone', async ({
+  page,
+}) => {
+  for (const tool of ['Dashas', 'Rasi Dashas']) {
+    await option(page, 'Advanced tool', tool).click();
+    await page.getByText('Track transits through a period').click();
+    const visits = (name: string) => page.getByRole('region', { name: name + ' visits', exact: true });
+    await expect(visits('Jupiter')).toContainText('At event');
+    await option(page, 'Transit period', 'Antardasha').click();
+    await option(page, 'Moving planet', 'Ketu').click();
+    const row = visits('Ketu').getByRole('row').filter({ hasText: 'At event' });
+    const house = (await row.getByRole('rowheader').innerText()).split(' · ')[1];
+    await option(page, 'Filter visits by house', house).click();
+    await expect(visits('Ketu')).toContainText('At event');
+    await option(page, 'Filter visits by house', 'All').click();
+    await option(page, 'Moving planet', 'Saturn').click();
+    await expect(visits('Saturn')).toContainText('At event');
+    await fits(page);
+  }
+});
