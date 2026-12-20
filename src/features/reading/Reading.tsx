@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
+import { JumpRow } from './JumpRow';
 import { Summary } from './Summary';
 import { Navigator } from './Navigator';
 import type { Destination } from './destinations';
@@ -239,6 +240,7 @@ function Results({
       )}
       <Navigator dest={dest} go={go} />
       <div id="reading-top" />
+      {(tab === 'Positions' || tab === 'Timing') && <JumpRow tab={tab} />}
       {tab === 'Explore' && (
         <Suspense fallback={<p>Preparing tools…</p>}>
           <Explore

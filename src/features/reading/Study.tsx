@@ -1,4 +1,4 @@
-import { sections } from './destinations';
+import { JumpRow } from './JumpRow';
 import { Relationships } from './Relationships';
 import { Strengths, Reductions } from './Strengths';
 import { ScrollRegion } from '../../components/ScrollRegion';
@@ -15,36 +15,7 @@ export function Study({ data }: { data: Sky }) {
   const count = rules.filter(([, hit]) => hit).length;
   return (
     <>
-      <div className="row no-print">
-        <button
-          type="button"
-          className="text-btn rule-jump"
-          onClick={() => {
-            const heading = document.getElementById('yoga-title');
-            heading?.focus({ preventScroll: true });
-            heading?.scrollIntoView({ block: 'start' });
-          }}
-        >
-          Yogas and Doshas · {count} {count === 1 ? 'match' : 'matches'} ↓
-        </button>
-        <select
-          className="section-jump"
-          aria-label="Jump to analysis"
-          value=""
-          onChange={(e) => {
-            const el = document.getElementById(e.target.value);
-            el?.focus({ preventScroll: true });
-            el?.scrollIntoView();
-          }}
-        >
-          <option value="">Jump to…</option>
-          {sections.Analysis.map(([id, title]) => (
-            <option key={id} value={id}>
-              {'Go to ' + title}
-            </option>
-          ))}
-        </select>
-      </div>
+      <JumpRow tab="Analysis" count={count} />
       <div className="study">
         <Strengths data={data} />
         <section className="panel report">

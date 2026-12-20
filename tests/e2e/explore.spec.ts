@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, button, fits, option } from './setup';
 test.beforeEach(start);
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
@@ -40,7 +40,7 @@ test('subdivide, change Hora and inspect a custom chart', async ({ page }) => {
 });
 
 test('KP subs, quadrant settings and numbered Prasna', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('KP & Prasna');
+  await option(page, 'Advanced tool', 'KP & Prasna').click();
   await page.locator('.settings summary').first().click();
   await page.getByLabel('House system').selectOption('Placidus');
   await page.getByLabel('Ayanamsa').selectOption('KP');
@@ -58,7 +58,7 @@ test('KP subs, quadrant settings and numbered Prasna', async ({ page }) => {
 });
 
 test('change observation settings and calculate monthly tables locally', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('Ephemeris');
+  await option(page, 'Advanced tool', 'Ephemeris').click();
   await page.locator('.settings summary').first().click();
   await page.getByRole('combobox', { name: 'Ayanamsa', exact: true }).selectOption('Deva-datta (approx.)');
   await expect(page.getByText(/Approximate J2000 origin/)).toBeVisible();
@@ -76,7 +76,7 @@ test('change observation settings and calculate monthly tables locally', async (
 });
 
 test('find a solar return, switch the D9 event view and cast a Dasha entry', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('Events');
+  await option(page, 'Advanced tool', 'Events').click();
   await page.getByLabel('Search date').fill('2024-03-10');
   await page.getByLabel('Return interval').selectOption('5 hours');
   await page.getByRole('button', { name: /Next ·/ }).click();
@@ -92,7 +92,7 @@ test('find a solar return, switch the D9 event view and cast a Dasha entry', asy
   await fits(page);
 });
 test('inspect moving points and compare clocks', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('Special points');
+  await option(page, 'Advanced tool', 'Special points').click();
   await page.getByLabel('Day begins').selectOption('06:00 mean solar');
   await page.getByText('Time portion settings').click();
   await page.getByLabel('Gulika portion').selectOption('Eighth');
@@ -103,7 +103,7 @@ test('inspect moving points and compare clocks', async ({ page }) => {
 });
 
 test('find running periods and scale a term', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('Dashas');
+  await option(page, 'Advanced tool', 'Dashas').click();
   await page.getByLabel('Dasha system').selectOption('Yogini');
   await page.getByLabel('Starting star from').selectOption('Gulika');
   await page.getByLabel('Event date').fill('2000-01-02');
@@ -120,7 +120,7 @@ test('compare a natal and transit division and find changes on both sides', asyn
   await page.getByText(/Time to change sign/).click();
   await expect(page.getByRole('region', { name: 'Sign boundaries' }).getByRole('row')).toHaveCount(11);
   await fits(page);
-  await page.getByLabel('Advanced tool').selectOption('Gochar');
+  await option(page, 'Advanced tool', 'Gochar').click();
   await page.getByLabel('Transit day').fill('2024-02-01');
   await page.getByLabel('Birth division').selectOption('D9');
   await page.getByLabel('Transit division').selectOption('D10');
@@ -132,7 +132,7 @@ test('compare a natal and transit division and find changes on both sides', asyn
 });
 
 test('compare strengths and highlight relationships in a divisional chart', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('Strengths');
+  await option(page, 'Advanced tool', 'Strengths').click();
   await page.getByLabel('Study division').selectOption('D9');
   await page.getByLabel('Study planet').selectOption('Saturn');
   await page.getByRole('combobox', { name: 'Highlight', exact: true }).selectOption('Relationships');
@@ -144,10 +144,10 @@ test('compare strengths and highlight relationships in a divisional chart', asyn
 });
 
 test('find a natal Saham and compare annual period starts', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('Special points');
+  await option(page, 'Advanced tool', 'Special points').click();
   await page.getByText(/Tajaka Sahams/).click();
   await expect(page.getByRole('region', { name: '36 Sahams' }).getByRole('row')).toHaveCount(37);
-  await page.getByLabel('Advanced tool').selectOption('Events');
+  await option(page, 'Advanced tool', 'Events').click();
   await page.getByLabel('Find event').selectOption('Target longitude');
   await page.getByLabel('Moving body').selectOption('Moon');
   await page.getByLabel('Natal point or sign start').selectOption('Vivaha Saham');
@@ -166,7 +166,7 @@ test('find a natal Saham and compare annual period starts', async ({ page }) => 
 });
 
 test('change Narayana strengths and examine a Kalachakra period', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('Rasi Dashas');
+  await option(page, 'Advanced tool', 'Rasi Dashas').click();
   await page.getByLabel('Event date').fill('2001-03-01');
   await page.getByLabel('Period division').selectOption('D10');
   await page.getByText('Inspect or change strengths').click();
@@ -183,7 +183,7 @@ test('change Narayana strengths and examine a Kalachakra period', async ({ page 
 });
 
 test('compare the eight Chakra views on a small screen', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('Chakras');
+  await option(page, 'Advanced tool', 'Chakras').click();
   const picker = page.getByRole('combobox', { name: 'Chakra', exact: true });
   await expect(page.getByRole('region', { name: 'Three references' })).toBeVisible();
   for (const name of ['Kota', 'Kalachakra', 'Surya Kalanala', 'Chandra Kalanala', 'Shoola']) {
@@ -225,7 +225,7 @@ test('set a first house by sign or chart tap and return to the natal view', asyn
   await button(page, 'Reset D1 first house').click();
   await expect(d1.locator('button.Sun')).toHaveText(original, { useInnerText: true });
   for (const style of ['North Indian', 'South Indian', 'South Indian · Irregular', 'East Indian', 'Wheel']) {
-    await page.getByLabel('D1 chart style').selectOption(style);
+    await option(page, 'D1 display options', style).click();
     await expect(d1.locator('.house-hit')).toHaveCount(12);
     const target = d1.locator('.house-hit[data-sign="4"]');
     await target.evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
@@ -233,17 +233,17 @@ test('set a first house by sign or chart tap and return to the natal view', asyn
     await button(page, 'Reset D1 first house').click();
     await fits(page);
   }
-  await page.getByLabel('D1 chart style').selectOption('South Indian');
+  await option(page, 'D1 display options', 'South Indian').click();
   await d1.locator('.house-hit[data-sign="4"]').tap();
   await expect(select).toHaveValue('4');
-  await page.getByLabel('D1 chart style').selectOption('Table');
+  await option(page, 'D1 display options', 'Table').click();
   await expect(d1.locator('.reference-note')).toContainText('Leo');
   await expect(page.locator('.summary')).toContainText('Gemini');
   await fits(page);
 });
 
 test('compare degree traditions and inspect ten-degree sectors on a phone', async ({ page }) => {
-  await page.getByLabel('Advanced tool').selectOption('Special degrees');
+  await option(page, 'Advanced tool', 'Special degrees').click();
   await page.getByLabel('Moon table').selectOption('Saravali');
   await page.getByLabel('Mrityu Bhaga degree').selectOption('Middle');
   await expect(page.getByRole('region', { name: 'Mrityu Bhaga' })).toContainText('.5°');
