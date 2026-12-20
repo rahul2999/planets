@@ -26,6 +26,10 @@ test('subdivide, change Hora and inspect a custom chart', async ({ page }) => {
   await page.getByLabel('Starting offsets').selectOption('Odd/even · 1/11');
   await page.getByLabel('Study this division').selectOption('Arudhas');
   await expect(page.getByRole('region', { name: 'Arudha Padas' }).getByRole('row')).toHaveCount(13);
+  await expect(page.getByRole('region', { name: 'Planet projections' }).getByRole('row')).toHaveCount(10);
+  await page.getByLabel('Ruler positions').selectOption('Natal');
+  await expect(page.getByRole('region', { name: 'Planet projections' })).toContainText('Rahu');
+  await fits(page);
   await page.getByLabel('Study this division').selectOption('Ashtakavarga');
   await expect(page.getByRole('region', { name: 'Ashtakavarga scores' })).toBeVisible();
   await fits(page);

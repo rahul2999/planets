@@ -1,3 +1,4 @@
+import { Graha } from './Graha';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { useState } from 'react';
 import { signs } from '../../astrology/chart';
@@ -94,6 +95,7 @@ export function Indicators({ data }: { data: Sky }) {
             </tbody>
           </table>
         </ScrollRegion>
+        <Graha data={data} />
       </section>
       <section className="panel report">
         <h2 tabIndex={-1} id="navatara">

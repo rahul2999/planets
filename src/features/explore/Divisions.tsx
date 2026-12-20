@@ -1,3 +1,4 @@
+import { Graha } from '../reading/Graha';
 import { Changes } from './Changes';
 import { useState } from 'react';
 import { planets, position, type Sky } from '../../astrology/sky';
@@ -29,7 +30,7 @@ export function Divisions({ data }: { data: Sky }) {
   const map = (x: number) =>
     isCustom && valid ? custom(x, +n, base, pattern) : nested ? divide(first(x), next) : first(x);
   const chart = project(data, map);
-  const refs = [chart.asc, ...chart.longitudes.slice(0, 2)].map((asc) =>
+  const refs = [chart.asc, chart.longitudes[1], chart.longitudes[0]].map((asc) =>
     arudhas({ ...chart, asc, longitudes: source === 'Natal' ? data.longitudes : chart.longitudes }),
   );
   const label = isCustom ? 'D' + n : nested ? id + ' × ' + next : id;
@@ -142,6 +143,7 @@ export function Divisions({ data }: { data: Sky }) {
                   headers={['Pada', 'Lagna', 'Moon', 'Sun']}
                   rows={refs[0].map((r, i) => [r.code, ...refs.map((a) => signs[a[i].index])])}
                 />
+                <Graha data={source === 'Natal' ? data : chart} />
               </>
             )}
             {scope === 'Yogas and Doshas' && (

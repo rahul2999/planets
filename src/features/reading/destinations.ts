@@ -30,6 +30,7 @@ export const sections = {
     ['aspects', 'Aspects', 'Conjunctions and planetary relationships'],
     ['karakas', 'Chara Karakas', 'Seven or eight planets'],
     ['arudhas', 'Arudha Padas', 'House projections'],
+    ['graha', 'Graha Arudhas', 'Primary and dual planet projections'],
     ['navatara', 'Navatara', 'Nine stars from the Moon'],
     ['bindus', 'Ashtakavarga', 'Bindus, reductions and Pindas'],
   ],
