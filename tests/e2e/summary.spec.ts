@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { button, start, fits } from './setup';
+import { button, start, fits, option } from './setup';
 test.beforeEach(start);
 test.beforeEach(async ({ page }) => {
   await page.getByLabel('Birth date').fill('2000-01-01');
@@ -29,7 +29,7 @@ test('jump straight from the chart overview to the matches, houses and advanced 
       .getByRole('dialog')
       .getByRole('button', { name: /Rasi Dashas/ })
       .click();
-    await expect(page.getByLabel('Advanced tool')).toHaveValue('Rasi Dashas');
+    await expect(option(page, 'Advanced tool', 'Rasi Dashas')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByLabel('Sign system')).toHaveValue('Kalachakra');
     await fits(page);
   }
@@ -160,6 +160,20 @@ test('mobile tables keep short row labels intact and in view while scrolling', a
       expect(stats.broken, name).toEqual([]);
       expect(stats.moved, name).toBeLessThan(1);
     }
+    await fits(page);
+  }
+});
+
+test('jump between analysis, positions and timing by touch', async ({ page }) => {
+  for (const [screen, name, target] of [
+    ['Analysis', 'Arudha Padas', '#arudhas'],
+    ['Positions', 'Bhava Chalit', '#houses'],
+    ['Timing', 'Transit finder', '#transit-finder'],
+  ]) {
+    await button(page, screen).tap();
+    await button(page, 'Go to ' + name).tap();
+    await expect(page.locator(target)).toBeFocused();
+    await expect(page.locator(target)).toBeInViewport();
     await fits(page);
   }
 });

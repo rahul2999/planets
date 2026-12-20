@@ -15,3 +15,6 @@ export async function start({ page }: { page: Page }) {
   });
   await page.goto('./');
 }
+
+export const option = (page: Page, label: string, name: string) =>
+  page.getByRole('group', { name: label, exact: true }).getByRole('button', { name, exact: true });

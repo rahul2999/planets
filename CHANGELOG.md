@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Tap a chart style to change it on any screen.
+- Jump to sections in Analysis, Positions and Timing.
+- Swipe through the tools in Explore and tap one to open it.
+
+## Mobile tables
+
 - Read Arudha Padas and other row labels without stacked letters.
 - Check Shadbala calculations without a second list of scores.
 - See just the extra details when you tap a house.

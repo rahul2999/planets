@@ -1,4 +1,5 @@
-import { extras, tools as options, type Tool, type Navigate } from '../reading/destinations';
+import { ButtonRow } from '../../components/ButtonRow';
+import { tools as options, type Tool, type Navigate } from '../reading/destinations';
 import type { Sky } from '../../astrology/sky';
 import Historical from './Historical';
 import { Divisions } from './Divisions';
@@ -43,18 +44,13 @@ export default function Explore({
   const Tool = tool === 'Rasi Dashas' || tool === 'Dashas' ? null : tools[tool];
   return (
     <div className="explore">
-      <div className="choose-advanced no-print">
-        <select
-          aria-label="Advanced tool"
-          value={tool}
-          onChange={(e) => go({ tab: 'Explore', tool: e.target.value as Tool })}
-        >
-          {options.map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
-        <p>{extras[tool]}</p>
-      </div>
+      <ButtonRow
+        label="Advanced tool"
+        value={tool}
+        items={options}
+        set={(next) => go({ tab: 'Explore', tool: next })}
+        className="no-print jump-row"
+      />
       {tool === 'Rasi Dashas' ? (
         <SignPeriods
           data={data}

@@ -1,3 +1,4 @@
+import { ButtonRow } from '../../components/ButtonRow';
 import { useReference, FirstHouse } from './References';
 import { readFrom } from './reference';
 import { useMemo } from 'react';
@@ -9,7 +10,7 @@ import { lords, mansion, planets, type Sky } from '../../astrology/sky';
 import { useNames } from './names';
 import { Kundli } from './Kundli';
 import { Positions, Wheel } from './Wheel';
-import { divisions, placements, styles, type Style, type View } from './layout';
+import { divisions, placements, styles, type View } from './layout';
 
 export function ChartCard({
   item,
@@ -108,32 +109,15 @@ export function ChartCard({
       </div>
       {!collapsed && (
         <div className={natal && style !== 'Table' ? 'chart-grid' : undefined}>
-          <div className="card-options">
-            <select
-              className="mobile-style"
-              aria-label={division + ' chart style'}
-              value={style}
-              onChange={(e) => update({ style: e.target.value as Style })}
-            >
-              {styles.map((option) => (
-                <option key={option}>{option}</option>
-              ))}
-            </select>
-            <FirstHouse {...reference} />
-            <fieldset className="styles" aria-label={division + ' display options'}>
-              {styles.map((option) => (
-                <button
-                  type="button"
-                  key={option}
-                  aria-label={option}
-                  aria-pressed={style === option}
-                  onClick={() => update({ style: option })}
-                >
-                  {option.endsWith('Irregular') ? 'Uneven' : option.split(' ')[0]}
-                </button>
-              ))}
-            </fieldset>
-          </div>
+          <ButtonRow
+            className="card-options"
+            label={division + ' display options'}
+            items={styles}
+            value={style}
+            set={(option) => update({ style: option })}
+            accessible={(x) => x}
+            display={(x) => (x.endsWith('Irregular') ? 'Irregular' : x.split(' ')[0])}
+          />
           <div className="chart-body">
             {shifted && (
               <p className="reference-note" role="status">
@@ -157,6 +141,7 @@ export function ChartCard({
                 />
               )
             )}
+            <FirstHouse {...reference} />
             <div className="reading" aria-live="polite">
               <h3>
                 {labels.planet(selected.name)}

@@ -354,9 +354,6 @@ fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
 .workspace h2[id],#reading-top {scroll-margin-top:56px}
 .workspace:has(.reading-nav) .toolbar {position:static;margin-block:0}
 .workspace:has(.reading-nav) .overview {margin-block:4px}
-.choose-advanced {display:flex;align-items:center;gap:12px}
-.choose-advanced select {flex:none;width:min(45%,225px);margin:0;min-width:0;font-size:.89rem}
-.choose-advanced p {font-size:.84rem}
 .finder input {margin:0 0 10px}
 .finder-list {overflow-y:auto;overscroll-behavior:contain;max-height:min(56dvh,500px)}
 .finder h3 {padding:10px 0;color:var(--accent);font:600 .8rem system-ui}
@@ -423,8 +420,6 @@ fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
 .finder-list .tool-shortcuts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px}
 .finder-list .tool-shortcuts h3,.tool-shortcuts svg,.tool-shortcuts small {display:none}
 .finder-list .tool-shortcuts button {justify-content:center;text-align:center;font-size:.84rem;background:var(--canvas);border:1px solid var(--rule);border-radius:8px;overflow-wrap:anywhere}
-.section-jump {width:auto;max-width:100%;color:var(--accent);font-size:.87rem;padding:0 4px;margin:0;min-height:38px;background:transparent;border:0}
-@media (max-width:440px){.section-jump {max-width:44%}}
 @media print {.workspace .chart-title .actions{display:none}}
 
 @media (min-width:840px) and (max-width:1100px){.bar{gap:16px}}
@@ -435,3 +430,15 @@ dialog:has(.historical) {width:min(94%,650px)}
 .historical .fields label,.historical input,.historical select {min-width:0;width:100%}
 .historical-chart {max-width:354px;margin:12px auto;text-align:center}
 .historical p {font-size:.87rem;line-height:1.45}
+
+.button-row {min-width:0;max-width:100%;width:100%}
+.button-row legend {font-weight:550;font-size:.85rem;padding:0 0 4px}
+.button-row > div {display:flex;position:relative;gap:5px;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.button-row button {flex:0 0 auto;white-space:nowrap;border-radius:9px;padding:0 12px;min-height:40px;border:1px solid var(--rule);font-size:.86rem;background:var(--paper);color:var(--ink)}
+.button-row button[aria-pressed=true] {background:var(--action);color:var(--contrast);border-color:var(--action)}
+.button-row button:focus-visible {outline-offset:-4px}
+.button-row button:hover:not([aria-pressed=true]) {background:var(--wash)}
+.jump-row {margin:6px 0 10px}
+.card-options > div {gap:0;background:var(--canvas);border-radius:9px;padding:2px}
+.card-options button {background:transparent;border:none;min-width:40px;flex:1 0 auto;font-size:.8rem;min-height:38px;padding-inline:3px}
+.workspace :is(h2,h3)[id] {scroll-margin-top:56px}

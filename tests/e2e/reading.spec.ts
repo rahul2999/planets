@@ -35,7 +35,8 @@ test('shows analysis, Panchang and two different charts on a phone', async ({ pa
   await page.getByLabel('Birth date').fill('2000-01-16');
   await button(page, 'Calculate chart').click();
   await button(page, 'Analysis').click();
-  await expect(page.getByText('Ashtakavarga', { exact: true })).toBeVisible();
+  await button(page, 'Go to Ashtakavarga').tap();
+  await expect(page.getByRole('heading', { name: 'Ashtakavarga', exact: true })).toBeFocused();
   await button(page, 'Panchang').click();
   await expect(page.locator('main')).toContainText('Tithi');
   await button(page, 'Compare').click();
@@ -79,8 +80,8 @@ test('all reading tools stay usable at narrow and desktop widths', async ({ page
     await page.setViewportSize({ width, height: 800 });
     await button(page, 'Charts').click();
     await expect(page.locator('#view-D1 .quick-positions')).toBeVisible();
-    expect(await page.getByLabel('D1 chart style').isVisible()).toBe(width < 840);
-    expect(await page.getByRole('group', { name: 'D1 display options' }).isVisible()).toBe(width >= 840);
+    await expect(page.getByLabel('D1 chart style')).toHaveCount(0);
+    expect(await page.getByRole('group', { name: 'D1 display options' }).isVisible()).toBe(true);
     await fits(page);
     for (const label of ['Positions', 'Timing', 'Panchang', 'Analysis', 'Compare']) {
       await button(page, label).click();
