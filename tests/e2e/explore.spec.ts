@@ -60,6 +60,9 @@ test('KP subs, quadrant settings and numbered Prasna', async ({ page }) => {
 test('change observation settings and calculate monthly tables locally', async ({ page }) => {
   await page.getByLabel('Advanced tool').selectOption('Ephemeris');
   await page.locator('.settings summary').first().click();
+  await page.getByRole('combobox', { name: 'Ayanamsa', exact: true }).selectOption('Deva-datta (approx.)');
+  await expect(page.getByText(/Approximate J2000 origin/)).toBeVisible();
+  await page.getByRole('combobox', { name: 'Ayanamsa', exact: true }).selectOption('Lahiri');
   await page.getByLabel('Viewpoint').selectOption('Topocentric');
   await page.getByLabel('Solar horizon').selectOption('True center');
   await page.locator('.settings summary').first().click();

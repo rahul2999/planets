@@ -12,11 +12,14 @@
 
 For a quick tour, choose **Explore sample chart**. The sample uses fictional positions. **Chart for now** opens a calculated snapshot for the city on the Panchang card. The **Chart guide** explains the terminology and controls inside the app.
 
+**Historical dates.** Open **Home → Optional details → Julian and historical dates**, or find **Historical chart** in Tools. Explore Gregorian and Julian dates from 5400 BCE to 5400 CE. The historical chart is temporary. Distant positions are estimates, and you choose the time convention yourself.
+
 ## What you can explore
 
 | View | Features |
 | --- | --- |
-| Charts | Twenty-three divisional charts, Sun and Moon references, six display styles, linked planet selection and saved layouts |
+| Charts | Twenty-three divisional charts, selectable first house or Rashi, six display styles, linked planet selection and saved layouts |
+| Summary | Birth chart highlights, all twelve houses, current periods, transits, Yogas and direct links to details |
 | Positions | Bhava Chalit, named profiles, sidereal and tropical coordinates, motion, Nakshatras, Padas, sign rulers and a sortable planet table |
 | Timing | Six levels of Vimshottari Dasha, transits up to 366 days, Saturn phases, natal contacts, stations, Moon phases and upcoming global eclipses |
 | Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a seven-day Muhurta finder |
@@ -52,7 +55,7 @@ Saved charts live in IndexedDB. Clearing site data can remove them. **JSON is th
 
 ## Calculation scope
 
-Version **0.1 is in development**. Planets supports dates from 1900 through 2100 and defaults to the sidereal zodiac, Lahiri ayanamsa, mean lunar nodes and whole-sign houses. For unknown or ranged times, Planets shows sampled possibilities. Results near boundaries depend on the exact inputs and historical time-zone data.
+Version **0.1 is in development**. The standard birth form supports dates from 1900 through 2100 and defaults to the sidereal zodiac, Lahiri ayanamsa, mean lunar nodes and whole-sign houses. For unknown or ranged times, Planets shows sampled possibilities. Results near boundaries depend on the exact inputs and historical time-zone data.
 
 In a comparison of 804 synthetic dates, the largest lunar longitude difference was 0.17 arcminutes after updating the terrestrial time model. Future Earth rotation is uncertain. The [design notes](docs/design.md) describe the conventions, measurements and remaining limits. Traditional interpretations are provided for study.
 

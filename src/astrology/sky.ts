@@ -66,6 +66,7 @@ export const bases = {
   Raman: 22.4108,
   KP: 23.76024,
   'Usha-Shashi': 20.057541,
+  'Deva-datta (approx.)': 23 + 39 / 60,
   'Fagan-Bradley': 24.7403,
   Tropical: 0,
   'True Chitra': 0,

@@ -47,3 +47,14 @@ test('parallax, geometric positions and solar horizon choices are distinct', asy
   expect(rises[0]).toBeLessThan(rises[1]);
   expect(rises[1]).toBeLessThan(rises[2]);
 });
+
+test('approximate Deva-datta advances like the corresponding custom epoch', () => {
+  for (const y of [1900, 2000, 2100]) {
+    const t = Date.UTC(y, 0, 1, 12);
+    const preset = sky(t, site, { ...defaults, zodiac: 'Deva-datta (approx.)' });
+    expect(validSettings(preset.settings)).toBe(true);
+    expect(preset.longitudes).toEqual(
+      sky(t, site, { ...defaults, zodiac: 'Custom', custom: 23.65 }).longitudes,
+    );
+  }
+});
