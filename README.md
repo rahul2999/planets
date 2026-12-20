@@ -26,7 +26,9 @@ For a quick tour, choose **Explore sample chart**. The sample uses fictional pos
 | Explore | [Advanced tools](docs/advanced-tools.md) for custom divisions, KP, return charts, ephemerides, Dasha options, Gochar calendars and strength comparisons |
 | Saved | Organize with favourites, folders, tags and dated notes. Start a private session. Filter by Moon sign and Nakshatra. Back up selected charts or the full library. |
 
-On phones, use the dropdown on each chart to change its style. Wider screens offer direct buttons. Use **Appearance** to change text size, customize light and dark colors separately, set an optional print heading or choose chart labels. The chart stack supports English, Sanskrit in Latin script, Hindi, Marathi, Bengali, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam. Controls and interpretations remain in English. Device fonts determine script support. Shared Sanskrit chart terms use regional scripts.
+On phones, use the dropdown on each chart to change its style. Wider screens offer direct buttons. **Read from any house.** Tap an empty part of a house or its sign, or pick the original house number and Rashi in the chart selector. The diagram, planet table and aspect houses update together. Reset restores the original reference. Each division keeps its choice as you switch tools in the open chart. Saved birth data, other divisions, calculations and reports keep their original reference.
+
+Use **Appearance** to change text size, customize light and dark colors separately, set an optional print heading or choose chart labels. The chart stack supports English, Sanskrit in Latin script, Hindi, Marathi, Bengali, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam. Controls and interpretations remain in English. Device fonts determine script support. Shared Sanskrit chart terms use regional scripts.
 
 Appearance settings stay in the current browser or private session and are excluded from chart exports. A saved heading appears when printing charts or reports. Check the print preview before sharing, or select **Hide details** to omit it.
 

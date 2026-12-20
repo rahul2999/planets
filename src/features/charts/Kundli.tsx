@@ -1,3 +1,4 @@
+import { fieldPath } from './reference';
 import { useNames } from './names';
 import type { ChartProps } from './Wheel';
 import { signs } from '../../astrology/chart';
@@ -54,6 +55,8 @@ export function Kundli({
   selected,
   highlight,
   onSelect,
+  onReference,
+  shifted,
   south,
   irregular,
   east,
@@ -100,7 +103,7 @@ export function Kundli({
             {String.fromCodePoint(9800 + ascendant)}︎
           </text>
           <text x="200" y="225" className="asc-label">
-            {labels.sign(ascendant)} Lagna
+            {labels.sign(ascendant)} {shifted ? 'H1' : 'Lagna'}
           </text>
         </>
       ) : (
@@ -130,6 +133,22 @@ export function Kundli({
           />
         );
       })}
+      {onReference &&
+        signs.map((_, i) => {
+          const index = south || east ? i : (i + ascendant) % 12;
+          return (
+            // biome-ignore lint/a11y/noStaticElementInteractions: The First house selector provides the keyboard equivalent.
+            <path
+              key={signs[index]}
+              className="house-hit"
+              data-sign={index}
+              {...fieldPath(i, east, south, !!irregular)}
+              onClick={() => onReference(index)}
+            >
+              <title>{'Read from ' + labels.sign(index)}</title>
+            </path>
+          );
+        })}
       {signs.map((_, i) => {
         const index = south || east ? i : (i + ascendant) % 12;
         const [x, y] = grid[i];
@@ -173,7 +192,7 @@ export function Kundli({
               transform={east && triangle ? 'scale(.83)' : undefined}
               y={count ? tag : 0}
             >
-              {index === ascendant ? 'Asc · ' : ''}
+              {index === ascendant ? (shifted ? 'H1 · ' : 'Asc · ') : ''}
               {label}
             </text>
             {occupants.map((body, j) => {

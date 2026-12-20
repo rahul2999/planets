@@ -1,3 +1,5 @@
+import { useReference, FirstHouse } from './References';
+import { readFrom } from './reference';
 import { useMemo } from 'react';
 import { ChevronDown, ChevronUp, Download, List } from 'lucide-react';
 import { exportGraphic } from '../../downloads/graphic';
@@ -27,10 +29,13 @@ export function ChartCard({
   const { division, collapsed, style, symbols } = item;
   const labels = useNames();
   const [, sampleAsc] = divisions[division];
-  const { ascendant, bodies } = useMemo(
+  const original = useMemo(
     () => (natal ? chartFor(natal, division) : { ascendant: sampleAsc, bodies: placements(division) }),
     [natal, division, sampleAsc],
   );
+  const reference = useReference(division, original.ascendant);
+  const { ascendant, bodies } = readFrom(original, reference.value);
+  const shifted = ascendant !== original.ascendant;
   const selected = bodies[selection];
   const star = natal && mansion(natal.longitudes[selection]);
   const targets = (i: number) =>
@@ -47,6 +52,8 @@ export function ChartCard({
     bodies,
     ascendant,
     selected,
+    onReference: reference.set,
+    shifted,
     onSelect: (body: typeof selected) => choose(bodies.indexOf(body)),
   };
   return (
@@ -112,6 +119,7 @@ export function ChartCard({
                 <option key={option}>{option}</option>
               ))}
             </select>
+            <FirstHouse {...reference} />
             <fieldset className="styles" aria-label={division + ' display options'}>
               {styles.map((option) => (
                 <button
@@ -127,6 +135,12 @@ export function ChartCard({
             </fieldset>
           </div>
           <div className="chart-body">
+            {shifted && (
+              <p className="reference-note" role="status">
+                Reading from {labels.sign(ascendant)} · original H
+                {((ascendant + 12 - original.ascendant) % 12) + 1}. Birth positions unchanged.
+              </p>
+            )}
             {style === 'Wheel' ? (
               <Wheel {...chart} />
             ) : (
@@ -149,9 +163,9 @@ export function ChartCard({
                 {selected.retrograde && ' ℞'} in {labels.sign(selected.index)} · House {selected.house}
               </h3>
               <p>
-                {!natal && division === 'D1'
+                {!shifted && !natal && division === 'D1'
                   ? selected.prompt
-                  : `${selected.position} · ${labels.sign(ascendant)} Lagna`}
+                  : `${selected.position} · ${labels.sign(ascendant)} ${shifted ? 'first house' : 'Lagna'}`}
               </p>
               {star && (
                 <p>

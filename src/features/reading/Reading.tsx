@@ -26,6 +26,7 @@ import { Timing } from '../timing/Timeline';
 import { Profiles } from './Profiles';
 import { options } from '../../astrology/divisions';
 import { divide } from '../../astrology/varga';
+import { References } from '../charts/References';
 import { Workspace } from '../charts/Workspace';
 
 const Explore = lazy(() => import('../explore/Explore'));
@@ -120,7 +121,7 @@ function Results({
   const near = (n: number, step: number) => Math.abs(n / step - Math.round(n / step)) * step < 2 / 60;
   const boundary = data.longitudes.some((n) => near(n, 30)) || near(data.longitudes[1], 360 / 108);
   return (
-    <>
+    <References key={[start, site.lat, site.lon].join('/')}>
       <details className="settings">
         <summary>
           <Settings2 />
@@ -262,7 +263,7 @@ function Results({
       <p className="caption">
         {position(data.asc)} Lagna · {degrees(data.offset)} {settings.zodiac}
       </p>
-    </>
+    </References>
   );
 }
 
