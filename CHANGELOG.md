@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Explore eight Chakra diagrams with full placement tables.
+- Choose the starting star or inspect an annual chart.
+- Trace sign and star positions from a birth chart or transit date.
+
+## Rasi Dashas
+
 - Follow sign periods in Narayana, Kalachakra and more.
 - Inspect sign strengths or change which sign or lord wins.
 - Find the periods running on an event date and open their charts.

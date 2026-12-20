@@ -174,3 +174,28 @@ test('change Narayana strengths and examine a Kalachakra period', async ({ page 
   await expect(page.getByRole('region', { name: 'Major sign periods' }).getByRole('row')).toHaveCount(10);
   await fits(page);
 });
+
+test('compare the eight Chakra views on a small screen', async ({ page }) => {
+  await button(page, 'Chakras').click();
+  const picker = page.getByRole('combobox', { name: 'Chakra', exact: true });
+  await expect(page.getByRole('region', { name: 'Three references' })).toBeVisible();
+  for (const name of ['Kota', 'Kalachakra', 'Surya Kalanala', 'Chandra Kalanala', 'Shoola']) {
+    await picker.selectOption(name);
+    await page.getByLabel('Starting star').selectOption('Abhijit');
+    await expect(page.getByRole('region', { name: 'Star placements' }).getByRole('row').nth(1)).toContainText(
+      'Abhijit',
+    );
+    await fits(page);
+  }
+  await picker.selectOption('Sarvatobhadra');
+  await expect(page.locator('svg.chakra rect')).toHaveCount(81);
+  await picker.selectOption('Tripataki');
+  await page.getByLabel('Year of life').fill('41');
+  await expect(
+    page.getByRole('region', { name: 'Annual progressions' }).getByRole('row').filter({ hasText: 'Ketu' }),
+  ).toContainText('-4');
+  await expect(page.locator('svg.chakra line.marked')).toHaveCount(3);
+  await fits(page);
+  await page.getByLabel('Year of life').fill('201');
+  await expect(page.getByText(/Use a whole year/)).toBeVisible();
+});

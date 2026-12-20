@@ -9,7 +9,9 @@ import { Periods } from './Periods';
 import { Transits } from './Transits';
 import { Learning } from './Learning';
 import { SignPeriods } from './SignPeriods';
+import { Chakras } from './Chakras';
 const tools = {
+  Chakras: Chakras,
   'Rasi Dashas': SignPeriods,
   Strengths: Learning,
   Gochar: Transits,
