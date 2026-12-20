@@ -11,7 +11,7 @@ import { kinds, steps, type EventKind, type Query } from '../../astrology/events
 import { Varga, Choice } from './Controls';
 import { EventChart, instant } from './EventChart';
 export function Events({ data }: { data: Sky }) {
-  const [kind, set] = useState<EventKind>('Solar return'),
+  const [kind, set] = useState<EventKind | 'Swearing-in'>('Solar return'),
     [date, edit] = useState(dateISO(localDate(new Date(), data.site.zone))),
     [time, clock] = useState('12:00');
   const [level, step] = useState('Year'),
@@ -27,6 +27,7 @@ export function Events({ data }: { data: Sky }) {
     [pair, show] = useState<(number | undefined)[]>(),
     [span, compress] = useState('Event interval'),
     [length, resize] = useState('365');
+  const term = kind === 'Swearing-in';
   const annual = kind.endsWith('Pravesha'),
     solar = kind === 'Solar return',
     conj = kind === 'Conjunction' || kind === 'Opposition',
@@ -34,7 +35,7 @@ export function Events({ data }: { data: Sky }) {
     life = kind === 'Life cycle',
     progress = kind === 'Solar progression';
   const possible = resolveWall(date, time, data.site.zone);
-  const at = life || progress ? data.at : possible[0];
+  const at = term || life || progress ? data.at : possible[0];
   const body = a === 'Lagna' ? 9 : planets.indexOf(a),
     other = planets.indexOf(b);
   const lots = useMemo(() => sahams(data), [data]);
@@ -58,6 +59,10 @@ export function Events({ data }: { data: Sky }) {
     show(undefined);
     open(0);
     if (!valid) return;
+    if (kind === 'Swearing-in') {
+      show([data.at]);
+      return;
+    }
     const worker = new Worker(new URL('../../workers/events.ts', import.meta.url), { type: 'module' });
     const input: Query = { data, kind, at, body, other, division: id, mean, angle, parts, years: +years };
     worker.onmessage = (e) => show(e.data);
@@ -80,15 +85,17 @@ export function Events({ data }: { data: Sky }) {
         <Choice
           buttons
           label="Find event"
-          items={kinds}
+          items={[...kinds, 'Swearing-in'] as const}
           value={kind}
           set={(v) => {
+            if (v === 'Swearing-in') compress('Days');
+            else if (term) compress('Event interval');
             set(v);
             step('Year');
             one('Jupiter');
           }}
         />
-        {!life && !progress && (
+        {!term && !life && !progress && (
           <>
             <label>
               Search date
@@ -172,10 +179,12 @@ export function Events({ data }: { data: Sky }) {
       )}
       <p>
         {data.site.zone} ·{' '}
-        {life || progress
-          ? 'Measured from the chart time.'
-          : 'Dates bracket the local time. Searches use samples and can miss brief changes.'}{' '}
-        {possible.length > 1 && 'First occurrence of the repeated time.'}{' '}
+        {term
+          ? 'The term starts at the open chart time.'
+          : life || progress
+            ? 'Measured from the chart time.'
+            : 'Dates bracket the local time. Searches use samples and can miss brief changes.'}{' '}
+        {!term && possible.length > 1 && 'First occurrence of the repeated time.'}{' '}
         {target && valid && 'Target ' + angle.toFixed(6) + '°. '}
         {target && lot && lot.name + ' · ' + lot.formula + (lot.correction ? ' + 30°' : '') + '.'}
         {target && !lots.length && 'Sahams need a local sunrise and sunset.'}
@@ -192,21 +201,24 @@ export function Events({ data }: { data: Sky }) {
         <p role="status">Calculating…</p>
       ) : (
         <>
-          <div className="tool-menu">
-            {['Previous', 'Next'].map((label, i) => (
-              <button type="button" key={label} aria-pressed={index === i} onClick={() => open(i)}>
-                {label} · {pair[i] === undefined ? 'Unavailable' : instant(pair[i], data.site.zone)}
-              </button>
-            ))}
-          </div>
+          {!term && (
+            <div className="tool-menu">
+              {['Previous', 'Next'].map((label, i) => (
+                <button type="button" key={label} aria-pressed={index === i} onClick={() => open(i)}>
+                  {label} · {pair[i] === undefined ? 'Unavailable' : instant(pair[i], data.site.zone)}
+                </button>
+              ))}
+            </div>
+          )}
           {t === undefined ? (
             <p>No crossing found in the search window within 1900–2100.</p>
           ) : (
             <>
               <div className="fields">
                 <Choice
+                  buttons
                   label="Compress cycle to"
-                  items={['Event interval', 'Days', 'Years']}
+                  items={term ? ['Days', 'Years'] : ['Event interval', 'Days', 'Years']}
                   value={span}
                   set={compress}
                 />
@@ -225,6 +237,9 @@ export function Events({ data }: { data: Sky }) {
               )}
               {span !== 'Event interval' && (!duration || duration < 0 || duration > day * 365250) && (
                 <p role="alert">Enter a positive length up to 365,250 days.</p>
+              )}
+              {term && duration !== undefined && duration > 0 && duration <= day * 365250 && (
+                <p>Term ends {instant(t + duration, data.site.zone)}.</p>
               )}
               <EventChart
                 data={data}

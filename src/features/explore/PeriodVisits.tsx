@@ -10,7 +10,7 @@ import {
 } from '../../astrology/periodTransits';
 import { planets, type Settings } from '../../astrology/sky';
 import { Choice } from './Controls';
-import { instant } from './EventChart';
+import { instant } from '../../locations/time';
 import { Grid } from '../reports/ReportSections';
 
 type Range = { from: number; to: number; origin: number; name: string };

@@ -11,6 +11,8 @@ function covers(rows: ScaledPeriod[], from: number, to: number) {
   expect(rows[0].from).toBeCloseTo(from, 2);
   expect(rows.at(-1)?.to).toBeCloseTo(to, 2);
   for (const [i, p] of rows.entries()) {
+    expect(p.origin).toBeGreaterThanOrEqual(0);
+    expect(p.origin).toBeLessThan(12);
     expect(p.name.length).toBeGreaterThan(0);
     expect(p.to).toBeGreaterThan(p.from);
     if (i) expect(p.from).toBeCloseTo(rows[i - 1].to, 2);
@@ -49,5 +51,7 @@ test('hybrid switches from planetary lords to signs and rejects invalid lengths'
   const path = compress(event, 'Rasi-Bhukta Vimshottari', 0, start, day).running(start);
   expect(path[0].name).toBe('Ketu');
   expect(path[1].name).not.toBe('Ketu');
+  expect(path[0].origin).toBe(Math.floor(event.longitudes[8] / 30));
+  expect(path[1].origin).toBe(path[1].lord);
   expect(() => compress(event, 'Vimshottari', seed, start, 0)).toThrow(RangeError);
 });

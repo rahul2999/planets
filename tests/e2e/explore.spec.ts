@@ -102,7 +102,7 @@ test('find a solar return, switch the D9 event view and cast a Dasha entry', asy
   await page.getByLabel('Search date').fill('2024-03-10');
   await page.getByLabel('Return interval').selectOption('5 hours');
   await page.getByRole('button', { name: /Next ·/ }).click();
-  await page.getByLabel('Event division').selectOption('D9');
+  await option(page, 'Event division', 'D9 · Navamsha').click();
   await expect(page.getByRole('region', { name: 'Event positions' })).toContainText('Event D9');
   await page.getByText(/Compressed Vimshottari/).click();
   await expect(page.getByRole('region', { name: 'One cycle' })).toBeVisible();
@@ -178,7 +178,7 @@ test('find a natal Saham and compare annual period starts', async ({ page }) => 
   await page.getByRole('button', { name: /Next ·/ }).click();
   await expect(page.getByText(/Interval ends/)).toBeVisible();
   await page.getByText(/Compressed Vimshottari/).click();
-  await page.getByLabel('Starting point').selectOption('Progressed Lagna');
+  await option(page, 'Starting point', 'Progressed Lagna').click();
   await page.getByLabel('Progression years').fill('7');
   await expect(page.getByText(/Seed ·/)).toBeVisible();
   await page.getByText('Patyayini Dasha').click();
@@ -306,4 +306,38 @@ test('track visits through a planetary or sign period and switch the reference o
     await expect(visits('Saturn')).toContainText('At event');
     await fits(page);
   }
+});
+
+test('fit sign and planetary periods to a term, check local clock changes and inspect Deha', async ({
+  page,
+}) => {
+  await option(page, 'Advanced tool', 'Events').click();
+  await option(page, 'Find event', 'Swearing-in').click();
+  await option(page, 'Compress cycle to', 'Years').click();
+  await page.getByLabel('Length', { exact: true }).fill('2');
+  await expect(page.getByText(/Term ends/)).toContainText('2002');
+  await page.getByText(/Compressed Vimshottari/).click();
+  await option(page, 'Compressed system', 'Yogini').click();
+  await option(page, 'Yogini study', 'Find by time').click();
+  await page.getByLabel('Lookup time zone').fill('America/New_York');
+  await page.getByLabel('Lookup date').fill('2000-04-02');
+  await page.getByLabel('Lookup time', { exact: true }).fill('02:30:00');
+  await expect(page.getByText(/A skipped hour/)).toBeVisible();
+  await page.getByLabel('Lookup date').fill('2000-10-29');
+  await page.getByLabel('Lookup time', { exact: true }).fill('01:30:00');
+  await option(page, 'Repeated local time', 'Second').click();
+  await expect(page.getByRole('region', { name: 'Yogini at lookup time' })).toContainText('Deha');
+  await option(page, 'Period family', 'Sign').click();
+  await option(page, 'Compressed system', 'Sudasa').click();
+  await expect(page.getByLabel('Lookup date')).toHaveValue('2000-10-29');
+  await expect(page.getByRole('region', { name: 'Sudasa at lookup time' })).toContainText('Deha');
+  await option(page, 'Inspect entry', 'Deha').click();
+  await page.getByText(/Entry chart · Deha/).click();
+  await expect(page.getByRole('region', { name: 'Event positions' }).last()).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Event positions' })).toHaveCount(2);
+  await fits(page);
+  await page.getByText('Patyayini Dasha').click();
+  await option(page, 'Patyayini study', 'Find by time').click();
+  await expect(page.getByRole('region', { name: 'Patyayini at lookup time' })).toContainText('Deha');
+  await fits(page);
 });

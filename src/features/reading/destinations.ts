@@ -15,10 +15,10 @@ export type Tab = (typeof tabs)[number];
 export const extras = {
   Divisions: 'Custom D-N, nested charts and alternative methods',
   Strengths: 'Vimsopaka, Amsa rulers, Avasthas, aspects and Argala',
-  Dashas: 'Planetary periods, Tithi, starting stars and event charts',
-  'Rasi Dashas': 'Compare sign periods and cast their entry charts',
+  Dashas: 'Planetary periods, Tithi, starting stars, transits and event charts',
+  'Rasi Dashas': 'Compare sign periods, track transits and cast entry charts',
   Gochar: 'Transit calendar, overlays, Tara and Vedha',
-  Events: 'Returns, eclipses, ingresses and Saham searches',
+  Events: 'Returns, eclipses, ingresses, Saham searches and swearing-in terms',
   'Historical chart': 'Julian or Gregorian dates, 5400 BCE to 5400 CE',
   Ephemeris: 'Monthly positions, Panchang and transit tables',
   'Special points': 'Gulika, Hora, Sahams, Tara and Latta',

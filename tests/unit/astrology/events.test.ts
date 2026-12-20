@@ -1,5 +1,6 @@
 import { test, expect } from 'vitest';
 import { eventWindow, eventPair, type Query } from '../../../src/astrology/events';
+import { compress, compressionSystems } from '../../../src/astrology/compression';
 import { sky, day, difference, longitudeAt } from '../../../src/astrology/sky';
 const data = sky(Date.UTC(2000, 0, 1, 12), { name: 'Test', lat: 28.61, lon: 77.2, zone: 'Asia/Kolkata' });
 const q: Query = {
@@ -57,4 +58,35 @@ test('the next lunar day uses its own duration and the last boundary has no inve
   expect(c - b).not.toBe(b - a);
   expect(eventWindow({ ...q, kind: 'Financial year', at: Date.UTC(2100, 0, 1) })).toHaveLength(2);
   expect(eventWindow({ ...q, kind: 'Solar progression' })).toHaveLength(2);
+});
+
+test('event windows supply actual consecutive limits to all compressed schedules', () => {
+  const cases: Query['kind'][] = [
+    'Conjunction',
+    'Opposition',
+    'Division change',
+    'Star change',
+    'Aries ingress',
+    'Capricorn ingress',
+    'Solar month',
+    'Annual Full Moon',
+    'Full Moon',
+    'Lunar new year',
+    'New Moon',
+    'Lunar day',
+    'Financial year',
+  ];
+  for (const kind of cases) {
+    const [a, b, c] = eventWindow({ ...q, kind });
+    if (!a || !b || !c) throw new Error(kind);
+    expect(a).toBeLessThan(q.at);
+    expect(b).toBeGreaterThan(q.at);
+    expect(c).toBeGreaterThan(b);
+    const e = sky(b, data.site, data.settings);
+    for (const system of compressionSystems) {
+      const { major } = compress(e, system, e.longitudes[1], b, c - b);
+      expect(major[0].from).toBe(b);
+      expect(major.at(-1)?.to).toBe(c);
+    }
+  }
 });

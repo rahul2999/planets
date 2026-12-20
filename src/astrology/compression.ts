@@ -5,13 +5,15 @@ import { kalachakra } from './kalachakra';
 import { planetaryPeriods, planetarySystems } from './planetaryPeriods';
 import { rasiDasha } from './rasiDasha';
 import { defaultDivision, signChoices, type SignChoice } from './signSystems';
-import type { Sky } from './sky';
+import { signOf } from './placements';
+import { planets, type Sky } from './sky';
 
 export const compressionSystems = [...planetarySystems, ...signChoices, 'Patyayini'];
 type Sequence = {
   rows: Segment[];
   total: number;
   children: (p: Segment, depth: number) => Segment[];
+  reference: (p: Segment, depth: number) => number;
   label: (p: Segment, depth: number) => string;
   help: string;
 };
@@ -30,6 +32,10 @@ function sequence(event: Sky, system: string, seed: number): Sequence {
       total: 1,
       rows: split({ first: 0, last: 1, index: 0, lord: 0 }),
       children: split,
+      reference: (p) => {
+        const name = order[p.index].name;
+        return signOf(name === 'Lagna' ? event.asc : event.longitudes[planets.indexOf(name)]);
+      },
       label: (p) => order[p.index].name,
       help: 'Shares use the gaps between the event Lagna and the seven classical planets in degree order.',
     };
@@ -50,6 +56,7 @@ function signSequence(event: Sky, choice: SignChoice, seed: number): Sequence {
     total,
     rows,
     children: source.children,
+    reference: (p) => p.lord,
     label: (p) => signs[p.lord],
     help:
       choice === 'Kalachakra'
@@ -58,11 +65,11 @@ function signSequence(event: Sky, choice: SignChoice, seed: number): Sequence {
   };
 }
 
-export type ScaledPeriod = Segment & { from: number; to: number; name: string };
+export type ScaledPeriod = Segment & { from: number; to: number; origin: number; name: string };
 export function compress(event: Sky, system: string, seed: number, start: number, duration: number) {
   if (!Number.isFinite(start) || !Number.isFinite(duration) || duration <= 0)
     throw new RangeError('Choose a positive interval');
-  const { rows, children, label, total, help } = sequence(event, system, seed);
+  const { rows, children, label, reference, total, help } = sequence(event, system, seed);
   const end = start + duration;
   const at = (n: number) => (n <= 0 ? start : n >= total ? end : start + duration * (n / total));
   function scale(items: Segment[], depth: number) {
@@ -71,7 +78,7 @@ export function compress(event: Sky, system: string, seed: number, start: number
     return items.flatMap((p) => {
       const from = at(p.first),
         to = at(p.last);
-      return from < to ? [{ ...p, from, to, name: label(p, depth) }] : [];
+      return from < to ? [{ ...p, from, to, origin: reference(p, depth), name: label(p, depth) }] : [];
     });
   }
   const major = scale(rows, 0);
