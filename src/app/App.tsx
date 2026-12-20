@@ -1,10 +1,11 @@
 import { Display } from './Display';
-import { openView, readChartReload, useChartReload, ViewContext, type ReadingView } from './chartReload';
+import { readChartReload, useChartReload, ViewContext, type ReadingView } from './chartReload';
 import { key, loadAppearance, variables, isDark, tableOptions, type Appearance } from './appearance';
 import { LanguageContext } from '../features/charts/names';
 import { useSession } from './session';
 import { useEffect, type CSSProperties, useRef, useState, useMemo } from 'react';
 import {
+  Columns2,
   BookOpen,
   Bookmark,
   History,
@@ -29,7 +30,8 @@ import stars from '../assets/stars.svg';
 import { ChartGuide } from '../features/charts/ChartGuide';
 import { Home } from '../features/birth/Home';
 import { HomeCompare } from '../features/birth/HomeCompare';
-import type { ChartChoice, HomePair } from '../features/reading/comparison';
+import { ComparisonPage } from '../features/reading/Compare';
+import { comparisonTime, type HomePair } from '../features/reading/comparison';
 import { Library } from '../features/library/SavedCharts';
 import { blank, describeBirth, skySnapshot, type Birth } from '../features/birth/birth';
 import {
@@ -46,6 +48,7 @@ import { useSkyLocation } from '../locations/useSkyLocation';
 const navigation = [
   ['#home', House, 'Home'],
   ['#charts', Orbit, 'Charts'],
+  ['#compare', Columns2, 'Compare'],
   ['#saved', FolderOpen, 'Saved'],
   ['#changelog', History, 'Changelog'],
 ] as const;
@@ -78,7 +81,9 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   const reading = useState<ReadingView>(reload?.view ?? {});
   const [view, setView] = reading;
   const restoringId = reload?.chart && 'id' in reload.chart ? reload.chart.id : undefined;
-  const [restoring, waitForLibrary] = useState(!!restoringId || !!reload?.view.partnerId);
+  const [restoring, waitForLibrary] = useState(
+    !!restoringId || !!reload?.view.partnerId || !!reload?.pair?.some((choice) => choice && 'id' in choice),
+  );
   const pendingScroll = useRef(reload?.scroll ?? 0);
 
   const [page, setPage] = useState(currentPage);
@@ -112,12 +117,12 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   }, [appearance.scale]);
   const [guide, setGuide] = useState(false);
   const [draft, setDraft] = useState(blank);
-  const [homePair, setHomePair] = useState<HomePair>(() => {
-    if (!reload?.chart) return [null, null];
-    const { partnerId, manual } = reload.view;
-    const other = partnerId ? { id: partnerId } : manual ? { birth: manual } : null;
-    return other ? [reload.chart, other] : [null, null];
-  });
+  const [homePair, setHomePair] = useState<HomePair>(reload?.pair ?? [null, null]);
+  const comparison = useState<ReadingView>(reload?.comparison ?? {});
+  const changePair = (pair: HomePair) => {
+    setHomePair(pair);
+    comparison[1]({});
+  };
   const skyLocation = useSkyLocation();
   const [record, setActive] = useState<Birth | null>(
     reload?.chart && 'birth' in reload.chart ? reload.chart.birth : null,
@@ -136,7 +141,15 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   const [warning, setWarning] = useState('');
   const revision = useRef(0);
   const [saving, setSaving] = useState(false);
-  useChartReload(!privateMode && page === '#charts' && !restoring, record, savedId, hidden, view);
+  useChartReload(
+    !privateMode && (page === '#charts' || page === '#compare') && !restoring,
+    record,
+    savedId,
+    hidden,
+    view,
+    homePair,
+    comparison[0],
+  );
   useEffect(() => {
     const change = () => {
       if (currentPage() === '#charts') capture(Date.now());
@@ -156,7 +169,6 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
               setSavedId(undefined);
               setView({});
               pendingScroll.current = 0;
-              setHomePair([null, null]);
               setWarning('That saved chart is no longer available. Showing the current sky.');
             }
           }
@@ -186,7 +198,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
 
   useEffect(() => {
     const y = pendingScroll.current;
-    if (!y || page !== '#charts' || !active) return;
+    if (!y || restoring || (page === '#compare' ? false : page !== '#charts' || !active)) return;
     const node = document.querySelector('main');
     if (!node) return;
     const restore = () => {
@@ -204,11 +216,11 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
       observer.disconnect();
       window.clearTimeout(timer);
     };
-  }, [active, page]);
+  }, [active, page, restoring]);
 
-  function open(birth: Birth | null, id?: string, notice = '', other?: ChartChoice) {
+  function open(birth: Birth | null, id?: string, notice = '') {
     pendingScroll.current = 0;
-    setView(openView(other));
+    setView({});
     setWarning(notice);
     revision.current++;
     setActive(birth);
@@ -237,7 +249,12 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
     try {
       if (!privateMode) await deleteRecord(id);
       setEntries((rows) => rows.filter((row) => row.id !== id));
-      if (savedId === id) setSavedId(undefined);
+      if (savedId === id) {
+        setSavedId(undefined);
+        setActive(null);
+        setView({});
+      }
+      if (homePair.some((c) => c && 'id' in c && c.id === id)) changePair([null, null]);
     } catch {
       setWarning('Could not delete this record. Check your browser storage settings.');
     }
@@ -254,7 +271,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
       clear={async () => {
         if (!privateMode) await clearRecords();
         setEntries([]);
-        setHomePair([null, null]);
+        changePair([null, null]);
         setView({});
         setSavedId(undefined);
         revision.current++;
@@ -283,7 +300,24 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
             </a>
             <nav aria-label="Main">
               {navigation.map(([hash, Icon, label]) => (
-                <a key={hash} href={hash} aria-current={page === hash ? 'page' : undefined}>
+                <a
+                  key={hash}
+                  href={hash}
+                  onClick={() => {
+                    if (
+                      hash === '#compare' &&
+                      page === '#charts' &&
+                      record &&
+                      comparisonTime(record) !== undefined &&
+                      !homePair[0]
+                    ) {
+                      const first = savedId ? { id: savedId } : { birth: record };
+                      const taken = homePair[1] && 'id' in homePair[1] && homePair[1].id === savedId;
+                      changePair([first, taken ? null : homePair[1]]);
+                    }
+                  }}
+                  aria-current={page === hash ? 'page' : undefined}
+                >
                   <Icon />
                   {label}
                 </a>
@@ -329,8 +363,10 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
                 entries={entries}
                 hidden={hidden}
                 pair={homePair}
-                setPair={setHomePair}
-                open={(first, id, other) => open(first, id, '', other)}
+                setPair={changePair}
+                open={() => {
+                  location.hash = 'compare';
+                }}
               />
             }
             location={skyLocation}
@@ -341,6 +377,30 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
             {library}
           </Home>
         )}
+        {page === '#compare' &&
+          (restoring ? (
+            <main tabIndex={-1}>
+              <p role="status">Opening comparison…</p>
+            </main>
+          ) : (
+            <ViewContext.Provider value={comparison}>
+              <ComparisonPage
+                entries={entries}
+                pair={homePair}
+                setPair={changePair}
+                hidden={hidden}
+                hide={hide}
+                current={
+                  record && comparisonTime(record) !== undefined
+                    ? savedId
+                      ? { id: savedId }
+                      : { birth: record }
+                    : null
+                }
+                open={open}
+              />
+            </ViewContext.Provider>
+          ))}
         {page === '#changelog' && <Changelog />}
         {page === '#saved' && (
           <main tabIndex={-1} className="saved-page">

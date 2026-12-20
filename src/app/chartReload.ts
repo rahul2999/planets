@@ -4,7 +4,7 @@ import { styles, type Style } from '../features/charts/layout';
 import { sections, presets } from '../features/reports/presets';
 import { validBirth, type Birth } from '../features/birth/birth';
 import { directory, type Destination } from '../features/reading/destinations';
-import type { ChartChoice } from '../features/reading/comparison';
+import type { ChartChoice, HomePair } from '../features/reading/comparison';
 
 const key = 'planets.open-chart.1';
 
@@ -25,6 +25,8 @@ type View = {
   landscape: boolean;
   reportDate: string;
   reverseReport: boolean;
+  comparisonReport: boolean;
+  profileHouse: number;
 };
 export type ReadingView = Partial<View>;
 export const ViewContext = createContext<[ReadingView, Dispatch<SetStateAction<ReadingView>>] | null>(null);
@@ -37,16 +39,16 @@ export function useViewOption<K extends keyof View>(key: K, fallback: View[K]) {
   return [view[key] ?? fallback, set] as const;
 }
 
-export function openView(other?: ChartChoice): ReadingView {
-  if (!other) return {};
-  return {
-    destination: { tab: 'Compare' },
-    ...('id' in other ? { partnerId: other.id } : { partnerId: '', manual: other.birth }),
-  };
+function choice(input: unknown): ChartChoice | null {
+  if (!input || typeof input !== 'object') return null;
+  if ('id' in input && typeof input.id === 'string' && input.id) return { id: input.id };
+  return 'birth' in input && validBirth(input.birth) ? { birth: input.birth } : null;
 }
 
 type Snapshot = {
   chart: ChartChoice | null;
+  pair: HomePair;
+  comparison: ReadingView;
   hidden: boolean;
   view: ReadingView;
   scroll: number;
@@ -101,22 +103,30 @@ function restoreView(input: ReadingView): ReadingView {
         ? input.reportDate
         : undefined,
     reverseReport: input.reverseReport === true,
+    comparisonReport: input.comparisonReport === true,
+    profileHouse:
+      typeof input.profileHouse === 'number' &&
+      Number.isInteger(input.profileHouse) &&
+      input.profileHouse >= 1 &&
+      input.profileHouse <= 12
+        ? input.profileHouse
+        : 1,
   };
 }
 
 export function readChartReload(): Snapshot | undefined {
   try {
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    if (location.hash !== '#charts' || nav?.type !== 'reload') return;
+    if (!['#charts', '#compare'].includes(location.hash) || nav?.type !== 'reload') return;
     const raw = sessionStorage.getItem(key);
     if (!raw) return;
-    const { chart, hidden, view, scroll } = JSON.parse(raw);
-    let source: ChartChoice | null = null;
-    if (typeof chart?.id === 'string' && chart.id) source = { id: chart.id };
-    else if (validBirth(chart?.birth)) source = { birth: chart.birth };
-    else if (chart !== null) return;
+    const { chart, hidden, view, scroll, pair, comparison } = JSON.parse(raw);
+    const source = choice(chart);
+    if (chart !== null && !source) return;
     return {
       chart: source,
+      pair: [choice(pair?.[0]), choice(pair?.[1])],
+      comparison: restoreView(comparison ?? {}),
       hidden: hidden === true,
       view: restoreView(view),
       scroll: Number.isFinite(scroll) && scroll > 0 ? scroll : 0,
@@ -133,6 +143,8 @@ export function useChartReload(
   id: string | undefined,
   hidden: boolean,
   view: ReadingView,
+  pair: HomePair,
+  comparison: ReadingView,
 ) {
   useEffect(() => {
     try {
@@ -142,9 +154,9 @@ export function useChartReload(
     }
     if (!active) return;
     const save = (event: PageTransitionEvent) => {
-      if (event.persisted || location.hash !== '#charts') return;
+      if (event.persisted || !['#charts', '#compare'].includes(location.hash)) return;
       const chart = id ? { id } : record ? { birth: record } : null;
-      const snapshot: Snapshot = { chart, hidden, view, scroll: window.scrollY };
+      const snapshot: Snapshot = { chart, hidden, view, pair, comparison, scroll: window.scrollY };
       try {
         sessionStorage.setItem(key, JSON.stringify(snapshot));
       } catch {
@@ -153,5 +165,5 @@ export function useChartReload(
     };
     window.addEventListener('pagehide', save);
     return () => window.removeEventListener('pagehide', save);
-  }, [active, record, id, hidden, view]);
+  }, [active, record, id, hidden, view, pair, comparison]);
 }

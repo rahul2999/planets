@@ -23,7 +23,7 @@ import { signs } from '../../astrology/chart';
 import { Almanac } from '../panchang/Almanac';
 import type { RecordEntry } from '../library/library';
 import { Details } from './Positions';
-import { Compare } from './Compare';
+import { PersonalProfile } from './PersonalProfile';
 import { useViewOption } from '../../app/chartReload';
 import { Study } from './Study';
 import { Timing } from '../timing/Timeline';
@@ -116,8 +116,8 @@ function Results({
   updateEvents,
 }: ReadingProps & { site: Place; start: number }) {
   const settings = birth.settings ?? defaults;
-  const [manual, setManual] = useViewOption('manual', null);
-  const [selectedId, choosePartner] = useViewOption('partnerId', manual ? '' : (entries[0]?.id ?? ''));
+  const [manual] = useViewOption('manual', null);
+  const [selectedId] = useViewOption('partnerId', manual ? '' : (entries[0]?.id ?? ''));
   const partnerId = entries.some((entry) => entry.id === selectedId) ? selectedId : '';
   const references = useViewOption('references', {});
   const [dest, go] = useViewOption('destination', chartsTab);
@@ -260,18 +260,7 @@ function Results({
       )}
       {tab === 'Charts' && <Workspace natal={data} />}
       {tab === 'Summary' && <Summary data={data} go={go} />}
-      {tab === 'Compare' && (
-        <Compare
-          birth={birth}
-          id={partnerId}
-          setId={choosePartner}
-          manual={manual}
-          setManual={setManual}
-          hidden={hidden}
-          data={data}
-          entries={entries}
-        />
-      )}
+      {tab === 'Profile' && <PersonalProfile data={data} />}
       {tab === 'Analysis' && <Study key={settings.zodiac + settings.trueNode} data={data} />}
       {tab === 'Timing' && (
         <Timing data={data} events={birth.events ?? []} update={hidden ? undefined : updateEvents} />

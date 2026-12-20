@@ -1,11 +1,12 @@
 import { Matching } from './Matching';
 import { ComparisonCharts } from './ComparisonCharts';
-import { BirthForm } from '../birth/Home';
-import { blank } from '../birth/birth';
-import { useState } from 'react';
-import { describeBirth, type Birth } from '../birth/birth';
+import { HomeCompare } from '../birth/HomeCompare';
+import { lazy, Suspense } from 'react';
+import { useViewOption } from '../../app/chartReload';
+import { PairStudy } from './PairStudy';
+import type { Birth } from '../birth/birth';
 import type { RecordEntry } from '../library/library';
-import { comparisonTime } from './comparison';
+import { comparisonTime, selectedBirth, type HomePair, type ChartChoice } from './comparison';
 import { combinations } from '../../astrology/analysis';
 import { taraBala } from '../../astrology/indicators';
 import { signs } from '../../astrology/chart';
@@ -13,6 +14,7 @@ import { lords, mansion, planets, sky, type Sky } from '../../astrology/sky';
 import { dasha } from '../../astrology/timing';
 import { chartFor } from '../../astrology/varga';
 
+const Reports = lazy(() => import('../reports/Reports').then((m) => ({ default: m.Reports })));
 function profile(data: Sky) {
   const d1 = chartFor(data, 'D1');
   const d9 = chartFor(data, 'D9');
@@ -57,6 +59,7 @@ function Pair({ first, second }: { first: Sky; second: Sky }) {
   return (
     <>
       <Matching first={first} second={second} />
+      <PairStudy first={first} second={second} />
       <h3>Placements and timing</h3>
       <p>
         Both charts use {first.settings.zodiac}. Manglik checks Mars in houses 1, 2, 4, 7, 8 or 12 from Lagna.
@@ -101,76 +104,106 @@ export function calculate(birth: Birth, data: Sky) {
   if (at !== undefined && birth.site) return sky(at, birth.site, data.settings);
 }
 
-export function Compare({
-  birth,
-  id,
-  setId,
-  data,
+export function ComparisonPage({
   entries,
+  pair,
+  setPair,
   hidden,
-  manual,
-  setManual,
+  hide,
+  open,
+  current,
 }: {
-  birth: Birth;
-  id: string;
-  setId: (id: string) => void;
-  data: Sky;
   entries: RecordEntry[];
+  pair: HomePair;
+  setPair: (p: HomePair) => void;
   hidden: boolean;
-  manual: Birth | null;
-  setManual: (b: Birth | null) => void;
+  hide: (v: boolean) => void;
+  open: (b: Birth, id?: string) => void;
+  current: ChartChoice | null;
 }) {
-  const [draft, setDraft] = useState<Birth>(manual ?? blank);
-
-  const other = id ? entries.find((e) => e.id === id)?.birth : manual;
-  const second = other && calculate(other, data);
+  const [report, showReport] = useViewOption('comparisonReport', false);
+  const [a, b] = pair.map((c) => selectedBirth(c, entries));
+  const at = a && comparisonTime(a);
+  const first = a?.site && at !== undefined ? sky(at, a.site, a.settings) : undefined;
+  const second = b && first && calculate(b, first);
+  const currentBirth = selectedBirth(current, entries);
+  const duplicate = pair.some(
+    (choice) =>
+      current &&
+      choice &&
+      ('id' in current
+        ? 'id' in choice && choice.id === current.id
+        : 'birth' in choice && choice.birth === current.birth),
+  );
   return (
-    <section className="panel report">
-      <h2>Compare charts</h2>
-      {entries.length > 0 && (
-        <label>
-          Other chart
-          <select value={id} onChange={(e) => setId(e.target.value)}>
-            <option value="">
-              {manual
-                ? hidden
-                  ? 'Entered birth'
-                  : manual.name || describeBirth(manual)
-                : 'Enter another birth'}
-            </option>
-            {entries.map((e, i) => (
-              <option key={e.id} value={e.id}>
-                {hidden ? 'Chart ' + (i + 1) : e.birth.name + ' ' + describeBirth(e.birth)}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      {!id && !(manual && hidden) && (
-        <details className="composer second-birth" open={!manual}>
-          <summary>{manual ? 'Edit second birth' : 'Enter another birth'}</summary>
-          <BirthForm
-            compare
-            birth={{ ...draft, settings: data.settings }}
-            update={(value) => {
-              setDraft(value);
-              setManual(null);
-            }}
-            preview={setManual}
-          />
-        </details>
-      )}
-      {other?.precision === 'Approximate' && (
-        <p>The other chart has an approximate birth time. Houses and divisions may change.</p>
-      )}
-      {second && other ? (
-        <>
-          <ComparisonCharts first={data} second={second} births={[birth, other]} hidden={hidden} />
-          <Pair first={data} second={second} />
-        </>
-      ) : (
-        other && <p>Choose a record with a single birth time and a confirmed location.</p>
-      )}
-    </section>
+    <main className="workspace compare-page" tabIndex={-1}>
+      <div className="no-print">
+        <HomeCompare entries={entries} pair={pair} setPair={setPair} hidden={hidden} />
+        <div className="row compare-actions">
+          {current && currentBirth && !duplicate && (
+            <button
+              type="button"
+              className="text-btn"
+              onClick={() => setPair(!a ? [current, pair[1]] : [pair[0], current])}
+            >
+              Use open chart{!hidden && currentBirth.name && ' · ' + currentBirth.name}
+            </button>
+          )}
+          {first && second && (
+            <>
+              <button
+                type="button"
+                className="text-btn"
+                aria-pressed={report}
+                onClick={() => showReport(!report)}
+              >
+                {report ? 'Back to comparison' : 'Reports'}
+              </button>
+              <button type="button" className="text-btn" onClick={() => setPair([pair[1], pair[0]])}>
+                Swap charts
+              </button>
+            </>
+          )}
+          <button type="button" className="text-btn" onClick={() => hide(!hidden)}>
+            {hidden ? 'Show details' : 'Hide details'}
+          </button>
+        </div>
+        {(a?.precision === 'Approximate' || b?.precision === 'Approximate') && (
+          <p>Approximate birth time. Houses and divisional placements may change.</p>
+        )}
+        {pair.some((choice, index) => choice && !(index === 0 ? a : b)) && (
+          <p role="alert">A selected record is unavailable. Choose a replacement above.</p>
+        )}
+      </div>
+      {a &&
+        b &&
+        first &&
+        second &&
+        (report ? (
+          <Suspense fallback={<p>Preparing comparison report…</p>}>
+            <Reports fixedPair data={first} birth={a} manual={b} partnerId="" entries={[]} hidden={hidden} />
+          </Suspense>
+        ) : (
+          <section className="panel report pair-results">
+            <ComparisonCharts first={first} second={second} births={[a, b]} hidden={hidden} />
+            <div className="compare-slots open-individual">
+              {pair.map(
+                (choice, i) =>
+                  choice && (
+                    <button
+                      type="button"
+                      key={i === 0 ? 'first' : 'second'}
+                      className="text-btn"
+                      onClick={() => open(i === 0 ? a : b, 'id' in choice ? choice.id : undefined)}
+                    >
+                      Open {i === 0 ? 'first' : 'second'} chart
+                    </button>
+                  ),
+              )}
+            </div>
+            <Pair first={first} second={second} />
+          </section>
+        ))}
+    </main>
   );
 }
