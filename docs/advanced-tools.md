@@ -79,3 +79,12 @@ Each event interval ends at its own following occurrence. The initial progressio
 - Sudarsana Chakra cycles through twelve houses from the selected reference, defaulting to solar years. The table shows ten cycles.
 
 Sign subperiods have equal shares except in Kalachakra. Narayana, Kendradi, Sudasa and Drig start them from the ruler of the stronger end of the period axis. Trikona, Yogardha and Shoola start with the period sign and follow parity. Deeper levels repeat the chosen rule as a study convention.
+
+## Chakras
+
+Choose the birth moment, local noon on another date, or a solar return. Year 1 starts at birth. Later years use an apparent or geometric solar return following the chart settings. The diagrams are schematic. The tables give full labels.
+
+- Sudarsana reads houses from Lagna, Moon and Sun. Sarvatobhadra highlights the selected star's row, column and diagonals. These are geometric lines without a motion-based choice of Vedha.
+- The star diagrams include Abhijit. Kalachakra begins with the Sun for natal charts and Lagna for annual charts. The Kota or Durga diagram starts with the natal Moon and follows four groups of seven through the fort. Any star can be selected manually.
+- Surya and Chandra Kalanala use the selected time's Sun and Moon respectively. Shoola counts from the Sun and marks prongs at 9, 15 and 21. The shapes show one numbering convention. No health or life predictions are inferred.
+- Tripataki starts at the annual Lagna and counts inclusively from each planet's natal sign. The Moon uses a nine-year cycle, Mars and the nodes six, and the others four. The nodes count backwards.
