@@ -14,6 +14,9 @@ import {
   Moon,
   Orbit,
   Palette,
+  Ellipsis,
+  Eye,
+  EyeOff,
   Pencil,
   Printer,
   Sun,
@@ -66,6 +69,7 @@ export function App() {
 }
 function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () => void }) {
   const [confirm, ask] = useState(false);
+  const [more, moreActions] = useState(false);
   const [hidden, hide] = useState(false);
 
   const [page, setPage] = useState(currentPage);
@@ -243,7 +247,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
           <main tabIndex={-1} className="workspace">
             {!hidden && appearance.heading && <div className="print-heading">{appearance.heading}</div>}
             <div className="row chart-title">
-              <div>
+              <div className="record-title">
                 <h1>{(!hidden && active?.name) || (active ? 'Birth chart' : 'Sample chart')}</h1>
                 {active && !hidden && <p>{describeBirth(active)}</p>}
               </div>
@@ -251,24 +255,22 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
                 <div className="actions">
                   <button
                     type="button"
-                    onClick={() => {
-                      setDraft(blank);
-                      location.hash = 'home';
-                    }}
-                  >
-                    New chart
-                  </button>
-                  <button
-                    type="button"
+                    aria-label="Edit"
+                    title="Edit"
                     onClick={() => {
                       setDraft(active);
                       location.hash = 'home';
                     }}
                   >
                     <Pencil />
-                    Edit
+                    <span>Edit</span>
                   </button>
-                  <button type="button" disabled={saving || !!savedId} onClick={() => save(active)}>
+                  <button
+                    type="button"
+                    className="record-save"
+                    disabled={saving || !!savedId}
+                    onClick={() => save(active)}
+                  >
                     {savedId ? (
                       <>
                         <Check />
@@ -281,16 +283,56 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
                       </>
                     )}
                   </button>
-                  <button type="button" aria-pressed={hidden} onClick={() => hide(!hidden)}>
-                    {hidden ? 'Show details' : 'Hide details'}
-                  </button>
-                  <button type="button" onClick={() => download(active)}>
+                  <button
+                    type="button"
+                    aria-label="Export JSON"
+                    title="Export JSON"
+                    onClick={() => download(active)}
+                  >
                     <Download />
-                    Export JSON
+                    <span>Export JSON</span>
                   </button>
-                  <button type="button" onClick={() => window.print()} title="Print" aria-label="Print">
-                    <Printer />
+                  <button
+                    type="button"
+                    aria-pressed={hidden}
+                    title={hidden ? 'Show details' : 'Hide details'}
+                    aria-label={hidden ? 'Show details' : 'Hide details'}
+                    onClick={() => hide(!hidden)}
+                  >
+                    {hidden ? <EyeOff /> : <Eye />}
                   </button>
+                  <button
+                    type="button"
+                    title="More chart actions"
+                    aria-label="More chart actions"
+                    onClick={() => moreActions(true)}
+                  >
+                    <Ellipsis />
+                  </button>
+                  {more && (
+                    <Modal title="Chart actions" close={() => moreActions(false)}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          moreActions(false);
+                          setDraft(blank);
+                          location.hash = 'home';
+                        }}
+                      >
+                        New chart
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          moreActions(false);
+                          requestAnimationFrame(() => window.print());
+                        }}
+                      >
+                        <Printer />
+                        Print
+                      </button>
+                    </Modal>
+                  )}
                 </div>
               ) : (
                 <a className="text-btn" href="#home">

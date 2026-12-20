@@ -84,9 +84,13 @@ export function Workspace({ natal }: { natal?: Sky }) {
     setPrefs({ ...prefs, current: next });
     close();
   }
+  function moveTo(id: Division) {
+    change({ ...current, charts: charts.map((c) => (c.division === id ? { ...c, collapsed: false } : c)) });
+    jump(id);
+  }
   function pick(id: Division) {
     if (dialog === 'jump') {
-      change({ ...current, charts: charts.map((c) => (c.division === id ? { ...c, collapsed: false } : c)) });
+      return moveTo(id);
     } else {
       const next =
         dialog === 'add'
@@ -137,10 +141,22 @@ export function Workspace({ natal }: { natal?: Sky }) {
           {modified ? ' *' : ''}
           <ChevronDown />
         </button>
-        <button type="button" onClick={() => show('jump')}>
-          Jump to chart
-          <ChevronDown />
-        </button>
+        <div className="quick-jump">
+          {natal &&
+            charts.slice(0, 3).map((c) => (
+              <button
+                key={c.division}
+                type="button"
+                aria-label={'Go to ' + c.division}
+                onClick={() => moveTo(c.division)}
+              >
+                {c.division}
+              </button>
+            ))}
+          <button type="button" aria-label="Jump to chart" title="Jump to chart" onClick={() => show('jump')}>
+            {!natal && 'Jump to chart'} <ChevronDown />
+          </button>
+        </div>
       </div>
       {error && <p role="alert">Layouts will last for this session only. Local storage is unavailable.</p>}
       <div className={'stack' + (current.columns ? ' compare' : '')}>

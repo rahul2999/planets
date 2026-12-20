@@ -1,0 +1,48 @@
+import { test, expect } from '@playwright/test';
+import { button, start, fits } from './setup';
+test.beforeEach(start);
+test.beforeEach(async ({ page }) => {
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+});
+test('jump straight from the chart overview to the matches, houses and advanced tools', async ({ page }) => {
+  for (const width of [320, 390, 844, 1280]) {
+    await page.setViewportSize({ width, height: 820 });
+    await button(page, 'Summary').click();
+    const summary = page.getByRole('region', { name: 'Chart summary' });
+    await expect(summary).toContainText('Gaja Kesari');
+    await expect(summary).toContainText('Mercury is in Sagittarius, house 7');
+    await expect(summary.locator('.house-list > span')).toHaveCount(13);
+    await fits(page);
+    await summary.getByRole('button', { name: /Yogas and Doshas/ }).click();
+    await expect(page.locator('#yoga-title')).toBeFocused();
+    await expect(page.locator('#yoga-title')).toBeInViewport();
+    await button(page, 'Summary').click();
+    await page.locator('.house-list').click();
+    await expect(page.locator('#houses')).toBeFocused();
+    await button(page, 'Find a tool').click();
+    await page.getByLabel('Find a chart tool').fill('kalachakra');
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /Rasi Dashas/ })
+      .click();
+    await expect(page.getByLabel('Advanced tool')).toHaveValue('Rasi Dashas');
+    await fits(page);
+  }
+});
+test('open the second division in one press, then find a tool by keyboard', async ({ page }) => {
+  await button(page, 'Go to D9').click();
+  await expect(page.locator('#view-D9')).toBeInViewport();
+  await button(page, 'Find a tool').click();
+  const field = page.getByLabel('Find a chart tool');
+  await field.fill('ashtakavarga');
+  await field.press('Enter');
+  await expect(page.locator('#bindus')).toBeFocused();
+  await button(page, 'More chart actions').click();
+  await expect(button(page, 'Print')).toBeVisible();
+  await button(page, 'New chart').click();
+  await expect(page.getByLabel('Birth date')).toHaveValue('');
+});
