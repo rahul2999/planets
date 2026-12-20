@@ -8,7 +8,7 @@ Planets is a free, MIT-licensed Vedic astrology website. Someone opening their f
 
 The prototype calculates charts from birth inputs. A separate fictional sample is available for learning the controls. The [README](../README.md) lists the tools visitors can use now.
 
-The 0.1 feature groups are available in the prototype. Check marks track implementation. Release verification remains open, including independent checks of complete Shadbala examples, physical phone and screen reader tests, and performance measurements on a mid-range phone. The acceptance table below describes the release criteria.
+The 0.1 feature groups are available in the prototype. Filled circles mark available features. See the [advanced feature inventory](#advanced-feature-inventory) for partial and open items. Release verification remains open, including independent checks of complete Shadbala examples, physical phone and screen reader tests, and performance measurements on a mid-range phone. The acceptance table below describes the release criteria.
 
 The current navigation keeps Home, Charts, Saved and Changelog. The daily Panchang opens from Home. After calculating a chart, use Analysis for strengths and rules, Compare for matching, and Reports for print previews. CI stays off and Pages publication is manual.
 
@@ -104,26 +104,26 @@ Start from any preset, change the order and visibility of sections, choose table
 
 ## 0.1 feature checklist
 
-All sections in this checklist belong to the first release. The checkboxes track work, not separate releases.
+All sections in this checklist belong to the first release. The circular markers track implementation within this release.
 
 ### Birth chart and planetary detail
 
-- [x] Calculate the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu and Lagna. Start with the sidereal zodiac, Lahiri ayanamsa, whole-sign houses and mean nodes. Offer true nodes and documented alternative settings. Keep optional outer planets hidden by default.
-- [x] Show Lagna, Moon and Sun signs, ruling planets, birth Nakshatra and Pada, current Mahadasha and Antardasha. Include birth Panchang, local sunrise and sunset, lunar month, Paksha, Gana, Nadi, Yoni, Varna, Vashya and naming syllables.
-- [x] Provide North Indian, South Indian, East Indian, circular and table views. Default to North Indian. Include Moon and Sun reference charts and Bhava Chalit.
-- [x] Show precise longitude, sign, house, Nakshatra, Pada, sign and Nakshatra lords, latitude, declination, daily motion, retrograde and stationary states. Handle several bodies in one house without overlapping labels.
-- [x] Select a planet or house to highlight occupants, lordship, conjunctions, aspects given and received, related divisions and periods. Toggle degrees, aspect lines, symbols, abbreviations and full names.
+- ◉ Calculate the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu and Lagna. Start with the sidereal zodiac, Lahiri ayanamsa, whole-sign houses and mean nodes. Offer true nodes and documented alternative settings. Keep optional outer planets hidden by default.
+- ◉ Show Lagna, Moon and Sun signs, ruling planets, birth Nakshatra and Pada, current Mahadasha and Antardasha. Include birth Panchang, local sunrise and sunset, lunar month, Paksha, Gana, Nadi, Yoni, Varna, Vashya and naming syllables.
+- ◉ Provide North Indian, South Indian, East Indian, circular and table views. Default to North Indian. Include Moon and Sun reference charts and Bhava Chalit.
+- ◉ Show precise longitude, sign, house, Nakshatra, Pada, sign and Nakshatra lords, latitude, declination, daily motion, retrograde and stationary states. Handle several bodies in one house without overlapping labels.
+- ◉ Select a planet or house to highlight occupants, lordship, conjunctions, aspects given and received, related divisions and periods. Toggle degrees, aspect lines, symbols, abbreviations and full names.
 
 ### Calculation preferences
 
-- [x] Save named calculation profiles. Compare two profiles against the same birth inputs and highlight changes to signs, houses, Nakshatras, Dashas and divisional placements. Preserve the original chart until the user saves the changes.
-- [x] Offer Lahiri, Raman, KP, True Chitra and custom ayanamsa settings. Distinguish whole-sign, equal and Sripati house calculations. Keep tropical longitudes available for comparison while retaining a Vedic focus.
-- [x] Expose the UTC conversion, Julian date, sidereal time, ayanamsa value and longitude conversion. Support decimal or degree-based coordinates, 12- or 24-hour time, Amanta and Purnimanta months, and documented year lengths.
+- ◉ Save named calculation profiles. Compare two profiles against the same birth inputs and highlight changes to signs, houses, Nakshatras, Dashas and divisional placements. Preserve the original chart until the user saves the changes.
+- ◉ Offer Lahiri, Raman, KP, True Chitra and custom ayanamsa settings. Distinguish whole-sign, equal and Sripati house calculations. Keep tropical longitudes available for comparison while retaining a Vedic focus.
+- ◉ Expose the UTC conversion, Julian date, sidereal time, ayanamsa value and longitude conversion. Support decimal or degree-based coordinates, 12- or 24-hour time, Amanta and Purnimanta months, and documented year lengths.
 
 ### Divisional charts
 
-- [x] Support the full set of sixteen divisions below. Offer a matrix of planetary placements, linked highlights, chart comparison and Vargottama indicators.
-- [x] Explain the selected calculation method and highlight divisions sensitive to the entered birth-time range. Preserve full precision until display.
+- ◉ Support the full set of sixteen divisions below. Offer a matrix of planetary placements, linked highlights, chart comparison and Vargottama indicators.
+- ◉ Explain the selected calculation method and highlight divisions sensitive to the entered birth-time range. Preserve full precision until display.
 
 | Division | Traditional focus | Division | Traditional focus |
 | --- | --- | --- | --- |
@@ -138,41 +138,126 @@ All sections in this checklist belong to the first release. The checkboxes track
 
 ### Dashas and transits
 
-- [x] Calculate the Vimshottari starting lord and balance at birth. Show the 120-year cycle with expandable Mahadasha, Antardasha, Pratyantardasha, Sookshma and Prana periods. Document the year-length convention.
-- [x] Jump to today or any date, filter by planet, inspect exact period boundaries and remaining time, add private notes and export selected dates to a calendar.
-- [x] Show Gochar positions beside or over the natal chart. Switch the reference between Lagna, Moon and natal planets. Step by day, month or year and compare with the active Dasha.
-- [x] List sign and Nakshatra changes, conjunctions, exact contacts, retrograde intervals and upcoming events. Include Sade Sati phases, Dhaiya, Ashtama Shani and Kantaka Shani with entry, exit and re-entry dates.
+- ◉ Calculate the Vimshottari starting lord and balance at birth. Show the 120-year cycle with expandable Mahadasha, Antardasha, Pratyantardasha, Sookshma and Prana periods. Document the year-length convention.
+- ◉ Jump to today or any date, filter by planet, inspect exact period boundaries and remaining time, add private notes and export selected dates to a calendar.
+- ◉ Show Gochar positions beside or over the natal chart. Switch the reference between Lagna, Moon and natal planets. Step by day, month or year and compare with the active Dasha.
+- ◉ List sign and Nakshatra changes, conjunctions, exact contacts, retrograde intervals and upcoming events. Include Sade Sati phases, Dhaiya, Ashtama Shani and Kantaka Shani with entry, exit and re-entry dates.
 
 ### Panchang and calendar
 
-- [x] Make Panchang available without a birth chart. Provide daily, weekly, monthly and yearly navigation for the selected location, with previous, next and today controls.
-- [x] Show Tithi, Vara, Nakshatra, Yoga and Karana with local transition times. Include sunrise, sunset, moonrise, moonset, phase, illumination, signs, Paksha, lunar and solar months, Ritu, Ayana, Samvatsara and calendar years.
-- [x] Include Rahu Kalam, Yamaganda, Gulika Kalam, Brahma and Abhijit Muhurta, Dur Muhurta, Varjyam, Amrit Kalam, Pradosh, Nishita, Horas and day and night Choghadiya.
-- [x] Mark Ekadashi, Purnima, Amavasya and Sankranti. Expose the lunar month convention. Explain missing rise or set events and dates spanning midnight.
+- ◉ Make Panchang available without a birth chart. Provide daily, weekly, monthly and yearly navigation for the selected location, with previous, next and today controls.
+- ◉ Show Tithi, Vara, Nakshatra, Yoga and Karana with local transition times. Include sunrise, sunset, moonrise, moonset, phase, illumination, signs, Paksha, lunar and solar months, Ritu, Ayana, Samvatsara and calendar years.
+- ◉ Include Rahu Kalam, Yamaganda, Gulika Kalam, Brahma and Abhijit Muhurta, Dur Muhurta, Varjyam, Amrit Kalam, Pradosh, Nishita, Horas and day and night Choghadiya.
+- ◉ Mark Ekadashi, Purnima, Amavasya and Sankranti. Expose the lunar month convention. Explain missing rise or set events and dates spanning midnight.
 
 ### Interpretation, relationships and strengths
 
-- [x] Show exaltation, debilitation, Moolatrikona, own and friendly signs, combustion, planetary war, Gandanta, Sandhi and Pushkara positions. Explain natural, temporary and compound friendship, Graha and Rashi Drishti, exchanges and dispositor chains.
-- [x] Begin the Yoga library with Gaja Kesari, Budha Aditya, Chandra Mangala, Neecha Bhanga, Viparita Raja, Dharma Karmadhipati, Adhi, Amala, Saraswati, Lakshmi and the five Mahapurusha Yogas. Group related Raja, Dhana, lunar, solar and exchange combinations.
-- [x] Check Manglik, Kala Sarpa, Pitru, Grahan, Guru Chandal, Kemadruma and Shakata combinations. For each rule show the selected definition, matched and missing conditions, exceptions, chart highlights and an original explanation. Avoid deterministic predictions.
-- [x] Break Shadbala into Sthana, Dig, Kala, Cheshta, Naisargika and Drik Bala. Show units, component arithmetic, totals and thresholds. Include Bhava Bala, Vimshopaka Bala, Ishta and Kashta Phala and planetary Avasthas. Include Harsha Bala, Pancha Vargeeya Bala and Rashmi calculations.
-- [x] Provide Bhinnashtakavarga, Sarvashtakavarga, Prastara contributions, sign-wise Bindu totals, Trikona and Ekadhipatya reductions and Shodhya Pinda. Link the charts, numerical heatmap and transit comparison.
+- ◉ Show exaltation, debilitation, Moolatrikona, own and friendly signs, combustion, planetary war, Gandanta, Sandhi and Pushkara positions. Explain natural, temporary and compound friendship, Graha and Rashi Drishti, exchanges and dispositor chains.
+- ◉ Begin the Yoga library with Gaja Kesari, Budha Aditya, Chandra Mangala, Neecha Bhanga, Viparita Raja, Dharma Karmadhipati, Adhi, Amala, Saraswati, Lakshmi and the five Mahapurusha Yogas. Group related Raja, Dhana, lunar, solar and exchange combinations.
+- ◉ Check Manglik, Kala Sarpa, Pitru, Grahan, Guru Chandal, Kemadruma and Shakata combinations. For each rule show the selected definition, matched and missing conditions, exceptions, chart highlights and an original explanation. Avoid deterministic predictions.
+- ◉ Break Shadbala into Sthana, Dig, Kala, Cheshta, Naisargika and Drik Bala. Show units, component arithmetic, totals and thresholds. Include Bhava Bala, Vimshopaka Bala, Ishta and Kashta Phala and planetary Avasthas. Include Harsha Bala, Pancha Vargeeya Bala and Rashmi calculations.
+- ◉ Provide Bhinnashtakavarga, Sarvashtakavarga, Prastara contributions, sign-wise Bindu totals, Trikona and Ekadhipatya reductions and Shodhya Pinda. Link the charts, numerical heatmap and transit comparison.
 
 ### Compatibility
 
-- [x] Select two saved charts or enter either person's details without saving. Compare D1 and D9, Moon signs, Nakshatras, seventh houses, Manglik conditions and overlapping Dashas.
-- [x] Show the Ashtakoota score out of 36 with each component and maximum. Cover Varna (1), Vashya (2), Tara (3), Yoni (4), Graha Maitri (5), Gana (6), Bhakoot (7) and Nadi (8). Explain exceptions and incomplete inputs.
-- [x] Provide a separate South Indian Porutham view and exportable report. Describe the selected tradition and its limits. Avoid a pass or fail verdict on a relationship.
+- ◉ Select two saved charts or enter either person's details without saving. Compare D1 and D9, Moon signs, Nakshatras, seventh houses, Manglik conditions and overlapping Dashas.
+- ◉ Show the Ashtakoota score out of 36 with each component and maximum. Cover Varna (1), Vashya (2), Tara (3), Yoni (4), Graha Maitri (5), Gana (6), Bhakoot (7) and Nadi (8). Explain exceptions and incomplete inputs.
+- ◉ Provide a separate South Indian Porutham view and exportable report. Describe the selected tradition and its limits. Avoid a pass or fail verdict on a relationship.
 
 ### Library, backup and reports
 
-- [x] Save charts explicitly in local browser storage using IndexedDB. Support search, favourites, tags, folders, recent charts, notes, dated events, editing, duplication, comparison and deletion. Provide a private session and a clear-all option with confirmation.
-- [x] Export one chart, selected charts or the whole library to **versioned JSON**. Include original birth inputs, time precision, coordinates, time zone and offset, calculation settings, engine and data versions. Let the user choose whether to include names, notes and layouts.
-- [x] Import JSON locally. Validate format, version, fields and ranges, preview records and offer skip, keep both or replace for duplicates. Leave existing records intact on failure. Recalculate from original inputs and flag version changes that may affect results.
-- [x] Explain that browser data can be cleared and saved charts do not sync automatically. Offer backup before deletion and warn that exported files can contain sensitive information. Provide a way to hide personal details in views and reports.
-- [x] Generate a one-page chart, detailed Kundli, divisional, Dasha, transit, Panchang and matching reports. Let users select sections, names, notes, chart style, paper size and orientation. Preview before printing or saving as PDF.
-- [x] Download SVG or PNG charts, CSV calculation tables and ICS events. Label JSON as the format to use for restoring charts.
-- [x] Include an in-context glossary and reading guides for Grahas, Rashis, Bhavas, Nakshatras, Vargas, Dashas, Yogas and Panchang. Let users inspect the underlying rule without leaving their chart.
+- ◉ Save charts explicitly in local browser storage using IndexedDB. Support search, favourites, tags, folders, recent charts, notes, dated events, editing, duplication, comparison and deletion. Provide a private session and a clear-all option with confirmation.
+- ◉ Export one chart, selected charts or the whole library to **versioned JSON**. Include original birth inputs, time precision, coordinates, time zone and offset, calculation settings, engine and data versions. Let the user choose whether to include names, notes and layouts.
+- ◉ Import JSON locally. Validate format, version, fields and ranges, preview records and offer skip, keep both or replace for duplicates. Leave existing records intact on failure. Recalculate from original inputs and flag version changes that may affect results.
+- ◉ Explain that browser data can be cleared and saved charts do not sync automatically. Offer backup before deletion and warn that exported files can contain sensitive information. Provide a way to hide personal details in views and reports.
+- ◉ Generate a one-page chart, detailed Kundli, divisional, Dasha, transit, Panchang and matching reports. Let users select sections, names, notes, chart style, paper size and orientation. Preview before printing or saving as PDF.
+- ◉ Download SVG or PNG charts, CSV calculation tables and ICS events. Label JSON as the format to use for restoring charts.
+- ◉ Include an in-context glossary and reading guides for Grahas, Rashis, Bhavas, Nakshatras, Vargas, Dashas, Yogas and Panchang. Let users inspect the underlying rule without leaving their chart.
+
+## Advanced feature inventory
+
+This inventory expands the 0.1 checklist. **◉ Available** means a visitor can use the feature. **◐ Partial** identifies a narrower implementation or a missing convention. **○ Open** identifies work still to do. Independent verification is tracked separately. See the [calculation notes](advanced-tools.md) for formulas, assumptions and search limits. The two requests for Sarvatobhadra refer to one diagram.
+
+### Siddhantas and the atlas
+
+- ◐ **Drik Siddhanta.** Keep local astronomical calculations. Test a modern NASA planetary and lunar ephemeris against reference positions before offering it as a separate model.
+- ○ **Sri Surya Siddhanta.** Implement generalized Makaranda as a selectable model. Compare against worked dates from Aadityavaahini, Aaditya, Sanskrit Academy, Surya, Prayaagraaja, Mithilaa, Parmaartha and Paaraankusha Panchangas.
+- ◐ **World atlas.** Expand the bundled city index toward 500,000 US and two million other places. Preserve time zones, aliases, manual coordinates, offline calculations and fast mobile startup.
+- ◉ **Historical charts.** Enter Gregorian or Julian dates from 5400 BCE to 5400 CE. Keep estimates clearly labeled for remote eras.
+
+### Divisions and houses
+
+- ◉ **Standard Vargas.** D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D16, D20, D24, D27, D30, D40, D45, D60, D81, D108 and D144. Show positions and divisional longitudes.
+- ◐ **Variants.** Check the individual mappings against worked examples for six D2 methods including Kashinatha, four D3, two each for D4, D5 and D8, three D9, two D11, three D30 and two each for D81 and D108. Matching the count alone does not establish equivalence.
+- ◉ **Custom charts.** Divide D-m again by D-n. Support D1 through D300, cyclic or noncyclic, from Aries or the original sign. Parity offsets include 1/7, 1/9, 1/5, 1/11 and 1/3. Modality offsets are 1/5/9 or 1/9/5. Element offsets are 1/4/7/10 or 1/10/7/4.
+- ◉ **Amsa rulers.** Inspect Parashara’s rulers across the sixteen Vargas.
+- ◐ **Nadyamsas.** Uniform and unequal Chandra Kala Nadi parts have numeric identifiers. Add the historical name lists from C. G. Rajan and Santhanam after checking the sources and rights.
+- ◉ **Bhava Chalit.** Use Lagna, Moon or Sun with whole signs, equal 30° houses, nine Padas, Sripati, Porphyry, KP/Placidus, Koch, Regiomontanus, Campanus, axial rotation, Polich/Page or Alcabitius. Choose a start or midpoint where applicable.
+- ◉ **Boundary timing.** Find the time before and after the chart when Lagna or a planet changes divisional sign. Report search limits.
+
+### Grahas, projections and sensitive points
+
+- ◉ **Bodies and motion.** Nine grahas, three outer planets, longitude, latitude and distance with their three rates of change. See Positions and Ephemeris.
+- ◐ **Upagrahas.** Gulika, Mandi and the other nine points. Choose sunrise or 06:00 local mean time, portion start/middle/end, and Saturn or the unruled eighth portion. Verify and add the second Vyatipata definition.
+- ◉ **Special Lagnas.** Lagna, Bhava, Hora, Ghati, Sree, Indu, Vighati, Pranapada, Bhrigu Bindu and all twelve Varnadas.
+- ◉ **Arudhas.** All house Padas from Lagna, Moon and Sun, using natal or divided ruler longitudes. Include primary and dual Graha Arudhas for nine planets.
+- ◉ **Other points.** Kunda, Yogi, Sahayogi, Avayogi and the Deha, Prana, Mrityu and Trisphuta points of Prasna Marga.
+- ◉ **Jaimini.** Seven or eight Chara Karakas, Brahma, Rudra and Maheswara.
+- ◉ **Special degrees.** Lords of the 64th Navamsha and 22nd Drekkana with four D3 mappings. Show Ayudha, Sarpa, Pakshi and other Drekkana images. Include 36 Sahams.
+- ◉ **Mrityu and Pushkara Bhaga.** Planetary degrees, Moon conventions including Saravali and Phala Deepika, and start, middle or end alignment for the degree window.
+
+### Nakshatras, calendar and observation
+
+- ◐ **Nakshatra-first charts.** Put the star, Pada and ruler beside the ascendant and planetary positions throughout the chart stack. Keep them visible when changing the first house or switching divisions.
+- ◐ **Tara and Latta.** Show occupied and owned Navataras from Moon and Lagna. Include Karma, Samudayika, Sanghatika, Jati, Desa and the other special Taras. Bring the transit star aspects into the natal view alongside Latta.
+- ◉ **Special Tithis.** Janma, Dhana, Bhratri, Matri and the remaining house-based lunar days.
+- ◉ **Panchanga.** Weekday, lunar year and month, Tithi, Nakshatra, Yoga, Karana, Hora, Kaala, sunrise, sunset and ayanamsa. Include change times, Rahu Kalam, Gulika Kalam, Yamaganda, moonrise, moonset, Moon sign change and 24 Hora end times.
+- ◉ **Time conventions.** Compare sunrise, 06:00 local mean time and civil-clock measures for weekdays, Hora and Kaala. Include the sign for each twelfth of a Hora, five minutes in a sixty-minute hour.
+- ◉ **Monthly tools.** Panchang, ephemeris, sign and star transitions, and exact directed aspects including the 3rd, 4th, 5th, 7th, 8th, 9th and 10th.
+- ◐ **Zodiac.** Lahiri, Raman, KP, Usha-Shashi, Fagan-Bradley, tropical and custom offsets. Deva-datta is approximate and needs an independent reference.
+- ◉ **Observation.** Geocentric or topocentric, geometric or apparent, true or mean nodes. Choose geometric center, geometric upper limb or apparent upper limb for sunrise and sunset.
+
+### Strengths, Yogas and learning
+
+- ◉ **Ashtakavarga.** Bhinna, Prastara, reduced scores and Shodhya Pindas in the divisions.
+- ◉ **Strengths.** Shadbala, Ishta and Kashta, Vimsopaka and Vaiseshikamsa with six, seven, ten and sixteen divisions. Include Tajaka Pancha Vargeeya, Dwadasa Vargeeya and Harsha Bala.
+- ◉ **Avasthas.** Age, alertness, mood and Sayanadi activity. Select a division for alertness and mood. Compare D1 or divisional relationships and permanent or compound friendship.
+- ◐ **Yoga catalogue.** Detect combinations in D1 and divisional charts and explain advantages, challenges and evidence. Verify the exact list of 184 definitions and add tests for each missing rule.
+- ◉ **Learning aids.** Marana Karaka Sthana with occupied and owned houses, color-coded permanent, temporary and compound relationships, Pachakadi relationships, own signs, exaltation, debilitation, Moolatrikona, Graha and Rasi Drishti, Argala and Virodha Argala.
+
+### Dasha systems
+
+- ◉ **Year measures.** Fixed 365.2425-day and 360-day years, custom day counts, solar motion and 360 Tithis.
+- ◉ **Starting stars.** Moon, Lagna, Kshema, Utpanna, Adhana, Mandi, Gulika, Trisphuta, Sun, Bhrigu Bindu, Pranapada and planetary stars.
+- ◉ **Nakshatra systems.** Vimshottari, Ashtottari, Kalachakra, Yogini, Dwisaptati Sama, Shattrimsa Sama, Dwadasottari, Chaturaseeti Sama, Satabdika, Shodasottari, Panchottari and Shashtihayani. Explain applicability and support Tribhagi where defined.
+- ◐ **Rasi systems.** Narayana with strength overrides, Lagnamsaka, Padanathamsa, Sudasa, Drig, Lagna and Atmakaraka Kendradi, Trikona, Parashara and K. N. Rao Chara, Yogardha, Sthira/Chara/Ubhaya Paryaaya, twelve-house Shoola, Niryana Shoola, Brahma, Sthira, Rudramsa Mandooka, Navamsa and Varnada. Verify school-specific orders and the full set of manual strength overrides.
+- ◉ **Other systems.** Moola from Lagna, Lagna/Moon or Lagna/Moon/Sun, Tara, Atmakaraka Kendradi Graha, Patyayini, Sudarsana Chakra, Rasi-Bhukta Vimshottari, Tithi Ashtottari and Tithi Yogini.
+- ◐ **Event timing.** Find Maha, Antar, Pratyantar, Sookshma, Prana and Deha by date, time and zone. Inspect entry charts, Vargas, longitudes and Panchang. Check depth and entry coverage across systems. Track Jupiter, Saturn, Rahu and Ketu from each major and minor sign or its lord’s natal sign.
+
+### Transits and Chakras
+
+- ◉ **Gochar.** Read from natal or D9 Lagna and Moon. Compare any birth and transit divisions. Show Tara, Murthi, Vedha, Ashtakavarga and Kakshya scores, special-star contacts, Nakshatra aspects and Latta.
+- ◉ **Transit calendar and search.** Graph monthly scores from Moon and Lagna, Vedha, Ashtakavarga, Kakshya and Tara. Find previous and next degree-and-minute offsets from natal planets, Sahams or sign starts.
+- ◉ **Chakras.** Kalachakra from natal Sun or annual Lagna, Kota/Durga from natal Moon, alternate seeds, Sarvatobhadra, Surya and Chandra Kalanala, Sudarsana, Shoola and Tripataki.
+- ◉ **Overlays.** Superimpose different natal and moving Vargas, such as birth D9 and transit D10.
+
+### Annual, mundane and event charts
+
+- ◉ **Tajaka.** Year, month, approximately 2½ days, 5 hours, 25 minutes and 2 minutes. Compare mean and true solar motion and inspect sunrise charts. Use natal or progressed Lagna and Moon-star seeds for compression.
+- ◉ **Pravesha.** Annual, monthly and daily Tithi returns. Annual and monthly Yoga and Nakshatra returns.
+- ◐ **Mundane charts.** Swearing-in terms in days or years, Aries and Capricorn solar years, solar months, annual and monthly full Moons, lunar year/month/day and financial year. Extend event-interval compression to all requested Dashas.
+- ◐ **Event boundaries.** Previous and next conjunction, opposition, sign, Nakshatra, Navamsha or other Varga change. Compress periods between successive events or across the stay in a sign. Verify coverage beyond the implemented systems.
+- ◉ **Eclipses and progressions.** Previous and next lunar, local solar and global solar eclipses. Progress the Sun by one divisional unit or advance a chart by a custom number of years for a new life cycle.
+
+### KP and Prasna
+
+- ◉ **KP.** Nakshatra lords and five sublevels for planets and cusps. Find bodies and cusps sharing a planet’s star or subinterval.
+- ◉ **Numbered questions.** 1–108 for Rasi and Navamsha, 1–249 for KP sign, star and sub, and 1–1800 for Prasna Lagna across sixteen Vargas.
+
+### Personalization
+
+- ◉ **Display and printing.** Customize light and dark colors, text size, table spacing and fonts, and the print heading. Use North, South, irregular South and East Indian diagrams.
+- ◉ **Names and notes.** English, Sanskrit and regional scripts for chart, planet and sign labels. Save notes with the chart.
 
 ## Building and verifying 0.1
 
