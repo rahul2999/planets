@@ -16,3 +16,15 @@ test('reject malformed colors, text sizes and inherited names in restored prefer
   );
   expect(loadAppearance(s)).toEqual({ ...standard, light: { Moon: '#fff555' } });
 });
+
+test('restore smaller text and existing sizes, rejecting values outside the controls', () => {
+  const s = inMemory();
+  for (const scale of [50, 55, 80, 85, 100, 125]) {
+    s.setItem(key, JSON.stringify({ scale }));
+    expect(loadAppearance(s).scale).toBe(scale);
+  }
+  for (const scale of [49, 126, '50', 55.5, null]) {
+    s.setItem(key, JSON.stringify({ scale }));
+    expect(loadAppearance(s).scale).toBe(standard.scale);
+  }
+});

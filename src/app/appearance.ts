@@ -28,6 +28,7 @@ export const palette = [
   'enemy-text',
   ...planets,
 ];
+export const textSize = { min: 50, max: 125, step: 5 };
 export type Appearance = {
   scale: number;
   language: Language;
@@ -50,7 +51,10 @@ export function loadAppearance(store: StorageAccess): Appearance {
     const raw = JSON.parse(store.getItem(key) ?? 'null');
     if (!raw) return standard;
     return {
-      scale: Number.isInteger(raw.scale) && raw.scale >= 85 && raw.scale <= 125 ? raw.scale : 100,
+      scale:
+        Number.isInteger(raw.scale) && raw.scale >= textSize.min && raw.scale <= textSize.max
+          ? raw.scale
+          : 100,
       language: languages.includes(raw.language) ? raw.language : 'English',
       light: safeColors(raw.light),
       dark: safeColors(raw.dark),

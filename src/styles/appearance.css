@@ -1,0 +1,39 @@
+/* Keep the size control and reset action usable even at the smallest setting. */
+.modal-body:has(> .appearance-settings) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(85dvh - 2px);
+  padding: 0;
+  gap: 0;
+  font-size: max(14px, .92rem);
+}
+.modal-body:has(> .appearance-settings) > .row { padding: 6px 18px; }
+.modal-body:has(> .appearance-settings) h2 { font-size: 1.45em; }
+.appearance-actions { border-top: 1px solid var(--rule); }
+.appearance-actions button, .appearance-settings :is(label, summary, legend, .text-btn) { font-size: 1em; }
+.appearance-actions .primary { min-width: 110px; }
+.appearance-settings {
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 2px 18px 14px;
+}
+.appearance-settings > * { flex: none; }
+.appearance-settings p { font-size: .93em; }
+.appearance-settings :is(strong, legend, label) { font-weight: 600; }
+.text-size label { display: flex; align-items: center; justify-content: space-between; }
+.text-size strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.size-range { display: grid; grid-template-columns: 40px 1fr 40px; gap: 8px; align-items: center; }
+.size-range button { color: var(--accent); }
+.size-range input { margin: 0; padding: 0; accent-color: var(--accent); cursor: pointer; }
+.display-choices legend { padding: 0 0 5px; }
+.display-choices .segments { display: flex; flex-wrap: nowrap; }
+.display-choices .segments button { flex: 1 1 0; font-size: .93em; padding: 0 1px; min-width: 0; }
+.appearance-preview { padding: 10px; background: var(--canvas); border-radius: 10px; }
+@media (max-width: 360px) {
+  .modal-body:has(> .appearance-settings) > .row, .appearance-settings { padding-inline: 12px; }
+}
