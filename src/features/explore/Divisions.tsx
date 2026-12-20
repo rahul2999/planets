@@ -40,6 +40,7 @@ export function Divisions({ data }: { data: Sky }) {
         <h2>Divisional charts</h2>
         <div className="fields">
           <Choice
+            buttons
             label="Calculation"
             items={['Standard division', 'Subdivide', 'Custom D-N']}
             value={kind}
@@ -101,6 +102,7 @@ export function Divisions({ data }: { data: Sky }) {
             </p>
             <p>High divisions are especially sensitive to birth time and small differences in longitude.</p>
             <Choice
+              buttons
               label="Study this division"
               items={['Positions', 'Arudhas', 'Ashtakavarga', 'Yogas and Doshas']}
               value={scope}
@@ -133,6 +135,7 @@ export function Divisions({ data }: { data: Sky }) {
             {scope === 'Arudhas' && (
               <>
                 <Choice
+                  buttons
                   label="Ruler positions"
                   items={['Divisional', 'Natal']}
                   value={source}

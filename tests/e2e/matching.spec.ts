@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, button, fits, option } from './setup';
 
 test.beforeEach(start);
 test('compare without storing either birth, reverse the order and export both traditions', async ({
@@ -26,7 +26,7 @@ test('compare without storing either birth, reverse the order and export both tr
   expect((await download).suggestedFilename()).toBe('planets-matching.txt');
   await fits(page);
   await button(page, 'Reports').click();
-  await page.getByLabel('Report type').selectOption('Matching');
+  await option(page, 'Report type', 'Matching').click();
   await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
   await fits(page);
   await page.getByRole('link', { name: 'Saved' }).click();

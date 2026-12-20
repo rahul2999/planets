@@ -30,7 +30,7 @@ test('jump straight from the chart overview to the matches, houses and advanced 
       .getByRole('button', { name: /Rasi Dashas/ })
       .click();
     await expect(option(page, 'Advanced tool', 'Rasi Dashas')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByLabel('Sign system')).toHaveValue('Kalachakra');
+    await expect(option(page, 'Sign system', 'Kalachakra')).toHaveAttribute('aria-pressed', 'true');
     await fits(page);
   }
 });
@@ -60,21 +60,20 @@ test('a search opens the precise sign system and keeps the event when switching'
   await field.fill('Brahma');
   await expect(page.getByRole('dialog').getByRole('button', { name: /Jaimini roles/ })).toBeVisible();
   await field.press('Enter');
-  await expect(page.getByLabel('Sign system')).toHaveValue('Brahma');
+  await expect(option(page, 'Sign system', 'Brahma')).toHaveAttribute('aria-pressed', 'true');
   await button(page, 'Tools').click();
   await field.fill('Sthira');
   await field.press('Enter');
-  const system = page.getByLabel('Sign system');
-  await expect(system).toHaveValue('Sthira');
+  await expect(option(page, 'Sign system', 'Sthira')).toHaveAttribute('aria-pressed', 'true');
   await page.getByLabel('Event date').fill('2003-02-01');
-  await system.selectOption('Padanaathaamsa');
+  await option(page, 'Sign system', 'Padanaathaamsa').click();
   await expect(page.getByLabel('Period division')).toHaveValue('D9');
-  await system.selectOption('Rudramsa Mandooka');
+  await option(page, 'Sign system', 'Rudramsa Mandooka').click();
   await expect(page.getByText(/D11 only/)).toBeVisible();
   await button(page, 'Tools').click();
   await field.fill('Ubhaya Paryaya');
   await field.press('Enter');
-  await expect(system).toHaveValue('Ubhaya Paryaaya');
+  await expect(option(page, 'Sign system', 'Ubhaya Paryaaya')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByLabel('Period division')).toHaveValue('D6');
   await expect(page.getByLabel('Event date')).toHaveValue('2003-02-01');
   await expect(page.getByRole('region', { name: 'Running signs' })).toBeVisible();
@@ -86,16 +85,15 @@ test('search lunar day periods, then switch from a planetary to a sign entry', a
   const field = page.getByLabel('Find a chart tool');
   await field.fill('Tithi Ashtottari');
   await field.press('Enter');
-  const picker = page.getByRole('combobox', { name: 'Dasha system', exact: true });
-  await expect(picker).toHaveValue('Tithi Ashtottari');
+  await expect(option(page, 'Dasha system', 'Tithi Ashtottari')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText(/Kalachakra lunar-day lord/)).toBeVisible();
-  await picker.selectOption('Moola');
+  await option(page, 'Dasha system', 'Moola').click();
   await page.getByLabel('Moola reference').selectOption('Lagna, Moon or Sun');
   await expect(page.getByRole('region', { name: 'Periods at event' })).toContainText('Deha');
-  await picker.selectOption('Tara');
+  await option(page, 'Dasha system', 'Tara').click();
   await expect(page.getByLabel('Starting star from')).toHaveCount(0);
-  await picker.selectOption('Rasi-Bhukta Vimshottari');
-  await page.getByLabel('Inspect period').selectOption('Antardasha');
+  await option(page, 'Dasha system', 'Rasi-Bhukta Vimshottari').click();
+  await option(page, 'Inspect period', 'Antardasha').click();
   await expect(page.getByRole('region', { name: 'Subperiods' }).getByRole('row')).toHaveCount(13);
   await page.getByText(/Period entry chart/).click();
   await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();

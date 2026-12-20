@@ -46,7 +46,7 @@ export function KP({ data }: { data: Sky }) {
       <section className="panel report">
         <h2>Prasna Lagna</h2>
         <div className="fields">
-          <Choice label="Number system" items={['108', '249', '1800']} value={scale} set={set} />
+          <Choice buttons label="Number system" items={['108', '249', '1800']} value={scale} set={set} />
           <label>
             Question number
             <input type="number" min="1" max={scale} value={number} onChange={(e) => edit(e.target.value)} />

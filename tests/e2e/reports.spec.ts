@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, button, fits, option } from './setup';
 test.beforeEach(start);
 test('preview omits identifying text by default and fits one page on both paper sizes', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
@@ -30,7 +30,7 @@ test('preview omits identifying text by default and fits one page on both paper 
       await page.emulateMedia({ media: 'screen' });
     }
   }
-  await page.getByLabel('Report type').selectOption('Yogas and Doshas');
+  await option(page, 'Report type', 'Yogas and Doshas').click();
   await expect(preview).toContainText('Matched Yogas and Doshas · 7');
   await expect(preview).toContainText('Gaja Kesari');
   await expect(preview).toContainText('Potential benefit');
@@ -40,11 +40,11 @@ test('preview omits identifying text by default and fits one page on both paper 
   await page.emulateMedia({ media: 'print' });
   await expect(preview.getByText('Gaja Kesari', { exact: true })).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
-  await page.getByLabel('Report type').selectOption('One-page chart');
+  await option(page, 'Report type', 'One-page chart').click();
   await expect(preview).not.toContainText('Gaja Kesari');
   await page.getByLabel('Include names', { exact: true }).check();
   await expect(preview).toContainText('Example person');
-  await page.getByLabel('Report type').selectOption('Detailed Kundli');
+  await option(page, 'Report type', 'Detailed Kundli').click();
   await expect(preview).toContainText('Shadbala');
   await expect(preview).not.toContainText('Private example');
   await page.getByLabel('Notes and events').check();

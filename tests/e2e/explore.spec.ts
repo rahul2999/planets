@@ -11,30 +11,52 @@ test.beforeEach(async ({ page }) => {
   await button(page, 'Explore').click();
 });
 
+test('long tool rows support swiping, scroll buttons and keyboard navigation', async ({ page }) => {
+  const first = option(page, 'Advanced tool', 'Divisions');
+  const last = option(page, 'Advanced tool', 'KP & Prasna');
+  const left = button(page, 'Scroll Advanced tool left');
+  await expect(left).toBeDisabled();
+  await button(page, 'Scroll Advanced tool right').click();
+  await expect(left).toBeEnabled();
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await left.click();
+  await expect(left).toBeDisabled();
+  await first.press('End');
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 0.95 });
+  await last.press('Enter');
+  await expect(last).toHaveAttribute('aria-pressed', 'true');
+  await last.press('Home');
+  await expect(first).toBeFocused();
+  await first.press('ArrowRight');
+  await expect(option(page, 'Advanced tool', 'Strengths')).toBeFocused();
+  await fits(page);
+});
+
 test('subdivide, change Hora and inspect a custom chart', async ({ page }) => {
   await page.getByLabel('First division').selectOption('D2');
   await page.getByLabel('Division method').selectOption('Kashinatha');
-  await page.getByRole('combobox', { name: 'Calculation', exact: true }).selectOption('Subdivide');
+  await option(page, 'Calculation', 'Subdivide').click();
   await page.getByLabel('Then divide by').selectOption('D144');
   await expect(page.getByRole('heading', { name: /D2 × D144/ })).toBeVisible();
   await fits(page);
-  await page.getByRole('combobox', { name: 'Calculation', exact: true }).selectOption('Custom D-N');
+  await option(page, 'Calculation', 'Custom D-N').click();
   await page.getByLabel('Division number').fill('301');
   await expect(page.getByText(/Enter a whole number/)).toBeVisible();
   await page.getByLabel('Division number').fill('300');
   await page.getByLabel('Count from').selectOption('Natal');
   await page.getByLabel('Starting offsets').selectOption('Odd/even · 1/11');
-  await page.getByLabel('Study this division').selectOption('Arudhas');
+  await option(page, 'Study this division', 'Arudhas').click();
   await expect(page.getByRole('region', { name: 'Arudha Padas' }).getByRole('row')).toHaveCount(13);
   await expect(page.getByRole('region', { name: 'Planet projections' }).getByRole('row')).toHaveCount(10);
-  await page.getByLabel('Ruler positions').selectOption('Natal');
+  await option(page, 'Ruler positions', 'Natal').click();
   await expect(page.getByRole('region', { name: 'Planet projections' })).toContainText('Rahu');
   await fits(page);
-  await page.getByLabel('Study this division').selectOption('Ashtakavarga');
+  await option(page, 'Study this division', 'Ashtakavarga').click();
   await expect(page.getByRole('region', { name: 'Ashtakavarga scores' })).toBeVisible();
   await fits(page);
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.getByLabel('Study this division').selectOption('Yogas and Doshas');
+  await option(page, 'Study this division', 'Yogas and Doshas').click();
   await expect(page.getByRole('heading', { name: 'Yogas and Doshas' })).toBeVisible();
   await fits(page);
 });
@@ -51,7 +73,7 @@ test('KP subs, quadrant settings and numbered Prasna', async ({ page }) => {
   );
   await page.getByLabel('Question number').fill('250');
   await expect(page.getByText(/Choose a whole number/)).toBeVisible();
-  await page.getByLabel('Number system').selectOption('1800');
+  await option(page, 'Number system', '1800').click();
   await page.getByLabel('Question number').fill('1800');
   await expect(page.getByRole('region', { name: 'Prasna divisions' }).getByRole('row')).toHaveCount(17);
   await fits(page);
@@ -69,7 +91,7 @@ test('change observation settings and calculate monthly tables locally', async (
   await expect(page.getByRole('region', { name: 'At chart time' }).getByRole('row')).toHaveCount(11);
   await page.getByLabel('Calendar month').fill('2024-02');
   await expect(page.getByRole('region', { name: /Panchang · 2024-02/ }).getByRole('row')).toHaveCount(30);
-  await page.getByLabel('Monthly view').selectOption('Exact transits');
+  await option(page, 'Monthly view', 'Exact transits').click();
   await page.getByLabel('Filter rows').fill('H8');
   await expect(page.getByRole('region', { name: 'Exact transits' })).toContainText('210°');
   await fits(page);
@@ -104,14 +126,14 @@ test('inspect moving points and compare clocks', async ({ page }) => {
 
 test('find running periods and scale a term', async ({ page }) => {
   await option(page, 'Advanced tool', 'Dashas').click();
-  await page.getByLabel('Dasha system').selectOption('Yogini');
+  await option(page, 'Dasha system', 'Yogini').click();
   await page.getByLabel('Starting star from').selectOption('Gulika');
   await page.getByLabel('Event date').fill('2000-01-02');
   await page.getByLabel('Year measure').selectOption('360 Tithis');
   await expect(page.getByRole('region', { name: 'Periods at event' })).toContainText('Deha');
   await page.getByLabel('Cycle length').selectOption('Days');
   await page.getByLabel('Term length').fill('365');
-  await page.getByLabel('Inspect period').selectOption('Antardasha');
+  await option(page, 'Inspect period', 'Antardasha').click();
   await page.getByText(/Period entry chart/).click();
   await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();
   await fits(page);
@@ -124,7 +146,7 @@ test('compare a natal and transit division and find changes on both sides', asyn
   await page.getByLabel('Transit day').fill('2024-02-01');
   await page.getByLabel('Birth division').selectOption('D9');
   await page.getByLabel('Transit division').selectOption('D10');
-  await page.getByLabel('Calendar measure').selectOption('Kakshya');
+  await option(page, 'Calendar measure', 'Kakshya').click();
   await page.getByRole('button', { name: /2024-02-29 · Kakshya/ }).click();
   await expect(page.getByLabel('Transit day')).toHaveValue('2024-02-29');
   await expect(page.getByRole('region', { name: 'Transit scores' })).toContainText('Murthi');
@@ -135,9 +157,9 @@ test('compare strengths and highlight relationships in a divisional chart', asyn
   await option(page, 'Advanced tool', 'Strengths').click();
   await page.getByLabel('Study division').selectOption('D9');
   await page.getByLabel('Study planet').selectOption('Saturn');
-  await page.getByRole('combobox', { name: 'Highlight', exact: true }).selectOption('Relationships');
+  await option(page, 'Highlight', 'Relationships').click();
   await expect(page.locator('.study-grid .friend,.study-grid .enemy,.study-grid .neutral')).toHaveCount(6);
-  await page.getByLabel('Inspect weights').selectOption('Shad');
+  await option(page, 'Inspect weights', 'Shad').click();
   await expect(page.getByRole('region', { name: /Saturn · Shad/ }).getByRole('row')).toHaveCount(7);
   await expect(page.getByRole('region', { name: 'Amsa rulers' }).getByRole('row')).toHaveCount(17);
   await fits(page);
@@ -148,7 +170,7 @@ test('find a natal Saham and compare annual period starts', async ({ page }) => 
   await page.getByText(/Tajaka Sahams/).click();
   await expect(page.getByRole('region', { name: '36 Sahams' }).getByRole('row')).toHaveCount(37);
   await option(page, 'Advanced tool', 'Events').click();
-  await page.getByLabel('Find event').selectOption('Target longitude');
+  await option(page, 'Find event', 'Target longitude').click();
   await page.getByLabel('Moving body').selectOption('Moon');
   await page.getByLabel('Natal point or sign start').selectOption('Vivaha Saham');
   await page.getByLabel('Extra arcminutes').fill('-30');
@@ -173,9 +195,9 @@ test('change Narayana strengths and examine a Kalachakra period', async ({ page 
   await page.getByLabel('D10 Scorpio lord').selectOption('Ketu');
   await page.getByLabel('First sign').selectOption('Leo');
   await expect(page.getByText(/Starts in Leo/)).toBeVisible();
-  await page.getByLabel('Sign system').selectOption('Kalachakra');
+  await option(page, 'Sign system', 'Kalachakra').click();
   await expect(page.getByRole('region', { name: 'Running signs' })).toContainText('Deha');
-  await page.getByLabel('Inspect sign period').selectOption('Antardasha');
+  await option(page, 'Inspect sign period', 'Antardasha').click();
   await page.getByText(/Sign entry ·/).click();
   await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Major sign periods' }).getByRole('row')).toHaveCount(10);
@@ -184,19 +206,18 @@ test('change Narayana strengths and examine a Kalachakra period', async ({ page 
 
 test('compare the eight Chakra views on a small screen', async ({ page }) => {
   await option(page, 'Advanced tool', 'Chakras').click();
-  const picker = page.getByRole('combobox', { name: 'Chakra', exact: true });
   await expect(page.getByRole('region', { name: 'Three references' })).toBeVisible();
   for (const name of ['Kota', 'Kalachakra', 'Surya Kalanala', 'Chandra Kalanala', 'Shoola']) {
-    await picker.selectOption(name);
+    await option(page, 'Chakra', name).click();
     await page.getByLabel('Starting star').selectOption('Abhijit');
     await expect(page.getByRole('region', { name: 'Star placements' }).getByRole('row').nth(1)).toContainText(
       'Abhijit',
     );
     await fits(page);
   }
-  await picker.selectOption('Sarvatobhadra');
+  await option(page, 'Chakra', 'Sarvatobhadra').click();
   await expect(page.locator('svg.chakra rect')).toHaveCount(81);
-  await picker.selectOption('Tripataki');
+  await option(page, 'Chakra', 'Tripataki').click();
   await page.getByLabel('Year of life').fill('41');
   await expect(
     page.getByRole('region', { name: 'Annual progressions' }).getByRole('row').filter({ hasText: 'Ketu' }),

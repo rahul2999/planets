@@ -73,7 +73,7 @@ export function Transits({ data: s }: { data: Sky }) {
           />
         </label>
         <Choice label="Track planet" items={planets.slice(0, 7)} value={planet} set={select} />
-        <Choice label="Calendar measure" items={metrics} value={metric} set={setMetric} />
+        <Choice buttons label="Calendar measure" items={metrics} value={metric} set={setMetric} />
       </div>
       <p>
         Local noon · {s.site.zone}. Each bar shows the selected value. Vedha counts blockers. Tara shows the

@@ -201,7 +201,7 @@ export function SignPeriods({
     <section className="panel report">
       <h2>Sign periods</h2>
       <div className="fields">
-        <Choice label="Sign system" value={system} items={choices} set={pick} />
+        <Choice buttons label="Sign system" value={system} items={choices} set={pick} />
         {kala ? (
           <Choice label="Kalachakra seed" items={Object.keys(origins)} set={start} value={seed} />
         ) : system === 'Rudramsa Mandooka' ? null : (
@@ -316,6 +316,7 @@ export function SignPeriods({
             ])}
           />
           <Choice
+            buttons
             label="Inspect sign period"
             items={levels.slice(0, path.length)}
             value={levels[depth] ?? levels[0]}

@@ -433,12 +433,21 @@ dialog:has(.historical) {width:min(94%,650px)}
 
 .button-row {min-width:0;max-width:100%;width:100%}
 .button-row legend {font-weight:550;font-size:.85rem;padding:0 0 4px}
-.button-row > div {display:flex;position:relative;gap:5px;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.row-frame {display:flex;align-items:center;gap:3px}
+.row-options {display:flex;position:relative;gap:5px;width:max-content;min-width:100%}
+.row-window {min-width:0;flex:1;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
 .button-row button {flex:0 0 auto;white-space:nowrap;border-radius:9px;padding:0 12px;min-height:40px;border:1px solid var(--rule);font-size:.86rem;background:var(--paper);color:var(--ink)}
 .button-row button[aria-pressed=true] {background:var(--action);color:var(--contrast);border-color:var(--action)}
 .button-row button:focus-visible {outline-offset:-4px}
 .button-row button:hover:not([aria-pressed=true]) {background:var(--wash)}
 .jump-row {margin:6px 0 10px}
-.card-options > div {gap:0;background:var(--canvas);border-radius:9px;padding:2px}
+.card-options .row-options {gap:0;background:var(--canvas);border-radius:9px;padding:2px}
 .card-options button {background:transparent;border:none;min-width:40px;flex:1 0 auto;font-size:.8rem;min-height:38px;padding-inline:3px}
 .workspace :is(h2,h3)[id] {scroll-margin-top:56px}
+
+.fields > .button-row {flex:1 0 100%;grid-column:1/-1}
+.button-row:has(legend) {margin-block:4px 8px}
+.fields > .button-row:has(legend) {margin-block:0}
+.button-row:has(legend) button {min-height:38px;font-size:.84rem;padding-inline:11px}
+.button-row .row-frame button.row-scroll {display:grid;place-items:center;flex:0 0 32px;min-width:0;padding:0;color:var(--action);background:var(--wash);border:0}
+.button-row .row-scroll:disabled {opacity:.35}

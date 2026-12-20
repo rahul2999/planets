@@ -206,7 +206,9 @@ function Results({
             </div>
             <div>
               <dt>Ayanamsa</dt>
-              <dd>{data.offset.toFixed(5)}°</dd>
+              <dd>
+                {data.offset.toFixed(5)}° · {degrees(data.offset)}
+              </dd>
             </div>
             <div>
               <dt>Ascendant</dt>
@@ -272,9 +274,6 @@ function Results({
         </Suspense>
       )}
       {tab === 'Positions' && <Details data={data} approximate={birth.precision === 'Approximate'} />}
-      <p className="caption">
-        {position(data.asc)} Lagna · {degrees(data.offset)} {settings.zodiac}
-      </p>
     </References>
   );
 }

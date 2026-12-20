@@ -41,6 +41,7 @@ export function Month({ site, settings, at }: Pick<MonthInput, 'site' | 'setting
           />
         </label>
         <Choice
+          buttons
           label="Monthly view"
           items={views}
           value={view}

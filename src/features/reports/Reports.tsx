@@ -1,3 +1,4 @@
+import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
 import { dateISO } from '../../astrology/calendar';
 import { options, type Division } from '../../astrology/divisions';
@@ -93,28 +94,23 @@ export function Reports({
           </button>
         </div>
         <div className="fields">
-          <label>
-            Report type
-            <select
-              value={preset}
-              onChange={(e) => {
-                const k = e.target.value;
-                pick(k);
-                if (presets[k]) include(presets[k]);
-                if (k === 'One-page chart') {
-                  choose(['D1', 'D9']);
-                  note(false);
-                  show(false);
-                  name(false);
-                  draw('North Indian');
-                }
-              }}
-            >
-              {[...Object.keys(presets), 'Custom'].map((k) => (
-                <option key={k}>{k}</option>
-              ))}
-            </select>
-          </label>
+          <ButtonRow
+            caption
+            label="Report type"
+            value={preset}
+            set={(k) => {
+              pick(k);
+              if (presets[k]) include(presets[k]);
+              if (k === 'One-page chart') {
+                choose(['D1', 'D9']);
+                note(false);
+                show(false);
+                name(false);
+                draw('North Indian');
+              }
+            }}
+            items={[...Object.keys(presets), 'Custom']}
+          />
           <label>
             Chart format
             <select value={style} onChange={(e) => draw(e.target.value as Style)}>
