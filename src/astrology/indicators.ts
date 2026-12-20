@@ -30,6 +30,12 @@ export function karakas(data: Sky, eight = false) {
   });
 }
 
+export function projection(source: number, via: number) {
+  const projected = (2 * via - source + 12) % 12;
+  const adjusted = (projected - source) % 6 === 0;
+  return { index: (projected + (adjusted ? 9 : 0)) % 12, adjusted };
+}
+
 // Standard sign rulers, excluding nodes. Move ten signs inclusively from
 // the projected sign whenever it lands on the original axis.
 export function arudhas(data: Sky) {
@@ -38,9 +44,7 @@ export function arudhas(data: Sky) {
   return signs.map((_, i) => {
     const source = (first + i) % 12;
     const lord = lords[source];
-    const projected = (2 * p[lord] - source + 12) % 12;
-    const adjusted = (projected - source) % 6 === 0;
-    const index = (projected + (adjusted ? 9 : 0)) % 12;
+    const { index, adjusted } = projection(source, p[lord]);
     return {
       code: i === 0 ? 'AL' : i === 11 ? 'UL' : 'A' + (i + 1),
       source,

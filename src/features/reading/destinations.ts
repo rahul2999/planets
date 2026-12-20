@@ -19,6 +19,7 @@ export const extras = {
   Events: 'Returns, eclipses, ingresses and Saham searches',
   Ephemeris: 'Monthly positions, Panchang and transit tables',
   'Special points': 'Gulika, Hora, Sahams, Tara and Latta',
+  'Special degrees': 'Mrityu Bhaga, Pushkara Bhaga and Drekkana images',
   Chakras: 'Sudarsana, Kota, Sarvatobhadra and annual diagrams',
   'KP & Prasna': 'Star lords, sub-lords and numbered questions',
 };
@@ -29,7 +30,9 @@ export const sections = {
     ['power', 'Shadbala', 'Strength, Ishta, Kashta and Bhava Bala'],
     ['aspects', 'Aspects', 'Conjunctions and planetary relationships'],
     ['karakas', 'Chara Karakas', 'Seven or eight planets'],
+    ['jaimini', 'Jaimini roles', 'Brahma, Rudra and Maheswara'],
     ['arudhas', 'Arudha Padas', 'House projections'],
+    ['graha', 'Graha Arudhas', 'Primary and dual planet projections'],
     ['navatara', 'Navatara', 'Nine stars from the Moon'],
     ['bindus', 'Ashtakavarga', 'Bindus, reductions and Pindas'],
   ],

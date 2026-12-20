@@ -4,6 +4,7 @@ import { Divisions } from './Divisions';
 import { KP } from './KP';
 import { Ephemeris } from './Ephemeris';
 import { Events } from './Events';
+import { Degrees } from './Degrees';
 import { Points } from './Points';
 import { Periods } from './Periods';
 import { Transits } from './Transits';
@@ -17,6 +18,7 @@ const tools = {
   Gochar: Transits,
   Dashas: Periods,
   'Special points': Points,
+  'Special degrees': Degrees,
   Events: Events,
   Ephemeris: Ephemeris,
   Divisions,
