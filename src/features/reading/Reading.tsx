@@ -162,6 +162,12 @@ function Results({
               </select>
             </label>
           </div>
+          {settings.zodiac === 'Deva-datta (approx.)' && (
+            <p>
+              Approximate J2000 origin of 23°39′, advanced with precession. Use Custom for a different epoch
+              value.
+            </p>
+          )}
           <Profiles data={data} set={setSettings} />
           <dl>
             {!hidden && (

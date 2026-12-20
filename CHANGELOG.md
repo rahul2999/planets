@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Explore Gregorian and Julian charts from 5400 BCE to 5400 CE.
+- Enter Universal Time, local mean time or a fixed offset.
+- Try the approximate Deva-datta setting.
+
+## Planetary periods
+
 - Search for six more planetary and lunar-day periods.
 - Choose the starting reference for Moola.
 - See the signs and transits within a Vimshottari period.

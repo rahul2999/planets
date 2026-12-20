@@ -12,7 +12,7 @@ In this view, studying a division uses its positions for the existing Yoga rules
 
 ## Scope to verify
 
-The larger feature list spans several independent calculation traditions. This page records implemented methods as they land. Do not infer support from the availability of a similarly named chart. In particular the existing astronomical engine, city catalogue and date range do not imply a modern NASA ephemeris, the Makaranda tables, 2.5 million places or dates from 5400 BCE to 5400 CE. The full catalogue of 184 named Yogas and the two historical Nadi name tables require reference definitions.
+The larger feature list spans several independent calculation traditions. This page records implemented methods as they land. Do not infer support from the availability of a similarly named chart. In particular the existing astronomical engine and city catalogue do not provide a modern NASA ephemeris, the Makaranda tables or 2.5 million places. The alternative definition of Vyatipata remains unverified. The full catalogue of 184 named Yogas and the two historical Nadi name tables require reference definitions.
 
 ## House references and KP
 
@@ -22,7 +22,7 @@ KP uses the selected anchor of each house. Vimshottari proportions subdivide eac
 
 ## Observation settings and monthly tables
 
-Topocentric positions subtract a sea-level observer in the Earth equatorial frame. Geometric positions use simultaneous heliocentric vectors and the geometric Moon. Apparent positions use the existing light-time and aberration conventions. The node axis stays geocentric. Fagan-Bradley and Usha-Shashi use J2000 offsets of 24.740300° and 20.057541° with the same precession and nutation convention as the other fixed epochs. Tropical has zero offset. Sunrise choices use the apparent upper limb, geometric center, or a geometric upper limb with a fixed 16 arcminute radius. Phase searches for the month name and eclipse searches retain their astronomical definitions.
+Topocentric positions subtract a sea-level observer in the Earth equatorial frame. Geometric positions use simultaneous heliocentric vectors and the geometric Moon. Apparent positions use the existing light-time and aberration conventions. The node axis stays geocentric. Fagan-Bradley and Usha-Shashi use J2000 offsets of 24.740300° and 20.057541° with the same precession and nutation convention as the other fixed epochs. The approximate Deva-datta preset uses a rounded J2000 origin of 23°39′. A different convention can be entered in Custom. Tropical has zero offset. Sunrise choices use the apparent upper limb, geometric center, or a geometric upper limb with a fixed 16 arcminute radius. Phase searches for the month name and eclipse searches retain their astronomical definitions.
 
 Open a daily Panchang or choose Explore → Ephemeris. The monthly tables use the site's civil time zone. Exact transits refine changes bracketed three hours apart, including directed partial aspects. A short reversal can fall between samples. The filter applies to CSV downloads. The motion table uses centered differences five minutes on either side of the chart time.
 
@@ -112,3 +112,11 @@ Search **Tools** for a period by name. An exact name comes first within a group,
 - Moola compares the chosen references by sign strength. Count forward from each placement to the root sign, using Aquarius and Scorpio for the nodes. Subtract this distance in signs from the Vimshottari length, adjusting by one for exaltation or debility outside the root sign. Use the magnitude, and the full weight for zero. The second pass completes each planet’s original weight.
 - Atmakaraka Kendradi Graha groups by the eight-body Atmakaraka’s sign. Count Chara years with the larger count for planets ruling two signs. For all three grouped systems the reference sign’s parity orders the house groups, with Saturn giving forward order and Ketu reverse. Subperiods repeat the weighted sequence starting with their parent.
 - Rasi-Bhukta Vimshottari uses the natal sign of the major lord as the first of twelve equal sign periods. Each deeper level starts with its parent sign. Period labels and transit houses follow the change from planets to signs.
+
+## Historical charts
+
+Choose **Home → Optional details → Julian and historical dates** or search Tools for **Historical chart**. From Home the tool starts at noon UT on 1 January 2000 with the selected coordinates if available. From Tools it starts at the open chart’s instant, coordinates and calculation settings. Choose either calendar for the entire range, including before its historical introduction. Switching calendars reinterprets the typed fields. The alternate calendar date appears alongside the Julian day number.
+
+The year range is 1–5400 in each era, with 1 BCE immediately preceding 1 CE. Use UT, local mean solar time (four minutes per degree east), or a fixed offset in minutes east of UT, negative for west. No historical time zone is guessed. Planetary positions, Earth rotation and precession are extrapolated far beyond the modern range. Conversion tests cover both calendars, the Julian day epoch, the calendar reform and the absence of year zero. Checking for finite positions at the range limits does not establish their astronomical accuracy.
+
+Explore any named division and choose the first house separately. The historical view is temporary. The standard birth form, saved records, reports and event searches retain their existing date limits.
