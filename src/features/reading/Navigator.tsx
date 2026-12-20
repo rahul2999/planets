@@ -1,5 +1,6 @@
 import { useState, useLayoutEffect, useRef } from 'react';
 import { Search, ChevronRight } from 'lucide-react';
+import { focusOption } from '../../components/ButtonRow';
 import { Modal } from '../../components/Modal';
 import { directory, tabs, type Navigate, type Destination } from './destinations';
 function Finder({ go, close }: { go: Navigate; close: () => void }) {
@@ -89,7 +90,7 @@ export function Navigator({ dest, go }: { dest: Destination; go: Navigate }) {
   return (
     <>
       <div className="reading-nav no-print">
-        <fieldset aria-label="Chart tools">
+        <fieldset aria-label="Chart tools" onKeyDown={focusOption}>
           {tabs.slice(0, 2).map((t) => (
             <button type="button" key={t} aria-pressed={dest.tab === t} onClick={() => go({ tab: t })}>
               {t}

@@ -11,6 +11,28 @@ test.beforeEach(async ({ page }) => {
   await button(page, 'Explore').click();
 });
 
+test('long tool rows support swiping, scroll buttons and keyboard navigation', async ({ page }) => {
+  const first = option(page, 'Advanced tool', 'Divisions');
+  const last = option(page, 'Advanced tool', 'KP & Prasna');
+  const left = button(page, 'Scroll Advanced tool left');
+  await expect(left).toBeDisabled();
+  await button(page, 'Scroll Advanced tool right').click();
+  await expect(left).toBeEnabled();
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await left.click();
+  await expect(left).toBeDisabled();
+  await first.press('End');
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 0.95 });
+  await last.press('Enter');
+  await expect(last).toHaveAttribute('aria-pressed', 'true');
+  await last.press('Home');
+  await expect(first).toBeFocused();
+  await first.press('ArrowRight');
+  await expect(option(page, 'Advanced tool', 'Strengths')).toBeFocused();
+  await fits(page);
+});
+
 test('subdivide, change Hora and inspect a custom chart', async ({ page }) => {
   await page.getByLabel('First division').selectOption('D2');
   await page.getByLabel('Division method').selectOption('Kashinatha');

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Switch between Dashas, Chakra views and reports with a tap.
+- Use the side arrows or swipe to see more study choices.
+- Find the ascendant and both angle formats together in chart details.
+
+## Chart buttons
+
 - Tap a chart style to change it on any screen.
 - Jump to sections in Analysis, Positions and Timing.
 - Swipe through the tools in Explore and tap one to open it.
