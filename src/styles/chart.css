@@ -99,8 +99,6 @@ svg text {
 .edit-line { display: flex; align-items: center; font-size: .85rem; min-height: 50px; border-top: 1px solid var(--rule); }
 .edit-line span:nth-child(2) { flex: 1; overflow-wrap: anywhere; }
 .grip { touch-action: none; cursor: grab; padding: 9px 6px 9px 0; }
-.check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
-.check input { min-height: 0; width: 20px; height: 20px; margin: 0; }
 .choices button span { overflow-wrap: anywhere; }
 .choices button span small { display: block; font-weight: normal; }
 @container (max-width: 450px) {
@@ -199,4 +197,16 @@ svg text {
   .chart .columns .house-column {font-size:0}
   .chart .columns .house-column::after {content:"H"; font-size:.7rem}
   .chart .positions .line {font-size:.79rem}
+}
+
+.reading-panels { container-type: inline-size; }
+.panel-order { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) 88px; }
+.panel-order .binary-choice { gap: 2px; }
+.panel-order .binary-choice label { min-width: 44px; }
+@media (max-width: 360px) {
+  .modal-body:has(.reading-panels) { padding-inline: 10px; }
+}
+@container (width < calc(180px + 5rem)) {
+  .panel-order { grid-template-columns: minmax(0, 1fr); }
+  .panel-order > div + div { justify-self: end; }
 }

@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { Modal } from '../../components/Modal';
 import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { ArrowRight, ChevronDown, Plus, Orbit } from 'lucide-react';
@@ -193,10 +194,9 @@ export function BirthForm({
           <Plus />
           Optional details
         </summary>
-        <label className="check">
-          <input type="checkbox" checked={typed} onChange={(e) => type(e.target.checked)} />
+        <BinaryChoice value={typed} set={type}>
           Type a 12- or 24-hour time
-        </label>
+        </BinaryChoice>
         <label>
           Name
           <input maxLength={80} value={birth.name} onChange={(e) => change({ name: e.target.value })} />

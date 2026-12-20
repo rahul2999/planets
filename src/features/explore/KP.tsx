@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { useState } from 'react';
 import { chain, classical, nadi, prasna } from '../../astrology/kp';
 import { planets, position, type Sky } from '../../astrology/sky';
@@ -53,10 +54,9 @@ export function KP({ data }: { data: Sky }) {
           </label>
         </div>
         {scale === '1800' && (
-          <label className="check">
-            <input type="checkbox" checked={uniform} onChange={(e) => choose(e.target.checked)} />
+          <BinaryChoice value={uniform} set={choose}>
             Uniform Nadi parts
-          </label>
+          </BinaryChoice>
         )}
         {r ? (
           <>

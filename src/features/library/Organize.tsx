@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { useState } from 'react';
 import { Modal } from '../../components/Modal';
 import { useSession } from '../../app/session';
@@ -47,14 +48,9 @@ export function Organize({
         Tags
         <input value={b.tags ?? ''} maxLength={240} onChange={(e) => update({ tags: e.target.value })} />
       </label>
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={!!b.favourite}
-          onChange={(e) => update({ favourite: e.target.checked })}
-        />
+      <BinaryChoice value={!!b.favourite} set={(enabled) => update({ favourite: enabled })}>
         Favourite
-      </label>
+      </BinaryChoice>
       <label>
         Notes
         <textarea value={b.notes} maxLength={2000} onChange={(e) => update({ notes: e.target.value })} />

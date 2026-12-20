@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Choose On or Off with radio buttons throughout the app.
+- Turn on several chart or report options together.
+- Track completed features with checkboxes in the roadmap.
+
+## Nakshatras in every chart
+
 - See Nakshatras, Padas and lords in each chart.
 - Tap the stars to see all 27 Nakshatras and their occupants.
 - Check planetary star aspects alongside Latta.

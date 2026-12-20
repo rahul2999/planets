@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits, option } from './setup';
+import { start, radio, button, fits, option } from './setup';
 
 test.beforeEach(start);
 
@@ -16,7 +16,7 @@ test('layout editing preserves the reading order, style and named copies', async
   await option(page, 'D10 display options', 'South Indian').click();
   await button(page, 'Edit layout').click();
   await button(page, 'Move D10 up').click();
-  await page.getByLabel('Two columns on wider screens').check();
+  await radio(page, 'Two columns on wider screens').check();
   await button(page, 'Apply changes').click();
   await page.locator('.toolbar button').first().click();
   await page.getByLabel('Layout name').fill('Custom');

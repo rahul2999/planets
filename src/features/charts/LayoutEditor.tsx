@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, X } from 'lucide-react';
 import { Modal } from '../../components/Modal';
@@ -81,26 +82,23 @@ export function LayoutEditor({
           </div>
         ))}
       </div>
-      <details>
+      <details className="reading-panels">
         <summary>Reading panels</summary>
         <p>
-          Show extra details after the charts for a calculated birth. Uncheck and add a panel again to put it
-          last.
+          Choose which panels appear below your charts. Turn a panel off and back on to move it to the end.
         </p>
         {[...included, ...panels.filter((p) => !included.includes(p))].map((p) => {
           const i = included.indexOf(p);
           return (
-            <div key={p} className="row">
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={i >= 0}
-                  onChange={() =>
-                    setDraft({ ...draft, panels: i < 0 ? [...included, p] : included.filter((k) => k !== p) })
-                  }
-                />
+            <div key={p} className="panel-order">
+              <BinaryChoice
+                value={i >= 0}
+                set={(enabled) =>
+                  setDraft({ ...draft, panels: enabled ? [...included, p] : included.filter((k) => k !== p) })
+                }
+              >
                 {p}
-              </label>
+              </BinaryChoice>
               {i >= 0 && (
                 <div>
                   <button
@@ -127,14 +125,9 @@ export function LayoutEditor({
           );
         })}
       </details>
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={draft.columns}
-          onChange={(e) => setDraft({ ...draft, columns: e.target.checked })}
-        />
+      <BinaryChoice value={draft.columns} set={(enabled) => setDraft({ ...draft, columns: enabled })}>
         Two columns on wider screens
-      </label>
+      </BinaryChoice>
       <button type="button" className="primary" onClick={() => apply(draft)}>
         Apply changes
       </button>

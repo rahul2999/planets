@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../components/BinaryChoice';
 import { useState, useCallback } from 'react';
 import { sample } from '../astrology/chart';
 import { Minus, Plus } from 'lucide-react';
@@ -152,14 +153,9 @@ export function Display({
           value={draft.spacing}
           set={(spacing) => edit({ ...draft, spacing })}
         />
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={draft.stripes}
-            onChange={(e) => edit({ ...draft, stripes: e.target.checked })}
-          />
+        <BinaryChoice value={draft.stripes} set={(enabled) => edit({ ...draft, stripes: enabled })}>
           Shade alternate rows
-        </label>
+        </BinaryChoice>
         <Choices
           label="Theme"
           options={themes}

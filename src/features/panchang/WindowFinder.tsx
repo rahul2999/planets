@@ -1,3 +1,4 @@
+import { BinaryChoice } from '../../components/BinaryChoice';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { useMemo, useState } from 'react';
 import { planets, type Settings } from '../../astrology/sky';
@@ -59,10 +60,9 @@ export function WindowFinder({
           </select>
         </label>
       </div>
-      <label className="check">
-        <input type="checkbox" checked={avoid} onChange={(e) => setAvoid(e.target.checked)} />
+      <BinaryChoice value={avoid} set={setAvoid}>
         Exclude Rahu Kalam, Yamaganda and Gulika
-      </label>
+      </BinaryChoice>
       <p role="status">
         {matches.length} matching windows · {site.zone}
       </p>
