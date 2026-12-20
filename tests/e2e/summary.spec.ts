@@ -121,3 +121,45 @@ test('historical chart opens on the same instant as the birth chart', async ({ p
     'Mercury is in Sagittarius, house 7',
   );
 });
+
+test('mobile tables keep short row labels intact and in view while scrolling', async ({ page }) => {
+  await button(page, 'Analysis').click();
+  for (const width of [320, 375, 390, 450, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const name of [
+      'Arudha and sign aspects',
+      'Planet projections',
+      'Ashtakavarga scores',
+      'Karaka rankings',
+      'Tara Bala table',
+      'Shadbala components',
+      'Planetary aspects',
+    ]) {
+      const table = page.getByRole('region', { name, exact: true });
+      await expect(table).toBeVisible();
+      const stats = await table.evaluate((region) => {
+        region.scrollLeft = 0;
+        const row = region.querySelector('tbody th') as HTMLElement;
+        const x = row.getBoundingClientRect().left;
+        region.scrollLeft = region.scrollWidth;
+        const broken = Array.from(region.querySelectorAll('th:first-child'))
+          .filter((th) => {
+            const range = document.createRange();
+            range.selectNodeContents(th);
+            return (
+              !th.textContent?.trim().includes(' ') &&
+              new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top))).size > 1 &&
+              !th.querySelector('button')
+            );
+          })
+          .map((th) => th.textContent);
+        const moved = Math.abs(row.getBoundingClientRect().left - x);
+        region.scrollLeft = 0;
+        return { broken, moved };
+      });
+      expect(stats.broken, name).toEqual([]);
+      expect(stats.moved, name).toBeLessThan(1);
+    }
+    await fits(page);
+  }
+});
