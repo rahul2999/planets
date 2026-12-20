@@ -1,0 +1,74 @@
+export const tabs = [
+  'Charts',
+  'Summary',
+  'Timing',
+  'Analysis',
+  'Positions',
+  'Panchang',
+  'Compare',
+  'Reports',
+  'Explore',
+] as const;
+export type Tab = (typeof tabs)[number];
+export const extras = {
+  Divisions: 'Custom D-N, nested charts and alternative methods',
+  Strengths: 'Vimsopaka, Amsa rulers, Avasthas, aspects and Argala',
+  Dashas: 'Nakshatra periods, starting stars and event charts',
+  'Rasi Dashas': 'Narayana, Chara, Kalachakra and other sign periods',
+  Gochar: 'Transit calendar, overlays, Tara and Vedha',
+  Events: 'Returns, eclipses, ingresses and Saham searches',
+  Ephemeris: 'Monthly positions, Panchang and transit tables',
+  'Special points': 'Gulika, Hora, Sahams, Tara and Latta',
+  Chakras: 'Sudarsana, Kota, Sarvatobhadra and annual diagrams',
+  'KP & Prasna': 'Star lords, sub-lords and numbered questions',
+};
+export type Tool = keyof typeof extras;
+export const sections = {
+  Analysis: [
+    ['yoga-title', 'Yogas and Doshas', 'Matches, benefits and challenges'],
+    ['power', 'Shadbala', 'Strength, Ishta, Kashta and Bhava Bala'],
+    ['aspects', 'Aspects', 'Conjunctions and planetary relationships'],
+    ['karakas', 'Chara Karakas', 'Seven or eight planets'],
+    ['arudhas', 'Arudha Padas', 'House projections'],
+    ['navatara', 'Navatara', 'Nine stars from the Moon'],
+    ['bindus', 'Ashtakavarga', 'Bindus, reductions and Pindas'],
+  ],
+  Positions: [
+    ['places', 'Planetary positions', 'Longitude, motion, Nakshatra and Pada'],
+    ['houses', 'Bhava Chalit', 'House cusps and placements'],
+    ['all-vargas', 'All divisions', 'Compare signs across Vargas'],
+  ],
+  Timing: [
+    ['periods', 'Vimshottari', 'Current periods and timeline notes'],
+    ['transit-finder', 'Transit finder', 'Contacts, retrogrades, Saturn cycles and stations'],
+  ],
+} as const;
+export type Destination = { tab: Tab; anchor?: string; tool?: Tool };
+export type Navigate = (target: Destination) => void;
+export const tools = Object.keys(extras) as Tool[];
+type Entry = Destination & { name: string; description: string };
+const guides: Record<Tab, string> = {
+  Charts: 'Your chart stack, layout and first house',
+  Summary: 'Birth chart at a glance',
+  Timing: 'Periods and transits',
+  Analysis: 'Strengths, combinations and aspects',
+  Positions: 'Signs, degrees and houses',
+  Panchang: 'Tithi, sunrise, Hora and Muhurta calendar',
+  Compare: 'Compatibility, Ashtakoota and Porutham',
+  Reports: 'Print, save a PDF and choose sections',
+  Explore: 'Advanced chart tools',
+};
+export const directory: { name: string; items: Entry[] }[] = [
+  { name: 'Overview', items: tabs.map((tab) => ({ tab, name: tab, description: guides[tab] })) },
+  ...Object.keys(sections).map((key) => {
+    const tab = key as keyof typeof sections;
+    return {
+      name: key,
+      items: sections[tab].map(([anchor, name, description]) => ({ tab, anchor, name, description })),
+    };
+  }),
+  {
+    name: 'Advanced tools',
+    items: tools.map((tool) => ({ tab: 'Explore', tool, name: tool, description: extras[tool] })),
+  },
+];

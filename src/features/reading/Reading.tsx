@@ -1,4 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
+import { Summary } from './Summary';
+import { Navigator } from './Navigator';
+import type { Destination } from './destinations';
 import { deltaT } from '../../astrology/deltaT';
 import { Settings2 } from 'lucide-react';
 import type { Birth } from '../birth/birth';
@@ -112,7 +115,8 @@ function Results({
 }: ReadingProps & { site: Place; start: number }) {
   const settings = birth.settings ?? defaults;
   const [manual, setManual] = useState<Birth | null>(null);
-  const [tab, setTab] = useState('Charts');
+  const [dest, go] = useState<Destination>({ tab: 'Charts' });
+  const { tab } = dest;
   const data = useMemo(() => sky(start, site, settings), [start, site, settings]);
   const star = mansion(data.longitudes[1]);
   const delta = birth.precision === 'Approximate' ? 15 : 1;
@@ -227,21 +231,15 @@ function Results({
           the result.
         </p>
       )}
-      <fieldset className="switcher" aria-label="Chart tools">
-        {['Charts', 'Positions', 'Timing', 'Panchang', 'Analysis', 'Compare', 'Reports', 'Explore'].map(
-          (t) => (
-            <button type="button" key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
-              {t}
-            </button>
-          ),
-        )}
-      </fieldset>
+      <Navigator dest={dest} go={go} />
+      <div id="reading-top" />
       {tab === 'Explore' && (
         <Suspense fallback={<p>Preparing tools…</p>}>
-          <Explore data={data} />
+          <Explore data={data} tool={dest.tool ?? 'Divisions'} go={go} />
         </Suspense>
       )}
       {tab === 'Charts' && <Workspace natal={data} />}
+      {tab === 'Summary' && <Summary data={data} go={go} />}
       {tab === 'Compare' && (
         <Compare manual={manual} setManual={setManual} hidden={hidden} data={data} entries={entries} />
       )}

@@ -39,7 +39,9 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
     <>
       <section className="panel report">
         <div className="row">
-          <h2>Planetary positions</h2>
+          <h2 tabIndex={-1} id="places">
+            Planetary positions
+          </h2>
           <button
             type="button"
             className="text-btn"
@@ -137,7 +139,9 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
         )}
       </section>
       <section className="panel report">
-        <h2>Bhava Chalit · {data.settings.houses ?? 'Whole sign'}</h2>
+        <h2 tabIndex={-1} id="houses">
+          Bhava Chalit · {data.settings.houses ?? 'Whole sign'}
+        </h2>
         <p>
           Choose a house to inspect its ruler and occupants. Change the house system and first house anchor in
           chart settings. Reference · {data.settings.reference ?? 'Lagna'}. Signs and aspects still count from
@@ -197,7 +201,9 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
         )}
       </section>
       <section className="panel report">
-        <h2>All divisions</h2>
+        <h2 tabIndex={-1} id="all-vargas">
+          All divisions
+        </h2>
         <p>
           Exalted, debilitated and own signs are marked below. D30 uses unequal parts. D60 counts from the
           natal sign.

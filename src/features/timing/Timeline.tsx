@@ -137,7 +137,7 @@ export function Timing({
     <div className="timing-grid">
       <section className="panel report">
         <div className="row">
-          <h2 tabIndex={-1} ref={heading}>
+          <h2 id="periods" tabIndex={-1} ref={heading}>
             Dashas &amp; transits
           </h2>
           <button

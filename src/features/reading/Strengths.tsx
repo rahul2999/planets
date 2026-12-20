@@ -13,7 +13,9 @@ export function Strengths({ data }: { data: Sky }) {
   if (!rows)
     return (
       <section className="panel report">
-        <h2>Shadbala unavailable</h2>
+        <h2 tabIndex={-1} id="power">
+          Shadbala unavailable
+        </h2>
         <p>
           Kala Bala needs a local sunrise, sunset and next sunrise. One or more are missing at this latitude
           and date.
@@ -58,7 +60,9 @@ export function Strengths({ data }: { data: Sky }) {
   return (
     <section className="panel report">
       <div className="row">
-        <h2>Shadbala</h2>
+        <h2 tabIndex={-1} id="power">
+          Shadbala
+        </h2>
         <button type="button" className="text-btn" onClick={download}>
           Strength CSV
         </button>
