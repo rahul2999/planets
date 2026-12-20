@@ -1,6 +1,6 @@
 import { Body, Observer, SearchAltitude, SearchRiseSet, SearchMoonPhase } from 'astronomy-engine';
 import { signs } from './chart';
-import { planets, day, defaults, luminaries, mansion, norm, rad, type Settings } from './sky';
+import { planets, day, defaults, luminaries, mansion, norm, rad, type Sky, type Settings } from './sky';
 import { localDate, type Place } from '../locations/places';
 import { resolveWall } from '../locations/time';
 
@@ -90,6 +90,19 @@ export function nextChange(ms: number, key: keyof ReturnType<typeof limbs>, sett
 
 export const dateISO = (at: number) => new Date(at).toISOString().slice(0, 10);
 
+export function solarDay(s: Sky) {
+  const { site, at } = s;
+  const observer = new Observer(site.lat, site.lon, 0);
+  const event = (t: number, direction: number, limit: number) =>
+    solarCrossing(observer, direction, new Date(t), limit, s.settings)?.date.getTime();
+  const rise = event(at + 1, 1, -1.2);
+  if (rise === undefined) return;
+  const set = event(rise, -1, 1.1);
+  const next = event(rise + 60000, 1, 1.1);
+  if (set === undefined || next === undefined || set >= next || at >= next || at < rise) return;
+  const daylight = at < set;
+  return { rise, set, next, daylight };
+}
 export function solarCrossing(
   observer: Observer,
   direction: number,

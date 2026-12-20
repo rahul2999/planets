@@ -7,6 +7,7 @@ import { exchanges, conjunctions, houseYogas } from '../../../src/astrology/yoga
 import { catalogue, definitionByName } from '../../../src/astrology/yogas/catalogue';
 import { yogaCharts, yogaSky } from '../../../src/astrology/yogas/division';
 import { chartFor } from '../../../src/astrology/varga';
+import { phala } from '../../../src/astrology/yogas/phaladipika';
 import { named } from '../../../src/astrology/yogas/named';
 const natal = sky(0, { name: 'Fixture', lat: 0, lon: 0, zone: 'UTC' });
 function chart(houses: number[], asc = 0) {
@@ -125,4 +126,50 @@ test('Yoga charts follow each division and keep the natal nodal axis check in D1
         for (const i of members) expect(target.bodies[i]).toBeDefined();
       }
   }
+});
+
+// Synthetic placements isolate each rule. Houses are listed in Sun-to-Saturn order.
+// The last two numbers move one participant to a house that breaks the condition.
+const cases: [string, number, number[], number, number][] = [
+  ['Sushubha', 0, [1, 4, 1, 2, 5, 6, 1], 0, 8],
+  ['Mahabhagya', 1, [1, 1, 2, 3, 4, 5, 6], 0, 2],
+  ['Pushkala', 0, [1, 4, 4, 2, 3, 4, 7], 2, 5],
+  ['Vasumati · Lagna', 0, [1, 2, 3, 3, 6, 11, 7], 3, 1],
+  ['Shubha Mala', 0, [1, 2, 3, 5, 6, 7, 8], 4, 5],
+  ['Ashubha Mala', 0, [1, 2, 3, 6, 8, 12, 9], 3, 5],
+  ['Lakshmi · Phaladipika', 0, [1, 2, 3, 4, 9, 7, 8], 4, 5],
+  ['Gauri', 0, [1, 4, 2, 3, 12, 6, 7], 4, 11],
+  ['Srikantha', 0, [1, 4, 1, 5, 6, 7, 8], 2, 2],
+  ['Srinatha · Phaladipika', 0, [1, 2, 3, 5, 9, 7, 8], 3, 2],
+  ['Virinchi', 0, [5, 2, 3, 4, 9, 6, 7], 6, 2],
+  ['Kahala · Phaladipika', 0, [2, 1, 1, 2, 4, 6, 8], 2, 2],
+  ['Parvata · Phaladipika', 0, [2, 3, 1, 2, 9, 6, 8], 2, 2],
+  ['Adhi · Lagna', 0, [1, 2, 3, 6, 7, 8, 9], 3, 4],
+  ['Raja · angular strength', 0, [1, 4, 1, 2, 3, 4, 5], 0, 2],
+  ['Raja · Vargottama ninth lord', 0, [1, 4, 1, 2, 1, 6, 7], 4, 2],
+  ['Raja · Venus in H2', 9, [1, 4, 5, 6, 7, 2, 2], 5, 1],
+  ['Raja · Mars rising', 0, [7, 2, 1, 5, 8, 6, 7], 0, 3],
+  ['Raja · Venus and Jupiter', 0, [1, 4, 3, 2, 1, 5, 7], 5, 4],
+  ['Raja · Mercury and Jupiter', 0, [1, 4, 3, 9, 1, 5, 7], 3, 2],
+  ['Raja · Moon sign ruler', 0, [1, 1, 1, 2, 3, 4, 5], 2, 2],
+  ['Raja · friendly aspect', 0, [1, 7, 3, 2, 2, 5, 6], 1, 6],
+  ['Raja · three growth houses', 0, [6, 4, 9, 1, 5, 6, 2], 0, 5],
+  ['Akhanda Samrajya', 1, [1, 4, 2, 4, 5, 8, 9], 3, 3],
+];
+test('all Phaladipika additions have an isolated positive and negative example', () => {
+  expect(cases.map((row) => row[0]).sort()).toEqual(phala.map((r) => r.name).sort());
+  for (const [name, asc, h, planet, failedHouse] of cases) {
+    const check = definitionByName.get(name)?.check;
+    expect(check?.(chart(h, asc)), name).toBeTruthy();
+    const other = h.slice();
+    other[planet] = failedHouse;
+    expect(check?.(chart(other, asc)), name).toBe(false);
+  }
+});
+test('Neecha Bhanga also considers the exaltation lord and avoids double counting', () => {
+  // Sun in Libra. Venus is not angular from Lagna or Moon. Mars rules Aries.
+  const match = (mars: number) =>
+    combinations(chart([7, 1, mars, 2, 5, 2, 8]).data).find(([name]) => name === 'Neecha Bhanga');
+  expect(match(1)?.[3]).toEqual([0, 2]);
+  expect(match(3)?.[1]).toBe(false);
 });

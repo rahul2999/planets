@@ -102,8 +102,10 @@ export function combinations(data: Sky, natal: Sky = data) {
   const trika = [6, 8, 12];
   const relief = p.slice(0, 7).flatMap((sign, i) => {
     if (sign !== (exalted[i] + 6) % 12) return [];
-    const dispositor = lords[sign];
-    return [first, moon].some((origin) => angular(p[dispositor], origin)) ? [[i, dispositor]] : [];
+    const rulers = [lords[sign], lords[exalted[i]]].filter((lord) =>
+      [first, moon].some((origin) => angular(p[lord], origin)),
+    );
+    return rulers.length ? [[i, ...rulers]] : [];
   });
   const benefic = [3, 4, 5];
   const beside = (origin: number, distance: number) =>
@@ -131,8 +133,12 @@ export function combinations(data: Sky, natal: Sky = data) {
     [
       'Neecha Bhanga',
       !!relief.length,
-      'A debilitated planet’s sign ruler is angular from Lagna or Moon. This is one cancellation test. ' +
-        relief.map(([i]) => planets[i]).join(', '),
+      'For a debilitated planet, the ruler of its occupied sign or its exaltation sign is angular from Lagna or Moon. ' +
+        relief
+          .map(
+            ([i, ...rulers]) => planets[i] + ' supported by ' + rulers.map((j) => planets[j]).join(' and '),
+          )
+          .join(' · '),
       relief.flat(),
     ],
     [
