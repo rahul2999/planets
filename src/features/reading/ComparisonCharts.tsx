@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useViewOption } from '../../app/chartReload';
 import { Maximize2 } from 'lucide-react';
 import type { Sky } from '../../astrology/sky';
 import { Modal } from '../../components/Modal';
@@ -15,7 +16,7 @@ type Props = {
 
 export function ComparisonCharts({ first, second, births, hidden }: Props) {
   const labels = useNames();
-  const [division, select] = useState<'D1' | 'D9'>('D1');
+  const [division, select] = useViewOption('division', 'D1');
   const [zoom, enlarge] = useState<number | null>(null);
   const charts = [first, second];
   const names = births.map((birth, i) =>

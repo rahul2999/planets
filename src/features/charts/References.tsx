@@ -9,10 +9,17 @@ const Context = createContext<{
   values: Selection;
   set: (id: Division, v: number | undefined) => void;
 } | null>(null);
-export function References({ children }: { children: ReactNode }) {
-  const [values, edit] = useState<Selection>({});
+export function References({
+  children,
+  stored,
+}: {
+  children: ReactNode;
+  stored?: readonly [Selection, (value: Selection) => void];
+}) {
+  const local = useState<Selection>({});
+  const [values, edit] = stored ?? local;
   return (
-    <Context.Provider value={{ values, set: (id, v) => edit((old) => ({ ...old, [id]: v })) }}>
+    <Context.Provider value={{ values, set: (id, v) => edit({ ...values, [id]: v }) }}>
       {children}
     </Context.Provider>
   );

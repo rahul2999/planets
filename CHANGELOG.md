@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Refresh Charts to reopen the same reading and scroll position.
+- Keep your planet, first house, comparison and report choices.
+- Private sessions still clear on refresh.
+
+## Compare from Home
+
 - Choose two saved charts or enter new births on Home.
 - See both charts side by side and tap either one to enlarge it.
 - Switch between D1 and D9 and open the matching report for the same pair.

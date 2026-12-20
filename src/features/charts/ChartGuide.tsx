@@ -9,6 +9,10 @@ export function ChartGuide({ close }: { close: () => void }) {
         sky updates the time. Save keeps that instant.
       </p>
       <p>
+        Refreshing Charts reopens the current reading in this tab. Choose Save to keep it in your library.
+        Private sessions clear on refresh.
+      </p>
+      <p>
         Choose <strong>Summary</strong> for your birth chart at a glance. Select a result to see its
         calculation. Tap a section above the chart or use <strong>Tools</strong> to search by topic. The three
         dots next to a birth chart open New chart and Print.

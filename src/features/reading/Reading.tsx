@@ -1,8 +1,7 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import { JumpRow } from './JumpRow';
 import { Summary } from './Summary';
 import { Navigator } from './Navigator';
-import type { Destination } from './destinations';
 import { deltaT } from '../../astrology/deltaT';
 import { Settings2 } from 'lucide-react';
 import type { Birth } from '../birth/birth';
@@ -25,7 +24,7 @@ import { Almanac } from '../panchang/Almanac';
 import type { RecordEntry } from '../library/library';
 import { Details } from './Positions';
 import { Compare } from './Compare';
-import type { ChartChoice } from './comparison';
+import { useViewOption } from '../../app/chartReload';
 import { Study } from './Study';
 import { Timing } from '../timing/Timeline';
 import { Profiles } from './Profiles';
@@ -34,6 +33,7 @@ import { divide } from '../../astrology/varga';
 import { References } from '../charts/References';
 import { Workspace } from '../charts/Workspace';
 
+const chartsTab = { tab: 'Charts' } as const;
 const Explore = lazy(() => import('../explore/Explore'));
 const Reports = lazy(() => import('../reports/Reports').then((m) => ({ default: m.Reports })));
 function Unknown({ birth, site, start, end }: { birth: Birth; site: Place; start: number; end: number }) {
@@ -99,7 +99,6 @@ function Unknown({ birth, site, start, end }: { birth: Birth; site: Place; start
 }
 
 interface ReadingProps {
-  initialPartner?: ChartChoice;
   birth: Birth;
   entries: RecordEntry[];
   hidden: boolean;
@@ -108,7 +107,6 @@ interface ReadingProps {
 }
 
 function Results({
-  initialPartner,
   birth,
   entries,
   site,
@@ -118,14 +116,11 @@ function Results({
   updateEvents,
 }: ReadingProps & { site: Place; start: number }) {
   const settings = birth.settings ?? defaults;
-  const [manual, setManual] = useState<Birth | null>(
-    initialPartner && 'birth' in initialPartner ? initialPartner.birth : null,
-  );
-  const [selectedId, choosePartner] = useState(
-    initialPartner && 'id' in initialPartner ? initialPartner.id : manual ? '' : (entries[0]?.id ?? ''),
-  );
+  const [manual, setManual] = useViewOption('manual', null);
+  const [selectedId, choosePartner] = useViewOption('partnerId', manual ? '' : (entries[0]?.id ?? ''));
   const partnerId = entries.some((entry) => entry.id === selectedId) ? selectedId : '';
-  const [dest, go] = useState<Destination>({ tab: initialPartner ? 'Compare' : 'Charts' });
+  const references = useViewOption('references', {});
+  const [dest, go] = useViewOption('destination', chartsTab);
   const { tab } = dest;
   const data = useMemo(() => sky(start, site, settings), [start, site, settings]);
   const star = mansion(data.longitudes[1]);
@@ -135,7 +130,7 @@ function Results({
   const near = (n: number, step: number) => Math.abs(n / step - Math.round(n / step)) * step < 2 / 60;
   const boundary = data.longitudes.some((n) => near(n, 30)) || near(data.longitudes[1], 360 / 108);
   return (
-    <References key={[start, site.lat, site.lon].join('/')}>
+    <References stored={references} key={[start, site.lat, site.lon].join('/')}>
       <details className="settings">
         <summary>
           <Settings2 />
@@ -303,7 +298,7 @@ function Results({
   );
 }
 
-export function Reading({ initialPartner, birth, entries, setSettings, hidden, updateEvents }: ReadingProps) {
+export function Reading({ birth, entries, setSettings, hidden, updateEvents }: ReadingProps) {
   const atlas = useAtlas(!birth.site);
   const site =
     birth.site ?? findPlaces(birth.place).find((p) => p.name === birth.place) ?? atlas?.byName(birth.place);
@@ -316,7 +311,6 @@ export function Reading({ initialPartner, birth, entries, setSettings, hidden, u
     if (end !== start) return <Unknown birth={birth} site={site} start={start} end={end} />;
     return (
       <Results
-        initialPartner={initialPartner}
         hidden={hidden}
         updateEvents={updateEvents}
         setSettings={setSettings}
