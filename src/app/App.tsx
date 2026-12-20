@@ -27,6 +27,8 @@ import { Changelog } from './Changelog';
 import stars from '../assets/stars.svg';
 import { ChartGuide } from '../features/charts/ChartGuide';
 import { Home } from '../features/birth/Home';
+import { HomeCompare } from '../features/birth/HomeCompare';
+import type { ChartChoice, HomePair } from '../features/reading/comparison';
 import { Library } from '../features/library/SavedCharts';
 import { blank, describeBirth, skySnapshot, type Birth } from '../features/birth/birth';
 import {
@@ -103,6 +105,8 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   }, [appearance.scale]);
   const [guide, setGuide] = useState(false);
   const [draft, setDraft] = useState(blank);
+  const [homePair, setHomePair] = useState<HomePair>([null, null]);
+  const [partner, setPartner] = useState<ChartChoice>();
   const skyLocation = useSkyLocation();
   const [record, setActive] = useState<Birth | null>(null);
   const [instant, capture] = useState(Date.now);
@@ -135,7 +139,8 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
     document.querySelector('main')?.focus({ preventScroll: true });
   }, [page]);
 
-  function open(birth: Birth | null, id?: string, notice = '') {
+  function open(birth: Birth | null, id?: string, notice = '', other?: ChartChoice) {
+    setPartner(other);
     setWarning(notice);
     revision.current++;
     setActive(birth);
@@ -181,6 +186,8 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
       clear={async () => {
         if (!privateMode) await clearRecords();
         setEntries([]);
+        setHomePair([null, null]);
+        setPartner(undefined);
         setSavedId(undefined);
         revision.current++;
         setActive(null);
@@ -248,7 +255,21 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
         )}
         {warning && <p role="alert">{warning}</p>}
         {page === '#home' && (
-          <Home location={skyLocation} birth={draft} update={setDraft} preview={(birth) => open(birth)}>
+          <Home
+            comparison={
+              <HomeCompare
+                entries={entries}
+                hidden={hidden}
+                pair={homePair}
+                setPair={setHomePair}
+                open={(first, id, other) => open(first, id, '', other)}
+              />
+            }
+            location={skyLocation}
+            birth={draft}
+            update={setDraft}
+            preview={(birth) => open(birth)}
+          >
             {library}
           </Home>
         )}
@@ -380,6 +401,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
               </details>
             )}
             <Reading
+              initialPartner={partner}
               birth={active}
               hidden={hidden}
               updateEvents={(events) => {

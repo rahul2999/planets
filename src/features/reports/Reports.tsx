@@ -43,6 +43,7 @@ const presets: Record<string, string[]> = {
 };
 
 export function Reports({
+  partnerId,
   data,
   birth,
   entries,
@@ -53,6 +54,7 @@ export function Reports({
   birth: Birth;
   entries: RecordEntry[];
   manual?: Birth;
+  partnerId: string;
   hidden: boolean;
 }) {
   const [preset, pick] = useState('One-page chart');
@@ -65,7 +67,10 @@ export function Reports({
   const [paper, size] = useState('A4');
   const [horizontal, orient] = useState(false);
   const [date, when] = useState(() => dateISO(localDate(new Date(), data.site.zone)));
-  const [other, pair] = useState(0);
+  const [other, pair] = useState(() => {
+    const index = entries.findIndex((entry) => entry.id === partnerId);
+    return index < 0 ? 0 : index + Number(!!manual);
+  });
   const [swap, reverse] = useState(false);
   const others = [...(manual ? [manual] : []), ...entries.map((e) => e.birth)];
   const secondBirth = others[other];

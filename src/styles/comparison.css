@@ -1,0 +1,26 @@
+.home-compare { display: grid; gap: 10px; }
+.home-compare .row { min-height: 36px; }
+.home-compare h2 { font-size: 1.4rem; }
+.home-compare .row .text-btn { min-height: 36px; }
+.home-compare p { font-size: .86rem; }
+.compare-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.compare-slots button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--canvas);
+  padding: 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.compare-slots button:hover { border-color: var(--accent); }
+.compare-slots span { display: flex; align-items: center; justify-content: space-between; color: var(--accent); gap: 3px; }
+.compare-slots small { font-size: .82rem; font-weight: 450; color: var(--muted); }
+.comparison-entry form { margin-top: 12px; }
+.comparison-list button { line-height: 1.45; }
+.comparison-list button:disabled { opacity: .72; }
+.modal-body:has(.comparison-entry, .comparison-list) { grid-template-columns: minmax(0, 1fr); }

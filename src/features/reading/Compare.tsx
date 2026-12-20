@@ -4,7 +4,7 @@ import { blank } from '../birth/birth';
 import { useState } from 'react';
 import { describeBirth, type Birth } from '../birth/birth';
 import type { RecordEntry } from '../library/library';
-import { birthWindow } from '../../locations/time';
+import { comparisonTime } from './comparison';
 import { combinations } from '../../astrology/analysis';
 import { taraBala } from '../../astrology/indicators';
 import { signs } from '../../astrology/chart';
@@ -93,30 +93,27 @@ function Pair({ first, second }: { first: Sky; second: Sky }) {
 }
 
 export function calculate(birth: Birth, data: Sky) {
-  if (birth.site) {
-    try {
-      const { start, end } = birthWindow(birth, birth.site);
-      if (start === end) return sky(start, birth.site, data.settings);
-    } catch {
-      /* Offer a correction below. */
-    }
-  }
+  const at = comparisonTime(birth);
+  if (at !== undefined && birth.site) return sky(at, birth.site, data.settings);
 }
 
 export function Compare({
+  id,
+  setId,
   data,
   entries,
   hidden,
   manual,
   setManual,
 }: {
+  id: string;
+  setId: (id: string) => void;
   data: Sky;
   entries: RecordEntry[];
   hidden: boolean;
   manual: Birth | null;
   setManual: (b: Birth | null) => void;
 }) {
-  const [id, setId] = useState(manual ? '' : entries[0]?.id);
   const [draft, setDraft] = useState<Birth>(manual ?? blank);
 
   const other = id ? entries.find((e) => e.id === id)?.birth : manual;
@@ -127,7 +124,7 @@ export function Compare({
       {entries.length > 0 && (
         <label>
           Other chart
-          <select value={id ?? ''} onChange={(e) => setId(e.target.value)}>
+          <select value={id} onChange={(e) => setId(e.target.value)}>
             <option value="">Enter another birth</option>
             {entries.map((e, i) => (
               <option key={e.id} value={e.id}>
