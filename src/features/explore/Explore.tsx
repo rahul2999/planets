@@ -14,10 +14,10 @@ import { SignPeriods } from './SignPeriods';
 import { Chakras } from './Chakras';
 const tools = {
   Chakras: Chakras,
-  'Rasi Dashas': SignPeriods,
+
   Strengths: Learning,
   Gochar: Transits,
-  Dashas: Periods,
+
   'Special points': Points,
   'Special degrees': Degrees,
   Events: Events,
@@ -30,13 +30,15 @@ export default function Explore({
   tool,
   go,
   sign,
+  planetary,
 }: {
   data: Sky;
   tool: Tool;
   go: Navigate;
   sign?: SignChoice;
+  planetary?: string;
 }) {
-  const Tool = tools[tool];
+  const Tool = tool === 'Rasi Dashas' || tool === 'Dashas' ? null : tools[tool];
   return (
     <div className="explore">
       <div className="choose-advanced no-print">
@@ -51,11 +53,21 @@ export default function Explore({
         </select>
         <p>{extras[tool]}</p>
       </div>
-      <Tool
-        data={data}
-        system={sign ?? 'Narayana'}
-        pick={(next: SignChoice) => go({ tab: 'Explore', tool, sign: next })}
-      />
+      {tool === 'Rasi Dashas' ? (
+        <SignPeriods
+          data={data}
+          system={sign ?? 'Narayana'}
+          pick={(next) => go({ tab: 'Explore', tool, sign: next })}
+        />
+      ) : tool === 'Dashas' ? (
+        <Periods
+          data={data}
+          system={planetary ?? 'Vimshottari'}
+          pick={(next) => go({ tab: 'Explore', tool, planetary: next })}
+        />
+      ) : (
+        Tool && <Tool data={data} />
+      )}
     </div>
   );
 }

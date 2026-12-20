@@ -1,14 +1,6 @@
 import { useState } from 'react';
-import {
-  instantFor,
-  levels,
-  periods,
-  schedule,
-  schemes,
-  seeds,
-  type Basis,
-  type Segment,
-} from '../../astrology/dashas';
+import { instantFor, levels, schemes, seeds, type Basis, type Segment } from '../../astrology/dashas';
+import { planetarySystems, planetaryPeriods, moolaSeeds } from '../../astrology/planetaryPeriods';
 import { planets, sky, type Sky } from '../../astrology/sky';
 import { house, signOf } from '../../astrology/analysis';
 import { dateISO } from '../../astrology/calendar';
@@ -25,8 +17,8 @@ function lookup(date: string, time: string, zone: string) {
     return [];
   }
 }
-export function Periods({ data: s }: { data: Sky }) {
-  const [system, pick] = useState('Vimshottari'),
+export function Periods({ data: s, system, pick }: { data: Sky; system: string; pick: (s: string) => void }) {
+  const [origin, reference] = useState(moolaSeeds[0]),
     [source, start] = useState('Moon'),
     [third, split] = useState(false),
     [basis, base] = useState<Basis>('Fixed days');
@@ -39,9 +31,17 @@ export function Periods({ data: s }: { data: Sky }) {
     [size, setSize] = useState('1'),
     [unit, setUnit] = useState('Normal'),
     [shown, show] = useState(0);
-  const origins = seeds(s),
-    scheme = schemes[system];
-  const { rows, total } = schedule(system, origins[source] ?? s.longitudes[1], third);
+  const origins = seeds(s);
+  const usesStar = !!schemes[system] || system === 'Rasi-Bhukta Vimshottari';
+  const grouped = !usesStar && !system.startsWith('Tithi ');
+  const {
+    rows,
+    total,
+    help,
+    children,
+    label,
+    reference: originOf,
+  } = planetaryPeriods(s, system, origins[source] ?? s.longitudes[1], third, origin);
   const custom = unit !== 'Normal';
   const days = s.settings.year ?? 365.25;
   const scale = custom ? (+size * (unit === 'Days' ? 1 : days)) / total : days;
@@ -58,7 +58,7 @@ export function Periods({ data: s }: { data: Sky }) {
       const p = items.find((p) => at >= p.from && at < p.to);
       if (!p) break;
       path.push(p);
-      items = periods(scheme, p).map(row);
+      if (i + 1 < levels.length) items = children(p, i).map(row);
     }
   }
   const selected = path[shown];
@@ -67,15 +67,20 @@ export function Periods({ data: s }: { data: Sky }) {
   return (
     <>
       <section className="panel report">
-        <h2>Nakshatra Dashas</h2>
+        <h2>Planetary periods</h2>
         <div className="fields">
-          <Choice label="Dasha system" items={Object.keys(schemes)} value={system} set={pick} />
-          <Choice
-            label="Starting star from"
-            items={Object.keys(origins)}
-            value={origins[source] === undefined ? 'Moon' : source}
-            set={start}
-          />
+          <Choice label="Dasha system" items={planetarySystems} value={system} set={pick} />
+          {system === 'Moola' && (
+            <Choice label="Moola reference" items={moolaSeeds} value={origin} set={reference} />
+          )}
+          {usesStar && (
+            <Choice
+              label="Starting star from"
+              items={Object.keys(origins)}
+              value={origins[source] === undefined ? 'Moon' : source}
+              set={start}
+            />
+          )}
           <Choice label="Cycle length" items={['Normal', 'Days', 'Years']} value={unit} set={setUnit} />
           {custom ? (
             <label>
@@ -97,13 +102,15 @@ export function Periods({ data: s }: { data: Sky }) {
             />
           )}
         </div>
-        <label className="check">
-          <input type="checkbox" checked={third} onChange={(e) => split(e.target.checked)} />
-          Tribhagi · three cycles at one-third length
-        </label>
+        {!grouped && (
+          <label className="check">
+            <input type="checkbox" checked={third} onChange={(e) => split(e.target.checked)} />
+            Tribhagi · three cycles at one-third length
+          </label>
+        )}
         <p>
-          {total} nominal years · {scheme.help} Conditions are guidance. Alternate seeds are available for
-          study.
+          {total} nominal years · {help} {grouped && 'The sequence starts with ' + label(rows[0], 0) + '.'}{' '}
+          {usesStar && 'Alternate seeds are available for study.'}
         </p>
         <p>
           {custom
@@ -146,21 +153,30 @@ export function Periods({ data: s }: { data: Sky }) {
           <>
             <Grid
               title="Periods at event"
-              headers={['Level', 'Lord', 'Start', 'End']}
-              rows={path.map((r, i) => [levels[i], planets[r.lord], fmt(r.from), fmt(r.to)])}
+              headers={[
+                'Level',
+                system === 'Rasi-Bhukta Vimshottari' ? 'Lord or sign' : 'Lord',
+                'Start',
+                'End',
+              ]}
+              rows={path.map((r, i) => [levels[i], label(r, i), fmt(r.from), fmt(r.to)])}
             />
             {transits && (
               <Grid
-                title="Transits from the natal period lord"
+                title={
+                  system === 'Rasi-Bhukta Vimshottari'
+                    ? 'Transits from the period lord and sign'
+                    : 'Transits from the natal period lord'
+                }
                 headers={[
                   'Moving planet',
-                  ...path.slice(0, 2).map((r, i) => levels[i] + ' · ' + planets[r.lord]),
+                  ...path.slice(0, 2).map((r, i) => levels[i] + ' · ' + label(r, i)),
                 ]}
                 rows={[4, 6, 7, 8].map((j) => [
                   planets[j],
                   ...path
                     .slice(0, 2)
-                    .map((p) => 'H' + house(signOf(transits.longitudes[j]), signOf(s.longitudes[p.lord]))),
+                    .map((p, i) => 'H' + house(signOf(transits.longitudes[j]), originOf(p, i))),
                 ])}
               />
             )}
@@ -171,15 +187,15 @@ export function Periods({ data: s }: { data: Sky }) {
               set={(v) => show(levels.indexOf(v))}
             />
             <details>
-              <summary>Period entry chart · {planets[selected.lord]}</summary>
+              <summary>Period entry chart · {label(selected, shown)}</summary>
               <EventChart data={s} at={selected.from} duration={selected.to - selected.from} />
             </details>
             <Grid
               title="Subperiods"
-              headers={['Lord', 'Start', 'End']}
-              rows={periods(scheme, selected)
+              headers={[system === 'Rasi-Bhukta Vimshottari' ? 'Sign' : 'Lord', 'Start', 'End']}
+              rows={children(selected, shown)
                 .map(row)
-                .map((r) => [planets[r.lord], fmt(r.from), fmt(r.to)])}
+                .map((r) => [label(r, shown + 1), fmt(r.from), fmt(r.to)])}
             />
           </>
         )}
@@ -187,7 +203,7 @@ export function Periods({ data: s }: { data: Sky }) {
           <Grid
             title="Major periods"
             headers={['Period', 'Lord', 'Starts', 'Ends']}
-            rows={list.map((r, i) => [String(i + 1), planets[r.lord], fmt(r.from), fmt(r.to)])}
+            rows={list.map((r, i) => [String(i + 1), label(r, 0), fmt(r.from), fmt(r.to)])}
           />
         )}
       </section>

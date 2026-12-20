@@ -102,3 +102,13 @@ Jaimini roles follow the seven or eight Karaka setting. The implementation uses 
 ## Special degrees
 
 Search **Tools** for **Mrityu Bhaga**. The nine grahas use one-degree windows, including the lower boundary only. Place the tabulated value at either edge or the centre. The Moon row can use Phala Deepika chapter 13, Saravali chapter 10 or Jataka Parijata chapter 1. The separate lunar Pushkara check uses the numbered degree convention of Jataka Parijata 1.58. For example the 21st degree spans 20° up to 21°. Drekkana images are attributes of the three successive 10° sectors in each birth sign, independent of the chosen D3 mapping. Each row can contain more than one attribute.
+
+## More planetary periods
+
+Search **Tools** for a period by name. An exact name comes first within a group, and a descriptive match still appears. The **Dashas** selector includes the following study conventions. The interpretations of these systems vary, especially the initial balance and deeper subdivisions.
+
+- Tithi Ashtottari and Tithi Yogini start with the Kalachakra lunar-day lord in each fortnight, with Saturn for the full Moon and Rahu for the new Moon. The elapsed fraction comes from progress across the 12° arc. Tithi Yogini uses the same starting convention with Yogini weights. Both can use Tribhagi.
+- Tara groups planets by angles, following and preceding houses from Lagna, ordered within each group by sign strength then progress. The first planet’s star fraction offsets the opening Vimshottari length.
+- Moola compares the chosen references by sign strength. Count forward from each placement to the root sign, using Aquarius and Scorpio for the nodes. Subtract this distance in signs from the Vimshottari length, adjusting by one for exaltation or debility outside the root sign. Use the magnitude, and the full weight for zero. The second pass completes each planet’s original weight.
+- Atmakaraka Kendradi Graha groups by the eight-body Atmakaraka’s sign. Count Chara years with the larger count for planets ruling two signs. For all three grouped systems the reference sign’s parity orders the house groups, with Saturn giving forward order and Ketu reverse. Subperiods repeat the weighted sequence starting with their parent.
+- Rasi-Bhukta Vimshottari uses the natal sign of the major lord as the first of twelve equal sign periods. Each deeper level starts with its parent sign. Period labels and transit houses follow the change from planets to signs.

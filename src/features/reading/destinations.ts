@@ -1,3 +1,4 @@
+import { planetarySystems } from '../../astrology/planetaryPeriods';
 import { signChoices, type SignChoice } from '../../astrology/signSystems';
 export const tabs = [
   'Charts',
@@ -14,7 +15,7 @@ export type Tab = (typeof tabs)[number];
 export const extras = {
   Divisions: 'Custom D-N, nested charts and alternative methods',
   Strengths: 'Vimsopaka, Amsa rulers, Avasthas, aspects and Argala',
-  Dashas: 'Nakshatra periods, starting stars and event charts',
+  Dashas: 'Planetary periods, Tithi, starting stars and event charts',
   'Rasi Dashas': 'Compare sign periods and cast their entry charts',
   Gochar: 'Transit calendar, overlays, Tara and Vedha',
   Events: 'Returns, eclipses, ingresses and Saham searches',
@@ -47,7 +48,7 @@ export const sections = {
     ['transit-finder', 'Transit finder', 'Contacts, retrogrades, Saturn cycles and stations'],
   ],
 } as const;
-export type Destination = { tab: Tab; anchor?: string; tool?: Tool; sign?: SignChoice };
+export type Destination = { tab: Tab; anchor?: string; tool?: Tool; sign?: SignChoice; planetary?: string };
 export type Navigate = (target: Destination) => void;
 export const tools = Object.keys(extras) as Tool[];
 type Entry = Destination & { name: string; description: string };
@@ -74,6 +75,16 @@ export const directory: { name: string; items: Entry[] }[] = [
   {
     name: 'Advanced tools',
     items: tools.map((tool) => ({ tab: 'Explore', tool, name: tool, description: extras[tool] })),
+  },
+  {
+    name: 'Planetary periods',
+    items: planetarySystems.map((planetary) => ({
+      tab: 'Explore',
+      tool: 'Dashas',
+      planetary,
+      name: planetary,
+      description: 'Planetary Dashas',
+    })),
   },
   {
     name: 'Sign periods',

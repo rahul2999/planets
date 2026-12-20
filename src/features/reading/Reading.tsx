@@ -235,7 +235,13 @@ function Results({
       <div id="reading-top" />
       {tab === 'Explore' && (
         <Suspense fallback={<p>Preparing tools…</p>}>
-          <Explore data={data} tool={dest.tool ?? 'Divisions'} sign={dest.sign} go={go} />
+          <Explore
+            data={data}
+            tool={dest.tool ?? 'Divisions'}
+            sign={dest.sign}
+            planetary={dest.planetary}
+            go={go}
+          />
         </Suspense>
       )}
       {tab === 'Charts' && <Workspace natal={data} />}

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Search for six more planetary and lunar-day periods.
+- Choose the starting reference for Moola.
+- See the signs and transits within a Vimshottari period.
+
+## Sign periods
+
 - Open individual sign periods directly from Tools.
 - Compare ten more Dasha options and see how each one starts.
 - Keep your event date when switching sign systems.
