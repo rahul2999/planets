@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { extras, tools as options, type Tool, type Navigate } from '../reading/destinations';
 import type { Sky } from '../../astrology/sky';
 import { Divisions } from './Divisions';
 import { KP } from './KP';
@@ -22,20 +22,22 @@ const tools = {
   Divisions,
   'KP & Prasna': KP,
 };
-export default function Explore({ data }: { data: Sky }) {
-  const [tool, choose] = useState<keyof typeof tools>('Divisions');
+export default function Explore({ data, tool, go }: { data: Sky; tool: Tool; go: Navigate }) {
   const Tool = tools[tool];
   return (
     <div className="explore">
-      {Object.keys(tools).length > 1 && (
-        <div className="tool-menu">
-          {(Object.keys(tools) as (keyof typeof tools)[]).map((t) => (
-            <button type="button" aria-pressed={tool === t} key={t} onClick={() => choose(t)}>
-              {t}
-            </button>
+      <div className="choose-advanced no-print">
+        <select
+          aria-label="Advanced tool"
+          value={tool}
+          onChange={(e) => go({ tab: 'Explore', tool: e.target.value as Tool })}
+        >
+          {options.map((t) => (
+            <option key={t}>{t}</option>
           ))}
-        </div>
-      )}
+        </select>
+        <p>{extras[tool]}</p>
+      </div>
       <Tool data={data} />
     </div>
   );

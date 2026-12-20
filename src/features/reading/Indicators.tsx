@@ -10,7 +10,9 @@ export function Indicators({ data }: { data: Sky }) {
     <>
       <section className="panel report">
         <div className="row">
-          <h2>Chara Karakas</h2>
+          <h2 tabIndex={-1} id="karakas">
+            Chara Karakas
+          </h2>
           <fieldset className="segments" aria-label="Karaka scheme">
             {[7, 8].map((n) => (
               <button
@@ -58,7 +60,9 @@ export function Indicators({ data }: { data: Sky }) {
         </ScrollRegion>
       </section>
       <section className="panel report">
-        <h2>Arudha Padas</h2>
+        <h2 tabIndex={-1} id="arudhas">
+          Arudha Padas
+        </h2>
         <p>
           Each house projects as far from its ruler as the ruler is from the house. A star marks a result on
           the original axis, moved to the tenth sign from that result. AL is Arudha Lagna. UL is Upapada.
@@ -92,7 +96,9 @@ export function Indicators({ data }: { data: Sky }) {
         </ScrollRegion>
       </section>
       <section className="panel report">
-        <h2>Navatara</h2>
+        <h2 tabIndex={-1} id="navatara">
+          Navatara
+        </h2>
         <p>
           Starting at the birth Moon, every ninth Nakshatra belongs to the same Tara. The Timing view shows
           the Tara for your selected day.

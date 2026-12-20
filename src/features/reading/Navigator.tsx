@@ -1,0 +1,102 @@
+import { useState, useLayoutEffect, useRef } from 'react';
+import { Search, ChevronRight } from 'lucide-react';
+import { Modal } from '../../components/Modal';
+import { directory, tabs, type Navigate, type Destination } from './destinations';
+function Finder({ go, close }: { go: Navigate; close: () => void }) {
+  const [query, edit] = useState('');
+  const words = query.toLowerCase().trim().split(/\s+/);
+  const results = directory
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((t) =>
+        words.every((w) => (t.name + ' ' + t.description).toLowerCase().includes(w)),
+      ),
+    }))
+    .filter((g) => g.items.length);
+  function visit(dest: Destination) {
+    close();
+    go(dest);
+  }
+  return (
+    <Modal title="Find a tool" close={close}>
+      <div className="finder">
+        <input
+          aria-label="Find a chart tool"
+          type="search"
+          placeholder="Search tools, like Yoga or transits"
+          value={query}
+          onChange={(e) => edit(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && results.length) visit(results[0].items[0]);
+          }}
+        />
+        <div className="finder-list">
+          {!results.length && <p role="status">Try a shorter tool name.</p>}
+          {results.map((group) => (
+            <section key={group.name}>
+              <h3>{group.name}</h3>
+              {group.items.map((row) => (
+                <button type="button" key={row.name} onClick={() => visit(row)}>
+                  <span>
+                    {row.name}
+                    <small>{row.description}</small>
+                  </span>
+                  <ChevronRight />
+                </button>
+              ))}
+            </section>
+          ))}
+        </div>
+      </div>
+    </Modal>
+  );
+}
+export function Navigator({ dest, go }: { dest: Destination; go: Navigate }) {
+  const [open, toggle] = useState(false);
+  const rail = useRef<HTMLDivElement>(null);
+  const initial = useRef(dest);
+  useLayoutEffect(() => {
+    const node = rail.current;
+    const selected = node?.querySelector<HTMLElement>('[aria-pressed=true]');
+    if (!node || !selected) return;
+    if (
+      selected.offsetLeft + selected.offsetWidth > node.clientWidth + node.scrollLeft ||
+      selected.offsetLeft < node.scrollLeft
+    )
+      node.scrollLeft = selected.offsetLeft - 12;
+    if (dest === initial.current) return;
+    const target = dest.anchor ? document.getElementById(dest.anchor) : null;
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    } else if (node.getBoundingClientRect().top <= 2 || window.scrollY > 120) {
+      document.getElementById('reading-top')?.scrollIntoView({ block: 'start' });
+    }
+  }, [dest]);
+  return (
+    <>
+      <div className="reading-nav no-print">
+        <fieldset aria-label="Chart tools">
+          <div className="reading-tabs" ref={rail}>
+            {tabs.map((t) => (
+              <button type="button" key={t} aria-pressed={dest.tab === t} onClick={() => go({ tab: t })}>
+                {t}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <button
+          className="find-tool"
+          type="button"
+          aria-label="Find a tool"
+          title="Find a tool"
+          onClick={() => toggle(true)}
+        >
+          <Search />
+          <span>Tools</span>
+        </button>
+      </div>
+      {open && <Finder go={go} close={() => toggle(false)} />}
+    </>
+  );
+}

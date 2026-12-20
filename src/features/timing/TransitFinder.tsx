@@ -53,7 +53,9 @@ export function TransitFinder({
   );
   return (
     <section className="panel report">
-      <h2>Transit finder</h2>
+      <h2 tabIndex={-1} id="transit-finder">
+        Transit finder
+      </h2>
       <p>
         Next {days} days from {format(start)} in {zone}. Select an event to see the sky and Dasha at that
         moment.

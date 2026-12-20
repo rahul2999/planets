@@ -28,7 +28,9 @@ export function Study({ data }: { data: Sky }) {
       <div className="study">
         <Strengths data={data} />
         <section className="panel report">
-          <h2>Planetary relationships</h2>
+          <h2 tabIndex={-1} id="aspects">
+            Planetary relationships
+          </h2>
           <p>
             Houses count from Lagna. The last two columns show exaltation strength and natural strength, each
             out of 60.
@@ -88,7 +90,9 @@ export function PointTable({ data }: { data: Sky }) {
   const matrix = bindus(data);
   return (
     <section className="panel report">
-      <h2>Ashtakavarga</h2>
+      <h2 tabIndex={-1} id="bindus">
+        Ashtakavarga
+      </h2>
       <p>Unreduced points by sign. Choose a score to see the contributing planets and Lagna.</p>
       <ScrollRegion label="Ashtakavarga scores">
         <table>
