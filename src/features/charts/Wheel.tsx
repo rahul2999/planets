@@ -1,13 +1,11 @@
 import { markerAngles } from './markers';
 import { useNames } from './names';
 import { signs, type Placement } from '../../astrology/chart';
+import type { ChartView } from './reference';
 
-export interface ChartProps {
-  bodies: Placement[];
-  ascendant: number;
+export interface ChartProps extends ChartView {
   selected: Placement;
   onReference?: (index: number) => void;
-  shifted?: boolean;
   onSelect: (body: Placement) => void;
 }
 
@@ -32,7 +30,14 @@ function stars(count: number, offset: number, radius: number, size: number) {
   ));
 }
 
-export function Wheel({ bodies, ascendant, selected, onSelect, onReference }: ChartProps) {
+export function Wheel({
+  bodies,
+  ascendant,
+  firstHouse = ascendant,
+  selected,
+  onSelect,
+  onReference,
+}: ChartProps) {
   const labels = markerAngles(bodies.map((b) => b.angle));
   const radius = 17;
   return (
@@ -55,7 +60,9 @@ export function Wheel({ bodies, ascendant, selected, onSelect, onReference }: Ch
       </g>
       {signs.map((_, i) => {
         const mid = i * 30 + 15;
-        const sign = (i + ascendant) % 12;
+        const sign = (i + firstHouse) % 12;
+        const isAscendant = sign === ascendant;
+        const tilt = mid < 180 ? 90 - mid : 270 - mid;
         return (
           <g key={signs[sign]}>
             {onReference && (
@@ -84,8 +91,11 @@ export function Wheel({ bodies, ascendant, selected, onSelect, onReference }: Ch
             <text className="zodiac" transform={`translate(${point(mid, 221)})`}>
               {String.fromCodePoint(9800 + sign)}︎
             </text>
-            <text className="number" transform={`translate(${point(mid, 101)})`}>
-              {i + 1}
+            <text
+              className={isAscendant ? 'number asc-marker' : 'number'}
+              transform={`translate(${point(mid, 101)})${isAscendant ? ' rotate(' + tilt + ')' : ''}`}
+            >
+              {isAscendant ? 'Asc ' + (i + 1) : i === 0 ? 'H1' : i + 1}
             </text>
           </g>
         );

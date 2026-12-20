@@ -13,6 +13,7 @@ svg text {
 }
 .zodiac { fill: var(--zodiac); font-size: 24px; }
 .number { font: 16px var(--serif); fill: var(--muted); }
+.wheel .asc-marker { font: 650 13px system-ui; }
 .focus-symbol { font-size: 60px; fill: var(--focus); }
 .Sun { --tint: var(--Sun); }
 .Moon { --tint: var(--Moon); }
@@ -66,6 +67,7 @@ svg text {
 .lagna { fill: var(--wash); }
 .centre { fill: var(--ink); }
 .sign-tag { font: 500 16px system-ui; fill: var(--muted); }
+.asc-marker { fill: var(--accent); font-weight: 650; }
 .zodiac-large { font-size: 44px; fill: var(--accent); }
 .asc-label { font: 23px var(--serif); fill: var(--ink); }
 .abbrev { font: 600 18px system-ui; }

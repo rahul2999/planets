@@ -17,7 +17,11 @@ test('historical input is isolated from the birth form', async ({ page }) => {
     await dialog.getByRole('combobox', { name: 'Era', exact: true }).selectOption('BCE');
     await expect(dialog).toContainText('JD 0.000000');
     await dialog.getByLabel('Historical division').selectOption('D9');
+    const asc = dialog.locator('.asc-marker');
+    const label = await asc.textContent();
     await dialog.getByLabel('D9 first house or Rashi').selectOption({ index: 5 });
+    await expect(asc).toHaveText(label ?? '');
+    await expect(dialog.locator('.sign-tag').nth(7)).toHaveText(label ?? '');
     await button(page, 'Reset D9 first house').click();
     await dialog.locator('.house-hit[data-sign="8"]').click();
     await expect(dialog.getByLabel('D9 first house or Rashi')).toHaveValue('8');

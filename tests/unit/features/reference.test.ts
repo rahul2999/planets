@@ -9,6 +9,8 @@ test('any sign can become the first house without moving a body or changing the 
     const base = chartFor(s, id);
     for (let j = 0; j < 12; j++) {
       const changed = readFrom(base, j);
+      expect(changed.ascendant).toBe(base.ascendant);
+      expect(changed.firstHouse ?? changed.ascendant).toBe(j);
       expect(
         changed.bodies.every(
           (x, k) =>

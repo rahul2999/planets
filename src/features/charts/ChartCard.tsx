@@ -4,6 +4,7 @@ import { readFrom } from './reference';
 import { useMemo } from 'react';
 import { ChevronDown, ChevronUp, Download, List } from 'lucide-react';
 import { exportGraphic } from '../../downloads/graphic';
+import { house } from '../../astrology/analysis';
 import { dasha } from '../../astrology/timing';
 import { chartFor, methods } from '../../astrology/varga';
 import { lords, mansion, planets, type Sky } from '../../astrology/sky';
@@ -35,8 +36,9 @@ export function ChartCard({
     [natal, division, sampleAsc],
   );
   const reference = useReference(division, original.ascendant);
-  const { ascendant, bodies } = readFrom(original, reference.value);
-  const shifted = ascendant !== original.ascendant;
+  const view = readFrom(original, reference.value);
+  const { bodies, ascendant, firstHouse = ascendant } = view;
+  const shifted = firstHouse !== ascendant;
   const selected = bodies[selection];
   const star = natal && mansion(natal.longitudes[selection]);
   const targets = (i: number) =>
@@ -50,11 +52,9 @@ export function ChartCard({
     ? dasha(natal.at, natal.longitudes[1], natal.settings.year).filter((p) => p.lord === selection)
     : [];
   const chart = {
-    bodies,
-    ascendant,
+    ...view,
     selected,
     onReference: reference.set,
-    shifted,
     onSelect: (body: typeof selected) => choose(bodies.indexOf(body)),
   };
   return (
@@ -121,8 +121,8 @@ export function ChartCard({
           <div className="chart-body">
             {shifted && (
               <p className="reference-note" role="status">
-                Reading from {labels.sign(ascendant)} · original H
-                {((ascendant + 12 - original.ascendant) % 12) + 1}. Birth positions unchanged.
+                H1 · {labels.sign(firstHouse)} · Ascendant · {labels.sign(ascendant)} (H
+                {house(ascendant, firstHouse)})
               </p>
             )}
             {style === 'Wheel' ? (
@@ -150,7 +150,7 @@ export function ChartCard({
               <p>
                 {!shifted && !natal && division === 'D1'
                   ? selected.prompt
-                  : `${selected.position} · ${labels.sign(ascendant)} ${shifted ? 'first house' : 'Lagna'}`}
+                  : `${selected.position} · ${labels.sign(firstHouse)} ${shifted ? 'first house' : 'Lagna'}`}
               </p>
               {star && (
                 <p>
@@ -167,7 +167,7 @@ export function ChartCard({
                   <p>
                     Rules houses ·{' '}
                     {lords
-                      .flatMap((lord, i) => (lord === selection ? [((i + 12 - ascendant) % 12) + 1] : []))
+                      .flatMap((lord, i) => (lord === selection ? [house(i, firstHouse)] : []))
                       .join(', ') || 'None'}{' '}
                     · Same sign · {names(bodies.filter((b) => b !== selected && b.index === selected.index))}
                   </p>

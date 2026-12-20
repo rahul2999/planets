@@ -56,7 +56,7 @@ export function Kundli({
   highlight,
   onSelect,
   onReference,
-  shifted,
+  firstHouse = ascendant,
   south,
   irregular,
   east,
@@ -76,7 +76,7 @@ export function Kundli({
 }) {
   const labels = useNames();
   const grid = east ? eastern : south ? (irregular ? uneven : southern) : northern;
-  const place = (h: number) => grid[south || east ? (h - 1 + ascendant) % 12 : h - 1];
+  const place = (h: number) => grid[south || east ? (h - 1 + firstHouse) % 12 : h - 1];
   const [x1, y1] = place(selected.house);
   return (
     <svg className="kundli" viewBox="-6 -6 412 412" aria-hidden="true">
@@ -100,10 +100,10 @@ export function Kundli({
             />
           )}
           <text x="200" y="179" className="zodiac-large">
-            {String.fromCodePoint(9800 + ascendant)}︎
+            {String.fromCodePoint(9800 + firstHouse)}︎
           </text>
           <text x="200" y="225" className="asc-label">
-            {labels.sign(ascendant)} {shifted ? 'H1' : 'Lagna'}
+            {labels.sign(firstHouse)} {firstHouse === ascendant ? 'Lagna' : 'H1'}
           </text>
         </>
       ) : (
@@ -135,7 +135,7 @@ export function Kundli({
       })}
       {onReference &&
         signs.map((_, i) => {
-          const index = south || east ? i : (i + ascendant) % 12;
+          const index = south || east ? i : (i + firstHouse) % 12;
           return (
             // biome-ignore lint/a11y/noStaticElementInteractions: The First house selector provides the keyboard equivalent.
             <path
@@ -150,7 +150,7 @@ export function Kundli({
           );
         })}
       {signs.map((_, i) => {
-        const index = south || east ? i : (i + ascendant) % 12;
+        const index = south || east ? i : (i + firstHouse) % 12;
         const [x, y] = grid[i];
         const occupants = bodies.filter((b) => b.index === index);
         const count = occupants.length;
@@ -188,11 +188,11 @@ export function Kundli({
         return (
           <g key={signs[index]} transform={`translate(${x} ${y})`}>
             <text
-              className="sign-tag"
+              className={index === ascendant ? 'sign-tag asc-marker' : 'sign-tag'}
               transform={east && triangle ? 'scale(.83)' : undefined}
               y={count ? tag : 0}
             >
-              {index === ascendant ? (shifted ? 'H1 · ' : 'Asc · ') : ''}
+              {index === ascendant ? 'Asc · ' : index === firstHouse ? 'H1 · ' : ''}
               {label}
             </text>
             {occupants.map((body, j) => {
