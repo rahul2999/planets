@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Find Graha Arudhas and Jaimini roles in Analysis.
+- Compare special degrees and see the images for each Drekkana.
+- Correct the Moon and Sun columns in divisional Arudha tables.
+
+## Chart navigation
+
 - Open Summary for a birth chart overview and tap a result to see details.
 - Find any section from Tools and switch studies in Explore.
 - Jump to your first three charts from the layout bar.

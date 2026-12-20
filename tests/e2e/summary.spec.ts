@@ -41,6 +41,12 @@ test('open the second division in one press, then find a tool by keyboard', asyn
   await field.fill('ashtakavarga');
   await field.press('Enter');
   await expect(page.locator('#bindus')).toBeFocused();
+  await button(page, 'Tools').click();
+  await page.getByLabel('Find a chart tool').fill('Brahma');
+  await page.getByLabel('Find a chart tool').press('Enter');
+  await expect(page.locator('#jaimini')).toBeFocused();
+  await button(page, '8 bodies').click();
+  await expect(page.getByText(/as Atmakaraka and the eight-body/)).toBeVisible();
   await button(page, 'More chart actions').click();
   await expect(button(page, 'Print')).toBeVisible();
   await button(page, 'New chart').click();

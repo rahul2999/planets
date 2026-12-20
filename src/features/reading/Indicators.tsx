@@ -1,3 +1,4 @@
+import { jaimini } from '../../astrology/graha';
 import { Graha } from './Graha';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { useState } from 'react';
@@ -7,6 +8,7 @@ import { degrees, planets, type Sky } from '../../astrology/sky';
 
 export function Indicators({ data }: { data: Sky }) {
   const [eight, setEight] = useState(false);
+  const j = jaimini(data, eight);
   return (
     <>
       <section className="panel report">
@@ -59,6 +61,33 @@ export function Indicators({ data }: { data: Sky }) {
             </tbody>
           </table>
         </ScrollRegion>
+        <h3 id="jaimini" tabIndex={-1}>
+          Jaimini roles
+        </h3>
+        <p>
+          Using {planets[j.ak]} as Atmakaraka and the {eight ? 'eight' : 'seven'}-body ranking above.
+          Traditions vary.
+        </p>
+        <p>
+          <strong>Brahma · {planets[j.brahma]}</strong> —{' '}
+          {j.alternate
+            ? 'Lord or occupant of the eighth from Atmakaraka'
+            : 'Eligible lord of the sixth, eighth or twelfth from ' + signs[j.base]}
+          {j.candidate !== j.brahma ? ' (substituted for ' + planets[j.candidate] + ')' : ''}.
+        </p>
+        <p>
+          <strong>Rudra · {planets[j.rudra]}</strong> — Comparing the second and eighth lords,{' '}
+          {planets[j.pair[0]]} and {planets[j.pair[1]]}.
+        </p>
+        <p>
+          <strong>Maheswara · {planets[j.maheswara]}</strong> —{' '}
+          {j.node
+            ? 'Venus by the node exception'
+            : j.promoted
+              ? 'Comparing the eighth and twelfth lords from Atmakaraka'
+              : 'Eighth lord from Atmakaraka'}
+          .
+        </p>
       </section>
       <section className="panel report">
         <h2 tabIndex={-1} id="arudhas">

@@ -88,3 +88,13 @@ Choose the birth moment, local noon on another date, or a solar return. Year 1 s
 - The star diagrams include Abhijit. Kalachakra begins with the Sun for natal charts and Lagna for annual charts. The Kota or Durga diagram starts with the natal Moon and follows four groups of seven through the fort. Any star can be selected manually.
 - Surya and Chandra Kalanala use the selected time's Sun and Moon respectively. Shoola counts from the Sun and marks prongs at 9, 15 and 21. The shapes show one numbering convention. No health or life predictions are inferred.
 - Tripataki starts at the annual Lagna and counts inclusively from each planet's natal sign. The Moon uses a nine-year cycle, Mars and the nodes six, and the others four. The nodes count backwards.
+
+## Planet projections and Jaimini roles
+
+In **Analysis**, Graha Arudhas project from the planet through each owned sign using the same axis correction as house Arudhas. The Rasi strength comparison selects the first projection. Rahu uses Aquarius and Ketu uses Scorpio. **Divisions → Arudhas** also shows these projections for the chosen ruler positions. The Moon and Sun columns refer to the selected division.
+
+Jaimini roles follow the seven or eight Karaka setting. The implementation uses the chart’s sign strength comparison and co-lords, breaking same-sign ties by advancement. Brahma candidates rule houses six, eight or twelve from the stronger of Lagna and the opposite sign and occupy odd signs in houses seven through twelve from that reference. If none qualify, compare the lord and occupants of the eighth from Atmakaraka. Substitute Mars, Mercury or Jupiter for Saturn, Rahu or Ketu respectively. Rudra compares the second and eighth lords. Maheswara uses the eighth lord from Atmakaraka, comparing the twelfth lord too when the eighth lord is exalted or at home. Venus takes precedence when a node is in that first or eighth sign. This is one reading of the Jaimini rules. The app makes no predictions of lifespan.
+
+## Special degrees
+
+Search **Tools** for **Mrityu Bhaga**. The nine grahas use one-degree windows, including the lower boundary only. Place the tabulated value at either edge or the centre. The Moon row can use Phala Deepika chapter 13, Saravali chapter 10 or Jataka Parijata chapter 1. The separate lunar Pushkara check uses the numbered degree convention of Jataka Parijata 1.58. For example the 21st degree spans 20° up to 21°. Drekkana images are attributes of the three successive 10° sectors in each birth sign, independent of the chosen D3 mapping. Each row can contain more than one attribute.

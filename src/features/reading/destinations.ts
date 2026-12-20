@@ -30,6 +30,7 @@ export const sections = {
     ['power', 'Shadbala', 'Strength, Ishta, Kashta and Bhava Bala'],
     ['aspects', 'Aspects', 'Conjunctions and planetary relationships'],
     ['karakas', 'Chara Karakas', 'Seven or eight planets'],
+    ['jaimini', 'Jaimini roles', 'Brahma, Rudra and Maheswara'],
     ['arudhas', 'Arudha Padas', 'House projections'],
     ['graha', 'Graha Arudhas', 'Primary and dual planet projections'],
     ['navatara', 'Navatara', 'Nine stars from the Moon'],
