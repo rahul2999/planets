@@ -100,6 +100,10 @@
 .rule-list .yoga-count { color:var(--ink); }
 .rule-list .button-row { max-width:100%; min-width:0; }
 
+.period-entry { scroll-margin-top: 6rem; }
+.period-table button[aria-expanded=true] { text-decoration: underline; }
 @media (max-width: 520px) {
-  .matrix .period-time { display: block; font-size: .76rem; font-variant-numeric: tabular-nums; }
+  .period-table.matrix th, .period-table.matrix td { padding-inline: 3px; }
+  .period-table td button { display: block; text-align: left; font-size: inherit; }
+  .period-table .period-time { display: block; font-size: .76rem; font-variant-numeric: tabular-nums; }
 }
