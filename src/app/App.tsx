@@ -1,5 +1,5 @@
 import { Display } from './Display';
-import { key, loadAppearance, variables, type Appearance } from './appearance';
+import { key, loadAppearance, variables, isDark, tableOptions, type Appearance } from './appearance';
 import { LanguageContext } from '../features/charts/names';
 import { useSession } from './session';
 import { useEffect, type CSSProperties, useRef, useState } from 'react';
@@ -73,9 +73,17 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   const [hidden, hide] = useState(false);
 
   const [page, setPage] = useState(currentPage);
-  const [dark, setDark] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches);
+  const [scheme] = useState(() => matchMedia('(prefers-color-scheme: dark)'));
+  const [systemDark, setSystemDark] = useState(scheme.matches);
+  useEffect(() => {
+    const update = () => setSystemDark(scheme.matches);
+    scheme.addEventListener('change', update);
+    update();
+    return () => scheme.removeEventListener('change', update);
+  }, [scheme]);
   const { storage } = useSession();
   const [appearance, apply] = useState(() => loadAppearance(storage));
+  const dark = isDark(appearance.theme, systemDark);
   const [display, show] = useState(false);
   function saveAppearance(value: Appearance) {
     apply(value);
@@ -174,6 +182,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   return (
     <LanguageContext.Provider value={appearance.language}>
       <div
+        {...tableOptions(appearance)}
         className={'app' + (dark ? ' dark' : '')}
         style={variables(dark ? appearance.dark : appearance.light) as CSSProperties}
       >
@@ -209,7 +218,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
               className="icon theme"
               aria-label="Dark theme"
               aria-pressed={dark}
-              onClick={() => setDark(!dark)}
+              onClick={() => saveAppearance({ ...appearance, theme: dark ? 'Light' : 'Dark' })}
             >
               {dark ? <Sun /> : <Moon />}
             </button>
@@ -388,7 +397,12 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
         )}
         {guide && <ChartGuide close={() => setGuide(false)} />}
         {display && (
-          <Display current={appearance} dark={dark} close={() => show(false)} save={saveAppearance} />
+          <Display
+            current={appearance}
+            systemDark={systemDark}
+            close={() => show(false)}
+            save={saveAppearance}
+          />
         )}
       </div>
     </LanguageContext.Provider>

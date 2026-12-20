@@ -1,6 +1,7 @@
 @import './chart.css';
 @import './insights.css';
 @import './reports.css';
+@import './appearance.css';
 
 :root {
   --serif: Georgia, 'Times New Roman', serif;
@@ -10,7 +11,7 @@
 }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p { margin: 0; }
-.app {
+.app, .preview-palette {
   --canvas: #f7f6f1;
   --paper: #fffefa;
   --ink: #192f46;
@@ -25,6 +26,8 @@ body, h1, h2, h3, p { margin: 0; }
   --sky:#1e354b;--zodiac:#fff4d8;--focus:#f5cf8a;--skyline:#142d43;--daylight:#fff8e7;--day-label:#f0d5a5;--day-hover:#ffe3ac;
   --high:#209874;--low:#d88325;--friend:#d0efd9;--friend-text:#124926;--enemy:#ffe0d4;--enemy-text:#7b2924;
   --Sun:#ad6310;--Moon:#516ca2;--Mars:#ad4d3e;--Mercury:#307165;--Jupiter:#925f1b;--Venus:#a34870;--Saturn:#505981;--Rahu:#306981;--Ketu:#835984;
+}
+.app {
   background: var(--canvas);
   color: var(--ink);
   min-height: 100dvh;
@@ -283,7 +286,7 @@ html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .periods button small { font-size: .74rem; font-weight: 450; }
 .periods .periods { padding-left: 8px; border-left: 1px solid var(--brass); }
 .pair { border-collapse: collapse; width: 100%; table-layout: fixed; overflow-wrap: anywhere; font-size: .88rem; }
-.pair th, .pair td { padding: 10px 4px; text-align: left; border-top: 1px solid var(--rule); }
+.pair th, .pair td { padding: var(--cell-pad, 10px) 4px; text-align: left; border-top: 1px solid var(--rule); }
 .pair th { color: var(--muted); font-weight: 550; }
 .check { display: flex; align-items: center; gap: 10px; min-height: 44px; overflow-wrap: anywhere; }
 .check input { width: 19px; height: 19px; min-height: 0; flex: none; margin: 0; }

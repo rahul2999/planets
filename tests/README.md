@@ -20,6 +20,8 @@ Build first. With Chrome installed, run `PLANETS_BROWSER=chrome npm run test:bro
 
 The [browser suite](e2e) starts its own local preview under the project path. It covers layout editing, keyboard and touch selection, widths from 320 to 1280 pixels, city selection, local birth calculation, chart comparison, Changelog navigation, library restoration and SVG, JSON, ICS and CSV downloads. The suite rejects requests outside the local project path. The tests use isolated browser contexts.
 
+[Appearance checks](e2e/appearance.spec.ts) cover the 50% text setting, changes to the device theme, color resets and table readability on small screens.
+
 [Accessibility checks](e2e/accessibility.spec.ts) use axe in Chrome for the home, chart, positions, Panchang, analysis and timing views. [Reading checks](e2e/reading.spec.ts) cover the chart tools at five widths, event selection and Muhurta filters. This does not establish full accessibility conformance.
 
 [Yoga checks](e2e/yogas.spec.ts) cover reading a match, inspecting the D1 planets by keyboard, theme search and unmatched examples. [Interpretation tests](unit/features/interpretations.test.ts) check coverage of every calculated rule.
