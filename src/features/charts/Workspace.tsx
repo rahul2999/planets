@@ -13,6 +13,7 @@ import {
   layoutPanels,
   isLayout,
   options,
+  placements,
   preset,
   presets,
   title,
@@ -58,6 +59,7 @@ export function Workspace({ natal }: { natal?: Sky }) {
   const [prefs, setPrefs] = useState(() => restore(storage));
   const [error, setError] = useState(false);
   const [dialog, show] = useState<Dialog>();
+  const [sampleSummary, showSummary] = useState(false);
   const [query, setQuery] = useState('');
   const [name, setName] = useState('');
   const { layouts, current, defaultName } = prefs;
@@ -141,6 +143,11 @@ export function Workspace({ natal }: { natal?: Sky }) {
           {modified ? ' *' : ''}
           <ChevronDown />
         </button>
+        {!natal && (
+          <button type="button" className="text-btn" onClick={() => showSummary(true)}>
+            Summary
+          </button>
+        )}
         <div className="quick-jump">
           {natal &&
             charts.slice(0, 3).map((c) => (
@@ -185,6 +192,26 @@ export function Workspace({ natal }: { natal?: Sky }) {
         </button>
       </div>
       {natal && <ReadingPanels data={natal} included={layoutPanels(current)} selected={selection} />}
+      {sampleSummary && (
+        <Modal title="Sample summary" close={() => showSummary(false)}>
+          <p>
+            These example placements are fictional. Calculate a birth chart to see timing, strengths and
+            matched Yogas.
+          </p>
+          <dl>
+            {placements('D1').map((p, i) => (
+              <div key={p.name}>
+                <dt>{labels.planet(p.name)}</dt>
+                <dd>
+                  D1 · {labels.sign(p.index)} · H{p.house}
+                  <br />
+                  D9 · {labels.sign(placements('D9')[i].index)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Modal>
+      )}
       {dialog === 'edit' ? (
         <LayoutEditor layout={current} close={close} apply={change} />
       ) : dialog === 'layouts' ? (

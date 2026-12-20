@@ -7,6 +7,11 @@ export function ChartGuide({ close }: { close: () => void }) {
         Enter a date, local time and birthplace for a personal chart. For the sky at the city shown on Home,
         choose <strong>Chart for now</strong>. The sample uses fictional placements.
       </p>
+      <p>
+        Choose <strong>Summary</strong> for your birth chart at a glance. Select a result to see its
+        calculation. Swipe the tabs or use <strong>Tools</strong> to search by topic. The three dots next to a
+        birth chart open New chart and Print.
+      </p>
       <h3>Start with D1 and D9</h3>
       <p>
         D1 (Rashi) maps the sky at birth. D9 (Navamsha) divides each sign into nine parts. Select a planet to

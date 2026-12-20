@@ -23,7 +23,7 @@ test('jump straight from the chart overview to the matches, houses and advanced 
     await button(page, 'Summary').click();
     await page.locator('.house-list').click();
     await expect(page.locator('#houses')).toBeFocused();
-    await button(page, 'Find a tool').click();
+    await button(page, 'Tools').click();
     await page.getByLabel('Find a chart tool').fill('kalachakra');
     await page
       .getByRole('dialog')
@@ -36,7 +36,7 @@ test('jump straight from the chart overview to the matches, houses and advanced 
 test('open the second division in one press, then find a tool by keyboard', async ({ page }) => {
   await button(page, 'Go to D9').click();
   await expect(page.locator('#view-D9')).toBeInViewport();
-  await button(page, 'Find a tool').click();
+  await button(page, 'Tools').click();
   const field = page.getByLabel('Find a chart tool');
   await field.fill('ashtakavarga');
   await field.press('Enter');

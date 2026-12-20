@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Open Summary for a birth chart overview and tap a result to see details.
+- Find any section from Tools and switch studies in Explore.
+- Jump to your first three charts from the layout bar.
+
+## First house
+
 - Tap a house or choose its Rashi to count it as the first house.
 - Reset a single division without changing your birth details.
 
