@@ -93,16 +93,13 @@ export function Indicators({ data }: { data: Sky }) {
         <h2 tabIndex={-1} id="arudhas">
           Arudha Padas
         </h2>
-        <p>
-          Each house projects as far from its ruler as the ruler is from the house. A star marks a result on
-          the original axis, moved to the tenth sign from that result. AL is Arudha Lagna. UL is Upapada.
-        </p>
+        <p>AL · Arudha Lagna. UL · Upapada. * · Axis correction.</p>
         <ScrollRegion label="Arudha and sign aspects">
           <table>
             <thead>
               <tr>
                 <th>Pada</th>
-                <th>House sign</th>
+                <th>Sign</th>
                 <th>Lord</th>
                 <th>Projection</th>
                 <th>Sign aspects of house</th>
@@ -124,6 +121,13 @@ export function Indicators({ data }: { data: Sky }) {
             </tbody>
           </table>
         </ScrollRegion>
+        <details>
+          <summary>How the projection works</summary>
+          <p>
+            Count the signs from the house to its lord, then go the same distance again. If you land on the
+            original axis, use the tenth sign from that result.
+          </p>
+        </details>
         <Graha data={data} />
       </section>
       <section className="panel report">
