@@ -13,12 +13,15 @@ function Finder({ go, close }: { go: Navigate; close: () => void }) {
       items: group.items
         .filter(
           (t) =>
-            (!t.sign || term.length >= 2) &&
+            (!(t.sign || t.planetary) || term.length >= 2) &&
             words.every((w) => normalize(t.name + ' ' + t.description).includes(w)),
         )
         .sort((a, b) => Number(normalize(b.name) === term) - Number(normalize(a.name) === term)),
     }))
-    .filter((g) => g.items.length);
+    .filter((g) => g.items.length)
+    .sort(
+      (a, b) => Number(normalize(b.items[0].name) === term) - Number(normalize(a.items[0].name) === term),
+    );
   function visit(dest: Destination) {
     close();
     go(dest);

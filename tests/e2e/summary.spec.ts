@@ -43,7 +43,7 @@ test('open the second division in one press, then find a tool by keyboard', asyn
   await field.press('Enter');
   await expect(page.locator('#bindus')).toBeFocused();
   await button(page, 'Tools').click();
-  await page.getByLabel('Find a chart tool').fill('Brahma');
+  await page.getByLabel('Find a chart tool').fill('Maheswara');
   await page.getByLabel('Find a chart tool').press('Enter');
   await expect(page.locator('#jaimini')).toBeFocused();
   await button(page, '8 bodies').click();
@@ -57,6 +57,11 @@ test('open the second division in one press, then find a tool by keyboard', asyn
 test('a search opens the precise sign system and keeps the event when switching', async ({ page }) => {
   await button(page, 'Tools').click();
   const field = page.getByLabel('Find a chart tool');
+  await field.fill('Brahma');
+  await expect(page.getByRole('dialog').getByRole('button', { name: /Jaimini roles/ })).toBeVisible();
+  await field.press('Enter');
+  await expect(page.getByLabel('Sign system')).toHaveValue('Brahma');
+  await button(page, 'Tools').click();
   await field.fill('Sthira');
   await field.press('Enter');
   const system = page.getByLabel('Sign system');
@@ -73,5 +78,26 @@ test('a search opens the precise sign system and keeps the event when switching'
   await expect(page.getByLabel('Period division')).toHaveValue('D6');
   await expect(page.getByLabel('Event date')).toHaveValue('2003-02-01');
   await expect(page.getByRole('region', { name: 'Running signs' })).toBeVisible();
+  await fits(page);
+});
+
+test('search lunar day periods, then switch from a planetary to a sign entry', async ({ page }) => {
+  await button(page, 'Tools').click();
+  const field = page.getByLabel('Find a chart tool');
+  await field.fill('Tithi Ashtottari');
+  await field.press('Enter');
+  const picker = page.getByRole('combobox', { name: 'Dasha system', exact: true });
+  await expect(picker).toHaveValue('Tithi Ashtottari');
+  await expect(page.getByText(/Kalachakra lunar-day lord/)).toBeVisible();
+  await picker.selectOption('Moola');
+  await page.getByLabel('Moola reference').selectOption('Lagna, Moon or Sun');
+  await expect(page.getByRole('region', { name: 'Periods at event' })).toContainText('Deha');
+  await picker.selectOption('Tara');
+  await expect(page.getByLabel('Starting star from')).toHaveCount(0);
+  await picker.selectOption('Rasi-Bhukta Vimshottari');
+  await page.getByLabel('Inspect period').selectOption('Antardasha');
+  await expect(page.getByRole('region', { name: 'Subperiods' }).getByRole('row')).toHaveCount(13);
+  await page.getByText(/Period entry chart/).click();
+  await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();
   await fits(page);
 });

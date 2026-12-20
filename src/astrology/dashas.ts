@@ -3,7 +3,7 @@ import { years } from './timing';
 import { points } from './points';
 import { bisect } from './month';
 
-type Scheme = { order: number[]; weights: number[]; start: number; help: string; groups?: number[] };
+export type Scheme = { order: number[]; weights: number[]; start: number; help: string; groups?: number[] };
 const equal = (n: number, value: number) => Array(n).fill(value) as number[];
 const sequence = (n: number, first = 1, step = 1) => Array.from({ length: n }, (_, i) => first + i * step);
 const standard = sequence(8, 0);
@@ -144,6 +144,9 @@ export function periods(scheme: Scheme, parent: Pick<Segment, 'index' | 'first' 
 export function schedule(name: string, angle: number, third: boolean) {
   const scheme = schemes[name],
     { index, used } = opening(name, angle);
+  return cycleFrom(scheme, index, used, third);
+}
+export function cycleFrom(scheme: Scheme, index: number, used: number, third = false) {
   const n = third ? 3 : 1,
     total = scheme.weights.reduce((a, b) => a + b, 0);
   const first = (-used * scheme.weights[index]) / n;
