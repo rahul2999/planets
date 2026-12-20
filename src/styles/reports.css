@@ -32,3 +32,5 @@
  .report-sheet.brief:is(.a4-wide,.letter-wide) figure svg {max-width:62mm}
  .report-sheet.brief:is(.a4-wide,.letter-wide) .matrix :is(th,td) {padding:.6mm}
 }
+
+.report-stars {display:block;font-size:.8em;font-weight:400;line-height:1.3}

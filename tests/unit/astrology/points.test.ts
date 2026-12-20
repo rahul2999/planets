@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { sky, norm } from '../../../src/astrology/sky';
-import { latta, points, sphutas, timeParts, varnada } from '../../../src/astrology/points';
+import { latta, starAspects, points, sphutas, timeParts, varnada } from '../../../src/astrology/points';
 const s = sky(Date.UTC(2000, 0, 1, 12), { name: 'Test', zone: 'UTC', lon: 0, lat: 25 });
 test('moving points wrap and Saturn and lordless slots differ', () => {
   const a = points(s);
@@ -16,4 +16,11 @@ test('Prasna Marga points retain the full intermediate angle', () => {
   expect(p['Prana sphuta']).toBeCloseTo(280 + 11 / 60);
   expect(p['Mrityu sphuta']).toBeCloseTo(32 + 14 / 60);
   expect(p.Trisphuta).toBeCloseTo(126 + 4 / 60);
+});
+
+test('natal and moving star aspects count inclusively and wrap to Ashwini', () => {
+  expect(starAspects(26, 2)).toEqual(['Revati', 'Bharani', 'Ardra', 'Punarvasu', 'Chitra']);
+  expect(starAspects(13, 0)).toEqual(['Revati', 'Ashwini']);
+  expect(starAspects(26, 7)).toEqual([]);
+  expect(starAspects(0, 8)).toEqual([]);
 });

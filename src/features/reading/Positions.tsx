@@ -79,7 +79,7 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
                   'Planet',
                   'Sign and degree',
                   'House',
-                  'Star · Pada',
+                  'Nakshatra · Pada',
                   'Star lord',
                   'Sign lord',
                   'Karaka',

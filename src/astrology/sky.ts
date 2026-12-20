@@ -159,6 +159,11 @@ export function mansion(longitude: number) {
   };
 }
 
+export function nakshatraLabel(longitude: number) {
+  const star = mansion(longitude);
+  return `${star.name} · Pada ${star.pada} · ${star.lord}`;
+}
+
 export function degrees(value: number) {
   const minutes = Math.floor(value * 60);
   return Math.floor(minutes / 60) + '° ' + String(minutes % 60).padStart(2, '0') + '′';

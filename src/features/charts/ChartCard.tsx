@@ -6,7 +6,8 @@ import { ChevronDown, ChevronUp, Download } from 'lucide-react';
 import { exportGraphic } from '../../downloads/graphic';
 import { house } from '../../astrology/analysis';
 import { dasha } from '../../astrology/timing';
-import { chartFor, methods } from '../../astrology/varga';
+import { StarPair } from './StarPair';
+import { chartFor, chartNakshatras, methods } from '../../astrology/varga';
 import { lords, mansion, planets, type Sky } from '../../astrology/sky';
 import { useNames } from './names';
 import { Kundli } from './Kundli';
@@ -36,7 +37,9 @@ export function ChartCard({
   const { bodies, ascendant, firstHouse = ascendant } = view;
   const shifted = firstHouse !== ascendant;
   const selected = bodies[selection];
-  const star = mansion(natal.longitudes[selection]);
+  const stars = useMemo(() => chartNakshatras(natal, division), [natal, division]);
+  const star = stars.bodies[selection];
+  const birthStar = mansion(natal.longitudes[selection]);
   const targets = (i: number) =>
     i > 6
       ? []
@@ -103,6 +106,7 @@ export function ChartCard({
           {collapsed ? <ChevronDown /> : <ChevronUp />}
         </button>
       </div>
+      {collapsed && <StarPair stars={stars} division={division} />}
       {!collapsed && (
         <div className={style !== 'Table' ? 'chart-grid' : undefined}>
           <ButtonRow
@@ -115,6 +119,7 @@ export function ChartCard({
             display={(x) => (x.endsWith('Irregular') ? 'Irregular' : x.split(' ')[0])}
           />
           <div className="chart-body">
+            <StarPair stars={stars} division={division} />
             {shifted && (
               <p className="reference-note" role="status">
                 H1 · {labels.sign(firstHouse)} · Ascendant · {labels.sign(ascendant)} (H
@@ -144,11 +149,15 @@ export function ChartCard({
                 {selected.retrograde && ' ℞'} in {labels.sign(selected.index)} · House {selected.house}
               </h3>
               <p>
-                {selected.position} · {labels.sign(firstHouse)} {shifted ? 'first house' : 'Lagna'}
+                {selected.position} · Sign lord · {labels.planet(planets[lords[selected.index]])}
               </p>
               <p>
-                Sign lord · {labels.planet(planets[lords[selected.index]])} · Birth star · {star.name}{' '}
-                {star.pada} ({labels.planet(star.lord)})
+                Nakshatra · {star.name} · Pada {star.pada} · {labels.planet(star.lord)}
+                {(star.index !== birthStar.index || star.pada !== birthStar.pada) && (
+                  <small className="birth-star">
+                    D1 · {birthStar.name} · Pada {birthStar.pada} · {labels.planet(birthStar.lord)}
+                  </small>
+                )}
               </p>
               <details>
                 <summary>Planet details and display</summary>
@@ -207,10 +216,10 @@ export function ChartCard({
             </div>
           </div>
           {style === 'Table' ? (
-            <Positions {...chart} />
+            <Positions {...chart} stars={stars.bodies} />
           ) : (
             <div className="quick-positions">
-              <Positions {...chart} />
+              <Positions {...chart} stars={stars.bodies} />
             </div>
           )}
         </div>

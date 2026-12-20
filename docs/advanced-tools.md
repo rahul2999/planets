@@ -120,3 +120,9 @@ Choose **Home → Optional details → Julian and historical dates** or search T
 The year range is 1–5400 in each era, with 1 BCE immediately preceding 1 CE. Use UT, local mean solar time (four minutes per degree east), or a fixed offset in minutes east of UT, negative for west. No historical time zone is guessed. Planetary positions, Earth rotation and precession are extrapolated far beyond the modern range. Conversion tests cover both calendars, the Julian day epoch, the calendar reform and the absence of year zero. Checking for finite positions at the range limits does not establish their astronomical accuracy.
 
 Explore any named division and choose the first house separately. The historical view is temporary. The standard birth form, saved records, reports and event searches retain their existing date limits.
+
+## Nakshatras in the chart stack
+
+Each division uses its projected longitude before rounding to minutes, including for the ascendant. The Moon and Sun reference charts use those bodies as their initial anchor. Changing the first house only changes the reading order. D1 still supplies the birth star for timing and compatibility.
+
+Tap the star pair to open the 27-star map. In this convention count the occupied star as one. Sun and Moon reach 14 and 15, Mars 1, 3, 7, 8 and 15, Mercury and Venus 1 and 15, Jupiter 10, 15 and 19, Saturn 3, 5, 15 and 19. The nodes have Latta positions but no aspects in this scheme. The map names the senders for each receiving star. Explore → Special points shows the targets from each planet. The 28-star special Tara list is separate.

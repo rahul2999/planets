@@ -128,10 +128,13 @@ export function Points({ data: s }: { data: Sky }) {
         <Choice label="Tara origin" items={['Moon', 'Lagna']} value={seed} set={change} />
         <Grid
           title="Navatara"
-          headers={['Planet', 'Star', 'Occupied', 'Owned', 'Latta']}
+          headers={['Planet', 'Nakshatra', 'Occupied', 'Owned', 'Latta', 'Aspects']}
           rows={taraRows(s, base)}
         />
-        <p>Latta counts inclusively in 27 stars. Special Taras below use the 28-star order with Abhijit.</p>
+        <p>
+          Latta and aspects count inclusively in 27 stars. No aspects are assigned to the nodes. Special Taras
+          below use the 28-star order with Abhijit.
+        </p>
         <Grid
           title="Special Taras"
           headers={['Tara', 'Star']}

@@ -1,3 +1,4 @@
+import type { mansion } from '../../astrology/sky';
 import { markerAngles } from './markers';
 import { useNames } from './names';
 import { signs, type Placement } from '../../astrology/chart';
@@ -142,18 +143,25 @@ export function Wheel({
   );
 }
 
-export function Positions({ bodies, selected, onSelect }: ChartProps) {
+export function Positions({
+  bodies,
+  selected,
+  onSelect,
+  stars,
+}: ChartProps & { stars: ReturnType<typeof mansion>[] }) {
   const labels = useNames();
   return (
     <>
       <div className="columns line" aria-hidden="true">
         <span>Planet</span>
         <span>Sign</span>
-        <span>Degree</span>
-        <span>House</span>
+        <span>Nakshatra</span>
+        <span className="house-column" title="House">
+          House
+        </span>
       </div>
       <fieldset className="positions" aria-label="Planet placements">
-        {bodies.map((body) => (
+        {bodies.map((body, i) => (
           <button
             type="button"
             key={body.name}
@@ -167,9 +175,17 @@ export function Positions({ bodies, selected, onSelect }: ChartProps) {
             </span>
             <span>
               <i aria-hidden="true">{String.fromCodePoint(9800 + body.index)}︎</i>
-              <span lang={labels.lang}>{labels.sign(body.index)}</span>
+              <span className="cell-stack">
+                <span lang={labels.lang}>{labels.sign(body.index)}</span>
+                <small>{body.position}</small>
+              </span>
             </span>
-            <span>{body.position}</span>
+            <span className="cell-stack planet-star">
+              {stars[i].name}
+              <small>
+                Pada {stars[i].pada} · {labels.planet(stars[i].lord)}
+              </small>
+            </span>
             <span>
               <span className="sr-only">House </span>
               {body.house}
