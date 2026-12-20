@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Check 24 more Yoga rules in the birth chart and other divisions.
+- See which ruler supports a Neecha Bhanga match.
+- Find readings by alternate spellings or book and verse.
+
+## Periods and transits
+
 - Track when Jupiter, Saturn, Rahu or Ketu visits a house during a period.
 - Fit a Dasha to a term or the time between two events.
 - Look up a date and open the chart at the start of any of six levels.
