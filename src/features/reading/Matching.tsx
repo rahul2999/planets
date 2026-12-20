@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useViewOption } from '../../app/chartReload';
 import { matching } from '../../astrology/matching';
 import type { Sky } from '../../astrology/sky';
 import { saveFile } from '../../downloads/reports';
 
 export function Matching({ first, second }: { first: Sky; second: Sky }) {
-  const [swap, setSwap] = useState(false);
-  const [tamil, setTamil] = useState(false);
+  const [swap, setSwap] = useViewOption('swap', false);
+  const [tamil, setTamil] = useViewOption('tamil', false);
   const [x, y] = swap ? [second, first] : [first, second];
   const { a, b, rows, total, exceptions, tamil: checks } = matching(x.longitudes[1], y.longitudes[1]);
   const order = swap ? 'Second chart → First chart' : 'First chart → Second chart';

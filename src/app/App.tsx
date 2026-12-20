@@ -1,4 +1,5 @@
 import { Display } from './Display';
+import { openView, readChartReload, useChartReload, ViewContext, type ReadingView } from './chartReload';
 import { key, loadAppearance, variables, isDark, tableOptions, type Appearance } from './appearance';
 import { LanguageContext } from '../features/charts/names';
 import { useSession } from './session';
@@ -72,7 +73,13 @@ export function App() {
 function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () => void }) {
   const [confirm, ask] = useState(false);
   const [more, moreActions] = useState(false);
-  const [hidden, hide] = useState(false);
+  const [reload] = useState(() => (privateMode ? undefined : readChartReload()));
+  const [hidden, hide] = useState(reload?.hidden ?? false);
+  const reading = useState<ReadingView>(reload?.view ?? {});
+  const [view, setView] = reading;
+  const restoringId = reload?.chart && 'id' in reload.chart ? reload.chart.id : undefined;
+  const [restoring, waitForLibrary] = useState(!!restoringId || !!reload?.view.partnerId);
+  const pendingScroll = useRef(reload?.scroll ?? 0);
 
   const [page, setPage] = useState(currentPage);
   const [scheme] = useState(() => matchMedia('(prefers-color-scheme: dark)'));
@@ -106,41 +113,96 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   const [guide, setGuide] = useState(false);
   const [draft, setDraft] = useState(blank);
   const [homePair, setHomePair] = useState<HomePair>([null, null]);
-  const [partner, setPartner] = useState<ChartChoice>();
   const skyLocation = useSkyLocation();
-  const [record, setActive] = useState<Birth | null>(null);
+  const [record, setActive] = useState<Birth | null>(
+    reload?.chart && 'birth' in reload.chart ? reload.chart.birth : null,
+  );
   const [instant, capture] = useState(Date.now);
   const active = useMemo(
     () =>
-      record ??
-      (page === '#charts' && !skyLocation.restoring ? skySnapshot(skyLocation.place, instant) : null),
-    [record, page, skyLocation.place, skyLocation.restoring, instant],
+      restoring
+        ? null
+        : (record ??
+          (page === '#charts' && !skyLocation.restoring ? skySnapshot(skyLocation.place, instant) : null)),
+    [restoring, record, page, skyLocation.place, skyLocation.restoring, instant],
   );
-  const [savedId, setSavedId] = useState<string>();
+  const [savedId, setSavedId] = useState<string | undefined>(restoringId);
   const [entries, setEntries] = useState<RecordEntry[]>([]);
   const [warning, setWarning] = useState('');
   const revision = useRef(0);
   const [saving, setSaving] = useState(false);
+  useChartReload(!privateMode && page === '#charts' && !restoring, record, savedId, hidden, view);
   useEffect(() => {
     const change = () => {
       if (currentPage() === '#charts') capture(Date.now());
       setPage(currentPage());
     };
     window.addEventListener('hashchange', change);
+    let live = true;
     if (!privateMode)
       void readLibrary()
-        .then(setEntries)
-        .catch(() => setWarning('Browser storage unavailable. Export a JSON copy to keep your chart.'));
-    return () => window.removeEventListener('hashchange', change);
-  }, [privateMode]);
+        .then((rows) => {
+          if (!live) return;
+          setEntries(rows);
+          if (restoringId && revision.current === 0) {
+            const saved = rows.find((e) => e.id === restoringId);
+            if (saved) setActive(saved.birth);
+            else {
+              setSavedId(undefined);
+              setView({});
+              pendingScroll.current = 0;
+              setWarning('That saved chart is no longer available. Showing the current sky.');
+            }
+          }
+        })
+        .catch(() => {
+          if (!live) return;
+          if (restoringId && revision.current === 0) {
+            setSavedId(undefined);
+            setView({});
+            pendingScroll.current = 0;
+          }
+          setWarning('Browser storage unavailable. Export a JSON copy to keep your chart.');
+        })
+        .finally(() => {
+          if (live) waitForLibrary(false);
+        });
+    return () => {
+      live = false;
+      window.removeEventListener('hashchange', change);
+    };
+  }, [privateMode, restoringId]);
   useEffect(() => {
     document.title = 'Planets · ' + navigation.find(([hash]) => hash === page)?.[2];
     window.scrollTo(0, 0);
     document.querySelector('main')?.focus({ preventScroll: true });
   }, [page]);
 
+  useEffect(() => {
+    const y = pendingScroll.current;
+    if (!y || page !== '#charts' || !active) return;
+    const node = document.querySelector('main');
+    if (!node) return;
+    const restore = () => {
+      window.scrollTo(0, y);
+      if (window.scrollY >= y - 1) stop();
+    };
+    const observer = new ResizeObserver(restore);
+    const stop = () => {
+      observer.disconnect();
+      pendingScroll.current = 0;
+    };
+    observer.observe(node);
+    const timer = window.setTimeout(stop, 1500);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [active, page]);
+
   function open(birth: Birth | null, id?: string, notice = '', other?: ChartChoice) {
-    setPartner(other);
+    pendingScroll.current = 0;
+    setView(openView(other));
     setWarning(notice);
     revision.current++;
     setActive(birth);
@@ -187,7 +249,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
         if (!privateMode) await clearRecords();
         setEntries([]);
         setHomePair([null, null]);
-        setPartner(undefined);
+        setView({});
         setSavedId(undefined);
         revision.current++;
         setActive(null);
@@ -290,7 +352,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
         {skyLocation.dialog}
         {page === '#charts' && !active && (
           <main tabIndex={-1}>
-            <p role="status">Loading your city…</p>
+            <p role="status">{restoring ? 'Opening chart…' : 'Loading your city…'}</p>
           </main>
         )}
         {page === '#charts' && active && (
@@ -400,22 +462,23 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
                 <p>{active.notes}</p>
               </details>
             )}
-            <Reading
-              initialPartner={partner}
-              birth={active}
-              hidden={hidden}
-              updateEvents={(events) => {
-                revision.current++;
-                setActive({ ...active, events });
-                setSavedId(undefined);
-              }}
-              entries={entries.filter((entry) => entry.id !== savedId)}
-              setSettings={(settings) => {
-                revision.current++;
-                setActive({ ...active, settings });
-                setSavedId(undefined);
-              }}
-            />
+            <ViewContext.Provider value={reading}>
+              <Reading
+                birth={active}
+                hidden={hidden}
+                updateEvents={(events) => {
+                  revision.current++;
+                  setActive({ ...active, events });
+                  setSavedId(undefined);
+                }}
+                entries={entries.filter((entry) => entry.id !== savedId)}
+                setSettings={(settings) => {
+                  revision.current++;
+                  setActive({ ...active, settings });
+                  setSavedId(undefined);
+                }}
+              />
+            </ViewContext.Provider>
           </main>
         )}
         {confirm && (

@@ -137,6 +137,15 @@ test('mix a saved chart and a new birth while keeping a choice after cancelling 
   await expect(pair).toContainText('Library example');
   await expect(pair).toContainText('Entered example');
   await expect(pair.locator('figure').last()).toContainText('Swati');
+  await option(page, 'Comparison division', 'D9 · Navamsha').tap();
+  await button(page, 'Swap roles').tap();
+  await button(page, 'Tamil Porutham').tap();
+  await page.reload();
+  await expect(pair).toContainText('Entered example');
+  await expect(pair).toContainText('Library example');
+  await expect(pair.locator('figure').last()).toContainText('Revati');
+  await expect(button(page, 'Swap roles')).toHaveAttribute('aria-pressed', 'true');
+  await expect(button(page, 'Tamil Porutham')).toHaveAttribute('aria-pressed', 'true');
   await button(page, 'Hide details').tap();
   await expect(page.locator('main')).not.toContainText(/Entered example|Library example/);
   await fits(page);

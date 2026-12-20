@@ -1,4 +1,5 @@
 import { useNames } from './names';
+import { useViewOption } from '../../app/chartReload';
 import { useSession, type StorageAccess } from '../../app/session';
 import { useEffect, useState } from 'react';
 import { Check, ChevronDown, LayoutList, Plus, RotateCcw, SlidersHorizontal } from 'lucide-react';
@@ -54,7 +55,7 @@ type Dialog = 'add' | 'jump' | 'layouts' | 'edit' | Division;
 export function Workspace({ natal }: { natal: Sky }) {
   const labels = useNames();
   const { storage } = useSession();
-  const [selection, choose] = useState(0);
+  const [selection, choose] = useViewOption('planet', 0);
   const [prefs, setPrefs] = useState(() => restore(storage));
   const [error, setError] = useState(false);
   const [dialog, show] = useState<Dialog>();
