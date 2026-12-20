@@ -6,7 +6,7 @@ Planets is a free, MIT-licensed Vedic astrology website. Someone opening their f
 
 **0.1 is one release.** All the first-release features below ship together, including compatibility, Shadbala and Ashtakavarga. The work can land in small pull requests. Later releases will refine the experience and add specialist features as needed.
 
-The prototype calculates charts from birth inputs. A separate fictional sample is available for learning the controls. The [README](../README.md) lists the tools visitors can use now.
+The prototype calculates charts from birth inputs. Sky snapshot calculates a chart at the current instant for the observing site, defaulting to London. The [README](../README.md) lists the tools visitors can use now.
 
 The 0.1 feature groups are available in the prototype. Filled circles mark available features. See the [advanced feature inventory](#advanced-feature-inventory) for partial and open items. Release verification remains open, including independent checks of complete Shadbala examples, physical phone and screen reader tests, and performance measurements on a mid-range phone. The acceptance table below describes the release criteria.
 

@@ -457,3 +457,6 @@ dialog:has(.historical) {width:min(94%,650px)}
 .button-row:has(legend) button {min-height:38px;font-size:.84rem;padding-inline:11px}
 .button-row .row-frame button.row-scroll {display:grid;place-items:center;flex:0 0 32px;min-width:0;padding:0;color:var(--action);background:var(--wash);border:0}
 .button-row .row-scroll:disabled {opacity:.35}
+
+.sky-actions {display:flex;gap:16px;margin-block:0 3px}
+.sky-actions button {color:var(--accent);font-size:.85rem;min-height:36px}

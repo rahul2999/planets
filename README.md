@@ -10,7 +10,7 @@
 2. Choose **Calculate chart**. Start with D1 (Rashi) and scroll to D9 (Navamsha). Select a planet to follow it across charts.
 3. Choose **Save** to keep the chart in this browser or **Export JSON** to keep a portable copy.
 
-For a quick tour, choose **Explore sample chart**. The sample uses fictional positions. **Chart for now** opens a calculated snapshot for the city on the Panchang card. The **Chart guide** explains the terminology and controls inside the app.
+Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts without a working record does the same. The snapshot uses your Panchang city, or an already permitted device location when enabled. London is the fallback. **Refresh sky** takes a new snapshot. Saving freezes that instant. Your birthplace stays separate. The **Chart guide** explains the terminology and controls inside the app.
 
 **Historical dates.** Open **Home → Optional details → Julian and historical dates**, or find **Historical chart** in Tools. Explore Gregorian and Julian dates from 5400 BCE to 5400 CE. The historical chart is temporary. Distant positions are estimates, and you choose the time convention yourself.
 

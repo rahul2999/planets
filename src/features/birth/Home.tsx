@@ -6,6 +6,7 @@ import { clockValue } from './entry';
 import { Location } from './Location';
 import { birthWindow, validPlace } from '../../locations/time';
 import { useAtlas } from '../../locations/useAtlas';
+import type { SkyLocation } from '../../locations/useSkyLocation';
 import { Day } from '../panchang/Day';
 
 const Historical = lazy(() => import('../explore/Historical'));
@@ -16,7 +17,7 @@ interface HomeProps {
   children: ReactNode;
 }
 
-export function Home({ birth, update, preview, children }: HomeProps) {
+export function Home({ birth, update, preview, children, location }: HomeProps & { location: SkyLocation }) {
   const [history, showHistory] = useState(false);
   return (
     <main className="home" tabIndex={-1}>
@@ -33,13 +34,18 @@ export function Home({ birth, update, preview, children }: HomeProps) {
             </div>
           </Modal>
         )}
-        <button type="button" className="text-btn wide" onClick={() => preview(null)}>
+        <button
+          type="button"
+          className="text-btn wide"
+          disabled={location.restoring}
+          onClick={() => preview(null)}
+        >
           <Orbit />
-          Explore sample chart
+          Sky snapshot · {location.restoring ? 'Loading city…' : location.place.name.split(',')[0]}
         </button>
       </section>
       <div className="side">
-        <Day preview={preview} />
+        <Day location={location} preview={() => preview(null)} />
         {children}
       </div>
     </main>

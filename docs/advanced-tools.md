@@ -1,6 +1,6 @@
 # Advanced calculation tools
 
-Open a calculated chart and choose **Explore**. Changing a calculation here leaves the saved birth record alone. The sample chart uses fictional data and has no birth instant.
+Open a calculated chart and choose **Explore**. Changing a calculation here leaves the saved birth record alone. Sky snapshots use the instant of capture and the observing location.
 
 ## Divisions
 

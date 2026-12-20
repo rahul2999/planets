@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Open Sky snapshot for the current time and your Panchang location.
+- Change city or refresh the sky, with London as the fallback.
+- Track available, partial and open calculations in the roadmap.
+
+## Appearance
+
 - Choose text sizes from 50% to 125% and preview them before applying.
 - Adjust table fonts, row spacing and alternate row shading.
 - Save a light or dark theme or follow your device.

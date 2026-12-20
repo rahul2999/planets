@@ -2,7 +2,7 @@ import { Display } from './Display';
 import { key, loadAppearance, variables, isDark, tableOptions, type Appearance } from './appearance';
 import { LanguageContext } from '../features/charts/names';
 import { useSession } from './session';
-import { useEffect, type CSSProperties, useRef, useState } from 'react';
+import { useEffect, type CSSProperties, useRef, useState, useMemo } from 'react';
 import {
   BookOpen,
   Bookmark,
@@ -28,7 +28,7 @@ import stars from '../assets/stars.svg';
 import { ChartGuide } from '../features/charts/ChartGuide';
 import { Home } from '../features/birth/Home';
 import { Library } from '../features/library/SavedCharts';
-import { blank, describeBirth, type Birth } from '../features/birth/birth';
+import { blank, describeBirth, skySnapshot, type Birth } from '../features/birth/birth';
 import {
   clearRecords,
   deleteRecord,
@@ -38,7 +38,7 @@ import {
   type RecordEntry,
 } from '../features/library/library';
 import { Reading } from '../features/reading/Reading';
-import { Workspace } from '../features/charts/Workspace';
+import { useSkyLocation } from '../locations/useSkyLocation';
 
 const navigation = [
   ['#home', House, 'Home'],
@@ -103,14 +103,25 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   }, [appearance.scale]);
   const [guide, setGuide] = useState(false);
   const [draft, setDraft] = useState(blank);
-  const [active, setActive] = useState<Birth | null>(null);
+  const skyLocation = useSkyLocation();
+  const [record, setActive] = useState<Birth | null>(null);
+  const [instant, capture] = useState(Date.now);
+  const active = useMemo(
+    () =>
+      record ??
+      (page === '#charts' && !skyLocation.restoring ? skySnapshot(skyLocation.place, instant) : null),
+    [record, page, skyLocation.place, skyLocation.restoring, instant],
+  );
   const [savedId, setSavedId] = useState<string>();
   const [entries, setEntries] = useState<RecordEntry[]>([]);
   const [warning, setWarning] = useState('');
   const revision = useRef(0);
   const [saving, setSaving] = useState(false);
   useEffect(() => {
-    const change = () => setPage(currentPage());
+    const change = () => {
+      if (currentPage() === '#charts') capture(Date.now());
+      setPage(currentPage());
+    };
     window.addEventListener('hashchange', change);
     if (!privateMode)
       void readLibrary()
@@ -138,7 +149,10 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
       const entry = { id: crypto.randomUUID(), updated: Date.now(), birth };
       if (!privateMode) await writeRecord(entry);
       setEntries((rows) => [entry, ...rows]);
-      if (revision.current === current) setSavedId(entry.id);
+      if (revision.current === current) {
+        setActive(birth);
+        setSavedId(entry.id);
+      }
       setWarning('');
     } catch {
       setWarning('Could not save. Export a JSON copy to keep your chart.');
@@ -234,7 +248,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
         )}
         {warning && <p role="alert">{warning}</p>}
         {page === '#home' && (
-          <Home birth={draft} update={setDraft} preview={(birth) => open(birth)}>
+          <Home location={skyLocation} birth={draft} update={setDraft} preview={(birth) => open(birth)}>
             {library}
           </Home>
         )}
@@ -252,132 +266,134 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
             {library}
           </main>
         )}
-        {page === '#charts' && (
+        {skyLocation.dialog}
+        {page === '#charts' && !active && (
+          <main tabIndex={-1}>
+            <p role="status">Loading your city…</p>
+          </main>
+        )}
+        {page === '#charts' && active && (
           <main tabIndex={-1} className="workspace">
             {!hidden && appearance.heading && <div className="print-heading">{appearance.heading}</div>}
             <div className="row chart-title">
               <div className="record-title">
-                <h1>{(!hidden && active?.name) || (active ? 'Birth chart' : 'Sample chart')}</h1>
-                {active && !hidden && <p>{describeBirth(active)}</p>}
+                <h1>{(!hidden && active.name) || (record ? 'Birth chart' : 'Sky snapshot')}</h1>
+                {!hidden && <p>{describeBirth(active)}</p>}
               </div>
-              {active ? (
-                <div className="actions">
-                  <button
-                    type="button"
-                    aria-label="Edit"
-                    title="Edit"
-                    onClick={() => {
-                      setDraft(active);
-                      location.hash = 'home';
-                    }}
-                  >
-                    <Pencil />
-                    <span>Edit</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="record-save"
-                    disabled={saving || !!savedId}
-                    onClick={() => save(active)}
-                  >
-                    {savedId ? (
-                      <>
-                        <Check />
-                        Saved
-                      </>
-                    ) : (
-                      <>
-                        <Bookmark />
-                        Save
-                      </>
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Export JSON"
-                    title="Export JSON"
-                    onClick={() => download(active)}
-                  >
-                    <Download />
-                    <span>Export JSON</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={hidden}
-                    title={hidden ? 'Show details' : 'Hide details'}
-                    aria-label={hidden ? 'Show details' : 'Hide details'}
-                    onClick={() => hide(!hidden)}
-                  >
-                    {hidden ? <EyeOff /> : <Eye />}
-                  </button>
-                  <button
-                    type="button"
-                    title="More chart actions"
-                    aria-label="More chart actions"
-                    onClick={() => moreActions(true)}
-                  >
-                    <Ellipsis />
-                  </button>
-                  {more && (
-                    <Modal title="Chart actions" close={() => moreActions(false)}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          moreActions(false);
-                          setDraft(blank);
-                          location.hash = 'home';
-                        }}
-                      >
-                        New chart
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          moreActions(false);
-                          requestAnimationFrame(() => window.print());
-                        }}
-                      >
-                        <Printer />
-                        Print
-                      </button>
-                    </Modal>
-                  )}
-                </div>
-              ) : (
-                <a className="text-btn" href="#home">
+              <div className="actions">
+                <button
+                  type="button"
+                  aria-label="Edit"
+                  title="Edit"
+                  onClick={() => {
+                    setDraft(active);
+                    location.hash = 'home';
+                  }}
+                >
                   <Pencil />
-                  New chart
-                </a>
-              )}
+                  <span>Edit</span>
+                </button>
+                <button
+                  type="button"
+                  className="record-save"
+                  disabled={saving || !!savedId}
+                  onClick={() => save(active)}
+                >
+                  {savedId ? (
+                    <>
+                      <Check />
+                      Saved
+                    </>
+                  ) : (
+                    <>
+                      <Bookmark />
+                      Save
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  aria-label="Export JSON"
+                  title="Export JSON"
+                  onClick={() => download(active)}
+                >
+                  <Download />
+                  <span>Export JSON</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={hidden}
+                  title={hidden ? 'Show details' : 'Hide details'}
+                  aria-label={hidden ? 'Show details' : 'Hide details'}
+                  onClick={() => hide(!hidden)}
+                >
+                  {hidden ? <EyeOff /> : <Eye />}
+                </button>
+                <button
+                  type="button"
+                  title="More chart actions"
+                  aria-label="More chart actions"
+                  onClick={() => moreActions(true)}
+                >
+                  <Ellipsis />
+                </button>
+                {more && (
+                  <Modal title="Chart actions" close={() => moreActions(false)}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        moreActions(false);
+                        setDraft(blank);
+                        location.hash = 'home';
+                      }}
+                    >
+                      New chart
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        moreActions(false);
+                        requestAnimationFrame(() => window.print());
+                      }}
+                    >
+                      <Printer />
+                      Print
+                    </button>
+                  </Modal>
+                )}
+              </div>
             </div>
+            {!record && (
+              <div className="sky-actions no-print">
+                <button type="button" onClick={() => capture(Date.now())}>
+                  Refresh sky
+                </button>
+                <button type="button" onClick={skyLocation.chooseCity}>
+                  Change city
+                </button>
+              </div>
+            )}
             {!hidden && active?.notes && (
               <details className="private-notes">
                 <summary>Private notes</summary>
                 <p>{active.notes}</p>
               </details>
             )}
-            {active ? (
-              <Reading
-                birth={active}
-                hidden={hidden}
-                updateEvents={(events) => {
-                  revision.current++;
-                  setActive({ ...active, events });
-                  setSavedId(undefined);
-                }}
-                entries={entries.filter((entry) => entry.id !== savedId)}
-                setSettings={(settings) => {
-                  revision.current++;
-                  setActive({ ...active, settings });
-                  setSavedId(undefined);
-                }}
-              />
-            ) : (
-              <>
-                <div className="notice">Fictional example · Use New chart for your own birth details.</div>
-                <Workspace />
-              </>
-            )}
+            <Reading
+              birth={active}
+              hidden={hidden}
+              updateEvents={(events) => {
+                revision.current++;
+                setActive({ ...active, events });
+                setSavedId(undefined);
+              }}
+              entries={entries.filter((entry) => entry.id !== savedId)}
+              setSettings={(settings) => {
+                revision.current++;
+                setActive({ ...active, settings });
+                setSavedId(undefined);
+              }}
+            />
           </main>
         )}
         {confirm && (

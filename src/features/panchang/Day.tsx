@@ -1,13 +1,10 @@
-import { useSession, type StorageAccess } from '../../app/session';
-import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
-import { ChevronDown, LocateFixed, MapPin, Sunrise, Sunset } from 'lucide-react';
-import { skySnapshot, type Birth } from '../birth/birth';
-import { localDate, findPlaces, places, type Place } from '../../locations/places';
-import { validPlace } from '../../locations/time';
+import { useEffect, useMemo, useState } from 'react';
+import { ChevronDown, MapPin, Sunrise, Sunset } from 'lucide-react';
+import { localDate } from '../../locations/places';
+import type { SkyLocation } from '../../locations/useSkyLocation';
 import { Almanac } from './Almanac';
 import { defaults } from '../../astrology/sky';
 import { activeHours, calendar, nextChange, panchang } from '../../astrology/calendar';
-import { useAtlas } from '../../locations/useAtlas';
 import { Modal } from '../../components/Modal';
 
 function Horizon() {
@@ -79,95 +76,13 @@ function Horizon() {
   );
 }
 
-const automatic = 'planets.day.automatic';
-const preference = 'planets.day.city';
-const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-function initialPlace(storage: StorageAccess) {
-  try {
-    const manual = places.find((p) => p.name === storage.getItem(preference));
-    if (manual) return manual;
-  } catch {
-    /* Storage is optional. */
-  }
-  return places.find((p) => p.zone === deviceZone) ?? places[0];
-}
-
-export function Day({ preview }: { preview: (data: Birth) => void }) {
-  const { storage } = useSession();
-  const [auto, setAuto] = useState(() => {
-    try {
-      return storage.getItem(automatic) !== 'off';
-    } catch {
-      return false;
-    }
-  });
-  const [place, setPlace] = useState(() => initialPlace(storage));
+export function Day({ location, preview }: { location: SkyLocation; preview: () => void }) {
+  const { place, chooseCity, restoring } = location;
   const [now, setNow] = useState(() => new Date());
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState('');
-  const [status, setStatus] = useState('');
-  const request = useRef(0);
-  function choose(city: Place, remember: boolean) {
-    request.current++;
-    if (!validPlace(city)) {
-      setStatus('This location or time zone is unavailable in this browser. Choose another city.');
-      return;
-    }
-    setPlace(city);
-    setStatus('');
-    setOpen(false);
-    try {
-      if (remember) storage.setItem(preference, city.name);
-      else storage.removeItem(preference);
-    } catch {
-      /* Keep the choice in memory. */
-    }
-  }
-  function locate() {
-    const id = ++request.current;
-    const fail = () => {
-      if (request.current === id) setStatus('Location unavailable. Choose a city below.');
-    };
-    if (!navigator.geolocation) return fail();
-    setStatus('Finding your location…');
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        if (request.current === id)
-          choose(
-            {
-              name: 'Current location',
-              zone: deviceZone,
-              lat: coords.latitude,
-              lon: coords.longitude,
-            },
-            false,
-          );
-      },
-      fail,
-      { timeout: 8000, maximumAge: 300000 },
-    );
-  }
-  const locateOnLoad = useEffectEvent(locate);
   useEffect(() => {
-    const initial = request.current;
     const timer = setInterval(() => setNow(new Date()), 30000);
-    navigator.permissions
-      ?.query({ name: 'geolocation' })
-      .then((permission) => {
-        if (
-          storage.getItem(automatic) !== 'off' &&
-          initial === request.current &&
-          permission.state === 'granted' &&
-          !storage.getItem(preference)
-        )
-          locateOnLoad();
-      })
-      .catch(() => {});
-    return () => {
-      request.current++;
-      clearInterval(timer);
-    };
-  }, [storage]);
+    return () => clearInterval(timer);
+  }, []);
   const [full, setFull] = useState(false);
   const { times, limbs, hours, vara, periods, until } = useMemo(() => {
     const data = calendar(+now, place, defaults);
@@ -191,26 +106,7 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
       timeZone: place.zone,
     }) ?? '—';
   const rahu = periods[0];
-  const [restoreCity] = useState(() => {
-    try {
-      return !!storage.getItem(preference);
-    } catch {
-      return false;
-    }
-  });
-  const atlas = useAtlas(open || restoreCity);
-  useEffect(() => {
-    try {
-      const name = storage.getItem(preference);
-      if (atlas && name) {
-        const city = atlas.byName(name);
-        if (city && validPlace(city)) setPlace(city);
-      }
-    } catch {
-      /* City stays in memory. */
-    }
-  }, [atlas, storage]);
-  const matches = (atlas?.search ?? findPlaces)(query);
+  if (restoring) return <p role="status">Loading your city…</p>;
   return (
     <section className="day panel" aria-label="Today's Panchang">
       <div className="skyline">
@@ -218,14 +114,7 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
         <div className="day-text">
           <small>{day}</small>
           <h2>Today’s Panchang</h2>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery('');
-              setOpen(true);
-            }}
-            title={place.name}
-          >
+          <button type="button" onClick={chooseCity} title={place.name}>
             <span className="sr-only">Change city, </span>
             <MapPin />
             {place.name.split(',')[0]} · {place.zone.replaceAll('_', ' ')}
@@ -288,66 +177,13 @@ export function Day({ preview }: { preview: (data: Birth) => void }) {
         <button type="button" className="text-btn" onClick={() => setFull(true)}>
           View Panchang
         </button>
-        <button type="button" className="text-btn" onClick={() => preview(skySnapshot(place))}>
+        <button type="button" className="text-btn" onClick={preview}>
           Chart for now
         </button>
       </div>
       {full && (
         <Modal title="Panchang" close={() => setFull(false)}>
           <Almanac at={+now} site={place} />
-        </Modal>
-      )}
-      {open && (
-        <Modal
-          title="Panchang location"
-          close={() => {
-            request.current++;
-            setOpen(false);
-            setStatus('');
-          }}
-        >
-          <p>
-            Use your position for today’s solar times in your device time zone, or choose a city. Your
-            birthplace stays separate.
-          </p>
-          <button type="button" className="text-btn" onClick={locate}>
-            <LocateFixed />
-            Use current location
-          </button>
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={auto}
-              onChange={(e) => {
-                const next = e.target.checked;
-                request.current++;
-                setAuto(next);
-                try {
-                  storage.setItem(automatic, next ? 'on' : 'off');
-                } catch {
-                  setStatus('Location choice could not be saved.');
-                }
-              }}
-            />
-            Use a permitted location automatically when no city is saved
-          </label>
-          {status && <p role="status">{status}</p>}
-          <input
-            type="search"
-            placeholder="Search cities"
-            aria-label="Search cities"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          <div className="choices">
-            {matches.map((p) => (
-              <button type="button" key={[p.name, p.lat, p.lon].join('/')} onClick={() => choose(p, true)}>
-                {p.name}
-                <small>{p.zone}</small>
-              </button>
-            ))}
-            {!matches.length && <p>No matches. Try another city or your current location.</p>}
-          </div>
         </Modal>
       )}
     </section>

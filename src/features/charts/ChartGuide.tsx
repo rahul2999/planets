@@ -4,8 +4,9 @@ export function ChartGuide({ close }: { close: () => void }) {
   return (
     <Modal title="Chart guide" close={close}>
       <p>
-        Enter a date, local time and birthplace for a personal chart. For the sky at the city shown on Home,
-        choose <strong>Chart for now</strong>. The sample uses fictional placements.
+        Enter a date, local time and birthplace for a personal chart. For the current sky, choose{' '}
+        <strong>Sky snapshot</strong>. It uses the city on the Panchang card and defaults to London. Refresh
+        sky updates the time. Save keeps that instant.
       </p>
       <p>
         Choose <strong>Summary</strong> for your birth chart at a glance. Select a result to see its
