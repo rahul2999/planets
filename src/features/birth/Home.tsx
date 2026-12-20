@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { Modal } from '../../components/Modal';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { ArrowRight, ChevronDown, Plus, Orbit } from 'lucide-react';
 import { precisions, validBirth, type Birth } from './birth';
 import { clockValue } from './entry';
@@ -7,6 +8,7 @@ import { birthWindow, validPlace } from '../../locations/time';
 import { useAtlas } from '../../locations/useAtlas';
 import { Day } from '../panchang/Day';
 
+const Historical = lazy(() => import('../explore/Historical'));
 interface HomeProps {
   birth: Birth;
   update: (data: Birth) => void;
@@ -15,12 +17,22 @@ interface HomeProps {
 }
 
 export function Home({ birth, update, preview, children }: HomeProps) {
+  const [history, showHistory] = useState(false);
   return (
     <main className="home" tabIndex={-1}>
       <section className="panel composer">
         <h1>New birth chart</h1>
         <p>Calculate your Vedic chart privately in this browser.</p>
-        <BirthForm birth={birth} update={update} preview={preview} />
+        <BirthForm birth={birth} update={update} preview={preview} history={() => showHistory(true)} />
+        {history && (
+          <Modal title="Historical chart" close={() => showHistory(false)}>
+            <div className="explore">
+              <Suspense fallback={<p>Loading chart…</p>}>
+                <Historical site={birth.site} settings={birth.settings} />
+              </Suspense>
+            </div>
+          </Modal>
+        )}
         <button type="button" className="text-btn wide" onClick={() => preview(null)}>
           <Orbit />
           Explore sample chart
@@ -38,8 +50,9 @@ export function BirthForm({
   birth,
   update,
   preview,
+  history,
   compare = false,
-}: Omit<HomeProps, 'children'> & { compare?: boolean }) {
+}: Omit<HomeProps, 'children'> & { compare?: boolean; history?: () => void }) {
   const atlas = useAtlas(!!birth.place && !birth.site);
   const [repeated, setRepeated] = useState(false);
   const [error, setError] = useState('');
@@ -191,6 +204,11 @@ export function BirthForm({
             onChange={(e) => change({ notes: e.target.value })}
           />
         </label>
+        {history && (
+          <button type="button" className="text-btn" onClick={history}>
+            Julian and historical dates
+          </button>
+        )}
       </details>
       {error && <p role="alert">{error}</p>}
       <button type="submit" className="primary wide">

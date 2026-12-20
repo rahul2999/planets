@@ -1,5 +1,6 @@
 import { extras, tools as options, type Tool, type Navigate } from '../reading/destinations';
 import type { Sky } from '../../astrology/sky';
+import Historical from './Historical';
 import { Divisions } from './Divisions';
 import { KP } from './KP';
 import { Ephemeris } from './Ephemeris';
@@ -22,6 +23,7 @@ const tools = {
   'Special degrees': Degrees,
   Events: Events,
   Ephemeris: Ephemeris,
+  'Historical chart': Historical,
   Divisions,
   'KP & Prasna': KP,
 };

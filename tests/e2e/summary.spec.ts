@@ -101,3 +101,23 @@ test('search lunar day periods, then switch from a planetary to a sign entry', a
   await expect(page.getByRole('region', { name: 'Event positions' })).toBeVisible();
   await fits(page);
 });
+
+test('historical chart opens on the same instant as the birth chart', async ({ page }) => {
+  await button(page, 'Tools').click();
+  const input = page.getByLabel('Find a chart tool');
+  await input.fill('Julian');
+  await input.press('Enter');
+  await expect(page.getByRole('status').filter({ hasText: 'JD 2451545.000000' })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Clock', exact: true }).selectOption('Fixed offset');
+  await page.getByLabel('Minutes east of UT').fill('330');
+  await page.getByLabel('Chart time', { exact: true }).fill('17:30:00');
+  await expect(page.locator('.historical')).toContainText('JD 2451545.000000');
+  await page.getByLabel('Year', { exact: true }).fill('5400');
+  await page.getByRole('combobox', { name: 'Era', exact: true }).selectOption('BCE');
+  await expect(page.getByRole('region', { name: 'Historical positions' })).toBeVisible();
+  await fits(page);
+  await button(page, 'Summary').click();
+  await expect(page.getByRole('region', { name: 'Chart summary' })).toContainText(
+    'Mercury is in Sagittarius, house 7',
+  );
+});

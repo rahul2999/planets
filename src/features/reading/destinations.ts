@@ -19,6 +19,7 @@ export const extras = {
   'Rasi Dashas': 'Compare sign periods and cast their entry charts',
   Gochar: 'Transit calendar, overlays, Tara and Vedha',
   Events: 'Returns, eclipses, ingresses and Saham searches',
+  'Historical chart': 'Julian or Gregorian dates, 5400 BCE to 5400 CE',
   Ephemeris: 'Monthly positions, Panchang and transit tables',
   'Special points': 'Gulika, Hora, Sahams, Tara and Latta',
   'Special degrees': 'Mrityu Bhaga, Pushkara Bhaga and Drekkana images',
