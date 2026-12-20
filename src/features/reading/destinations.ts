@@ -19,6 +19,7 @@ export const extras = {
   Events: 'Returns, eclipses, ingresses and Saham searches',
   Ephemeris: 'Monthly positions, Panchang and transit tables',
   'Special points': 'Gulika, Hora, Sahams, Tara and Latta',
+  'Special degrees': 'Mrityu Bhaga, Pushkara Bhaga and Drekkana images',
   Chakras: 'Sudarsana, Kota, Sarvatobhadra and annual diagrams',
   'KP & Prasna': 'Star lords, sub-lords and numbered questions',
 };

@@ -238,3 +238,12 @@ test('set a first house by sign or chart tap and return to the natal view', asyn
   await expect(page.locator('.summary')).toContainText('Gemini');
   await fits(page);
 });
+
+test('compare degree traditions and inspect ten-degree sectors on a phone', async ({ page }) => {
+  await page.getByLabel('Advanced tool').selectOption('Special degrees');
+  await page.getByLabel('Moon table').selectOption('Saravali');
+  await page.getByLabel('Mrityu Bhaga degree').selectOption('Middle');
+  await expect(page.getByRole('region', { name: 'Mrityu Bhaga' })).toContainText('.5°');
+  await expect(page.getByRole('region', { name: 'Drekkana by placement' }).getByRole('row')).toHaveCount(11);
+  await fits(page);
+});
