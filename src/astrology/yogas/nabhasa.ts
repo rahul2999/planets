@@ -263,12 +263,12 @@ export const nabhasa = [
   ...counts.map(([name, benefit, challenge], i) =>
     rule(
       name,
-      'The seven classical planets occupy ' +
-        (i + 1) +
-        ' distinct sign' +
-        (i ? 's' : '') +
-        ' and no earlier Nabhasa pattern applies.',
-      (c) => c.occupied.size === i + 1 && !patterns.some((p) => p.check(c)) && classical,
+      i === 0
+        ? 'All seven classical planets occupy one sign. This shape is shown even when a modality pattern overlaps.'
+        : 'The seven classical planets occupy ' +
+            (i + 1) +
+            ' distinct signs and no earlier Nabhasa pattern applies.',
+      (c) => c.occupied.size === i + 1 && (i === 0 || !patterns.some((p) => p.check(c))) && classical,
       benefit,
       challenge,
     ),

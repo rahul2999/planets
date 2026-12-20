@@ -100,3 +100,10 @@ test('selected house conventions and non-conjunct special aspects', () => {
   expect(rule?.check(sample)).toBe(false);
   expect(hit('Dhana · Mars in Lagna', [8, 8, 1, 7, 7, 7, 7])).toBeTruthy();
 });
+test('concentration in one sign and an angular or dignified supporting group', () => {
+  expect(hit('Gola', [2, 2, 2, 2, 2, 2, 2])).toHaveLength(7);
+  expect(hit('Gola', [2, 2, 2, 2, 2, 2, 1])).toBe(false);
+  expect(hit('Mridanga', [1, 2, 1, 4, 5, 7, 10])).toHaveLength(7);
+  expect(hit('Mridanga', [1, 3, 1, 4, 5, 7, 10])).toBe(false);
+  expect(hit('Mridanga', [1, 2, 4, 4, 5, 7, 10])).toBe(false);
+});

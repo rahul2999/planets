@@ -130,8 +130,8 @@ export const named: Definition[] = [
   ),
   yoga(
     'Mridanga',
-    'The Lagna lord is strong and all seven occupy angles or trines in their own or exaltation signs.',
-    (c) => classical.every((i) => c.strong(i) && c.apex(i)) && classical,
+    'The Lagna lord is in its own or exaltation sign. Each other classical planet occupies an angle, trine, own sign or exaltation sign.',
+    (c) => c.strong(c.ruler(1)) && classical.every((i) => c.strong(i) || c.apex(i)) && classical,
     'Several well-placed abilities can support a demanding role.',
     'Expectations of consistent excellence may limit experimentation.',
   ),
