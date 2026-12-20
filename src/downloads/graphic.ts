@@ -19,6 +19,7 @@ export function exportGraphic(source: SVGSVGElement, name: string, png = false) 
     }
     node.removeAttribute('class');
   });
+  for (const target of copy.querySelectorAll('path[data-sign]')) target.remove();
   copy.setAttribute('width', '1000');
   copy.setAttribute('height', '1000');
   copy.removeAttribute('aria-hidden');

@@ -6,6 +6,8 @@ export interface ChartProps {
   bodies: Placement[];
   ascendant: number;
   selected: Placement;
+  onReference?: (index: number) => void;
+  shifted?: boolean;
   onSelect: (body: Placement) => void;
 }
 
@@ -30,7 +32,7 @@ function stars(count: number, offset: number, radius: number, size: number) {
   ));
 }
 
-export function Wheel({ bodies, ascendant, selected, onSelect }: ChartProps) {
+export function Wheel({ bodies, ascendant, selected, onSelect, onReference }: ChartProps) {
   const labels = markerAngles(bodies.map((b) => b.angle));
   const radius = 17;
   return (
@@ -56,6 +58,29 @@ export function Wheel({ bodies, ascendant, selected, onSelect }: ChartProps) {
         const sign = (i + ascendant) % 12;
         return (
           <g key={signs[sign]}>
+            {onReference && (
+              // biome-ignore lint/a11y/noStaticElementInteractions: The First house selector provides the keyboard equivalent.
+              <path
+                className="house-hit"
+                data-sign={sign}
+                d={
+                  'M' +
+                  point(mid - 15, 87) +
+                  'L' +
+                  point(mid - 15, 241) +
+                  'A241 241 0 0 0 ' +
+                  point(mid + 15, 241) +
+                  'L' +
+                  point(mid + 15, 87) +
+                  'A87 87 0 0 1 ' +
+                  point(mid - 15, 87) +
+                  'Z'
+                }
+                onClick={() => onReference(sign)}
+              >
+                <title>{'Read from ' + signs[sign]}</title>
+              </path>
+            )}
             <text className="zodiac" transform={`translate(${point(mid, 221)})`}>
               {String.fromCodePoint(9800 + sign)}︎
             </text>

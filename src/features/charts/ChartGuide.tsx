@@ -13,6 +13,11 @@ export function ChartGuide({ close }: { close: () => void }) {
         follow it across both charts. Choose a chart title to replace it or use Add chart below the stack.
       </p>
       <p>
+        Tap a house or sign in the diagram to read it as the first house. The selector pairs each original
+        house number with its Rashi. Reset returns to the original view. This change applies only to that
+        division while the chart is open. Birth data, reports and timing stay unchanged.
+      </p>
+      <p>
         <strong>Asc</strong> marks the rising sign, or Lagna. In a North Indian chart the top diamond is house
         1. Count counterclockwise. The numbers identify signs, from Aries (1) to Pisces (12). South and East
         Indian charts keep signs fixed.

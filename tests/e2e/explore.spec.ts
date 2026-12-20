@@ -199,3 +199,38 @@ test('compare the eight Chakra views on a small screen', async ({ page }) => {
   await page.getByLabel('Year of life').fill('201');
   await expect(page.getByText(/Use a whole year/)).toBeVisible();
 });
+
+test('set a first house by sign or chart tap and return to the natal view', async ({ page }) => {
+  await button(page, 'Charts').click();
+  const d1 = page.locator('#view-D1'),
+    d9 = page.locator('#view-D9');
+  const select = page.getByLabel('D1 first house or Rashi');
+  const original = await d1.locator('button.Sun').innerText();
+  const other = await d9.locator('button.Sun').innerText();
+  await expect(select).toHaveValue('2');
+  await select.selectOption({ label: 'H7 · Sagittarius' });
+  await expect(d1.locator('button.Sun')).toContainText('Sagittarius');
+  await expect(d1.locator('button.Sun > span').last()).toContainText('1');
+  await expect(d9.locator('button.Sun')).toHaveText(other, { useInnerText: true });
+  await button(page, 'Timing').click();
+  await button(page, 'Charts').click();
+  await expect(select).toHaveValue('8');
+  await button(page, 'Reset D1 first house').click();
+  await expect(d1.locator('button.Sun')).toHaveText(original, { useInnerText: true });
+  for (const style of ['North Indian', 'South Indian', 'South Indian · Irregular', 'East Indian', 'Wheel']) {
+    await page.getByLabel('D1 chart style').selectOption(style);
+    await expect(d1.locator('.house-hit')).toHaveCount(12);
+    const target = d1.locator('.house-hit[data-sign="4"]');
+    await target.evaluate((el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    await expect(select).toHaveValue('4');
+    await button(page, 'Reset D1 first house').click();
+    await fits(page);
+  }
+  await page.getByLabel('D1 chart style').selectOption('South Indian');
+  await d1.locator('.house-hit[data-sign="4"]').tap();
+  await expect(select).toHaveValue('4');
+  await page.getByLabel('D1 chart style').selectOption('Table');
+  await expect(d1.locator('.reference-note')).toContainText('Leo');
+  await expect(page.locator('.summary')).toContainText('Gemini');
+  await fits(page);
+});

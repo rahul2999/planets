@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Tap a house or choose its Rashi to count it as the first house.
+- Reset a single division without changing your birth details.
+
+## Chakras
+
 - Explore eight Chakra diagrams with full placement tables.
 - Choose the starting star or inspect an annual chart.
 - Trace sign and star positions from a birth chart or transit date.
