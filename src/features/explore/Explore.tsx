@@ -9,6 +9,7 @@ import { Points } from './Points';
 import { Periods } from './Periods';
 import { Transits } from './Transits';
 import { Learning } from './Learning';
+import type { SignChoice } from '../../astrology/signSystems';
 import { SignPeriods } from './SignPeriods';
 import { Chakras } from './Chakras';
 const tools = {
@@ -24,7 +25,17 @@ const tools = {
   Divisions,
   'KP & Prasna': KP,
 };
-export default function Explore({ data, tool, go }: { data: Sky; tool: Tool; go: Navigate }) {
+export default function Explore({
+  data,
+  tool,
+  go,
+  sign,
+}: {
+  data: Sky;
+  tool: Tool;
+  go: Navigate;
+  sign?: SignChoice;
+}) {
   const Tool = tools[tool];
   return (
     <div className="explore">
@@ -40,7 +51,11 @@ export default function Explore({ data, tool, go }: { data: Sky; tool: Tool; go:
         </select>
         <p>{extras[tool]}</p>
       </div>
-      <Tool data={data} />
+      <Tool
+        data={data}
+        system={sign ?? 'Narayana'}
+        pick={(next: SignChoice) => go({ tab: 'Explore', tool, sign: next })}
+      />
     </div>
   );
 }

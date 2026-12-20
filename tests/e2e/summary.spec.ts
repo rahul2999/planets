@@ -30,6 +30,7 @@ test('jump straight from the chart overview to the matches, houses and advanced 
       .getByRole('button', { name: /Rasi Dashas/ })
       .click();
     await expect(page.getByLabel('Advanced tool')).toHaveValue('Rasi Dashas');
+    await expect(page.getByLabel('Sign system')).toHaveValue('Kalachakra');
     await fits(page);
   }
 });
@@ -51,4 +52,26 @@ test('open the second division in one press, then find a tool by keyboard', asyn
   await expect(button(page, 'Print')).toBeVisible();
   await button(page, 'New chart').click();
   await expect(page.getByLabel('Birth date')).toHaveValue('');
+});
+
+test('a search opens the precise sign system and keeps the event when switching', async ({ page }) => {
+  await button(page, 'Tools').click();
+  const field = page.getByLabel('Find a chart tool');
+  await field.fill('Sthira');
+  await field.press('Enter');
+  const system = page.getByLabel('Sign system');
+  await expect(system).toHaveValue('Sthira');
+  await page.getByLabel('Event date').fill('2003-02-01');
+  await system.selectOption('Padanaathaamsa');
+  await expect(page.getByLabel('Period division')).toHaveValue('D9');
+  await system.selectOption('Rudramsa Mandooka');
+  await expect(page.getByText(/D11 only/)).toBeVisible();
+  await button(page, 'Tools').click();
+  await field.fill('Ubhaya Paryaya');
+  await field.press('Enter');
+  await expect(system).toHaveValue('Ubhaya Paryaaya');
+  await expect(page.getByLabel('Period division')).toHaveValue('D6');
+  await expect(page.getByLabel('Event date')).toHaveValue('2003-02-01');
+  await expect(page.getByRole('region', { name: 'Running signs' })).toBeVisible();
+  await fits(page);
 });
