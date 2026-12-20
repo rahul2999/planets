@@ -1,3 +1,4 @@
+import { YogaDivision } from '../reading/YogaDivision';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
@@ -40,6 +41,7 @@ export function Reports({
   fixedPair?: boolean;
   hidden: boolean;
 }) {
+  const [yogaDivision] = useViewOption('yogaDivision', 'D1');
   const [preset, pick] = useViewOption('report', fixedPair ? 'Matching' : 'One-page chart');
   const [included, include] = useViewOption('sections', presets[preset] ?? []);
   const [chosen, choose] = useViewOption('divisions', ['D1', 'D9']);
@@ -149,6 +151,7 @@ export function Reports({
             </div>
           )}
         </details>
+        {has('Yogas and Doshas') && <YogaDivision />}
         {has('Transits') && (
           <label>
             Transit date
@@ -258,7 +261,7 @@ export function Reports({
           {has('Positions') && <PositionsReport data={data} />}
           {has('Panchang') && <CalendarReport data={data} />}
           {has('Strengths') && <StrengthReport data={data} />}
-          {has('Yogas and Doshas') && <YogaReport data={data} />}
+          {has('Yogas and Doshas') && <YogaReport data={data} division={yogaDivision} />}
           {has('Dashas') && <PeriodReport data={data} />}
           {has('Transits') && transit && (
             <Grid

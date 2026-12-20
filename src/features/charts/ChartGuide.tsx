@@ -46,9 +46,9 @@ export function ChartGuide({ close }: { close: () => void }) {
       <h3>What the terms mean</h3>
       <p>
         A Graha is a planet, luminary or lunar node. A Rashi is a sign. A Bhava is a house. A Varga is a
-        division of the birth chart. A Yoga here is a traditional combination of placements. Open Analysis to
-        see each matched Yoga’s potential benefit and possible challenge. Select the D1 row to see which
-        planets and houses are involved.
+        division of the birth chart. A Yoga here is a traditional combination of placements. Select Yogas on a
+        chart to see possible benefits and challenges. Open the planet row to see the houses involved. Choose
+        a division to compare its matches with the birth chart.
       </p>
       <p>
         Open chart settings to change the zodiac offset, node calculation, house system, Dasha year or lunar

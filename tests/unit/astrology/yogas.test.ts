@@ -5,6 +5,8 @@ import { context } from '../../../src/astrology/yogas/context';
 import { nabhasa } from '../../../src/astrology/yogas/nabhasa';
 import { exchanges, conjunctions, houseYogas } from '../../../src/astrology/yogas/families';
 import { catalogue, definitionByName } from '../../../src/astrology/yogas/catalogue';
+import { yogaCharts, yogaSky } from '../../../src/astrology/yogas/division';
+import { chartFor } from '../../../src/astrology/varga';
 import { named } from '../../../src/astrology/yogas/named';
 const natal = sky(0, { name: 'Fixture', lat: 0, lon: 0, zone: 'UTC' });
 function chart(houses: number[], asc = 0) {
@@ -106,4 +108,21 @@ test('concentration in one sign and an angular or dignified supporting group', (
   expect(hit('Mridanga', [1, 2, 1, 4, 5, 7, 10])).toHaveLength(7);
   expect(hit('Mridanga', [1, 3, 1, 4, 5, 7, 10])).toBe(false);
   expect(hit('Mridanga', [1, 2, 4, 4, 5, 7, 10])).toBe(false);
+});
+test('Yoga charts follow each division and keep the natal nodal axis check in D1', () => {
+  expect(yogaSky(natal, 'D1')).toBe(natal);
+  expect(yogaCharts).toContain('D144');
+  for (const id of yogaCharts) {
+    const data = yogaSky(natal, id);
+    const target = chartFor(natal, id);
+    expect(chartFor(data, 'D1').ascendant).toEqual(target.ascendant);
+    expect(chartFor(data, 'D1').bodies.map((b) => b.index)).toEqual(target.bodies.map((b) => b.index));
+    const rows = combinations(data, natal);
+    expect(rows.some(([name]) => name === 'Kala Sarpa')).toBe(id === 'D1');
+    for (const [, hit, , members] of rows)
+      if (hit && members) {
+        expect(members.length).toBeGreaterThan(0);
+        for (const i of members) expect(target.bodies[i]).toBeDefined();
+      }
+  }
 });

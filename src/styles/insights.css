@@ -92,3 +92,10 @@
 .overlay-signs small {color:var(--muted)}
 .overlay-signs strong {color:var(--accent)}
 .overlay-key {grid-area:2/2/4/4;display:grid;align-content:center;background:var(--canvas)}
+
+.house-and-yogas { display:flex; align-items:center; gap:6px; min-width:0; }
+.house-and-yogas .text-btn { padding: 0 5px; }
+.rule-grid .rule-reading .rule-source { display: block; color:var(--muted); font-size:.77rem; font-weight:450; }
+.rule-reading { overflow-wrap:anywhere; }
+.rule-list .yoga-count { color:var(--ink); }
+.rule-list .button-row { max-width:100%; min-width:0; }

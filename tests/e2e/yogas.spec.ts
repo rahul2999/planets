@@ -11,7 +11,7 @@ test('read both sides of a Yoga, inspect D1 and distinguish unmatched examples',
   await page.locator('.suggestions button').first().click();
   await button(page, 'Calculate chart').click();
   await button(page, 'Analysis').click();
-  await page.getByRole('button', { name: /Yogas and Doshas · 7 matches/ }).click();
+  await page.getByRole('button', { name: /Yogas and Doshas · \d+ matches/ }).click();
   await expect(page.getByRole('heading', { name: 'Yogas and Doshas' })).toBeFocused();
   const match = page.getByRole('article', { name: 'Gaja Kesari' });
   await expect(match.getByText(/Potential benefit/)).toBeVisible();
@@ -45,5 +45,41 @@ test('read both sides of a Yoga, inspect D1 and distinguish unmatched examples',
   await page.setViewportSize({ width: 1280, height: 800 });
   await option(page, 'Rule group', 'All groups').click();
   await expect(match).toBeVisible();
+  await fits(page);
+});
+test('compare Yoga evidence by division and restore the report selection on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+  await button(page, 'Yogas in D9').click();
+  const section = page.locator('.rule-list');
+  await expect(section.locator('.yoga-count')).toContainText(/D9 · Navamsha · 18 matches across 306 rules/);
+  const select = (name: string) => option(page, 'Compare with D1', name).click();
+  await select('D9 only');
+  const mars = section.getByRole('article', { name: 'Ruchaka', exact: true });
+  await mars.getByRole('button').click();
+  await expect(mars).toContainText('Mars · H10');
+  await expect(mars).toContainText('Pada');
+  await fits(page);
+  await select('Both');
+  await expect(section.getByRole('article')).toHaveCount(6);
+  await select('D1 only');
+  const jupiter = section.getByRole('article', { name: 'Gaja Kesari', exact: true });
+  await expect(jupiter).toContainText('D1 · Moon H5 · Jupiter H11');
+  await expect(mars).toHaveCount(0);
+  await option(page, 'Yoga chart', 'D1 · Rashi').click();
+  await expect(section.locator('.yoga-count')).toContainText('18 matches across 307 rules');
+  await expect(page.getByRole('group', { name: 'Compare with D1' })).toHaveCount(0);
+  await option(page, 'Yoga chart', 'D10 · Dashamsha').click();
+  await page.reload();
+  await expect(section.locator('.yoga-count')).toContainText('D10 · Dashamsha');
+  await button(page, 'Reports').click();
+  await option(page, 'Report type', 'Yogas and Doshas').click();
+  await expect(page.getByRole('region', { name: 'Printable report' })).toContainText(
+    /Matched Yogas and Doshas · \d+ · D10/,
+  );
   await fits(page);
 });

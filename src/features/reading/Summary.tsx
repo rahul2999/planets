@@ -4,6 +4,8 @@ import { bindus, combinations, conditions, dignity, house, relative, signOf } fr
 import { calendar, limbs } from '../../astrology/calendar';
 import { signs } from '../../astrology/chart';
 import { arudhas, karakas } from '../../astrology/indicators';
+import { useViewOption } from '../../app/chartReload';
+import { yogaSky } from '../../astrology/yogas/division';
 import { groupOf } from '../../astrology/rules';
 import { lords, mansion, planets, sky, type Sky } from '../../astrology/sky';
 import { children, current, dasha } from '../../astrology/timing';
@@ -65,7 +67,8 @@ export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
     const state = dignity(i, natal[i]);
     return state ? [n + ' · ' + state.toLowerCase()] : [];
   });
-  const hits = combinations(s)
+  const [division] = useViewOption('yogaDivision', 'D1');
+  const hits = combinations(yogaSky(s, division), s)
     .filter((x) => x[1])
     .map((x) => x[0]);
   const dosha = hits.filter((n) => groupOf(n) === 'Dosha checks');
@@ -143,7 +146,8 @@ export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
         <section>
           <h3>Patterns and strengths</h3>
           <Link go={go} title="Yogas and Doshas" to={{ tab: 'Analysis', anchor: 'yoga-title' }}>
-            Yogas ({yoga.length}) · {list(yoga)}
+            {division} Yogas ({yoga.length}) · {list(yoga.slice(0, 4))}
+            {yoga.length > 4 && ' +' + (yoga.length - 4)}
             <small>
               Doshas ({dosha.length}) · {list(dosha)}
             </small>
