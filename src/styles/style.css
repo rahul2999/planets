@@ -460,3 +460,8 @@ dialog:has(.historical) {width:min(94%,650px)}
 
 .sky-actions {display:flex;gap:16px;margin-block:0 3px}
 .sky-actions button {color:var(--accent);font-size:.85rem;min-height:36px}
+
+.star-pair > span.star-more:not(.sr-only) {flex:none;color:var(--accent);font-size:1.3em;border:none;padding-right:8px}
+.star-pair:hover:not(:disabled){color:var(--ink);background:var(--wash)}
+dialog:has([aria-label="Nakshatra map"]) {width:min(94%,780px)}
+.modal-body:has([aria-label="Nakshatra map"]){grid-template-columns:minmax(0,1fr);text-align:left;padding:12px;gap:8px}

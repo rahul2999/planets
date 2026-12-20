@@ -50,3 +50,20 @@ test('23 standard divisions, alternate orders and custom offsets preserve fracti
       for (let i = 0; i < 360; i += 0.5) if (!(map(i) >= 0 && map(i) < 360)) throw Error(m);
     }
 });
+
+test('Nakshatras follow the unrounded longitude of each division', async () => {
+  const { chartNakshatras } = await import('../../../src/astrology/varga');
+  const chart = sky(0, { name: 'Test', zone: 'UTC', lat: 0, lon: 0 });
+  const projected = chartNakshatras({ ...chart, asc: 0, longitudes: [13.33332, 13.33334, 359.99999] }, 'D1');
+  expect(projected.lagna.name).toBe('Ashwini');
+  expect(projected.bodies.map((x) => [x.name, x.pada])).toEqual([
+    ['Ashwini', 4],
+    ['Bharani', 1],
+    ['Revati', 4],
+  ]);
+  expect(chartNakshatras({ ...chart, asc: 5 }, 'D9').lagna).toMatchObject({
+    name: 'Rohini',
+    pada: 2,
+    lord: 'Moon',
+  });
+});

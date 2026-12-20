@@ -1,7 +1,7 @@
 import { Graha } from '../reading/Graha';
 import { Changes } from './Changes';
 import { useState } from 'react';
-import { planets, position, type Sky } from '../../astrology/sky';
+import { planets, position, nakshatraLabel, type Sky } from '../../astrology/sky';
 import { divide } from '../../astrology/varga';
 import type { Division } from '../../astrology/divisions';
 import { offsets, mapping, variants, method, custom, project } from '../../astrology/customVarga';
@@ -123,11 +123,12 @@ export function Divisions({ data }: { data: Sky }) {
                 />
                 <Grid
                   title={label + ' · Longitudes'}
-                  headers={['Point', 'D1', label + ' result']}
+                  headers={['Point', 'D1', label + ' result', label + ' Nakshatra']}
                   rows={['Lagna', ...planets].map((name, i) => [
                     name,
                     position(i ? data.longitudes[i - 1] : data.asc),
                     position(i ? chart.longitudes[i - 1] : chart.asc),
+                    nakshatraLabel(i ? chart.longitudes[i - 1] : chart.asc),
                   ])}
                 />
               </>

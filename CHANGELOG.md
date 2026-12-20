@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- See Nakshatras, Padas and lords in each chart.
+- Tap the stars to see all 27 Nakshatras and their occupants.
+- Check planetary star aspects alongside Latta.
+
+## Sky snapshot
+
 - Open Sky snapshot for the current time and your Panchang location.
 - Change city or refresh the sky, with London as the fallback.
 - Track available, partial and open calculations in the roadmap.

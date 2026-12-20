@@ -1,6 +1,6 @@
 import { locate, sample, type Placement } from './chart';
 import type { Division } from './divisions';
-import { norm, type Sky } from './sky';
+import { mansion, norm, type Sky } from './sky';
 
 // Zero-based signs. Keep the fraction of the occupied part until display.
 export function divide(longitude: number, id: Division): number {
@@ -40,6 +40,13 @@ export function divide(longitude: number, id: Division): number {
     D60: sign + part,
   }[id];
   return norm(30 * (destination + (unit - part)));
+}
+
+// Use the projected longitudes before the display drops fractions of an arcminute.
+export function chartNakshatras(sky: Sky, id: Division) {
+  const bodies = sky.longitudes.map((x) => mansion(divide(x, id)));
+  const lagna = id === 'Moon' ? bodies[1] : id === 'Sun' ? bodies[0] : mansion(divide(sky.asc, id));
+  return { lagna, bodies };
 }
 
 export function chartFor(sky: Sky, id: Division) {

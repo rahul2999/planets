@@ -2,7 +2,7 @@ import { progressed, shares, patyayini, type Interval } from '../../astrology/an
 import { levels } from '../../astrology/dashas';
 import { Sahams } from './Sahams';
 import { useState } from 'react';
-import { planets, position, sky, day, type Sky } from '../../astrology/sky';
+import { planets, position, nakshatraLabel, sky, day, type Sky } from '../../astrology/sky';
 import { events, calendar, limbs } from '../../astrology/calendar';
 import { inRange } from '../../astrology/events';
 import { project } from '../../astrology/customVarga';
@@ -104,11 +104,12 @@ function Snapshot({
       <Plot data={chart} />
       <Grid
         title="Event positions"
-        headers={['Point', 'Birth D1', 'Event ' + id]}
+        headers={['Point', 'Birth D1', 'Event ' + id, id + ' Nakshatra']}
         rows={['Lagna', ...planets].map((name, i) => [
           name,
           position(i ? data.longitudes[i - 1] : data.asc),
           position(i ? chart.longitudes[i - 1] : chart.asc),
+          nakshatraLabel(i ? chart.longitudes[i - 1] : chart.asc),
         ])}
       />
       <Sahams data={s} />

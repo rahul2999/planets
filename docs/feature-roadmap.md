@@ -208,8 +208,8 @@ This inventory expands the 0.1 checklist. **◉ Available** means a visitor can 
 
 ### Nakshatras, calendar and observation
 
-- ◐ **Nakshatra-first charts.** Put the star, Pada and ruler beside the ascendant and planetary positions throughout the chart stack. Keep them visible when changing the first house or switching divisions.
-- ◐ **Tara and Latta.** Show occupied and owned Navataras from Moon and Lagna. Include Karma, Samudayika, Sanghatika, Jati, Desa and the other special Taras. Bring the transit star aspects into the natal view alongside Latta.
+- ◉ **Nakshatra-first charts.** Put the star, Pada and ruler beside the ascendant and planetary positions throughout the chart stack. Keep them visible when changing the first house or switching divisions.
+- ◉ **Tara and Latta.** Show occupied and owned Navataras from Moon and Lagna. Include Karma, Samudayika, Sanghatika, Jati, Desa and the other special Taras. Show natal and transit star aspects alongside Latta.
 - ◉ **Special Tithis.** Janma, Dhana, Bhratri, Matri and the remaining house-based lunar days.
 - ◉ **Panchanga.** Weekday, lunar year and month, Tithi, Nakshatra, Yoga, Karana, Hora, Kaala, sunrise, sunset and ayanamsa. Include change times, Rahu Kalam, Gulika Kalam, Yamaganda, moonrise, moonset, Moon sign change and 24 Hora end times.
 - ◉ **Time conventions.** Compare sunrise, 06:00 local mean time and civil-clock measures for weekdays, Hora and Kaala. Include the sign for each twelfth of a Hora, five minutes in a sixty-minute hour.

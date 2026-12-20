@@ -1,6 +1,6 @@
 import { house, signOf, bindus } from './analysis';
-import { latta, specialStars } from './points';
-import { planets, mansion, stars, longitudeAt, type Sky } from './sky';
+import { latta, specialStars, starAspects } from './points';
+import { planets, mansion, longitudeAt, type Sky } from './sky';
 import { taraBala } from './indicators';
 import { change } from './events';
 
@@ -13,15 +13,6 @@ const blocks: Record<number, number>[] = [
   { 2: 12, 5: 4, 7: 3, 9: 10, 11: 8 },
   { 1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 6, 12: 3 },
   { 3: 12, 6: 9, 11: 5 },
-];
-const aspects = [
-  [14, 15],
-  [14, 15],
-  [1, 3, 7, 8, 15],
-  [1, 15],
-  [10, 15, 19],
-  [1, 15],
-  [3, 5, 15, 19],
 ];
 const order = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon', 'Lagna'];
 export function murthi(s: Sky, t: number, i: number) {
@@ -49,7 +40,7 @@ export function moving(s: Sky, t: Sky, matrix = bindus(s)) {
     const blocked = relative.flatMap((h, j) =>
       h === obstruct && j !== i && j !== exempt[i] ? [planets[j]] : [],
     );
-    const hits = aspects[i]?.map((k) => stars[(star.index + k - 1) % 27]) ?? [];
+    const hits = starAspects(star.index, i);
     const kick = latta(star.index, i);
     return {
       lagna: house(signs[i], signOf(s.asc)),

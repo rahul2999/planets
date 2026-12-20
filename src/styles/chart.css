@@ -48,7 +48,7 @@ svg text {
 .positions button { height: auto; min-height: var(--planet-row-height, 42px); font-size: .92rem; }
 .positions button:hover { background: color-mix(in srgb, var(--wash) 55%, transparent); }
 .positions [aria-pressed=true] { background: var(--wash); box-shadow: inset 3px 0 var(--tone); }
-.positions span:nth-child(-n+2) { display: flex; align-items: center; gap: 9px; }
+.positions .line > span:nth-child(-n+2) { display: flex; align-items: center; gap: 9px; }
 .positions span:first-child { font-weight: 550; }
 .line b, .line i { font: 23px var(--symbol); color: var(--tone); width: 24px; text-align: center; }
 .line i { font-size: 17px; color: var(--muted); width: 18px; }
@@ -107,7 +107,7 @@ svg text {
   .line { padding: 0 3px; grid-template-columns: 32% 29% 23% 16%; }
   .columns { margin-top: 8px; font-size: .62rem; }
   .positions button { font-size: .79rem; }
-  .positions span:nth-child(-n+2) { gap: 3px; }
+  .positions .line > span:nth-child(-n+2) { gap: 3px; }
   .line i { display: none; }
   .line b { font-size: 19px; width: 19px; }
 }
@@ -183,3 +183,20 @@ svg text {
 .first-house .icon {width:32px}
 
 .reference-note {font-size:.81rem;margin-block:6px;color:var(--accent)}
+
+.star-pair { width:100%; gap:0; display:flex; background:var(--canvas); color:var(--ink); border-radius:9px; margin:2px auto 7px; padding-block:5px; font-size:.87rem; line-height:1.3; text-align:center; }
+.star-pair > span:not(.sr-only) { flex:1; min-width:0; padding-inline:3px; overflow-wrap:anywhere }
+.star-pair > span:not(.sr-only) + span:not(.star-more) {border-left:1px solid var(--rule)}
+.star-pair small, .birth-star {display:block; color:var(--muted);font-size:.88em}
+.star-pair strong {font-weight:640}
+.chart .line {grid-template-columns:26% 27% 35% 12%}
+.chart .positions .line {padding-block:3px; line-height:1.22}
+.chart .line .cell-stack {display:block; text-align:left; padding-right:3px; min-width:0; overflow-wrap:anywhere}
+.cell-stack small {display:block; font-size:.87em; color:var(--muted); font-weight:450; margin-top:2px}
+@container (max-width:450px) {
+  .chart .line b,.chart .line i {display:none}
+  .chart .columns {letter-spacing:.01em; font-size:min(.66rem, 4cqw)}
+  .chart .columns .house-column {font-size:0}
+  .chart .columns .house-column::after {content:"H"; font-size:.7rem}
+  .chart .positions .line {font-size:.79rem}
+}

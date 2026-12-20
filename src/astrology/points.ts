@@ -114,6 +114,21 @@ export function points(
   }
   return angles;
 }
+// Count from the occupied star as one, using the same 27-star scheme in both views.
+const aspects = [
+  [14, 15],
+  [14, 15],
+  [1, 3, 7, 8, 15],
+  [1, 15],
+  [10, 15, 19],
+  [1, 15],
+  [3, 5, 15, 19],
+];
+
+export function starAspects(index: number, planet: number) {
+  return aspects[planet]?.map((k) => stars[(index + k - 1) % 27]) ?? [];
+}
+
 export const latta = (index: number, i: number) =>
   stars[(index + [11, -21, 2, -6, 5, -4, 7, -8, -8][i] + 27) % 27];
 export const ring = [...stars.slice(0, 21), 'Abhijit', ...stars.slice(21)];
@@ -132,6 +147,13 @@ export function taraRows(s: Sky, origin: number) {
       ['Janma', 'Sampat', 'Vipat', 'Kshema', 'Pratyak', 'Sadhana', 'Naidhana', 'Mitra', 'Parama Mitra'][
         (n + 27 - start) % 9
       ];
-    return [planets[i], r.name, label(r.index), label(cycle.indexOf(i)), latta(r.index, i)];
+    return [
+      planets[i],
+      r.name,
+      label(r.index),
+      label(cycle.indexOf(i)),
+      latta(r.index, i),
+      starAspects(r.index, i).join(', ') || '—',
+    ];
   });
 }

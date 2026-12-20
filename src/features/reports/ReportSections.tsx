@@ -8,7 +8,7 @@ import { chartHouses } from '../../astrology/houses';
 import { mansion, planets, position, type Sky } from '../../astrology/sky';
 import { shadbala } from '../../astrology/strength';
 import { dasha } from '../../astrology/timing';
-import { chartFor } from '../../astrology/varga';
+import { chartFor, chartNakshatras } from '../../astrology/varga';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { Kundli } from '../charts/Kundli';
 import { Wheel } from '../charts/Wheel';
@@ -45,11 +45,16 @@ export function Grid({ title, headers, rows }: { title: string; headers: string[
 export function Diagram({ data, id, style }: { data: Sky; id: Division; style: Style }) {
   const labels = useNames();
   const chart = chartFor(data, id);
+  const stars = chartNakshatras(data, id);
   const props = { ...chart, selected: chart.bodies[0], onSelect: () => {} };
   return (
     <figure>
       <figcaption>
         {labels.title(id)} · {labels.sign(chart.ascendant)} Lagna
+        <small className="report-stars">
+          Nakshatras · Lagna {stars.lagna.name} {stars.lagna.pada} · Moon {stars.bodies[1].name}{' '}
+          {stars.bodies[1].pada}
+        </small>
       </figcaption>
       {style === 'Wheel' ? (
         <Wheel {...props} />
@@ -65,9 +70,10 @@ export function Diagram({ data, id, style }: { data: Sky; id: Division; style: S
         )
       )}
       <div className={style === 'Table' ? '' : 'sr-only'}>
-        {chart.bodies.map((b) => (
+        {chart.bodies.map((b, i) => (
           <div key={b.name}>
-            {labels.planet(b.name)} · {labels.sign(b.index)} {b.position} · H{b.house}
+            {labels.planet(b.name)} · {labels.sign(b.index)} {b.position} · H{b.house} ·{' '}
+            {stars.bodies[i].name} {stars.bodies[i].pada}
           </div>
         ))}
       </div>
@@ -79,13 +85,14 @@ export function PositionsReport({ data }: { data: Sky }) {
   return (
     <Grid
       title="Planetary positions"
-      headers={['Planet', 'Longitude', 'House', 'Birth star', 'Pada']}
+      headers={['Planet', 'Longitude', 'House', 'Nakshatra', 'Pada', 'Lord']}
       rows={data.longitudes.map((v, i) => [
         planets[i] + (data.speed[i] < 0 ? ' ℞' : ''),
         position(v),
         String(h.find((x) => x.occupants.includes(i))?.number ?? '—'),
         mansion(v).name,
         String(mansion(v).pada),
+        mansion(v).lord,
       ])}
     />
   );

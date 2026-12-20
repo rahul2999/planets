@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { historical, type CivilDate } from '../../astrology/historical';
-import { position, mansion, planets, defaults, type Sky, type Settings } from '../../astrology/sky';
+import {
+  position,
+  nakshatraLabel,
+  mansion,
+  planets,
+  defaults,
+  type Sky,
+  type Settings,
+} from '../../astrology/sky';
 import { chartFor, divide } from '../../astrology/varga';
 import type { Division } from '../../astrology/divisions';
 import { limbs } from '../../astrology/calendar';
@@ -42,13 +50,19 @@ function HistoricalView({ data }: { data: Sky }) {
       </div>
       <Grid
         title="Historical positions"
-        headers={['Point', id + ' position', 'House']}
+        headers={['Point', id + ' position', 'House', 'Nakshatra']}
         rows={[
-          ['Lagna', position(divide(data.asc, id)), String(((original.ascendant + 12 - ref.value) % 12) + 1)],
+          [
+            'Lagna',
+            position(divide(data.asc, id)),
+            String(((original.ascendant + 12 - ref.value) % 12) + 1),
+            nakshatraLabel(divide(data.asc, id)),
+          ],
           ...chart.bodies.map((b, j) => [
             planets[j],
             position(divide(data.longitudes[j], id)),
             String(b.house),
+            nakshatraLabel(divide(data.longitudes[j], id)),
           ]),
         ]}
       />

@@ -36,7 +36,8 @@ export function ChartGuide({ close }: { close: () => void }) {
       <h3>Read the tables</h3>
       <p>
         Scroll sideways for more columns. A Nakshatra is one of 27 divisions of the zodiac. Each has four
-        quarters called Padas. Positions lists the Nakshatra and Pada of each planet.
+        quarters called Padas. Each division shows the Lagna and Moon stars and the Pada and lord for every
+        planet. Tap the stars above the diagram to see all 27 Nakshatras and their occupants.
       </p>
       <h3>What the terms mean</h3>
       <p>

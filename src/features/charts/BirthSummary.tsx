@@ -16,7 +16,7 @@ export function BirthSummary({ data }: { data: Sky }) {
   const items = [
     ['Lagna', signs[Math.floor(data.asc / 30)]],
     ['Moon sign', signs[Math.floor(moon / 30)]],
-    ['Nakshatra', star.name + ' · ' + star.pada],
+    ['Moon Nakshatra', star.name + ' · Pada ' + star.pada],
     ['Sun sign', signs[Math.floor(sun / 30)]],
     ['Birth Tithi', limbs(sun, moon).Tithi],
     [

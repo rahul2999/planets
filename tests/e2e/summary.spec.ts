@@ -206,3 +206,36 @@ test('jump between analysis, positions and timing by touch', async ({ page }) =>
     await fits(page);
   }
 });
+
+test('each chart keeps its own Nakshatras when the reference, style or visible rows change', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const d1 = page.locator('#view-D1');
+  const d9 = page.locator('#view-D9');
+  const pair = page.getByTitle('Open D1 Nakshatras');
+  await expect(pair).toContainText('Ardra');
+  await expect(pair).toContainText('Swati');
+  await expect(page.getByTitle('Open D9 Nakshatras')).toContainText('Revati');
+  await expect(d1.locator('.positions .planet-star')).toHaveCount(9);
+  await expect(d1.locator('button.Moon')).toContainText('Swati');
+  await expect(d1.locator('button.Moon')).toContainText('Pada 4 · Rahu');
+  await expect(d9.locator('button.Moon')).toContainText('Revati');
+  await page.getByLabel('D1 first house or Rashi').selectOption('8');
+  await option(page, 'D1 display options', 'Wheel').tap();
+  await expect(pair).toContainText('Ardra');
+  await d1.locator('button.Moon').tap();
+  await expect(d9.locator('.reading')).toContainText('D1 · Swati');
+  await option(page, 'D1 display options', 'Table').tap();
+  await button(page, 'Collapse D1').tap();
+  await pair.tap();
+  const map = page.getByRole('region', { name: 'Nakshatra map' });
+  await expect(map.getByRole('row')).toHaveCount(28);
+  await expect(map.getByRole('row').filter({ hasText: 'Swati' })).toContainText('Moon 4');
+  await expect(map.getByRole('row').filter({ hasText: 'Ardra' })).toContainText('Asc 3');
+  await fits(page);
+  await button(page, 'Close').tap();
+  await button(page, 'Expand D1').tap();
+  await expect(d1.locator('.positions .planet-star')).toHaveCount(9);
+  await fits(page);
+});
