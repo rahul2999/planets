@@ -18,7 +18,14 @@ interface HomeProps {
   children: ReactNode;
 }
 
-export function Home({ birth, update, preview, children, location }: HomeProps & { location: SkyLocation }) {
+export function Home({
+  birth,
+  update,
+  preview,
+  children,
+  location,
+  comparison,
+}: HomeProps & { location: SkyLocation; comparison: ReactNode }) {
   const [history, showHistory] = useState(false);
   return (
     <main className="home" tabIndex={-1}>
@@ -46,6 +53,7 @@ export function Home({ birth, update, preview, children, location }: HomeProps &
         </button>
       </section>
       <div className="side">
+        {comparison}
         <Day location={location} preview={() => preview(null)} />
         {children}
       </div>
@@ -59,7 +67,8 @@ export function BirthForm({
   preview,
   history,
   compare = false,
-}: Omit<HomeProps, 'children'> & { compare?: boolean; history?: () => void }) {
+  submitLabel,
+}: Omit<HomeProps, 'children'> & { compare?: boolean; submitLabel?: string; history?: () => void }) {
   const atlas = useAtlas(!!birth.place && !birth.site);
   const [repeated, setRepeated] = useState(false);
   const [error, setError] = useState('');
@@ -218,7 +227,7 @@ export function BirthForm({
       </details>
       {error && <p role="alert">{error}</p>}
       <button type="submit" className="primary wide">
-        {compare ? 'Compare without saving' : 'Calculate chart'} <ArrowRight />
+        {submitLabel ?? (compare ? 'Compare without saving' : 'Calculate chart')} <ArrowRight />
       </button>
       <p className="caption">
         {birth.settings?.zodiac ?? 'Lahiri'} · {birth.settings?.houses ?? 'Whole sign'} houses · 1900–2100

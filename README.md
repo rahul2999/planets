@@ -12,6 +12,8 @@
 
 Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts without a working record does the same. The snapshot uses your Panchang city, or an already permitted device location when enabled. London is the fallback. **Refresh sky** takes a new snapshot. Saving freezes that instant. Your birthplace stays separate. The **Chart guide** explains the terminology and controls inside the app.
 
+**Compare two charts.** On Home, choose **First chart** and **Second chart**. Search the saved library or enter either birth without saving it. Choose **Compare charts** to see both diagrams and the analysis. Switch both diagrams between D1 and D9, or tap one to enlarge it. The first chart supplies the calculation settings. Matching always uses the D1 Moon positions. You can also start from **Compare** inside an open chart.
+
 **Historical dates.** Open **Home → Optional details → Julian and historical dates**, or find **Historical chart** in Tools. Explore Gregorian and Julian dates from 5400 BCE to 5400 CE. The historical chart is temporary. Distant positions are estimates, and you choose the time convention yourself.
 
 ## What you can explore

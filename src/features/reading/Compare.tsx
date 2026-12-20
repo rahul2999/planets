@@ -1,10 +1,11 @@
 import { Matching } from './Matching';
+import { ComparisonCharts } from './ComparisonCharts';
 import { BirthForm } from '../birth/Home';
 import { blank } from '../birth/birth';
 import { useState } from 'react';
 import { describeBirth, type Birth } from '../birth/birth';
 import type { RecordEntry } from '../library/library';
-import { birthWindow } from '../../locations/time';
+import { comparisonTime } from './comparison';
 import { combinations } from '../../astrology/analysis';
 import { taraBala } from '../../astrology/indicators';
 import { signs } from '../../astrology/chart';
@@ -55,22 +56,23 @@ function Pair({ first, second }: { first: Sky; second: Sky }) {
   );
   return (
     <>
+      <Matching first={first} second={second} />
+      <h3>Placements and timing</h3>
       <p>
         Both charts use {first.settings.zodiac}. Manglik checks Mars in houses 1, 2, 4, 7, 8 or 12 from Lagna.
         These placements alone cannot judge a relationship.
       </p>
       <p>
-        Tara Bala from this chart to the other ·{' '}
+        Tara Bala from the first chart to the second ·{' '}
         <strong>{taraBala(first.longitudes[1], second.longitudes[1]).name}</strong>. In reverse ·{' '}
         <strong>{taraBala(second.longitudes[1], first.longitudes[1]).name}</strong>.
       </p>
-      <Matching first={first} second={second} />
       <table className="pair">
         <thead>
           <tr>
             <th>Placement</th>
-            <th>This chart</th>
-            <th>Other chart</th>
+            <th>First chart</th>
+            <th>Second chart</th>
           </tr>
         </thead>
         <tbody>
@@ -85,7 +87,9 @@ function Pair({ first, second }: { first: Sky; second: Sky }) {
       </table>
       <details>
         <summary>Overlapping Mahadashas</summary>
-        <p>This chart first, other chart second. Dates in UTC for the shared part of both 120-year cycles.</p>
+        <p>
+          Periods follow the chart order above. Dates in UTC cover the shared part of both 120-year cycles.
+        </p>
         {overlap.length ? <dl>{overlap}</dl> : <p>No shared dates.</p>}
       </details>
     </>
@@ -93,30 +97,29 @@ function Pair({ first, second }: { first: Sky; second: Sky }) {
 }
 
 export function calculate(birth: Birth, data: Sky) {
-  if (birth.site) {
-    try {
-      const { start, end } = birthWindow(birth, birth.site);
-      if (start === end) return sky(start, birth.site, data.settings);
-    } catch {
-      /* Offer a correction below. */
-    }
-  }
+  const at = comparisonTime(birth);
+  if (at !== undefined && birth.site) return sky(at, birth.site, data.settings);
 }
 
 export function Compare({
+  birth,
+  id,
+  setId,
   data,
   entries,
   hidden,
   manual,
   setManual,
 }: {
+  birth: Birth;
+  id: string;
+  setId: (id: string) => void;
   data: Sky;
   entries: RecordEntry[];
   hidden: boolean;
   manual: Birth | null;
   setManual: (b: Birth | null) => void;
 }) {
-  const [id, setId] = useState(manual ? '' : entries[0]?.id);
   const [draft, setDraft] = useState<Birth>(manual ?? blank);
 
   const other = id ? entries.find((e) => e.id === id)?.birth : manual;
@@ -127,8 +130,14 @@ export function Compare({
       {entries.length > 0 && (
         <label>
           Other chart
-          <select value={id ?? ''} onChange={(e) => setId(e.target.value)}>
-            <option value="">Enter another birth</option>
+          <select value={id} onChange={(e) => setId(e.target.value)}>
+            <option value="">
+              {manual
+                ? hidden
+                  ? 'Entered birth'
+                  : manual.name || describeBirth(manual)
+                : 'Enter another birth'}
+            </option>
             {entries.map((e, i) => (
               <option key={e.id} value={e.id}>
                 {hidden ? 'Chart ' + (i + 1) : e.birth.name + ' ' + describeBirth(e.birth)}
@@ -137,9 +146,9 @@ export function Compare({
           </select>
         </label>
       )}
-      {!id && (
-        <details className="composer" open={!manual}>
-          <summary>Enter another birth</summary>
+      {!id && !(manual && hidden) && (
+        <details className="composer second-birth" open={!manual}>
+          <summary>{manual ? 'Edit second birth' : 'Enter another birth'}</summary>
           <BirthForm
             compare
             birth={{ ...draft, settings: data.settings }}
@@ -154,8 +163,11 @@ export function Compare({
       {other?.precision === 'Approximate' && (
         <p>The other chart has an approximate birth time. Houses and divisions may change.</p>
       )}
-      {second ? (
-        <Pair first={data} second={second} />
+      {second && other ? (
+        <>
+          <ComparisonCharts first={data} second={second} births={[birth, other]} hidden={hidden} />
+          <Pair first={data} second={second} />
+        </>
       ) : (
         other && <p>Choose a record with a single birth time and a confirmed location.</p>
       )}

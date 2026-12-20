@@ -1,0 +1,59 @@
+.home-compare { display: grid; gap: 10px; }
+.home-compare .row { min-height: 36px; }
+.home-compare h2 { font-size: 1.4rem; }
+.home-compare .row .text-btn { min-height: 36px; }
+.home-compare p { font-size: .86rem; }
+.compare-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.compare-slots button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--canvas);
+  padding: 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.compare-slots button:hover { border-color: var(--accent); }
+.compare-slots span { display: flex; align-items: center; justify-content: space-between; color: var(--accent); gap: 3px; }
+.compare-slots small { font-size: .82rem; font-weight: 450; color: var(--muted); }
+.comparison-entry form { margin-top: 12px; }
+.comparison-list button { line-height: 1.45; }
+.comparison-list button:disabled { opacity: .72; }
+.modal-body:has(.comparison-entry, .comparison-list) { grid-template-columns: minmax(0, 1fr); }
+
+.chart-comparison { margin-block: 12px; }
+.second-birth.composer:not([open]) { padding: 0; }
+.chart-comparison .segments { display: flex; width: 100%; max-width: 400px; margin: 0 auto; }
+.chart-comparison .segments button { flex: 1; padding-inline: 4px; }
+.chart-comparison + .row h3 { margin-top: 0; }
+.pair-diagrams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(10px, 2vw, 24px); }
+.chart-preview {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.chart-preview button { color: var(--accent); }
+.chart-preview button::after { position: absolute; content: ''; inset: 0; cursor: zoom-in; }
+.chart-preview button svg { width: 15px; height: 15px; }
+.chart-preview button:hover { text-decoration: underline; }
+.pair-diagrams figure, .chart-zoom figure {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0;
+  gap: 8px;
+  text-align: center;
+  font-size: .87rem;
+  font-weight: 600;
+}
+.pair-diagrams figure svg, .chart-zoom figure svg { pointer-events: none; }
+.pair-diagrams .report-stars, .chart-zoom .report-stars { color: var(--muted); margin-top: 4px; font-size: .94em; }
+.modal-body:has(.chart-zoom) { grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere; }
+.chart-zoom .text-btn { margin-top: 6px; }

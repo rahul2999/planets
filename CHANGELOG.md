@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Choose two saved charts or enter new births on Home.
+- See both charts side by side and tap either one to enlarge it.
+- Switch between D1 and D9 and open the matching report for the same pair.
+
+## Radio buttons
+
 - Choose On or Off with radio buttons throughout the app.
 - Turn on several chart or report options together.
 - Track completed features with checkboxes in the roadmap.

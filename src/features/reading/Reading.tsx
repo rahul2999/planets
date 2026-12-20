@@ -25,6 +25,7 @@ import { Almanac } from '../panchang/Almanac';
 import type { RecordEntry } from '../library/library';
 import { Details } from './Positions';
 import { Compare } from './Compare';
+import type { ChartChoice } from './comparison';
 import { Study } from './Study';
 import { Timing } from '../timing/Timeline';
 import { Profiles } from './Profiles';
@@ -98,6 +99,7 @@ function Unknown({ birth, site, start, end }: { birth: Birth; site: Place; start
 }
 
 interface ReadingProps {
+  initialPartner?: ChartChoice;
   birth: Birth;
   entries: RecordEntry[];
   hidden: boolean;
@@ -106,6 +108,7 @@ interface ReadingProps {
 }
 
 function Results({
+  initialPartner,
   birth,
   entries,
   site,
@@ -115,8 +118,14 @@ function Results({
   updateEvents,
 }: ReadingProps & { site: Place; start: number }) {
   const settings = birth.settings ?? defaults;
-  const [manual, setManual] = useState<Birth | null>(null);
-  const [dest, go] = useState<Destination>({ tab: 'Charts' });
+  const [manual, setManual] = useState<Birth | null>(
+    initialPartner && 'birth' in initialPartner ? initialPartner.birth : null,
+  );
+  const [selectedId, choosePartner] = useState(
+    initialPartner && 'id' in initialPartner ? initialPartner.id : manual ? '' : (entries[0]?.id ?? ''),
+  );
+  const partnerId = entries.some((entry) => entry.id === selectedId) ? selectedId : '';
+  const [dest, go] = useState<Destination>({ tab: initialPartner ? 'Compare' : 'Charts' });
   const { tab } = dest;
   const data = useMemo(() => sky(start, site, settings), [start, site, settings]);
   const star = mansion(data.longitudes[1]);
@@ -257,7 +266,16 @@ function Results({
       {tab === 'Charts' && <Workspace natal={data} />}
       {tab === 'Summary' && <Summary data={data} go={go} />}
       {tab === 'Compare' && (
-        <Compare manual={manual} setManual={setManual} hidden={hidden} data={data} entries={entries} />
+        <Compare
+          birth={birth}
+          id={partnerId}
+          setId={choosePartner}
+          manual={manual}
+          setManual={setManual}
+          hidden={hidden}
+          data={data}
+          entries={entries}
+        />
       )}
       {tab === 'Analysis' && <Study key={settings.zodiac + settings.trueNode} data={data} />}
       {tab === 'Timing' && (
@@ -270,7 +288,14 @@ function Results({
       )}
       {tab === 'Reports' && (
         <Suspense fallback={<p>Preparing preview…</p>}>
-          <Reports data={data} birth={birth} entries={entries} hidden={hidden} manual={manual ?? undefined} />
+          <Reports
+            partnerId={partnerId}
+            data={data}
+            birth={birth}
+            entries={entries}
+            hidden={hidden}
+            manual={manual ?? undefined}
+          />
         </Suspense>
       )}
       {tab === 'Positions' && <Details data={data} approximate={birth.precision === 'Approximate'} />}
@@ -278,7 +303,7 @@ function Results({
   );
 }
 
-export function Reading({ birth, entries, setSettings, hidden, updateEvents }: ReadingProps) {
+export function Reading({ initialPartner, birth, entries, setSettings, hidden, updateEvents }: ReadingProps) {
   const atlas = useAtlas(!birth.site);
   const site =
     birth.site ?? findPlaces(birth.place).find((p) => p.name === birth.place) ?? atlas?.byName(birth.place);
@@ -291,6 +316,7 @@ export function Reading({ birth, entries, setSettings, hidden, updateEvents }: R
     if (end !== start) return <Unknown birth={birth} site={site} start={start} end={end} />;
     return (
       <Results
+        initialPartner={initialPartner}
         hidden={hidden}
         updateEvents={updateEvents}
         setSettings={setSettings}
