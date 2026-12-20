@@ -91,29 +91,24 @@ export function Navigator({ dest, go }: { dest: Destination; go: Navigate }) {
     <>
       <div className="reading-nav no-print">
         <fieldset aria-label="Chart tools" onKeyDown={focusOption}>
-          {tabs.slice(0, 2).map((t) => (
-            <button type="button" key={t} aria-pressed={dest.tab === t} onClick={() => go({ tab: t })}>
-              {t}
-            </button>
-          ))}
           <div className="reading-tabs" ref={rail}>
-            {tabs.slice(2).map((t) => (
+            {tabs.map((t) => (
               <button type="button" key={t} aria-pressed={dest.tab === t} onClick={() => go({ tab: t })}>
                 {t}
               </button>
             ))}
+            <button
+              className="find-tool"
+              type="button"
+              aria-label="Tools"
+              title="Find a tool"
+              onClick={() => toggle(true)}
+            >
+              <Search />
+              <span>Tools</span>
+            </button>
           </div>
         </fieldset>
-        <button
-          className="find-tool"
-          type="button"
-          aria-label="Tools"
-          title="Find a tool"
-          onClick={() => toggle(true)}
-        >
-          <Search />
-          <span>Tools</span>
-        </button>
       </div>
       {open && <Finder go={go} close={() => toggle(false)} />}
     </>

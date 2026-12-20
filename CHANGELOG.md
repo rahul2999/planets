@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- See all chart sections together on a phone.
+- Tap a topic to switch screens or use Tools to search.
+- Jump to a table with its heading in view.
+
+## Study buttons
+
 - Switch between Dashas, Chakra views and reports with a tap.
 - Use the side arrows or swipe to see more study choices.
 - Find the ascendant and both angle formats together in chart details.

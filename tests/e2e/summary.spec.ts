@@ -8,6 +8,37 @@ test.beforeEach(async ({ page }) => {
   await page.locator('.suggestions button').first().click();
   await button(page, 'Calculate chart').click();
 });
+test('all chart sections stay in sight on phones and desktops', async ({ page }) => {
+  const nav = page.getByRole('group', { name: 'Chart tools' });
+  const topics = nav.getByRole('button');
+  await expect(topics).toHaveCount(10);
+  for (const width of [320, 360, 362, 375, 390, 735, 736, 840, 871, 1280]) {
+    await page.setViewportSize({ width, height: 780 });
+    const { rows, visible } = await topics.evaluateAll((buttons) => {
+      const bounds = buttons.map((button) => button.getBoundingClientRect());
+      return {
+        rows: new Set(bounds.map((r) => Math.round(r.top))).size,
+        visible: bounds.every((r) => r.left >= 0 && r.right <= window.innerWidth && r.height >= 36),
+      };
+    });
+    expect(rows, String(width)).toBe(width <= 735 ? 2 : 1);
+    expect(visible, String(width)).toBe(true);
+    await fits(page);
+  }
+  await page.setViewportSize({ width: 320, height: 700 });
+  await button(page, 'Charts').press('End');
+  await expect(button(page, 'Tools')).toBeFocused();
+  await button(page, 'Tools').press('ArrowLeft');
+  await expect(button(page, 'Explore')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(button(page, 'Explore')).toHaveAttribute('aria-pressed', 'true');
+  await button(page, 'Analysis').tap();
+  await button(page, 'Go to Arudha Padas').tap();
+  const bottom = await nav.evaluate((el) => el.getBoundingClientRect().bottom);
+  const top = await page.locator('#arudhas').evaluate((el) => el.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(bottom);
+});
+
 test('jump straight from the chart overview to the matches, houses and advanced tools', async ({ page }) => {
   for (const width of [320, 390, 844, 1280]) {
     await page.setViewportSize({ width, height: 820 });

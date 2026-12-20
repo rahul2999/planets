@@ -9,8 +9,8 @@ export function ChartGuide({ close }: { close: () => void }) {
       </p>
       <p>
         Choose <strong>Summary</strong> for your birth chart at a glance. Select a result to see its
-        calculation. Swipe the tabs or use <strong>Tools</strong> to search by topic. The three dots next to a
-        birth chart open New chart and Print.
+        calculation. Tap a section above the chart or use <strong>Tools</strong> to search by topic. The three
+        dots next to a birth chart open New chart and Print.
       </p>
       <h3>Start with D1 and D9</h3>
       <p>
