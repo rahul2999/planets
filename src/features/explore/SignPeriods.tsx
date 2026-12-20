@@ -5,7 +5,8 @@ import { signs } from '../../astrology/chart';
 import { instantFor, levels, seeds, type Basis, type Segment } from '../../astrology/dashas';
 import type { Division } from '../../astrology/divisions';
 import { kalachakra } from '../../astrology/kalachakra';
-import { rasiDasha, systems, type SignSystem, type Choices } from '../../astrology/rasiDasha';
+import { defaultDivision, signChoices as choices, type SignChoice } from '../../astrology/signSystems';
+import { rasiDasha, type SignSystem, type Choices } from '../../astrology/rasiDasha';
 import { planets, sky, type Sky } from '../../astrology/sky';
 import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
@@ -133,13 +134,20 @@ function local(date: string, time: string, zone: string) {
     return [];
   }
 }
-const choices = ['Kalachakra', ...systems] as const;
-export function SignPeriods({ data: s }: { data: Sky }) {
-  const [system, pick] = useState<(typeof choices)[number]>('Narayana'),
-    [id, select] = useState<Division>('D1'),
+export function SignPeriods({
+  data: s,
+  system,
+  pick,
+}: {
+  data: Sky;
+  system: SignChoice;
+  pick: (s: SignChoice) => void;
+}) {
+  const [last, remember] = useState(system);
+  const [id, select] = useState<Division>(defaultDivision(system)),
     [opt, edit] = useState<Choices>({});
   const [seed, start] = useState('Moon'),
-    [basis, set] = useState<Basis>('Fixed days');
+    [basis, set] = useState<Basis>(system === 'Sudarsana Chakra' ? 'Solar angle' : 'Fixed days');
   const [date, setDate] = useState(dateISO(localDate(new Date(s.at), s.site.zone))),
     [time, clock] = useState(
       new Date(s.at).toLocaleTimeString('en-GB', { timeZone: s.site.zone, hourCycle: 'h23' }),
@@ -147,6 +155,12 @@ export function SignPeriods({ data: s }: { data: Sky }) {
     [zone, place] = useState(s.site.zone);
   const [which, choose] = useState('First'),
     [depth, show] = useState(0);
+  if (last !== system) {
+    remember(system);
+    edit({});
+    if (defaultDivision(system) !== 'D1' || defaultDivision(last) !== 'D1') select(defaultDivision(system));
+    set(system === 'Sudarsana Chakra' ? 'Solar angle' : 'Fixed days');
+  }
   const origins = useMemo(() => seeds(s), [s]);
   const kala = system === 'Kalachakra',
     solar = system === 'Sudarsana Chakra';
@@ -187,19 +201,10 @@ export function SignPeriods({ data: s }: { data: Sky }) {
     <section className="panel report">
       <h2>Sign periods</h2>
       <div className="fields">
-        <Choice
-          label="Sign system"
-          value={system}
-          items={choices}
-          set={(v) => {
-            pick(v);
-            edit({});
-            set(v === 'Sudarsana Chakra' ? 'Solar angle' : 'Fixed days');
-          }}
-        />
+        <Choice label="Sign system" value={system} items={choices} set={pick} />
         {kala ? (
           <Choice label="Kalachakra seed" items={Object.keys(origins)} set={start} value={seed} />
-        ) : (
+        ) : system === 'Rudramsa Mandooka' ? null : (
           <Varga
             label="Period division"
             value={id}
@@ -255,7 +260,16 @@ export function SignPeriods({ data: s }: { data: Sky }) {
             {system === 'Drig' ? 'Sign aspect groups' : r.direction === 1 ? 'Forward' : 'Backward'} ·{' '}
             {r.rows.length} periods
           </p>
-          {!solar && <Judges chart={r} opt={opt} edit={edit} system={system} id={id} />}
+          {r.note && <p>{r.note}</p>}
+          {!solar && (
+            <Judges
+              chart={r}
+              opt={opt}
+              edit={edit}
+              system={system}
+              id={system === 'Lagnaamsaka' ? 'D1' : id}
+            />
+          )}
         </>
       )}
       <h3>Look up an event</h3>

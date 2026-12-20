@@ -1,3 +1,4 @@
+import { signChoices, type SignChoice } from '../../astrology/signSystems';
 export const tabs = [
   'Charts',
   'Summary',
@@ -14,7 +15,7 @@ export const extras = {
   Divisions: 'Custom D-N, nested charts and alternative methods',
   Strengths: 'Vimsopaka, Amsa rulers, Avasthas, aspects and Argala',
   Dashas: 'Nakshatra periods, starting stars and event charts',
-  'Rasi Dashas': 'Narayana, Chara, Kalachakra and other sign periods',
+  'Rasi Dashas': 'Compare sign periods and cast their entry charts',
   Gochar: 'Transit calendar, overlays, Tara and Vedha',
   Events: 'Returns, eclipses, ingresses and Saham searches',
   Ephemeris: 'Monthly positions, Panchang and transit tables',
@@ -46,7 +47,7 @@ export const sections = {
     ['transit-finder', 'Transit finder', 'Contacts, retrogrades, Saturn cycles and stations'],
   ],
 } as const;
-export type Destination = { tab: Tab; anchor?: string; tool?: Tool };
+export type Destination = { tab: Tab; anchor?: string; tool?: Tool; sign?: SignChoice };
 export type Navigate = (target: Destination) => void;
 export const tools = Object.keys(extras) as Tool[];
 type Entry = Destination & { name: string; description: string };
@@ -73,5 +74,15 @@ export const directory: { name: string; items: Entry[] }[] = [
   {
     name: 'Advanced tools',
     items: tools.map((tool) => ({ tab: 'Explore', tool, name: tool, description: extras[tool] })),
+  },
+  {
+    name: 'Sign periods',
+    items: signChoices.map((sign) => ({
+      tab: 'Explore',
+      tool: 'Rasi Dashas',
+      sign,
+      name: sign,
+      description: 'Rasi Dashas',
+    })),
   },
 ];

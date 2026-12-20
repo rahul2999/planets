@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Open individual sign periods directly from Tools.
+- Compare ten more Dasha options and see how each one starts.
+- Keep your event date when switching sign systems.
+
+## Special indicators
+
 - Find Graha Arudhas and Jaimini roles in Analysis.
 - Compare special degrees and see the images for each Drekkana.
 - Correct the Moon and Sun columns in divisional Arudha tables.

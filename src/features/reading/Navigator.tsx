@@ -4,13 +4,19 @@ import { Modal } from '../../components/Modal';
 import { directory, tabs, type Navigate, type Destination } from './destinations';
 function Finder({ go, close }: { go: Navigate; close: () => void }) {
   const [query, edit] = useState('');
-  const words = query.toLowerCase().trim().split(/\s+/);
+  const normalize = (s: string) => s.trim().toLowerCase().replaceAll('aa', 'a').replaceAll('dasa', 'dasha');
+  const term = normalize(query);
+  const words = term.split(/\s+/);
   const results = directory
     .map((group) => ({
       ...group,
-      items: group.items.filter((t) =>
-        words.every((w) => (t.name + ' ' + t.description).toLowerCase().includes(w)),
-      ),
+      items: group.items
+        .filter(
+          (t) =>
+            (!t.sign || term.length >= 2) &&
+            words.every((w) => normalize(t.name + ' ' + t.description).includes(w)),
+        )
+        .sort((a, b) => Number(normalize(b.name) === term) - Number(normalize(a.name) === term)),
     }))
     .filter((g) => g.items.length);
   function visit(dest: Destination) {
