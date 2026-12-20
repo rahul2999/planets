@@ -153,6 +153,7 @@ test('mix a saved chart and a new birth while keeping a choice after cancelling 
   await expect(pair).toContainText('Entered example');
   await expect(pair.locator('figure').last()).toContainText('Swati');
   await option(page, 'Comparison division', 'D9 · Navamsha').tap();
+  await expect(page.getByRole('region', { name: 'Chart connections' })).toContainText('Shared D9 Yogas');
   await button(page, 'Swap roles').tap();
   await button(page, 'Tamil Porutham').tap();
   await page.reload();

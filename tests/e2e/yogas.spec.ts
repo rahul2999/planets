@@ -28,6 +28,12 @@ test('read both sides of a Yoga, inspect D1 and distinguish unmatched examples',
   await expect(match).toContainText('Friends, gains and goals');
   await fits(page);
   const search = page.getByLabel('Find a rule');
+  await search.fill('Gajakesarī Yoga');
+  await expect(match).toContainText('Phaladipika 6.14');
+  await search.fill('Vasi Yoga');
+  await expect(page.getByRole('article', { name: 'Voshi', exact: true })).toBeVisible();
+  await search.fill('Phaladipika 6.35');
+  await expect(page.getByRole('article', { name: 'Parvata · Phaladipika', exact: true })).toBeVisible();
   await search.fill('Reassuring');
   await expect(match).toBeVisible();
   await expect(page.getByRole('article', { name: 'Budha Aditya' })).toHaveCount(0);
