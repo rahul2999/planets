@@ -121,9 +121,10 @@ function Results({
   const [manual, setManual] = useState<Birth | null>(
     initialPartner && 'birth' in initialPartner ? initialPartner.birth : null,
   );
-  const [partnerId, choosePartner] = useState(
+  const [selectedId, choosePartner] = useState(
     initialPartner && 'id' in initialPartner ? initialPartner.id : manual ? '' : (entries[0]?.id ?? ''),
   );
+  const partnerId = entries.some((entry) => entry.id === selectedId) ? selectedId : '';
   const [dest, go] = useState<Destination>({ tab: initialPartner ? 'Compare' : 'Charts' });
   const { tab } = dest;
   const data = useMemo(() => sky(start, site, settings), [start, site, settings]);
@@ -266,6 +267,7 @@ function Results({
       {tab === 'Summary' && <Summary data={data} go={go} />}
       {tab === 'Compare' && (
         <Compare
+          birth={birth}
           id={partnerId}
           setId={choosePartner}
           manual={manual}

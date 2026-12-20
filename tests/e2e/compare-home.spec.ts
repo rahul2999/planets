@@ -78,11 +78,66 @@ test('compare two new births on a phone without changing the single chart form o
   await expect(
     page.locator('table.pair').last().getByRole('row').filter({ hasText: 'Nakshatra' }),
   ).toContainText('Swati');
+  const pair = page.getByRole('region', { name: 'Side by side charts' });
+  const figures = pair.locator('figure');
+  await expect(figures).toHaveCount(2);
+  await expect(figures.first()).toContainText('Swati');
+  const [a, b] = await figures
+    .locator('svg')
+    .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON()));
+  expect(a.right).toBeLessThan(b.left);
+  expect(a.top).toBeCloseTo(b.top);
+  await option(page, 'Comparison division', 'D9 · Navamsha').tap();
+  await expect(figures.first()).toContainText('Revati');
+  await expect(figures.last()).toContainText('D9 · Navamsha');
+  await pair.getByRole('button', { name: /Enlarge first D9 chart/ }).tap();
+  const enlarged = page.getByRole('dialog');
+  await expect(enlarged).toContainText('North example');
+  await button(page, 'Show second chart').tap();
+  await expect(enlarged).toContainText('South example');
+  await fits(page);
+  await button(page, 'Close').tap();
+  await button(page, 'Hide details').tap();
+  await expect(pair).not.toContainText(/North example|South example/);
+  await expect(pair).toContainText('Second chart');
   await button(page, 'Tamil Porutham').tap();
   await expect(page.getByText(/Rajju ·/)).toBeVisible();
   await fits(page);
   await page.getByRole('link', { name: 'Home', exact: true }).tap();
   await expect(page.getByLabel('Birth date')).toHaveValue('2001-06-14');
+  await expect(home(page)).not.toContainText(/North example|South example/);
   await page.getByRole('link', { name: 'Saved', exact: true }).tap();
   await expect(page.getByText('No saved charts yet')).toBeVisible();
+});
+
+test('mix a saved chart and a new birth while keeping a choice after cancelling or entering an unknown time', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await enter(page, '1995-02-03', 'Library example');
+  await choose(page, 'First');
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: /Library example/ }).tap();
+  await choose(page, 'Second');
+  await dialog.getByLabel('Search saved charts').fill('Not in library');
+  await expect(dialog.getByRole('status')).toBeVisible();
+  await button(page, 'Enter birth').tap();
+  await dialog.getByLabel('Birth date').fill('2000-01-01');
+  await dialog.getByLabel('Time accuracy').selectOption('Unknown');
+  await dialog.getByLabel('Birthplace').fill('New Delhi');
+  await dialog.locator('.suggestions button').first().tap();
+  await button(page, 'Use second chart').tap();
+  await expect(dialog.getByRole('alert')).toContainText('Choose a single time');
+  await button(page, 'Close').tap();
+  await expect(home(page)).toContainText('Library example');
+  await expect(button(page, 'Compare charts')).toBeDisabled();
+  await enter(page, '2000-01-01', 'Entered example', 'Second');
+  await button(page, 'Compare charts').tap();
+  const pair = page.getByRole('region', { name: 'Side by side charts' });
+  await expect(pair).toContainText('Library example');
+  await expect(pair).toContainText('Entered example');
+  await expect(pair.locator('figure').last()).toContainText('Swati');
+  await button(page, 'Hide details').tap();
+  await expect(page.locator('main')).not.toContainText(/Entered example|Library example/);
+  await fits(page);
 });

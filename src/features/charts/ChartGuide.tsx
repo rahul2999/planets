@@ -66,9 +66,11 @@ export function ChartGuide({ close }: { close: () => void }) {
       </p>
       <h3>Compare two charts</h3>
       <p>
-        Open Compare, choose a saved chart or enter a second birth. Ashtakoota scores eight Moon-based
-        factors. Tamil Porutham uses ten checks. Change the order with Swap roles. The text report omits names
-        and notes.
+        Choose both charts on Home or open Compare from a chart. Search saved charts or enter either birth
+        without saving. Switch both diagrams between D1 and D9. Tap either diagram to enlarge it. Matching
+        uses the D1 Moon positions and the first chart’s settings. Ashtakoota scores eight factors. Tamil
+        Porutham uses ten checks. Change the scoring order with Swap roles. The text report omits names and
+        notes.
       </p>
       <h3>How precise is my chart?</h3>
       <p>

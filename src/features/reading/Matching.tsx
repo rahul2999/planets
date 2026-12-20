@@ -8,7 +8,7 @@ export function Matching({ first, second }: { first: Sky; second: Sky }) {
   const [tamil, setTamil] = useState(false);
   const [x, y] = swap ? [second, first] : [first, second];
   const { a, b, rows, total, exceptions, tamil: checks } = matching(x.longitudes[1], y.longitudes[1]);
-  const order = swap ? 'Other chart → This chart' : 'This chart → Other chart';
+  const order = swap ? 'Second chart → First chart' : 'First chart → Second chart';
   const rule =
     'A is the traditional bride row, B the groom column. Swap roles to check both directions. Rules differ by school. No relationship verdict is implied.';
   const title = 'Ashtakoota · ' + total + ' / 36';
@@ -40,7 +40,7 @@ export function Matching({ first, second }: { first: Sky; second: Sky }) {
         </button>
       </div>
       <div className="row">
-        <strong>{pair}</strong>
+        <strong>D1 Moon · {pair}</strong>
         <button type="button" className="text-btn" aria-pressed={swap} onClick={() => setSwap(!swap)}>
           Swap roles
         </button>

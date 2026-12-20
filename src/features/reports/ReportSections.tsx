@@ -52,7 +52,7 @@ export function Diagram({ data, id, style }: { data: Sky; id: Division; style: S
       <figcaption>
         {labels.title(id)} · {labels.sign(chart.ascendant)} Lagna
         <small className="report-stars">
-          Nakshatras · Lagna {stars.lagna.name} {stars.lagna.pada} · Moon {stars.bodies[1].name}{' '}
+          Nakshatras · Lagna {stars.lagna.name}&nbsp;{stars.lagna.pada} · Moon {stars.bodies[1].name}&nbsp;
           {stars.bodies[1].pada}
         </small>
       </figcaption>
