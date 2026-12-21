@@ -122,3 +122,8 @@
 .composer > button.home-transit {margin:0 0 12px;padding:8px 12px;min-height:44px;width:100%;border:1px solid var(--rule);background:var(--wash);color:var(--accent);gap:8px;border-radius:9px}
 .sky-position {border-top:1px solid var(--rule);padding-block:6px;text-align:right}
 .sky-position small {display:block;color:var(--muted)}
+
+.place-packs {font-size:.88rem;min-width:0}
+.place-packs .suggestions {max-height:180px}
+.place-packs .suggestions button{overflow-wrap:anywhere}
+.place-packs > button {margin-right:12px}

@@ -182,7 +182,7 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 
 - [ ] **Partial** · **Drik Siddhanta.** Keep local astronomical calculations. Test a modern NASA planetary and lunar ephemeris against reference positions before offering it as a separate model.
 - [ ] **Sri Surya Siddhanta.** Implement generalized Makaranda as a selectable model. Compare against worked dates from Aadityavaahini, Aaditya, Sanskrit Academy, Surya, Prayaagraaja, Mithilaa, Parmaartha and Paaraankusha Panchangas.
-- [ ] **Partial** · **World atlas.** Expand the bundled city index toward 500,000 US and two million other places. Preserve time zones, aliases, manual coordinates, offline calculations and fast mobile startup.
+- [x] **World atlas.** The December 2026 GeoNames sample had 514,361 US records (193,778 populated places plus areas and named sites) and 5,039,733 elsewhere. Choose a country for extended search. The small city index, aliases and manual entry remain available. Calculations use the selected coordinates and time zone locally.
 - [x] **Historical charts.** Enter Gregorian or Julian dates from 5400 BCE to 5400 CE. Keep estimates clearly labeled for remote eras.
 
 ### Divisions and houses
