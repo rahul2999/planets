@@ -139,6 +139,9 @@ export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
             {active.slice(0, 2).join(' · ')}
             <small>{active.slice(2).join(' · ')}</small>
           </Link>
+          <Link go={go} title="Returns & major periods" to={{ tab: 'Timing', anchor: 'returns' }}>
+            Saturn, Jupiter and Rahu–Ketu crossings by year and age.
+          </Link>
           <Link go={go} title="Gochar calendar" to={{ tab: 'Explore', tool: 'Gochar' }}>
             Compare today’s placements with your Moon and Lagna.
           </Link>

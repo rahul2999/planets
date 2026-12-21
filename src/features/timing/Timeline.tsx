@@ -1,3 +1,4 @@
+import { ReturnTable, ReadingAtReturn, type Selection } from './ReturnTable';
 import { EventChart } from '../explore/EventChart';
 import type { LifeEvent } from '../birth/birth';
 import { bindus } from '../../astrology/analysis';
@@ -113,7 +114,10 @@ export function Timing({
   const { ms, start, inspect, setInspect } = clock;
   const heading = useRef<HTMLHeadingElement>(null);
   const list = dasha(data.at, data.longitudes[1], data.settings.year);
-  function viewEvent(at: number) {
+  const [choice, choose] = useState<Selection>();
+  const selected = choice?.at === inspect ? choice : undefined;
+  function viewEvent(at: number, selection?: Selection) {
+    choose(selection);
     setInspect(at);
     heading.current?.focus();
     heading.current?.scrollIntoView({ block: 'start' });
@@ -137,7 +141,33 @@ export function Timing({
           Quick transits
         </h2>
         <TransitControls clock={clock} />
-        {live && <QuickTransit live={live} reference={reference} />}
+        {live && (
+          <QuickTransit
+            key={selected?.at ?? 'clock'}
+            live={live}
+            reference={reference}
+            initial={selected?.hit?.body ?? (selected ? target?.lord : 1)}
+          />
+        )}
+        {live && selected && <ReadingAtReturn birth={data} live={live} selection={selected} list={list} />}
+        {selected && (
+          <button
+            type="button"
+            className="text-btn"
+            onClick={() => {
+              setInspect(undefined);
+              choose(undefined);
+              requestAnimationFrame(() => {
+                const el =
+                  document.getElementById('crossing-' + selected.at) ?? document.getElementById('returns');
+                el?.focus();
+                el?.scrollIntoView({ block: 'center' });
+              });
+            }}
+          >
+            Back to timeline
+          </button>
+        )}
         {inspect !== undefined && (
           <button type="button" className="text-btn" onClick={() => setInspect(undefined)}>
             Back to search date
@@ -268,6 +298,13 @@ export function Timing({
           </details>
         )}
       </section>
+      <ReturnTable
+        birth={data}
+        list={list}
+        start={start}
+        inspect={inspect}
+        select={(row) => viewEvent(row.at, row)}
+      />
       {Number.isFinite(start) && <TransitFinder data={data} start={start} inspect={viewEvent} />}
       <section className="panel report">
         <label>

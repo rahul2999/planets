@@ -237,6 +237,8 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 
 ### Transits and Chakras
 
+- [x] Compare Saturn, Jupiter and nodal returns by local year and age with the running Vimshottari periods. Track nodal reversals separately and inspect each direct or retrograde crossing. See [calculation notes](models.md).
+
 - [x] Open Transits directly from a chart. Inspect the current sky, switch the house reference and step in local time. Now resumes live updates. The selected instant survives refresh without changing the birth details.
 
 - [x] **Gochar.** Read from natal or D9 Lagna and Moon. Compare any birth and transit divisions. Show Tara, Murthi, Vedha, Ashtakavarga and Kakshya scores, special-star contacts, Nakshatra aspects and Latta.
