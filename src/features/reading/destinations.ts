@@ -46,6 +46,7 @@ export const sections = {
   ],
   Timing: [
     ['periods', 'Vimshottari', 'Current periods and timeline notes'],
+    ['returns', 'Returns', 'Saturn and Jupiter return years, Rahu and Ketu reversals and major periods'],
     ['transit-finder', 'Transit finder', 'Contacts, retrogrades, Saturn cycles and stations'],
   ],
 } as const;

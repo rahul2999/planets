@@ -96,12 +96,14 @@ export function QuickTransit({
   live,
   reference,
   label = 'Transit chart',
+  initial = 1,
 }: {
   live: Sky;
   reference?: number;
   label?: string;
+  initial?: number;
 }) {
-  const [selected, select] = useState(1);
+  const [selected, select] = useState(initial);
   const [base, choose] = useState('Transit Lagna');
   const sky = chartFor(live, 'D1');
   const chart = readFrom(

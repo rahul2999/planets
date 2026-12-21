@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Find Saturn, Jupiter and Rahu–Ketu returns by year and age.
+- See when the nodes switch places and when a return happens several times.
+- Open the chart at a crossing and see which periods were running.
+
+## Division methods
+
 - Tap a button to switch division methods.
 - Try Somanatha in D3 and see corrected positions at exact boundaries.
 

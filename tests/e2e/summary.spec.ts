@@ -272,3 +272,32 @@ test('quick transits move a chart without changing the birth date', async ({ pag
   await button(page, 'Charts').click();
   await expect(page.locator('.summary')).toContainText('Swati');
 });
+
+test('a return opens the selected chart, then restores its row and date', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await button(page, 'Timing').click();
+  await page.getByLabel('Explore date').fill('2025-06-08');
+  await button(page, 'Go to Returns').click();
+  const table = page.getByRole('region', { name: 'Personal timeline' });
+  await option(page, 'Return timeline', 'Saturn').click();
+  const first = table.getByRole('row').nth(1);
+  await expect(first).toContainText('2028');
+  await expect(first).toContainText('Pass 1/3');
+  await first.getByRole('button').click();
+  await expect(page.getByLabel('Explore date')).toHaveValue('2028-07-30');
+  await expect(page.locator('.return-reading')).toContainText('Saturn return 1');
+  await expect(page.locator('.quick-transit figcaption')).toContainText('Saturn');
+  await button(page, 'Back to timeline').click();
+  await expect(page.getByLabel('Explore date')).toHaveValue('2025-06-08');
+  await expect(first.getByRole('button')).toBeFocused();
+  await option(page, 'Return timeline', 'Rahu & Ketu').click();
+  await expect(table).toContainText('Nodal reversal 1');
+  await expect(table).toContainText('Nodal return 1');
+  await table.getByRole('button').first().click();
+  await expect(page.locator('.return-reading')).toContainText('Rahu reaches natal Ketu');
+  await button(page, 'Back to timeline').click();
+  await option(page, 'Return timeline', 'Major periods').click();
+  await expect(table).toContainText('Age 0');
+  await expect(table).toContainText('Mahadasha');
+  await fits(page);
+});
