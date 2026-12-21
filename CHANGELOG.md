@@ -4,6 +4,7 @@
 
 - Show traditional Nadi names next to the numbers.
 - Switch between Rajan and Santhanam or compare both.
+- Rank signs and planets or try a different period order.
 
 ## Drik comparison
 

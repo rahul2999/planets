@@ -17,6 +17,37 @@ import { PeriodVisits } from './PeriodVisits';
 import { EventChart, instant } from './EventChart';
 
 const auto = 'Automatic';
+function Priority({
+  label,
+  items,
+  rank = [],
+  set,
+}: {
+  label: string;
+  items: string[];
+  rank?: number[];
+  set: (order: number[]) => void;
+}) {
+  return (
+    <fieldset className="strength-order">
+      <legend>{label}</legend>
+      {items.map((item, i) => {
+        const index = rank.indexOf(i);
+        return (
+          <button
+            type="button"
+            key={item}
+            aria-pressed={index !== -1}
+            onClick={() => set(index === -1 ? [...rank, i] : rank.filter((j) => j !== i))}
+          >
+            {index === -1 ? '' : index + 1 + ' · '}
+            {item}
+          </button>
+        );
+      })}
+    </fieldset>
+  );
+}
 function Judges({
   opt,
   edit,
@@ -96,6 +127,37 @@ function Judges({
           />
         ))}
       </div>
+      {(['Narayana', 'Lagnaamsaka', 'Padanaathaamsa', 'Sudasa'].includes(system) ||
+        system.includes('Kendradi')) && (
+        <Choice
+          buttons
+          label="Progression rule"
+          items={[auto, 'Regular', 'Saturn', 'Ketu']}
+          value={opt.exception ?? auto}
+          display={(v) => (v === auto ? 'Auto · ' + chart.rule : v)}
+          set={(v) => change({ exception: v === auto ? undefined : (v as Choices['exception']) })}
+        />
+      )}
+      <p>
+        Tap in order, strongest first. Tap again to unrank. Unranked pairs use the factors below. Specific
+        lord and opposite choices take priority.
+      </p>
+      <Priority
+        label="Sign priority"
+        items={signs}
+        rank={opt.signOrder}
+        set={(signOrder) => change({ signOrder })}
+      />
+      <Priority
+        label="Planet priority"
+        items={planets}
+        rank={opt.planetOrder}
+        set={(planetOrder) => change({ planetOrder })}
+      />
+      <p>
+        Planet ranks break co-lord and Jaimini candidate choices. Sign ranks apply when the system compares
+        signs. Rankings reset when you change systems.
+      </p>
       <button
         type="button"
         className="text-btn"

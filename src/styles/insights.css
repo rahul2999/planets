@@ -127,3 +127,7 @@
 .place-packs .suggestions {max-height:180px}
 .place-packs .suggestions button{overflow-wrap:anywhere}
 .place-packs > button {margin-right:12px}
+
+.strength-order {margin:8px 0;border:0;padding:0;display:grid;gap:4px;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.4rem),1fr));min-width:0}
+.strength-order button {font-size:.82rem;background:var(--wash);border-radius:6px;min-height:38px;overflow-wrap:anywhere}
+.strength-order button[aria-pressed=true] {background:var(--action);color:var(--contrast)}

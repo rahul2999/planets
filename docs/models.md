@@ -17,3 +17,9 @@ Sources include Park et al., The JPL Planetary and Lunar Ephemerides DE440 and D
 Explore → KP & Prasna shows two sets of 150 traditional identifiers. The number is authoritative when simplified Sanskrit spellings coincide. Movable signs start at 1 and count forward, fixed signs start at 150 and count backward, and dual signs start at 76 and wrap to 1 after 150. Apply the same lookup to uniform twelve-arcminute parts and unequal parts.
 
 The ordinal associations were checked against Table 1 of R. Santhanam's Deva Keralam, volume I, pp. ix–xiii, and the comparison with C. G. Rajan in Guru Nadi, part 2, pp. 350–353. Planets uses simplified spellings of the historical names. Differences in transliteration and alternative readings remain. A slash within a name marks a variant.
+
+## Rasi Dasha conventions
+
+Open Explore → Rasi Dashas → Inspect or change strengths. Rank signs or planets by tapping strongest first. An explicit co-lord or axis overrides the ranking. Remaining comparisons use the automatic factors shown in the table. Planet choices apply to co-lords and Jaimini candidates. Sign priorities also resolve trines and quadrants. An explicit first sign or direction takes precedence over an automatic choice where that system offers it. Reset clears the rankings and overrides.
+
+The tests compare the Narayana orders and the first three durations in example 66 with P. V. R. Narasimha Rao, Vedic Astrology, chapters 15 and 18. Table 40 supplies checks for regular, Saturn and Ketu progressions. Sudasa uses consecutive groups of quadrants with the Taurus reversal when Ketu intervenes. The two Chara options use the ninth from the seed for direction. The K. N. Rao option omits the exaltation and debilitation year adjustment. These are selected conventions. The suite checks sequence and interval properties across the remaining systems, not independent published dates for every school.

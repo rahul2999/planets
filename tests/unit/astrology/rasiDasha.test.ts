@@ -80,3 +80,46 @@ test('Paryaaya starts successive groups from trines, opposites or quadrants', ()
     expect(rasiDasha(s, 'D6', name, { start: 3 }).direction).toBe(-1);
   }
 });
+
+test('Narayana example 66 follows the Leo seed, including the first three durations', () => {
+  const testSky = { ...s, asc: 125, longitudes: [95, 255, 125, 130, 40, 215, 35, 200, 20] };
+  const r = rasiDasha(testSky, 'D1', 'Narayana', { start: 4 });
+  expect(r.order).toEqual([4, 9, 2, 7, 0, 5, 10, 3, 8, 1, 6, 11]);
+  expect(r.rows.slice(0, 3).map((v) => v.last - v.first)).toEqual([1, 8, 2]);
+});
+test('fixed and dual seeds use the regular, Saturn or Ketu progression', () => {
+  const order = (start: number, exception: 'Regular' | 'Saturn' | 'Ketu') =>
+    rasiDasha(s, 'D1', 'Narayana', { start, exception }).order;
+  expect(order(1, 'Regular')).toEqual([1, 8, 3, 10, 5, 0, 7, 2, 9, 4, 11, 6]);
+  expect(order(2, 'Regular')).toEqual([2, 10, 6, 5, 1, 9, 8, 4, 0, 11, 7, 3]);
+  expect(order(2, 'Ketu')).toEqual([2, 6, 10, 11, 3, 7, 8, 0, 4, 5, 9, 1]);
+  for (let i = 0; i < 12; i++) {
+    expect(order(i, 'Saturn')).toEqual(Array.from({ length: 12 }, (_, k) => (i + k) % 12));
+    expect(order(i, 'Ketu')).toEqual(order(i, 'Regular').map((x) => (24 + 2 * i - x) % 12));
+  }
+});
+test('manual strength applies beyond opposites, with explicit pairs taking precedence', () => {
+  const testSky = { ...s, asc: 0 };
+  const opt = { signOrder: [8, 0, 4], planetOrder: [8, 7, 2, 6] };
+  const m = strengths(testSky, opt);
+  expect(m.rulers[7]).toBe(8);
+  expect(m.rulers[10]).toBe(7);
+  expect(rasiDasha(testSky, 'D1', 'Trikona', opt).start).toBe(8);
+  const b = strengths(testSky, { ...opt, scorpio: 2, opposites: [6] });
+  expect(b.axis(0)).toBe(6);
+  expect(b.rulers[7]).toBe(2);
+});
+
+test('Sudasa quadrants reverse for Taurus with Ketu and Chara distinguishes exaltation', () => {
+  const r = (start: number, exception: 'Regular' | 'Ketu') =>
+    rasiDasha(s, 'D1', 'Sudasa', { start, exception }).order.slice(0, 7);
+  expect(r(0, 'Regular')).toEqual([0, 3, 6, 9, 1, 4, 7]);
+  expect(r(1, 'Regular')).toEqual([1, 10, 7, 4, 0, 9, 6]);
+  expect(r(1, 'Ketu')).toEqual([1, 4, 7, 10, 2, 5, 8]);
+  const chart = { ...s, asc: 0, longitudes: s.longitudes.map((x, i) => (i === 2 ? 275 : x)) };
+  const a = rasiDasha(chart, 'D1', 'Chara · Parasara');
+  const b = rasiDasha(chart, 'D1', 'Chara · K.N. Rao');
+  expect(a.rows[0].last).toBe(10);
+  expect(b.rows[0].last).toBe(9);
+  expect(a.order).toEqual(b.order);
+});

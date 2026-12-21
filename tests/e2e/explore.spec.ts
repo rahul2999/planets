@@ -63,6 +63,8 @@ test('subdivide, change Hora and inspect a custom chart', async ({ page }) => {
 
 test('KP subs, quadrant settings and numbered Prasna', async ({ page }) => {
   await option(page, 'Advanced tool', 'KP & Prasna').click();
+  await option(page, 'Nadyamsa names', 'Both').click();
+  await expect(page.getByRole('region', { name: 'Nadi numbers' })).toContainText('·');
   await page.locator('.settings summary').first().click();
   await page.getByLabel('House system').selectOption('Placidus');
   await page.getByLabel('Ayanamsa').selectOption('KP');
@@ -211,6 +213,10 @@ test('change Narayana strengths and examine a Kalachakra period', async ({ page 
   await page.getByLabel('Period division').selectOption('D10');
   await page.getByText('Inspect or change strengths').click();
   await page.getByLabel('D10 Scorpio lord').selectOption('Ketu');
+  await option(page, 'Progression rule', 'Saturn').click();
+  await option(page, 'Sign priority', 'Aries').click();
+  await option(page, 'Planet priority', 'Rahu').click();
+  await expect(option(page, 'Sign priority', '1 · Aries')).toHaveAttribute('aria-pressed', 'true');
   await page.getByLabel('First sign').selectOption('Leo');
   await expect(page.getByText(/Starts in Leo/)).toBeVisible();
   await option(page, 'Sign system', 'Kalachakra').click();
