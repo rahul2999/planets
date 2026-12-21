@@ -12,6 +12,7 @@ import { arudhas } from './indicators';
 import type { SignSystem } from './signSystems';
 export { type SignSystem, systems } from './signSystems';
 export type Choices = Overrides & {
+  exception?: 'Regular' | 'Saturn' | 'Ketu';
   start?: number;
   direction?: number;
   house?: number;
@@ -150,18 +151,19 @@ export function rasiDasha(s: Sky, id: Division, system: SignSystem, options: Cho
   if (system === 'Varnada' || system === 'Navamsa') direction = parity(lagna);
   if (system === 'Rudramsa Mandooka') steps = [0, 2, 4, 6, 8, 10, 1, 3, 5, 7, 9, 11];
   if (chara || followsNarayana) direction = foot(start + 8);
+  const rule = options.exception ?? (p[6] === start ? 'Saturn' : p[8] === start ? 'Ketu' : 'Regular');
   if (followsNarayana) {
-    if (p[6] === start) direction = 1;
+    if (rule === 'Saturn') direction = 1;
     else {
-      if (p[8] === start) direction *= -1;
+      if (rule === 'Ketu') direction *= -1;
       if (start % 3 === 1) steps = sequence.map((k) => wrap(5 * k));
       if (start % 3 === 2) steps = trines;
     }
   }
   if (system.includes('Kendradi') || system === 'Sudasa') {
     steps = kendras;
-    if (p[6] === start) direction = 1;
-    else if (p[8] === start) direction *= -1;
+    if (rule === 'Saturn') direction = 1;
+    else if (rule === 'Ketu') direction *= -1;
   }
   if (sc) direction = 1;
   else if (options.direction) direction = options.direction;
@@ -221,5 +223,5 @@ export function rasiDasha(s: Sky, id: Division, system: SignSystem, options: Cho
       };
     });
   }
-  return { rows, children, power, natal, start, direction, order, anchor, note };
+  return { rows, children, power, natal, start, direction, order, anchor, note, rule };
 }

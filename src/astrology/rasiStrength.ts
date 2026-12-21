@@ -5,7 +5,17 @@ import { lords, type Sky } from './sky';
 export const wrap = (n: number) => ((n % 12) + 12) % 12;
 export const foot = (n: number) => (wrap(n) % 6 < 3 ? 1 : -1);
 export const parity = (n: number) => (n % 2 === 0 ? 1 : -1);
-export type Overrides = { scorpio?: number; aquarius?: number; opposites?: number[] };
+export type Overrides = {
+  scorpio?: number;
+  aquarius?: number;
+  opposites?: number[];
+  signOrder?: number[];
+  planetOrder?: number[];
+};
+function ranked(list: number[] | undefined, a: number, b: number) {
+  if (!list) return;
+  return list.find((i) => i === a || i === b);
+}
 function wins(a: number[], b: number[]) {
   const i = a.findIndex((x, j) => x !== b[j]);
   return i < 0 || a[i] > b[i];
@@ -24,6 +34,8 @@ export function strengths(s: Sky, over: Overrides = {}) {
     return n + (!adjust ? 0 : state === 'Exalted' ? 1 : state === 'Debilitated' ? -1 : 0);
   }
   function strongerLord(x: number, a: number, b: number) {
+    const rankedLord = ranked(over.planetOrder, a, b);
+    if (rankedLord !== undefined) return rankedLord;
     if ((p[a] === x) !== (p[b] === x)) return p[a] === x ? b : a;
     const score = (i: number) => [
       occupants(p[i]),
@@ -53,7 +65,8 @@ export function strengths(s: Sky, over: Overrides = {}) {
   function stronger(a: number, b: number) {
     const forced = over.opposites?.[a % 6];
     if (a % 6 === b % 6 && (forced === a || forced === b)) return forced;
-    return wins(score(a), score(b)) ? a : b;
+    return ranked(over.signOrder, a, b) ?? (wins(score(a), score(b)) ? a : b);
   }
-  return { p, rulers, stronger, length, score, axis: (x: number) => stronger(x, wrap(x + 6)) };
+  const preferPlanet = (a: number, b: number) => ranked(over.planetOrder, a, b);
+  return { p, rulers, preferPlanet, stronger, length, score, axis: (x: number) => stronger(x, wrap(x + 6)) };
 }

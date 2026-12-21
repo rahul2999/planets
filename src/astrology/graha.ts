@@ -21,7 +21,8 @@ export function jaimini(s: Sky, eight = false, power = strengths(s)) {
   const ak = karakas(s, eight)[0].i;
   const arc = (i: number) => (i >= 7 ? 30 - (s.longitudes[i] % 30) : s.longitudes[i] % 30);
   const best = (a: number, b: number) =>
-    p[a] === p[b] ? (arc(a) >= arc(b) ? a : b) : stronger(p[a], p[b]) === p[a] ? a : b;
+    power.preferPlanet(a, b) ??
+    (p[a] === p[b] ? (arc(a) >= arc(b) ? a : b) : stronger(p[a], p[b]) === p[a] ? a : b);
   const base = axis(lagna);
   const eligible = [5, 7, 11]
     .map((n) => rulers[wrap(base + n)])
