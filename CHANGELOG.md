@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Choose between two traditional corrections in Ephemeris.
+- Compare Mars with calculations for 1612 and 2013.
+
+## Yoga index
+
 - Find 184 numbered Yogas in every chart and search by number or source.
 - Check 12 more patterns involving resources and see a corrected Kurma rule.
 
