@@ -58,3 +58,23 @@ test('a permitted device position takes precedence over London without storing c
   await expect(page.locator('.record-title')).toContainText('1 Jul 2025 · 18:05:10 · Current location');
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('40.71');
 });
+
+test('a country file finds a small town and restores the sky location without sending a search', async ({
+  page,
+}) => {
+  const paths: string[] = [];
+  page.on('request', (r) => paths.push(r.url()));
+  await page.goto('./#charts');
+  await button(page, 'Change city').click();
+  await button(page, 'More places by country').click();
+  await page.getByLabel('Filter countries').fill('Andorra');
+  await page.getByRole('button', { name: /^Andorra/ }).click();
+  await page.getByLabel('Find a town or site').fill('Xixerella');
+  await page.getByRole('button', { name: /^Xixerella/ }).click();
+  await expect(page.locator('.record-title')).toContainText('Xixerella');
+  await page.reload();
+  await expect(page.locator('.record-title')).toContainText('Xixerella');
+  expect(paths.filter((x) => x.includes('/places/'))).toHaveLength(1);
+  expect(paths.some((x) => x.toLowerCase().includes('xixerella'))).toBe(false);
+  await fits(page);
+});

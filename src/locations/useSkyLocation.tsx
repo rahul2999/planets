@@ -1,3 +1,4 @@
+import { MorePlaces } from './MorePlaces';
 import { BinaryChoice } from '../components/BinaryChoice';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { LocateFixed } from 'lucide-react';
@@ -29,13 +30,25 @@ export function useSkyLocation() {
       return null;
     }
   });
-  const [place, setPlace] = useState<Place>(() => places.find((p) => p.name === saved) ?? london);
-  const [restoring, restore] = useState(!!saved && place.name !== saved);
+  const [storedPlace] = useState(() => {
+    try {
+      if (saved?.startsWith('{')) {
+        const value: unknown = JSON.parse(saved);
+        if (validPlace(value)) return value;
+      }
+    } catch {
+      return undefined;
+    }
+  });
+  const [place, setPlace] = useState<Place>(
+    () => storedPlace ?? places.find((p) => p.name === saved) ?? london,
+  );
+  const [restoring, restore] = useState(!!saved && !storedPlace && place.name !== saved);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('');
   const request = useRef(0);
-  function choose(city: Place, remember: boolean) {
+  function choose(city: Place, remember: boolean, detailed = false) {
     request.current++;
     if (!validPlace(city)) {
       setStatus('This location or time zone is unavailable in this browser. Choose another city.');
@@ -46,7 +59,7 @@ export function useSkyLocation() {
     setStatus('');
     setOpen(false);
     try {
-      if (remember) storage.setItem(preference, city.name);
+      if (remember) storage.setItem(preference, detailed ? JSON.stringify(city) : city.name);
       else storage.removeItem(preference);
     } catch {
       /* Keep the choice in memory. */
@@ -79,7 +92,7 @@ export function useSkyLocation() {
   const locateOnLoad = useEffectEvent(locate);
   useEffect(() => {
     const initial = request.current;
-    if (saved && !places.some((p) => p.name === saved)) {
+    if (saved && !storedPlace && !places.some((p) => p.name === saved)) {
       void import('./atlas')
         .then((atlas) => {
           if (initial !== request.current) return;
@@ -107,7 +120,7 @@ export function useSkyLocation() {
     return () => {
       request.current++;
     };
-  }, [storage, saved]);
+  }, [storage, saved, storedPlace]);
 
   const atlas = useAtlas(open);
   const matches = (atlas?.search ?? findPlaces)(query);
@@ -150,6 +163,7 @@ export function useSkyLocation() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
+      <MorePlaces initial={query} choose={(p) => choose(p, true, true)} />
       <div className="choices">
         {matches.map((p) => (
           <button type="button" key={[p.name, p.lat, p.lon].join('/')} onClick={() => choose(p, true)}>

@@ -1,3 +1,4 @@
+import { MorePlaces } from '../../locations/MorePlaces';
 import { coordinate } from './entry';
 import { useEffect, useRef, useState } from 'react';
 import { LocateFixed, MapPin } from 'lucide-react';
@@ -113,6 +114,7 @@ export function Location({ birth, change }: { birth: Birth; change: (patch: Part
           {manual ? 'Hide coordinates' : 'Set coordinates'}
         </button>
       </div>
+      {!manual && !validSite && <MorePlaces initial={birth.place} choose={select} />}
       {progress && <p role="status">{progress}</p>}
       {manual && (
         <>

@@ -68,7 +68,7 @@ In **Reports**, choose **Yogas and Doshas** for a printable copy of the matches,
 
 Open **Quick transits** on Home for a live chart at the daily city. Step through dates or tap **Now**. **Clear** resets the birth form. Use the trash button for a single saved chart or **Clear saved charts** to review the option to delete all.
 
-Calculations and city searches run locally. The browser loads static files from the host, including a city index on demand. Planets uses no remote calculation service or analytics. Location access is optional. The daily city and birthplace are separate.
+Calculations and city searches run locally. The browser loads static files from the host, including a city index on demand. Planets uses no remote calculation service or analytics. Location access is optional. The daily city and birthplace are separate. Use **More places by country** to load a larger local index for one country (up to 11 MB). A country file contains populated places and, in the US, some named sites. Confirm the location and zone before using it. The host can see which country file was requested. Search text stays in the browser.
 
 **Reports** leaves names, birth details and notes out of the preview by default. Check the preview for identifying dates or placements before printing or saving a PDF. Change automatic location use in the daily Panchang location picker.
 
@@ -88,8 +88,11 @@ Use Node.js 22.12 or newer and npm. From the repository root, run
 
 ```sh
 npm ci
+npm run datasets
 npm run dev
 ```
+
+The dataset command needs Python 3.9+, curl and about 2 GB of temporary space. Run it once per checkout before testing. It converts the GeoNames dump into static country files and updates their counts. The manual Pages build runs the same command. The browser never contacts the data provider.
 
 Open the local URL printed by Vite. The app uses React and strict TypeScript. It requires no API keys, account or database setup.
 

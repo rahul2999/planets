@@ -7,3 +7,10 @@ Planets uses a reduced and reformatted copy of cities15000 and admin1CodesASCII
 from the GeoNames download dated 2026-12-18. Selected fields include the city,
 region, country code, coordinates, time zone and ASCII name. Rows are ordered by
 population. The license for this dataset is separate from the Planets code.
+
+Optional country files use the latest available GeoNames allCountries extract
+and admin1CodesASCII. Planets filters, sorts, deduplicates and compresses
+populated places and selected US administrative areas, localities, postal,
+school and health sites. Coordinates and zones are approximate.
+To regenerate with Python 3, run scripts/places.py with allCountries.zip
+and admin1CodesASCII.txt as arguments. The data license above applies.

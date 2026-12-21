@@ -16,3 +16,4 @@ coverage/
 /backups/
 /test-results/
 /playwright-report/
+/public/places/

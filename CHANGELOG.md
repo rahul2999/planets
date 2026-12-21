@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Find small towns and named sites by country.
+- Use the same places for daily sky views or birth charts.
+
+## Home shortcuts
+
 - Open Quick transits from Home without entering a birth date.
 - Clear the form or remove saved charts separately.
 
