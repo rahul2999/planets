@@ -1,3 +1,4 @@
+import { DateStepper } from '../../components/DateStepper';
 import { useState, useMemo } from 'react';
 import { moving, murthi } from '../../astrology/gochar';
 import { mapping, project } from '../../astrology/customVarga';
@@ -62,16 +63,7 @@ export function Transits({ data: s }: { data: Sky }) {
       <div className="fields">
         <Varga label="Birth division" value={birth} set={set} />
         <Varga label="Transit division" value={transit} set={change} />
-        <label>
-          Transit day
-          <input
-            type="date"
-            min="1900-01-01"
-            max="2100-12-31"
-            value={date}
-            onChange={(e) => pick(e.target.value)}
-          />
-        </label>
+        <DateStepper date={date} pick={pick} label="Transit day" />
         <Choice label="Track planet" items={planets.slice(0, 7)} value={planet} set={select} />
         <Choice buttons label="Calendar measure" items={metrics} value={metric} set={setMetric} />
       </div>

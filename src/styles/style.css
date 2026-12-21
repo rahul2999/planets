@@ -278,9 +278,6 @@ dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; font-v
 .day-text button { max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .day-text { background: linear-gradient(90deg,var(--skyline) 0%,color-mix(in srgb,var(--skyline) 81%,transparent) 42%,transparent 82%); }
 html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-.calendar-date { display: flex; }
-.calendar-date button { min-width: 44px; }
-.calendar-date input { margin: 0; }
 .report p { margin: 8px 0; }
 .periods button { width: 100%; justify-content: space-between; min-height: 42px; border-bottom: 1px solid var(--rule); font-size: .86rem; }
 .periods button[aria-current=true] { background: var(--wash); color: var(--accent); }
