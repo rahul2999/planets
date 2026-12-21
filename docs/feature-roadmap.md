@@ -237,6 +237,8 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 
 ### Transits and Chakras
 
+- [x] Open Transits directly from a chart. Inspect the current sky, switch the house reference and step in local time. Now resumes live updates. The selected instant survives refresh without changing the birth details.
+
 - [x] **Gochar.** Read from natal or D9 Lagna and Moon. Compare any birth and transit divisions. Show Tara, Murthi, Vedha, Ashtakavarga and Kakshya scores, special-star contacts, Nakshatra aspects and Latta.
 - [x] **Transit calendar and search.** Graph monthly scores from Moon and Lagna, Vedha, Ashtakavarga, Kakshya and Tara. Find previous and next degree-and-minute offsets from natal planets, Sahams or sign starts.
 - [x] **Chakras.** Kalachakra from natal Sun or annual Lagna, Kota/Durga from natal Moon, alternate seeds, Sarvatobhadra, Surya and Chandra Kalanala, Sudarsana, Shoola and Tripataki.

@@ -3,7 +3,7 @@ import { JumpRow } from './JumpRow';
 import { Summary } from './Summary';
 import { Navigator } from './Navigator';
 import { deltaT } from '../../astrology/deltaT';
-import { Settings2 } from 'lucide-react';
+import { Orbit, Settings2 } from 'lucide-react';
 import type { Birth } from '../birth/birth';
 import { type Place, findPlaces } from '../../locations/places';
 import { birthWindow, utcLabel } from '../../locations/time';
@@ -131,6 +131,16 @@ function Results({
   const boundary = data.longitudes.some((n) => near(n, 30)) || near(data.longitudes[1], 360 / 108);
   return (
     <References stored={references} key={[start, site.lat, site.lon].join('/')}>
+      {tab !== 'Timing' && (
+        <button
+          className="transit-shortcut text-btn no-print"
+          type="button"
+          onClick={() => go({ tab: 'Timing', anchor: 'periods' })}
+        >
+          <Orbit size={16} />
+          Transits
+        </button>
+      )}
       <details className="settings">
         <summary>
           <Settings2 />

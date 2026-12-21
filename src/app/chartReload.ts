@@ -9,6 +9,8 @@ import type { ChartChoice, HomePair } from '../features/reading/comparison';
 const key = 'planets.open-chart.1';
 
 type View = {
+  transitAt: number | null;
+  transitOrigin: number;
   destination: Destination;
   references: Partial<Record<Division, number>>;
   planet: number;
@@ -106,6 +108,19 @@ function restoreView(input: ReadingView): ReadingView {
     reverseReport: input.reverseReport === true,
     comparisonReport: input.comparisonReport === true,
     yogaDivision: options.find((d) => d.startsWith('D') && d === input.yogaDivision) ?? 'D1',
+    transitAt:
+      typeof input.transitAt === 'number' &&
+      input.transitAt >= Date.UTC(1899, 11, 31) &&
+      input.transitAt < Date.UTC(2101, 0, 2)
+        ? input.transitAt
+        : null,
+    transitOrigin:
+      typeof input.transitOrigin === 'number' &&
+      Number.isInteger(input.transitOrigin) &&
+      input.transitOrigin >= 0 &&
+      input.transitOrigin <= 8
+        ? input.transitOrigin
+        : -1,
     profileHouse:
       typeof input.profileHouse === 'number' &&
       Number.isInteger(input.profileHouse) &&

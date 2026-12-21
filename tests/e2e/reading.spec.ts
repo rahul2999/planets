@@ -98,8 +98,7 @@ test('all reading tools stay usable at narrow and desktop widths', async ({ page
 test('Panchang changes month and filters the seven-day finder', async ({ page }) => {
   await page.getByRole('button', { name: /View Panchang/ }).click();
   await page.getByLabel('Panchang date').fill('2024-01-31');
-  await page.getByLabel('Step by').selectOption('month');
-  await button(page, 'Next month').click();
+  await page.getByRole('dialog', { name: 'Panchang' }).getByRole('button', { name: 'Next month' }).click();
   await expect(page.getByLabel('Panchang date')).toHaveValue('2024-02-29');
   await page.getByLabel('Panchang date').fill('2024-04-08');
   await expect(page.getByText(/Amavasya · touches/)).toBeVisible();

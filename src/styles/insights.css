@@ -13,12 +13,6 @@
 .windows { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 12px; }
 .windows dl > div { padding: 5px 6px; border-bottom: 1px solid var(--rule); }
 .windows .current { background: var(--wash); color: var(--accent); font-weight: 600; }
-.calendar-date select { margin-top: 0; width: 6.1rem; padding-inline: 6px; flex: none; }
-.calendar-date input { flex: 1 1 125px; }
-.calendar-date { gap: 3px; flex-wrap: wrap; }
-@media (max-width: 375px) {
-  .calendar-date select { order: 4; width: 100%; }
-}
 .matrix td small { display: block; color: var(--accent); font-size: .78rem; }
 @media (min-width: 840px) {
   .study { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
@@ -107,3 +101,20 @@
   .period-table td button { display: block; text-align: left; font-size: inherit; }
   .period-table .period-time { display: block; font-size: .76rem; font-variant-numeric: tabular-nums; }
 }
+
+.transit-shortcut {float:right; gap:4px; min-height:36px; padding-inline:5px; font-size:.84rem}
+.workspace .settings[open] .panel {clear:both}
+.workspace .reading-nav {clear:both}
+.time-steps {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;min-width:0;margin:6px 0;padding:0;border:0}
+.time-steps button {min-height:38px; font-size:.8rem; letter-spacing:-.025em; padding:0; background:var(--wash);color:var(--accent);border-radius:7px}
+.time-steps button:active {background:var(--ink);color:var(--paper)}
+.clock-inputs {display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:6px}
+.clock-inputs input {margin:0;padding-inline:4px;max-width:100%;font-size:.95rem}
+.transit-clock button {min-height:36px}
+.quick-transit {margin:4px auto 8px;max-width:350px;text-align:center}
+.quick-transit svg {width:100%;height:auto;display:block}
+.quick-transit small {display:block;margin-top:2px}
+@media(max-width:359px){.time-steps button{font-size:.73rem}.transit-shortcut {padding:0;font-size:.77rem}.transit-shortcut svg{display:none}}
+
+.time-steps.calendar-steps {grid-template-columns:repeat(4,minmax(0,1fr))}
+.time-steps button{overflow-wrap:normal}

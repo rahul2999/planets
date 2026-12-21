@@ -56,7 +56,7 @@ type Entry = Destination & { name: string; description: string };
 const guides: Record<Tab, string> = {
   Charts: 'Your chart stack, layout and first house',
   Summary: 'Birth chart at a glance',
-  Timing: 'Periods and transits',
+  Timing: 'Quick transit chart, periods and transits',
   Analysis: 'Strengths, combinations and aspects',
   Positions: 'Signs, degrees and houses',
   Panchang: 'Tithi, sunrise, Hora and Muhurta calendar',

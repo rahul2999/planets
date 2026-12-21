@@ -1,3 +1,4 @@
+import { TimeSteps } from '../../components/TimeSteps';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { Modal } from '../../components/Modal';
 import { lazy, Suspense, useState, type ReactNode } from 'react';
@@ -72,7 +73,9 @@ export function BirthForm({
   const atlas = useAtlas(!!birth.place && !birth.site);
   const [repeated, setRepeated] = useState(false);
   const [error, setError] = useState('');
+  const [preferred, remember] = useState<number>();
   const change = (patch: Partial<Birth>) => {
+    if ('date' in patch) remember(undefined);
     const reset =
       'site' in patch || 'date' in patch || 'time' in patch || 'precision' in patch || 'end' in patch;
     if (reset) setRepeated(false);
@@ -169,6 +172,15 @@ export function BirthForm({
           clock('time', birth.precision === 'Time range' ? 'Start time' : 'Birth time')}
         {birth.precision === 'Time range' && clock('end', 'End time')}
       </div>
+      <TimeSteps
+        compact
+        value={{ date: birth.date, time: birth.time, preferred }}
+        dateOnly={typed || birth.precision === 'Unknown' || birth.precision === 'Time range'}
+        pick={({ date, time, preferred }) => {
+          change({ date, time });
+          remember(preferred);
+        }}
+      />
       <label className="precision">
         Time accuracy
         <span>
