@@ -35,7 +35,7 @@ test('long tool rows support swiping, scroll buttons and keyboard navigation', a
 
 test('subdivide, change Hora and inspect a custom chart', async ({ page }) => {
   await page.getByLabel('First division').selectOption('D2');
-  await page.getByLabel('Division method').selectOption('Kashinatha');
+  await option(page, 'Division method', 'Kashinatha').click();
   await option(page, 'Calculation', 'Subdivide').click();
   await page.getByLabel('Then divide by').selectOption('D144');
   await expect(page.getByRole('heading', { name: /D2 × D144/ })).toBeVisible();

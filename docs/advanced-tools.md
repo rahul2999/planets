@@ -12,7 +12,7 @@ In this view, studying a division uses its positions for the existing Yoga rules
 
 ## Scope to verify
 
-The larger feature list spans several independent calculation traditions. This page records implemented methods as they land. Do not infer support from the availability of a similarly named chart. In particular the existing astronomical engine and city catalogue do not provide a modern NASA ephemeris, the Makaranda tables or 2.5 million places. The alternative definition of Vyatipata remains unverified. The full catalogue of 184 named Yogas and the two historical Nadi name tables require reference definitions.
+See the [feature roadmap](feature-roadmap.md) for current coverage and the [model notes](models.md) for checked examples. Explore includes the JPL chart comparison, Rajan and Santhanam Nadyamsa names and both Vyatipata formulas. Country files are optional.
 
 ## House references and KP
 

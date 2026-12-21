@@ -79,6 +79,7 @@ export function Divisions({ data }: { data: Sky }) {
               />
               {variants[id] && (
                 <Choice
+                  buttons
                   label="Division method"
                   value={mode}
                   set={change}

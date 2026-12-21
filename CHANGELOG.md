@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Tap a button to switch division methods.
+- Try Somanatha in D3 and see corrected positions at exact boundaries.
+
+## Nadi names and sign periods
+
 - Show traditional Nadi names next to the numbers.
 - Switch between Rajan and Santhanam or compare both.
 - Rank signs and planets or try a different period order.
