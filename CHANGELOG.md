@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Compare a chart with JPL planetary and lunar positions in Ephemeris.
+- See how far each planet moves between the two calculations.
+
+## Country search
+
 - Find small towns and named sites by country.
 - Use the same places for daily sky views or birth charts.
 

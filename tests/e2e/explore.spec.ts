@@ -359,3 +359,15 @@ test('fit sign and planetary periods to a term, check local clock changes and in
   await expect(page.getByRole('region', { name: 'Patyayini at lookup time' })).toContainText('Deha');
   await fits(page);
 });
+
+test('optional Drik model runs inside Ephemeris', async ({ page }) => {
+  await option(page, 'Advanced tool', 'Ephemeris').click();
+  await button(page, 'Load Drik chart · 20 MB').click();
+  await expect(page.getByRole('figure', { name: 'Drik chart' })).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'Drik · difference from chart' }).locator('tbody tr'),
+  ).toHaveCount(7);
+  await fits(page);
+  await button(page, 'Close Drik chart').click();
+  await expect(page.getByRole('figure', { name: 'Drik chart' })).toHaveCount(0);
+});
