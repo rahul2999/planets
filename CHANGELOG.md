@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Choose the Giri value for Deva-datta or keep the earlier setting.
+- Switch Vyatipata formulas and see the related points change.
+
+## Reading period dates
+
 - See the date above the time on narrow screens.
 - Jump from a start time to its chart and back to the same row.
 

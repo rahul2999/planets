@@ -167,11 +167,11 @@ function Results({
               </select>
             </label>
           </div>
+          {settings.zodiac === 'Deva-datta' && (
+            <p>Giri convention · subtract 22′37″ from the Lahiri ayanamsa at this instant.</p>
+          )}
           {settings.zodiac === 'Deva-datta (approx.)' && (
-            <p>
-              Approximate J2000 origin of 23°39′, advanced with precession. Use Custom for a different epoch
-              value.
-            </p>
+            <p>Legacy J2000 value of 23°39′. Choose Deva-datta for the Giri convention.</p>
           )}
           <Profiles data={data} set={setSettings} />
           <dl>

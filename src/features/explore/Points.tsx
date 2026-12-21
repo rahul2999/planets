@@ -1,6 +1,15 @@
 import { Sahams } from './Sahams';
 import { useState } from 'react';
-import { points, specialStars, taraRows, timeParts, varnada, type Clock } from '../../astrology/points';
+import {
+  vyatipataMethods,
+  type Vyatipata,
+  points,
+  specialStars,
+  taraRows,
+  timeParts,
+  varnada,
+  type Clock,
+} from '../../astrology/points';
 import { lords, mansion, planets, position, norm, type Sky } from '../../astrology/sky';
 import { signs } from '../../astrology/chart';
 import { signOf } from '../../astrology/analysis';
@@ -23,6 +32,7 @@ export function Points({ data: s }: { data: Sky }) {
     [o, others] = useState('Start');
   const [mode, choose] = useState('Standard'),
     [seed, change] = useState('Moon');
+  const [vyati, pickVyati] = useState<Vyatipata>('Reflection');
   const x = points(
     s,
     clock,
@@ -31,6 +41,7 @@ export function Points({ data: s }: { data: Sky }) {
     phases.indexOf(g) / 2,
     phases.indexOf(m) / 2,
     phases.indexOf(o) / 2,
+    vyati,
   );
   const [sun, moon] = s.longitudes,
     asc = s.asc,
@@ -61,6 +72,13 @@ export function Points({ data: s }: { data: Sky }) {
           <Varga label="Point division" value={id} set={set} />
           <Choice label="Day begins" items={hours} value={clock} set={from} />
         </div>
+        <Choice buttons label="Vyatipata method" items={vyatipataMethods} value={vyati} set={pickVyati} />
+        <p>
+          {vyati === 'Reflection'
+            ? 'Reflect Dhuma across 0° Aries. Reflect Parivesha the same way for Indrachapa.'
+            : 'Add 53°20′ to Dhuma. Subtract 53°20′ from Parivesha for Indrachapa.'}{' '}
+          Parivesha is opposite Vyatipata.
+        </p>
         <details>
           <summary>Time portion settings</summary>
           <div className="fields">

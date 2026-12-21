@@ -198,7 +198,7 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 ### Grahas, projections and sensitive points
 
 - [x] **Bodies and motion.** Nine grahas, three outer planets, longitude, latitude and distance with their three rates of change. See Positions and Ephemeris.
-- [ ] **Partial** · **Upagrahas.** Gulika, Mandi and the other nine points. Choose sunrise or 06:00 local mean time, portion start/middle/end, and Saturn or the unruled eighth portion. Verify and add the second Vyatipata definition.
+- [x] **Upagrahas.** Gulika, Mandi and the other nine points. Choose sunrise or 06:00 local mean time, portion start/middle/end, and Saturn or the unruled eighth portion. Choose reflection or the 53°20′ method for Vyatipata.
 - [x] **Special Lagnas.** Lagna, Bhava, Hora, Ghati, Sree, Indu, Vighati, Pranapada, Bhrigu Bindu and all twelve Varnadas.
 - [x] **Arudhas.** All house Padas from Lagna, Moon and Sun, using natal or divided ruler longitudes. Include primary and dual Graha Arudhas for nine planets.
 - [x] **Other points.** Kunda, Yogi, Sahayogi, Avayogi and the Deha, Prana, Mrityu and Trisphuta points of Prasna Marga.
@@ -214,7 +214,7 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 - [x] **Panchanga.** Weekday, lunar year and month, Tithi, Nakshatra, Yoga, Karana, Hora, Kaala, sunrise, sunset and ayanamsa. Include change times, Rahu Kalam, Gulika Kalam, Yamaganda, moonrise, moonset, Moon sign change and 24 Hora end times.
 - [x] **Time conventions.** Compare sunrise, 06:00 local mean time and civil-clock measures for weekdays, Hora and Kaala. Include the sign for each twelfth of a Hora, five minutes in a sixty-minute hour.
 - [x] **Monthly tools.** Panchang, ephemeris, sign and star transitions, and exact directed aspects including the 3rd, 4th, 5th, 7th, 8th, 9th and 10th.
-- [ ] **Partial** · **Zodiac.** Lahiri, Raman, KP, Usha-Shashi, Fagan-Bradley, tropical and custom offsets. Deva-datta is approximate and needs an independent reference.
+- [x] **Zodiac.** Lahiri, Raman, KP, Usha-Shashi, Fagan-Bradley, tropical and custom offsets. Deva-datta uses the Giri correction to Lahiri. The earlier approximation remains available.
 - [x] **Observation.** Geocentric or topocentric, geometric or apparent, true or mean nodes. Choose geometric center, geometric upper limb or apparent upper limb for sunrise and sunset.
 
 ### Strengths, Yogas and learning
