@@ -48,4 +48,15 @@ The elapsed day count starts at Julian day 588465.5 adjusted for the Ujjain meri
 
 The three-step procedure follows the Makarandasārini chapter in *History and Development of Mathematics in India*, pp. 118–122. Planets reconstructs one-degree correction entries from the epicycle peripheries, rounds to arcminutes and interpolates. It uses the mean Sun for the mean positions of Mercury and Venus and as the fast reference for the exterior planets. A half Shighra correction sets the Manda argument. Apply Manda to the original mean position and Shighra to that result. Only the Manda correction applies to the luminaries.
 
-At day 1,721,500 (15 May 1612, Ujjain mean midnight) the reconstructed Mars longitude is 334.732° against the printed 334°49′34″. The difference is about 5.6 arcminutes. The 10 May 2017 day count is also tested. The comparison does not include regional corrections, local almanac constants or the entire printed tables. The named editions on the roadmap still need dated reference values.
+### Choosing a correction
+
+**Epicycles** keeps the original reconstruction. **Tables** replaces the Manda equation for Mars through Saturn with [sampled corrections](../src/astrology/manda.ts) from the 1923 *Makarandasārini* (folios 15–19). The entries are arcminutes at 10° intervals. The second quadrant is tabulated separately. A four-point cubic gives intermediate one-degree values, rounded to minutes and then linearly interpolated. Odd reflection supplies the other half of the circle. This is an interpolation choice in Planets. Solar and lunar corrections retain the epicycle formula with one-degree values rounded to seconds in Tables mode. Both modes retain the same mean positions and Shighra computation.
+
+Compare the first quadrant with table 4 in Venugopal, Rupa, Uma and Balachandra Rao, *The Equation of the Conjunction (Śīghraphala) of the Planets in Classical Indian Astronomy*, pp. 642–644. For Jupiter at 50°, the older table gives 3°49′ (229′), while the paper gives 209′. The unclear Mercury cell at 120° is estimated at 3°58′ from the adjacent entries. Printed values and reconstructed intermediates can differ.
+
+| Ujjain midnight | Kali days | Published Mars | Epicycles minus printed | Tables minus printed |
+| --- | ---: | ---: | ---: | ---: |
+| 15 May 1612 | 1,721,500 | 334°49′34″ | −5.65′ | +0.24′ |
+| 14 November 2013 | 1,868,145 | 142°02′24″ | −1.02′ | −8.23′ |
+
+The 1612 example appears on pp. 121–122 of *History and Development of Mathematics in India*. Using its printed mean angles and 130° apogee directly brings the Tables difference below 5″. The displayed comparison starts from the day count and calculates all the angles. The 2013 example is in Venugopal et al., sections 3.1–3.2. The final longitude uses the printed result, even where intermediate arithmetic differs. These checks do not establish a ranking of the two methods. The tests also check the 10 May 2017 day count. No local almanac constants or regional corrections are assumed.

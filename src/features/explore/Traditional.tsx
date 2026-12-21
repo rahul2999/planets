@@ -1,12 +1,14 @@
 import { useState } from 'react';
+import { ButtonRow } from '../../components/ButtonRow';
 import { type Sky, planets, position, nakshatraLabel } from '../../astrology/sky';
-import { historicalLongitudes } from '../../astrology/makaranda';
+import { historicalLongitudes, makaranda, type MandaMethod } from '../../astrology/makaranda';
 import { QuickTransit } from '../timing/QuickTransit';
 import { Grid } from '../reports/ReportSections';
 
 export function Traditional({ data }: { data: Sky }) {
   const [show, toggle] = useState(false);
-  const model = show ? historicalLongitudes(data.at) : undefined;
+  const [method, choose] = useState<MandaMethod>('Epicycles');
+  const model = show ? historicalLongitudes(data.at, method) : undefined;
   return (
     <>
       <button type="button" className="text-btn" aria-expanded={show} onClick={() => toggle(!show)}>
@@ -18,6 +20,19 @@ export function Traditional({ data }: { data: Sky }) {
           <p>
             Generalized Makaranda · {model.elapsed.toFixed(5)} days from the Kali epoch, Ujjain mean time.
             Uses traditional sidereal positions and mean nodes. No additional ayanamsa is subtracted.
+          </p>
+          <ButtonRow
+            caption
+            label="Manda correction"
+            items={['Epicycles', 'Tables'] as const}
+            value={method}
+            set={choose}
+          />
+          <p>
+            {method === 'Tables'
+              ? 'Interpolated Makaranda samples for Mars through Saturn. The Sun and Moon use finer rounding.'
+              : 'Surya Siddhanta epicycle sizes with corrections rounded to arcminutes.'}{' '}
+            The same Shighra formula applies in both modes.
           </p>
           <QuickTransit
             label="Traditional chart"
@@ -46,9 +61,14 @@ export function Traditional({ data }: { data: Sky }) {
                 ...[r.mean, r.half, r.slow, r.last, r.longitude].map((x) => x.toFixed(5)),
               ])}
             />
+            <Grid
+              title="Mars · worked examples"
+              headers={['Ujjain date', 'Printed', 'Epicycles', 'Tables']}
+              rows={marsChecks}
+            />
             <p>
-              With the published day count for 15 May 1612, this method gives Mars at 334.732°. The printed
-              example gives 334.826°. That difference can change a high division near a boundary.
+              Signed differences from published longitudes, in arcminutes. The same model can be closer on one
+              date and farther away on another. These examples do not establish accuracy for other dates.
             </p>
           </details>
         </>
@@ -56,3 +76,17 @@ export function Traditional({ data }: { data: Sky }) {
     </>
   );
 }
+
+const marsChecks = (
+  [
+    ['15 May 1612', 1721500, 334 + 49 / 60 + 34 / 3600],
+    ['14 Nov 2013', 1868145, 142 + 2 / 60 + 24 / 3600],
+  ] as const
+).map(([date, elapsed, printed]) => [
+  date,
+  printed.toFixed(4) + '°',
+  ...(['Epicycles', 'Tables'] as const).map((method) => {
+    const diff = (makaranda(elapsed, method).rows[2].longitude - printed) * 60;
+    return (diff > 0 ? '+' : '') + diff.toFixed(2) + '′';
+  }),
+]);

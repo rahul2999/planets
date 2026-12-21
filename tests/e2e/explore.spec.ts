@@ -385,7 +385,16 @@ test('inspect a traditional model and expand the intermediate values', async ({ 
   await expect(page.getByRole('region', { name: 'Traditional positions' }).locator('tbody tr')).toHaveCount(
     9,
   );
+  const mars = page.getByRole('region', { name: 'Traditional positions' }).getByRole('row', { name: /Mars/ });
+  const old = await mars.innerText();
+  await option(page, 'Manda correction', 'Tables').click();
+  expect(await mars.innerText()).not.toEqual(old);
   await page.getByText('Check the corrections').click();
+  const checks = page.getByRole('region', { name: 'Mars · worked examples' });
+  await expect(checks).toContainText('+0.24′');
+  await expect(checks).toContainText('-8.23′');
+  await option(page, 'Manda correction', 'Epicycles').click();
+  expect(await mars.innerText()).toEqual(old);
   await expect(page.getByRole('region', { name: 'Three stages' }).locator('tbody tr')).toHaveCount(7);
   await fits(page);
 });
