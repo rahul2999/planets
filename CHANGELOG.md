@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Check 44 more Yoga patterns, including Raja Sambandha.
+- Read how each forms and explore possible benefits and challenges.
+
+## Personal timeline
+
 - Find Saturn, Jupiter and Rahu–Ketu returns by year and age.
 - See when the nodes switch places and when a return happens several times.
 - Open the chart at a crossing and see which periods were running.

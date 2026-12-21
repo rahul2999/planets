@@ -62,7 +62,7 @@ test('compare Yoga evidence by division and restore the report selection on a ph
   await button(page, 'Calculate chart').click();
   await button(page, 'Yogas in D9').click();
   const section = page.locator('.rule-list');
-  await expect(section.locator('.yoga-count')).toContainText(/D9 · Navamsha · 20 matches across 330 rules/);
+  await expect(section.locator('.yoga-count')).toContainText(/D9 · Navamsha · 21 matches across 374 rules/);
   const select = (name: string) => option(page, 'Compare with D1', name).click();
   await select('D9 only');
   const mars = section.getByRole('article', { name: 'Ruchaka', exact: true });
@@ -77,7 +77,7 @@ test('compare Yoga evidence by division and restore the report selection on a ph
   await expect(jupiter).toContainText('D1 · Moon H5 · Jupiter H11');
   await expect(mars).toHaveCount(0);
   await option(page, 'Yoga chart', 'D1 · Rashi').click();
-  await expect(section.locator('.yoga-count')).toContainText('20 matches across 331 rules');
+  await expect(section.locator('.yoga-count')).toContainText('24 matches across 375 rules');
   await expect(page.getByRole('group', { name: 'Compare with D1' })).toHaveCount(0);
   await option(page, 'Yoga chart', 'D10 · Dashamsha').click();
   await page.reload();
