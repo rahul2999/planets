@@ -4,6 +4,7 @@ import { combinations } from '../../../src/astrology/analysis';
 import { context } from '../../../src/astrology/yogas/context';
 import { nabhasa } from '../../../src/astrology/yogas/nabhasa';
 import { exchanges, conjunctions, houseYogas } from '../../../src/astrology/yogas/families';
+import { studyRules } from '../../../src/astrology/yogas/study';
 import { catalogue, definitionByName } from '../../../src/astrology/yogas/catalogue';
 import { yogaCharts, yogaSky } from '../../../src/astrology/yogas/division';
 import { chartFor } from '../../../src/astrology/varga';
@@ -172,4 +173,38 @@ test('Neecha Bhanga also considers the exaltation lord and avoids double countin
     combinations(chart([7, 1, mars, 2, 5, 2, 8]).data).find(([name]) => name === 'Neecha Bhanga');
   expect(match(1)?.[3]).toEqual([0, 2]);
   expect(match(3)?.[1]).toBe(false);
+});
+
+test('classical trines, opposite signs, house chains and exceptions', () => {
+  expect(hit('Guru Mangala', [1, 3, 5, 7, 11, 3, 8])).toEqual([4, 2]);
+  expect(hit('Guru Mangala', [1, 3, 5, 7, 10, 3, 8])).toBe(false);
+  expect(hit('Trilochana', [1, 5, 9, 3, 4, 7, 8])).toEqual([0, 1, 2]);
+  expect(hit('Trilochana', [1, 1, 9, 3, 4, 7, 8])).toBe(false);
+  expect(hit('Shiva', [9, 3, 1, 7, 10, 2, 5])).toEqual([0, 4, 6]);
+  expect(hit('Shiva', [9, 3, 1, 7, 10, 2, 6])).toBe(false);
+  expect(hit('Resources · Pressure on speech', [1, 3, 2, 8, 4, 7, 2])).toBe(false);
+  expect(hit('Resources · Pressure on speech', [1, 3, 2, 9, 4, 7, 2])).toEqual([2, 6]);
+});
+test('all added checks have evidence, source, two readings and reachable non-matches', () => {
+  const positive = new Set(studyRules),
+    negative = new Set(studyRules);
+  let seed = 1;
+  const angle = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed * 360) / 2147483647;
+  };
+  for (let index = 0; index < 75000 && (positive.size || negative.size); index++) {
+    const s = { ...natal, asc: angle(), longitudes: Array.from({ length: 9 }, angle) };
+    const c = context(s, s, Array(9).fill(false));
+    for (const r of positive) {
+      const ids = r.check(c);
+      if (!ids) continue;
+      expect(ids.length).toBeGreaterThan(0);
+      expect(ids.every((i) => Number.isInteger(i) && i >= 0 && i < 9)).toBe(true);
+      expect([r.source, r.benefit, r.challenge].every(Boolean)).toBe(true);
+      positive.delete(r);
+    }
+    for (const r of negative) if (!r.check(c)) negative.delete(r);
+  }
+  expect([...positive, ...negative].map((r) => r.name)).toEqual([]);
 });

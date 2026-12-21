@@ -3,9 +3,18 @@ import { context } from './context';
 import { exchanges, houseYogas, conjunctions } from './families';
 import { nabhasa } from './nabhasa';
 import { phala } from './phaladipika';
+import { studyRules } from './study';
 import { named } from './named';
 
-export const catalogue = [...named, ...phala, ...nabhasa, ...houseYogas, ...exchanges, ...conjunctions];
+export const catalogue = [
+  ...named,
+  ...studyRules,
+  ...phala,
+  ...nabhasa,
+  ...houseYogas,
+  ...exchanges,
+  ...conjunctions,
+];
 export const definitionByName = new Map(catalogue.map((entry) => [entry.name, entry]));
 export function evaluateYogas(...args: Parameters<typeof context>): Combination[] {
   const chart = context(...args);
