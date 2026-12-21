@@ -92,7 +92,7 @@ npm run datasets
 npm run dev
 ```
 
-The dataset command needs Python 3.9+, curl and about 2 GB of temporary space. Run it once per checkout before testing. It extracts planetary and lunar data from the verified JPL DE440s file for the [Drik comparison](docs/models.md). It converts the GeoNames dump into static country files and updates their counts. The manual Pages build runs the same command. The browser never contacts the data provider.
+The dataset command needs Python 3.9+, curl and about 2 GB of temporary space. Run it once per checkout before testing. It extracts planetary and lunar data from the verified JPL DE440s file for the [Drik comparison](docs/models.md). Explore → Ephemeris also includes an experimental Surya Siddhanta reconstruction. It converts the GeoNames dump into static country files and updates their counts. The manual Pages build runs the same command. The browser never contacts the data provider.
 
 Open the local URL printed by Vite. The app uses React and strict TypeScript. It requires no API keys, account or database setup.
 

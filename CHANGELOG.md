@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Compare positions with a traditional Surya Siddhanta calculation.
+- Inspect each correction and see how the reconstruction differs from a printed example.
+
+## Additional Yoga checks
+
 - Check 44 more Yoga patterns, including Raja Sambandha.
 - Read how each forms and explore possible benefits and challenges.
 

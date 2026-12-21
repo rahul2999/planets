@@ -1,3 +1,4 @@
+import { Traditional } from './Traditional';
 import { useState, useEffect, useMemo } from 'react';
 import { ephemeris } from '../../astrology/drik';
 import { type Sky, difference, position, planets, nakshatraLabel } from '../../astrology/sky';
@@ -74,6 +75,9 @@ export function Models({ data }: { data: Sky }) {
             </p>
           </>
         ))}
+      <div>
+        <Traditional data={data} />
+      </div>
     </section>
   );
 }
