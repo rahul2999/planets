@@ -191,7 +191,7 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 - [ ] **Partial** · **Variants.** Check the individual mappings against worked examples for six D2 methods including Kashinatha, four D3, two each for D4, D5 and D8, three D9, two D11, three D30 and two each for D81 and D108. Matching the count alone does not establish equivalence.
 - [x] **Custom charts.** Divide D-m again by D-n. Support D1 through D300, cyclic or noncyclic, from Aries or the original sign. Parity offsets include 1/7, 1/9, 1/5, 1/11 and 1/3. Modality offsets are 1/5/9 or 1/9/5. Element offsets are 1/4/7/10 or 1/10/7/4.
 - [x] **Amsa rulers.** Inspect Parashara’s rulers across the sixteen Vargas.
-- [ ] **Partial** · **Nadyamsas.** Uniform and unequal Chandra Kala Nadi parts have numeric identifiers. Add the historical name lists from C. G. Rajan and Santhanam after checking the sources and rights.
+- [x] **Nadyamsas.** Compare Rajan and Santhanam names for 150 ordinals in uniform and unequal divisions. See [model notes](models.md) for the ordering and spelling convention.
 - [x] **Bhava Chalit.** Use Lagna, Moon or Sun with whole signs, equal 30° houses, nine Padas, Sripati, Porphyry, KP/Placidus, Koch, Regiomontanus, Campanus, axial rotation, Polich/Page or Alcabitius. Choose a start or midpoint where applicable.
 - [x] **Boundary timing.** Find the time before and after the chart when Lagna or a planet changes divisional sign. Report search limits.
 

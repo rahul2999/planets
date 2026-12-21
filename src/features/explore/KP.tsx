@@ -1,3 +1,4 @@
+import { namedPart } from '../../astrology/nadiNames';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { useState } from 'react';
 import { chain, classical, nadi, prasna } from '../../astrology/kp';
@@ -8,6 +9,7 @@ import { Grid } from '../reports/ReportSections';
 import { Choice, Plot } from './Controls';
 const levels = ['Star', 'Sub', 'Sub 2', 'Sub 3', 'Sub 4', 'Sub 5'];
 export function KP({ data }: { data: Sky }) {
+  const [names, setNames] = useState('C. G. Rajan');
   const [number, edit] = useState('1'),
     [scale, set] = useState('249'),
     [uniform, choose] = useState(false);
@@ -82,12 +84,22 @@ export function KP({ data }: { data: Sky }) {
           Ordinals count forward in movable signs, backward in fixed signs and from 76 in dual signs. The
           unequal method combines the boundaries of the sixteen divisions.
         </p>
+        <Choice
+          buttons
+          label="Nadyamsa names"
+          items={['C. G. Rajan', 'Santhanam', 'Both']}
+          value={names}
+          set={setNames}
+        />
+        {names === 'Both' && (
+          <p>Rajan first, then Santhanam where the names differ. Spellings vary by edition.</p>
+        )}
         <Grid
           title="Nadi numbers"
           headers={['Point', 'Uniform', 'Unequal']}
           rows={points
             .slice(0, 10)
-            .map((p) => [p.name, ...[true, false].map((u) => String(nadi(p.x, u).order))])}
+            .map((p) => [p.name, ...[true, false].map((u) => namedPart(nadi(p.x, u).order, names))])}
         />
       </section>
     </>

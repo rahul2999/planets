@@ -32,7 +32,10 @@ const nadiCuts = [
   .concat(30);
 export function nadi(x: number, uniform: boolean) {
   const part = x % 30;
-  const slot = uniform ? Math.floor(part * 5) : nadiCuts.findIndex((v) => v > part) - 1;
+  const slot = Math.min(
+    149,
+    uniform ? Math.floor(part * 5 + 1e-11) : nadiCuts.findIndex((v) => v > part + 1e-12 || v === 30) - 1,
+  );
   const s = Math.floor(x / 30);
   const order = [slot + 1, 150 - slot, ((slot + 75) % 150) + 1][s % 3];
   return { slot: slot + 1, order };

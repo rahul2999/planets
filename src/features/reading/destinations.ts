@@ -24,7 +24,7 @@ export const extras = {
   'Special points': 'Gulika, Hora, Sahams, Tara and Latta',
   'Special degrees': 'Mrityu Bhaga, Pushkara Bhaga and Drekkana images',
   Chakras: 'Sudarsana, Kota, Sarvatobhadra and annual diagrams',
-  'KP & Prasna': 'Star lords, sub-lords and numbered questions',
+  'KP & Prasna': 'Nadyamsas, Nadi names, star lords, sub-lords and numbered questions',
 };
 export type Tool = keyof typeof extras;
 export const sections = {
