@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Open Quick transits from Home without entering a birth date.
+- Clear the form or remove saved charts separately.
+
+## Transit controls
+
 - Open Transits to see the sky now, or pick a local date and time.
 - Step by year, month, week, day, hour or ten minutes. Tap Now to return.
 - Jump by year, month or day on the birth form and calendars.

@@ -105,3 +105,34 @@ test('chart language, larger text and the uneven layout survive a reload', async
   await expect(page.locator('.print-heading')).toHaveCount(0);
   await expect(page.locator('#view-D9 h2')).toContainText('Navamsha');
 });
+
+test('standalone sky transits and Clear leave saved charts alone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 790 });
+  const date = page.getByLabel('Birth date');
+  await date.fill('1999-03-15');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('London');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+  await button(page, 'Save').click();
+  await page.getByRole('link', { name: 'Home' }).click();
+  await button(page, 'Quick transits').click();
+  const dialog = page.getByRole('dialog', { name: 'Quick transits' });
+  await expect(dialog.getByRole('figure', { name: 'Transit chart' })).toBeVisible();
+  await dialog.getByLabel('Explore date').fill('2024-02-29');
+  await dialog.getByRole('button', { name: 'Previous year' }).click();
+  await expect(dialog.getByLabel('Explore date')).toHaveValue('2023-02-28');
+  await expect(dialog.locator('.sky-position')).toHaveCount(9);
+  await fits(page);
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  await expect(date).toHaveValue('1999-03-15');
+  await button(page, 'Clear').click();
+  await expect(date).toHaveValue('');
+  await expect(page.getByLabel('Birthplace')).toHaveValue('');
+  await expect(page.locator('.saved-row')).toHaveCount(1);
+  await button(page, 'Clear saved charts').click();
+  await button(page, 'Close').click();
+  await page.locator('.saved-row .icon').click();
+  await button(page, 'Delete chart').click();
+  await expect(page.locator('.saved-row')).toHaveCount(0);
+});

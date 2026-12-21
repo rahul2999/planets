@@ -182,6 +182,11 @@ export function Library({
         />
       </div>
       {error && <p role="alert">{error}</p>}
+      {compact && entries.length > 0 && (
+        <button type="button" className="text-btn" onClick={() => confirmClear(true)}>
+          Clear saved charts
+        </button>
+      )}
       {!compact && entries.length > 0 && (
         <>
           <div className="row">
@@ -310,18 +315,16 @@ export function Library({
                   Edit
                 </button>
               )}
-              {!compact && (
-                <button
-                  type="button"
-                  className="icon"
-                  aria-label={
-                    'Delete ' + (hidden ? 'chart ' + (index + 1) : entry.birth.name || entry.birth.place)
-                  }
-                  onClick={() => setPending(entry)}
-                >
-                  <Trash2 />
-                </button>
-              )}
+              <button
+                type="button"
+                className="icon"
+                aria-label={
+                  'Delete ' + (hidden ? 'chart ' + (index + 1) : entry.birth.name || entry.birth.place)
+                }
+                onClick={() => setPending(entry)}
+              >
+                <Trash2 />
+              </button>
             </div>
           ))}
           {compact ? (

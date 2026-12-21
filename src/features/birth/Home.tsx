@@ -1,9 +1,10 @@
+import { SkyTransit } from '../timing/SkyTransit';
 import { TimeSteps } from '../../components/TimeSteps';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { Modal } from '../../components/Modal';
 import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { ArrowRight, ChevronDown, Plus, Orbit } from 'lucide-react';
-import { precisions, validBirth, type Birth } from './birth';
+import { blank, precisions, validBirth, type Birth } from './birth';
 import { clockValue } from './entry';
 import { Location } from './Location';
 import { birthWindow, validPlace } from '../../locations/time';
@@ -27,13 +28,47 @@ export function Home({
   location,
   comparison,
 }: HomeProps & { location: SkyLocation; comparison: ReactNode }) {
+  const [transits, showTransits] = useState(false);
+  const [revision, reset] = useState(0);
   const [history, showHistory] = useState(false);
   return (
     <main className="home" tabIndex={-1}>
       <section className="panel composer">
-        <h1>New birth chart</h1>
-        <p>Calculate your Vedic chart privately in this browser.</p>
-        <BirthForm birth={birth} update={update} preview={preview} history={() => showHistory(true)} />
+        <button
+          type="button"
+          className="home-transit"
+          disabled={location.restoring}
+          onClick={() => showTransits(true)}
+        >
+          <Orbit />
+          Quick transits
+        </button>
+        {transits && (
+          <Modal title="Quick transits" close={() => showTransits(false)}>
+            <SkyTransit location={location} key={location.place.zone} />
+          </Modal>
+        )}
+        <div className="row">
+          <h1>New birth chart</h1>
+          <button
+            type="button"
+            className="text-btn"
+            title="Clear birth form"
+            onClick={() => {
+              update(blank);
+              reset((r) => r + 1);
+            }}
+          >
+            Clear
+          </button>
+        </div>
+        <BirthForm
+          key={revision}
+          birth={birth}
+          update={update}
+          preview={preview}
+          history={() => showHistory(true)}
+        />
         {history && (
           <Modal title="Historical chart" close={() => showHistory(false)}>
             <div className="explore">
