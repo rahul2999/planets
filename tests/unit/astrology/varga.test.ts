@@ -67,3 +67,61 @@ test('Nakshatras follow the unrounded longitude of each division', async () => {
     lord: 'Moon',
   });
 });
+
+test('the Hora and division examples retain each occupied fraction', async () => {
+  const { mapping } = await import('../../../src/astrology/customVarga');
+  expect(mapping('D2', 'Kashinatha')(55 + 16 / 60)).toBeCloseTo(200 + 32 / 60);
+  expect(mapping('D2', 'Kashinatha')(258 + 53 / 60)).toBeCloseTo(247 + 46 / 60);
+  for (const [id, inputs, result] of [
+    ['D3', [63, 79, 81], [2, 6, 10]],
+    ['D4', [33, 41, 56], [1, 4, 10]],
+    ['D8', [70, 229], [6, 1]],
+    ['D9', [71, 229], [9, 8]],
+    ['D11', [71, 229], [2, 11]],
+    ['D5', [0, 6, 12, 18, 24, 30, 36, 42, 48, 54], [0, 10, 8, 2, 6, 1, 5, 11, 9, 7]],
+    ['D30', [0, 5, 10, 18, 25, 30, 35, 42, 50, 55], [0, 10, 8, 2, 6, 1, 5, 11, 9, 7]],
+  ] as const)
+    expect(
+      inputs.map((x) => Math.floor(divide(x, id) / 30)),
+      id,
+    ).toEqual(result);
+});
+test('worked Taurus 17 degrees 30 minutes checks every method in menu order', async () => {
+  const { mapping, variants } = await import('../../../src/astrology/customVarga');
+  const rows = {
+    D2: [4, 6, 3, 7, 2, 2],
+    D3: [5, 7, 4, 2, 5],
+    D4: [7, 6],
+    D5: [11, 7],
+    D8: [0, 5],
+    D9: [2, 6, 0],
+    D11: [5, 6],
+    D30: [11, 11, 6],
+    D81: [8, 6],
+    D108: [5, 0],
+  };
+  for (const id of Object.keys(rows) as (keyof typeof rows)[]) {
+    const modes = ['Standard', ...(variants[id] ?? [])];
+    expect(
+      modes.map((mode) => Math.floor(mapping(id, mode)(47.5) / 30)),
+      id,
+    ).toEqual(rows[id]);
+  }
+});
+test('Somanatha runs the six odd and six even signs in opposite directions', async () => {
+  const { mapping } = await import('../../../src/astrology/customVarga');
+  const f = mapping('D3', 'Somanatha');
+  for (const [sign, first] of [0, 8, 3, 11, 6, 2, 9, 5, 0, 8, 3, 11].entries()) {
+    for (let part = 0; part < 3; part++) {
+      const value = 30 * sign + part * 10;
+      expect(f(value)).toBe(((first + (sign % 2 ? -part : part) + 12) % 12) * 30);
+      expect(f(value + 5) % 30).toBe(15);
+    }
+  }
+  for (let s = 0; s < 12; s++)
+    for (let i = 1; i < 11; i++) {
+      const x = s * 30 + (30 * i) / 11;
+      expect(divide(x, 'D11')).toBeCloseTo(((i - s + 12) % 12) * 30);
+      expect(Math.floor(divide(x - 1e-7, 'D11') / 30)).toBe((i - s + 11) % 12);
+    }
+});

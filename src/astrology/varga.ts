@@ -2,6 +2,13 @@ import { locate, sample, type Placement } from './chart';
 import type { Division } from './divisions';
 import { mansion, norm, type Sky } from './sky';
 
+// A computed boundary (e.g. 30 + 30/11) can round just below an integer.
+export function divisionPart(within: number, n: number) {
+  const unit = (within * n) / 30;
+  const rounded = Math.round(unit);
+  return rounded < n && Math.abs(unit - rounded) < 1e-11 ? rounded : unit;
+}
+
 // Zero-based signs. Keep the fraction of the occupied part until display.
 export function divide(longitude: number, id: Division): number {
   if (id === 'D1' || id === 'Moon' || id === 'Sun') return longitude;
@@ -17,7 +24,7 @@ export function divide(longitude: number, id: Division): number {
     const signs = odd ? [0, 10, 8, 2, 6] : [1, 5, 11, 9, 7];
     return 30 * (signs[index] + (within - limits[index]) / (limits[index + 1] - limits[index]));
   }
-  const unit = (within * Number(id.slice(1))) / 30;
+  const unit = divisionPart(within, Number(id.slice(1)));
   const part = Math.floor(unit);
   const destination = {
     D2: odd === (part === 0) ? 4 : 3,

@@ -188,7 +188,7 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 ### Divisions and houses
 
 - [x] **Standard Vargas.** D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D16, D20, D24, D27, D30, D40, D45, D60, D81, D108 and D144. Show positions and divisional longitudes.
-- [ ] **Partial** · **Variants.** Check the individual mappings against worked examples for six D2 methods including Kashinatha, four D3, two each for D4, D5 and D8, three D9, two D11, three D30 and two each for D81 and D108. Matching the count alone does not establish equivalence.
+- [x] **Variants.** Checked individual mappings with worked examples for six D2 methods including Kashinatha, five D3 including Somanatha, two each for D4, D5 and D8, three D9, two D11, three D30 and two each for D81 and D108. The [test cases](../tests/unit/astrology/varga.test.ts) distinguish the named rules from generic alternatives.
 - [x] **Custom charts.** Divide D-m again by D-n. Support D1 through D300, cyclic or noncyclic, from Aries or the original sign. Parity offsets include 1/7, 1/9, 1/5, 1/11 and 1/3. Modality offsets are 1/5/9 or 1/9/5. Element offsets are 1/4/7/10 or 1/10/7/4.
 - [x] **Amsa rulers.** Inspect Parashara’s rulers across the sixteen Vargas.
 - [x] **Nadyamsas.** Compare Rajan and Santhanam names for 150 ordinals in uniform and unequal divisions. See [model notes](models.md) for the ordering and spelling convention.

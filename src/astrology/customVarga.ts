@@ -1,5 +1,5 @@
 import { norm, type Sky } from './sky';
-import { divide, methods } from './varga';
+import { divide, methods, divisionPart } from './varga';
 import type { Division } from './divisions';
 
 export const offsets = {
@@ -21,14 +21,15 @@ export function custom(
   pattern: keyof typeof offsets = 'Base sign',
 ) {
   if (!Number.isInteger(n) || n < 1 || n > 300) throw new RangeError('Choose a division from 1 to 300.');
-  if (base === 'Cyclic') return norm(x * n);
+  const part = divisionPart(x % 30, n);
+  if (base === 'Cyclic') return norm(30 * (Math.floor(x / 30) * n + part));
   const s = Math.floor(x / 30),
     sequence = offsets[pattern];
-  return norm(((base === 'Natal' ? s : 0) + sequence[s % sequence.length]) * 30 + (x % 30) * n);
+  return norm(((base === 'Natal' ? s : 0) + sequence[s % sequence.length]) * 30 + part * 30);
 }
 export const variants: Partial<Record<Division, string[]>> = {
   D2: ['Kashinatha', 'Cyclic', 'Own then opposite', 'Zigzag', 'From natal sign'],
-  D3: ['Cyclic', 'From natal sign', 'Modality · 1/5/9'],
+  D3: ['Somanatha', 'Cyclic', 'From natal sign', 'Modality · 1/5/9'],
   D4: ['Cyclic'],
   D5: ['Cyclic'],
   D8: ['From natal sign'],
@@ -42,6 +43,8 @@ export function method(id: Division, mode: string) {
   switch (mode) {
     case 'Standard':
       return methods[id];
+    case 'Somanatha':
+      return 'Count the odd signs in order from Aries and even signs backward from Pisces. Give each sign three consecutive parts in its direction.';
     case 'Kashinatha':
       return 'The solar half takes the day sign of the ruler, the lunar half its night sign. Cancer and Leo form a pair.';
     case 'Cyclic':
@@ -65,14 +68,18 @@ export function mapping(id: Division, mode = 'Standard'): (x: number) => number 
   const n = Number(id.slice(1));
   return (x) => {
     const s = Math.floor(x / 30),
-      within = (x % 30) * n,
-      i = Math.floor(within / 30),
-      rem = within % 30;
+      within = divisionPart(x % 30, n),
+      i = Math.floor(within),
+      rem = (within - i) * 30;
     switch (mode) {
       case 'Kashinatha': {
         const day = s % 2 === i;
         const dest = day ? [7, 6, 5, 4, 4, 5, 6, 7, 11, 10, 10, 11] : [0, 1, 2, 3, 3, 2, 1, 0, 8, 9, 9, 8];
         return dest[s] * 30 + rem;
+      }
+      case 'Somanatha': {
+        const start = s % 2 ? 11 - 3 * ((11 - s) / 2) : 3 * (s / 2);
+        return norm(30 * (start + (s % 2 ? -i : i)) + rem);
       }
       case 'Own then opposite':
         return norm(s * 30 + 180 * i + rem);
