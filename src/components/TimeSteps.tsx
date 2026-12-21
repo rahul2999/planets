@@ -16,8 +16,11 @@ export function TimeSteps({
   const pairs = groups.flatMap((unit) =>
     [-1, 1].map((dir) => {
       const next = stepClock(value, unit, dir);
-      const label = (dir < 0 ? 'Previous ' : 'Next ') + unit;
-      const short = unit === '10 minutes' ? '10 min' : unit;
+      const label =
+        (unit === '10 minutes' ? (dir < 0 ? '−10m, ' : '+10m, ') : '') +
+        (dir < 0 ? 'Previous ' : 'Next ') +
+        unit;
+      const short = unit === '10 minutes' ? '10m' : unit;
       return (
         <button
           type="button"

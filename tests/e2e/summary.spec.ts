@@ -239,3 +239,36 @@ test('each chart keeps its own Nakshatras when the reference, style or visible r
   await expect(d1.locator('.positions .planet-star')).toHaveCount(9);
   await fits(page);
 });
+
+test('quick transits move a chart without changing the birth date', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await button(page, 'Transits').click();
+  const date = page.getByLabel('Explore date'),
+    time = page.getByLabel('Transit time');
+  const chart = page.getByRole('figure', { name: 'Transit chart' });
+  await expect(chart).toBeVisible();
+  await expect(page.getByText(/Live · Asia/)).toBeVisible();
+  await date.fill('2024-01-31');
+  await time.fill('23:10:00');
+  const first = await chart.locator('figcaption').innerText();
+  await button(page, 'Next month').click();
+  await expect(date).toHaveValue('2024-02-29');
+  await expect(chart.locator('figcaption')).not.toHaveText(first);
+  await button(page, 'Next year').click();
+  await expect(date).toHaveValue('2025-02-28');
+  await button(page, 'Previous year').click();
+  await expect(date).toHaveValue('2024-02-29');
+  await button(page, 'Next month').click();
+  await expect(date).toHaveValue('2024-03-31');
+  await button(page, 'Next hour').click();
+  await expect(date).toHaveValue('2024-04-01');
+  await expect(time).toHaveValue(/00:10/);
+  await page.reload();
+  await expect(date).toHaveValue('2024-04-01');
+  await expect(time).toHaveValue(/00:10/);
+  await fits(page);
+  await button(page, 'Now').click();
+  await expect(page.getByText(/Live · Asia/)).toBeVisible();
+  await button(page, 'Charts').click();
+  await expect(page.locator('.summary')).toContainText('Swati');
+});

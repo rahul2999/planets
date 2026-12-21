@@ -8,10 +8,10 @@ import { day, mansion, planets, position, sky, type Sky } from '../../astrology/
 import { children, current, dasha, type Period } from '../../astrology/timing';
 import { dateISO } from '../../astrology/calendar';
 import { localDate } from '../../locations/places';
-import { resolveWall } from '../../locations/time';
+import { useViewOption } from '../../app/chartReload';
 import { calendarFile, saveFile } from '../../downloads/reports';
 import { taraBala } from '../../astrology/indicators';
-import { DateStepper } from '../../components/DateStepper';
+import { useTransitClock, TransitControls, QuickTransit } from './QuickTransit';
 import { signs } from '../../astrology/chart';
 
 function Periods({
@@ -109,13 +109,10 @@ export function Timing({
 }) {
   const [note, write] = useState('');
   const zone = data.site.zone;
-  const [now, setNow] = useState(Date.now);
-  const [inspect, setInspect] = useState<number>();
+  const clock = useTransitClock(zone);
+  const { ms, start, inspect, setInspect } = clock;
   const heading = useRef<HTMLHeadingElement>(null);
   const list = dasha(data.at, data.longitudes[1], data.settings.year);
-  const [date, setDate] = useState('');
-  const start = date ? resolveWall(date, '12:00', zone)[0] : now;
-  const ms = inspect ?? start;
   function viewEvent(at: number) {
     setInspect(at);
     heading.current?.focus();
@@ -126,7 +123,7 @@ export function Timing({
   const live = Number.isFinite(ms) ? sky(ms, data.site, data.settings) : null;
   const [filter, byPlanet] = useState('');
   const matrix = bindus(data);
-  const [origin, setOrigin] = useState(-1);
+  const [origin, setOrigin] = useViewOption('transitOrigin', -1);
   const reference = origin < 0 ? data.asc : data.longitudes[origin];
   const saturn =
     live && (Math.floor(live.longitudes[6] / 30) - Math.floor(data.longitudes[1] / 30) + 12) % 12;
@@ -136,35 +133,12 @@ export function Timing({
   return (
     <div className="timing-grid">
       <section className="panel report">
-        <div className="row">
-          <h2 id="periods" tabIndex={-1} ref={heading}>
-            Dashas &amp; transits
-          </h2>
-          <button
-            type="button"
-            className="text-btn"
-            onClick={() => {
-              setNow(Date.now());
-              setDate('');
-              setInspect(undefined);
-            }}
-          >
-            Today
-          </button>
-        </div>
-        <DateStepper
-          date={
-            inspect
-              ? dateISO(localDate(new Date(inspect), zone))
-              : date || dateISO(localDate(new Date(now), zone))
-          }
-          pick={(iso) => {
-            setDate(iso);
-            setInspect(undefined);
-          }}
-          label="Explore date"
-        />
-        {inspect && (
+        <h2 id="periods" tabIndex={-1} ref={heading}>
+          Quick transits
+        </h2>
+        <TransitControls clock={clock} />
+        {live && <QuickTransit live={live} reference={reference} />}
+        {inspect !== undefined && (
           <button type="button" className="text-btn" onClick={() => setInspect(undefined)}>
             Back to search date
           </button>
@@ -203,7 +177,7 @@ export function Timing({
                   className="text-btn"
                   onClick={() => {
                     setInspect(undefined);
-                    setDate(e.date);
+                    clock.pick({ date: e.date, time: '12:00:00' });
                   }}
                 >
                   {e.date}
@@ -230,17 +204,10 @@ export function Timing({
           {((list[0].end - data.at) / day / (data.settings.year ?? 365.25)).toFixed(2)} years of{' '}
           {planets[list[0].lord]}.
         </p>
-        {!live && <p role="alert">This date has no local noon in {zone}.</p>}
+
         {live && (
           <details open>
-            <summary>
-              Transits ·{' '}
-              {inspect
-                ? new Date(ms).toLocaleString('en-GB', { timeZone: zone })
-                : date
-                  ? 'Local noon'
-                  : 'Now'}
-            </summary>
+            <summary>Transits compared with birth</summary>
             <p>
               {saturn !== null && [0, 1, 11].includes(saturn) ? 'Sade Sati · ' : ''}
               {phase}

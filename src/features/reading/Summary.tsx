@@ -135,7 +135,7 @@ export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
               Yoga · {l.Yoga} · Karana · {l.Karana}
             </small>
           </Link>
-          <Link go={go} title={'Transits · ' + format(now)} to={{ tab: 'Timing', anchor: 'transit-finder' }}>
+          <Link go={go} title={'Transits · ' + format(now)} to={{ tab: 'Timing', anchor: 'periods' }}>
             {active.slice(0, 2).join(' · ')}
             <small>{active.slice(2).join(' · ')}</small>
           </Link>

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Open Transits to see the sky now, or pick a local date and time.
+- Step by year, month, week, day, hour or ten minutes. Tap Now to return.
+- Jump by year, month or day on the birth form and calendars.
+
+## Calculation choices
+
 - Choose the Giri value for Deva-datta or keep the earlier setting.
 - Switch Vyatipata formulas and see the related points change.
 

@@ -29,15 +29,21 @@ export function TransitFinder({
   useEffect(() => {
     setResults(undefined);
     setError(false);
-    try {
-      const worker = new Worker(new URL('../../workers/transits.ts', import.meta.url), { type: 'module' });
-      worker.onmessage = (e: MessageEvent<Results>) => setResults(e.data);
-      worker.onerror = () => setError(true);
-      worker.postMessage({ days, start, settings: data.settings, natal: [...data.longitudes, data.asc] });
-      return () => worker.terminate();
-    } catch {
-      setError(true);
-    }
+    let worker: Worker | undefined;
+    const timer = setTimeout(() => {
+      try {
+        worker = new Worker(new URL('../../workers/transits.ts', import.meta.url), { type: 'module' });
+        worker.onmessage = (e: MessageEvent<Results>) => setResults(e.data);
+        worker.onerror = () => setError(true);
+        worker.postMessage({ days, start, settings: data.settings, natal: [...data.longitudes, data.asc] });
+      } catch {
+        setError(true);
+      }
+    }, 160);
+    return () => {
+      clearTimeout(timer);
+      worker?.terminate();
+    };
   }, [data, start, days]);
   const format = (at: number) =>
     new Date(at).toLocaleString('en-GB', {
