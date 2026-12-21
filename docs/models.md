@@ -60,3 +60,22 @@ Compare the first quadrant with table 4 in Venugopal, Rupa, Uma and Balachandra 
 | 14 November 2013 | 1,868,145 | 142°02′24″ | −1.02′ | −8.23′ |
 
 The 1612 example appears on pp. 121–122 of *History and Development of Mathematics in India*. Using its printed mean angles and 130° apogee directly brings the Tables difference below 5″. The displayed comparison starts from the day count and calculates all the angles. The 2013 example is in Venugopal et al., sections 3.1–3.2. The final longitude uses the printed result, even where intermediate arithmetic differs. These checks do not establish a ranking of the two methods. The tests also check the 10 May 2017 day count. No local almanac constants or regional corrections are assumed.
+
+### Bija and regional Panchangas
+
+In **Explore → Ephemeris → Surya Siddhanta · Makaranda**, the mean motion buttons affect the traditional comparison only. Bija changes the revolution counts before applying Manda and Shighra. Each selection also recomputes motion, Tithi, Nakshatra, Yoga and Karana. The next ending of each part is located to a one-second interval and displayed in the chart's time zone. The numerical search tolerance is separate from the accuracy of the model.
+
+- **Original** keeps the uncorrected counts. The traditional chart opens with this option and Epicycles.
+- **Burgess** applies the corrections in the note to Surya Siddhanta I.34, p. 164. Over 4,320,000 years the changes are −4 for the lunar apogee, +4 for the magnitude of retrograde node motion, −16 for Mercury, −12 for Venus, −8 for Jupiter and +12 for Saturn. Mercury and Venus use their fast points. Sun, Moon and Mars mean counts stay unchanged.
+- **Mercury +16** isolates the opposite sign for Mercury in Vinay Jha's *Beeja Correction (Samskaara)*, using the worked 17,937,076 count. All other settings follow the Burgess option. This comparison omits later epoch adjustments and does not claim to reproduce a particular publisher's entire method.
+
+The [tests](../tests/unit/astrology/traditional-calendar.test.ts) compare the uncorrected mean elements with the India Meteorological Department, Positional Astronomy Centre, *Rashtriya Panchang*, Bija corrections, 22 March 2026 at 05:30 IST. All ten entries, including the two perigees, two inner fast points and Rahu, are within 3″ on that date. The check uses the first column of elements, before modern adjustments.
+
+Open **Compare printed Panchangas** for [dated comparisons](../src/astrology/panchangaChecks.ts). The values below are observations about the selected examples.
+
+| Source | Checked entries | Reading convention |
+| --- | --- | --- |
+| Mithila, Darbhanga University Panchang, Magha Shukla 2025, reproduced in *Pragya Panchang*, Ishtakala lesson | Sun, Mars, Mercury, Jupiter, Venus, Saturn and Ketu on 30 January. A second row on 1 February is tested separately. Tithi and Nakshatra end times on 30 and 31 January. | Mishramana is midnight ending the printed day. The first row has sunrise at 06:37 plus 43 ghatis and 28 palas, approximately 24:00 IST. The printed sign number starts at zero. |
+| Maithili Panchang, Urvashi Prakashan, Patna, 2026–27, pp. 6 and 9 | Tithi and Nakshatra end times on 30 and 31 July and 12 September | Use the printed sunrise and clock in IST. For Nakshatra add 24 minutes per ghati and 24 seconds per pala. This is a separate regional publication. |
+
+With Tables and Mercury +16 the seven positions on 30 January differ by less than 5′ each. All ten events have the expected names, but their computed endings are about 5 to 22 minutes earlier. Printed rounding, transcription, local conventions and the reconstructed model limit the comparison. No per-date or regional offset is fitted. The other seven editions on the [roadmap](feature-roadmap.md) still lack confirmed dated entries.

@@ -1,14 +1,22 @@
 import { useState } from 'react';
+import { TraditionalCalendar } from './TraditionalCalendar';
 import { ButtonRow } from '../../components/ButtonRow';
 import { type Sky, planets, position, nakshatraLabel } from '../../astrology/sky';
-import { historicalLongitudes, makaranda, type MandaMethod } from '../../astrology/makaranda';
+import {
+  historicalLongitudes,
+  makaranda,
+  bijaOptions,
+  type Bija,
+  type MandaMethod,
+} from '../../astrology/makaranda';
 import { QuickTransit } from '../timing/QuickTransit';
 import { Grid } from '../reports/ReportSections';
 
 export function Traditional({ data }: { data: Sky }) {
   const [show, toggle] = useState(false);
   const [method, choose] = useState<MandaMethod>('Epicycles');
-  const model = show ? historicalLongitudes(data.at, method) : undefined;
+  const [bija, adjust] = useState<Bija>('Original');
+  const model = show ? historicalLongitudes(data.at, method, bija) : undefined;
   return (
     <>
       <button type="button" className="text-btn" aria-expanded={show} onClick={() => toggle(!show)}>
@@ -34,6 +42,14 @@ export function Traditional({ data }: { data: Sky }) {
               : 'Surya Siddhanta epicycle sizes with corrections rounded to arcminutes.'}{' '}
             The same Shighra formula applies in both modes.
           </p>
+          <ButtonRow caption label="Mean motion · Bija" items={bijaOptions} value={bija} set={adjust} />
+          <p>
+            {bija === 'Original'
+              ? 'Original revolution counts, without Bija corrections.'
+              : bija === 'Burgess'
+                ? 'Burgess corrections include −16 revolutions for Mercury per great cycle.'
+                : 'Same corrections as Burgess with +16 for Mercury, following the alternate sign in Jha’s example.'}
+          </p>
           <QuickTransit
             label="Traditional chart"
             live={{ ...data, longitudes: model.longitudes, speed: model.speed }}
@@ -47,6 +63,7 @@ export function Traditional({ data }: { data: Sky }) {
             headers={['Body', 'Position', 'Nakshatra']}
             rows={model.longitudes.map((x, i) => [planets[i], position(x), nakshatraLabel(x)])}
           />
+          <TraditionalCalendar at={data.at} zone={data.site.zone} method={method} bija={bija} />
           <details>
             <summary>Check the corrections</summary>
             <p>
@@ -67,8 +84,9 @@ export function Traditional({ data }: { data: Sky }) {
               rows={marsChecks}
             />
             <p>
-              Signed differences from published longitudes, in arcminutes. The same model can be closer on one
-              date and farther away on another. These examples do not establish accuracy for other dates.
+              These two examples always use original mean motions. Differences are in arcminutes. The same
+              model can be closer on one date and farther away on another. These examples do not establish
+              accuracy for other dates.
             </p>
           </details>
         </>

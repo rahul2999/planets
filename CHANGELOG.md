@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Try different Bija corrections in the traditional chart.
+- See when Tithi, Nakshatra, Yoga and Karana change.
+- Compare calculations with printed Panchangas from Darbhanga and Patna.
+
+## Makaranda comparison
+
 - Choose between two traditional corrections in Ephemeris.
 - Compare Mars with calculations for 1612 and 2013.
 
