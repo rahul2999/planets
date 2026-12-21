@@ -39,7 +39,7 @@ export default defineConfig({
   base: './',
   define: { __HISTORY__: JSON.stringify(history()) },
   build: { assetsInlineLimit: 0 },
-  publicDir: false,
+  publicDir: 'public',
   test: { include: ['tests/**/*.test.ts'] },
   plugins: [
     react(),
