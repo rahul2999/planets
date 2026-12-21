@@ -14,3 +14,8 @@ populated places and selected US administrative areas, localities, postal,
 school and health sites. Coordinates and zones are approximate.
 To regenerate with Python 3, run scripts/places.py with allCountries.zip
 and admin1CodesASCII.txt as arguments. The data license above applies.
+
+Optional planetary data derived from NASA/JPL Solar System Dynamics,
+DE440s (Park et al., 2021), https://ssd.jpl.nasa.gov/ephem.html
+Planets selects and repacks Chebyshev coefficients for 1900–2100.
+The software license does not cover third-party data.
