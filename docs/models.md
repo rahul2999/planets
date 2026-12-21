@@ -39,3 +39,13 @@ A full return means a complete 360° circuit to the natal longitude. The node ax
 These degree markers are separate from classical Gochara and Sade Sati. The selected Saturn and Jupiter rows count whole signs from the natal Moon and report Vedha using Mantreswara's Phaladipika, chapter 26. The major and subperiod lords follow the Moon's Nakshatra balance and the 120-year Vimshottari sequence in Brihat Parashara Hora Shastra, chapter 46. No classical prediction is implied by an exact-degree crossing. The table stops after 120 configured Dasha years or at the end of 2100.
 
 Tests use a synthetic J2000 chart and compare the change in longitude after subtracting precession with independent JPL Horizons observations for one Jupiter pass and three Saturn passes in 2011, 2028 and 2029. These are checks on the crossing geometry, not guarantees about an event or its timing.
+
+## Surya Siddhanta and generalized Makaranda
+
+Open Explore → Ephemeris → Surya Siddhanta · Makaranda. This experimental D1 comparison uses a traditional sidereal frame and mean nodes. The displayed Ascendant comes from the original chart for orientation. Only the planetary longitudes and their motion are replaced.
+
+The elapsed day count starts at Julian day 588465.5 adjusted for the Ujjain meridian, taken here as 75°46′ east. Revolution counts, apsidal motion and epicycle sizes follow Surya Siddhanta I.29–44 and II.34–38. The Moon's apogee starts at 90° and its ascending node at 180°. The slow apsides use 1,955,880,000 elapsed years at the Kali epoch.
+
+The three-step procedure follows the Makarandasārini chapter in *History and Development of Mathematics in India*, pp. 118–122. Planets reconstructs one-degree correction entries from the epicycle peripheries, rounds to arcminutes and interpolates. It uses the mean Sun for the mean positions of Mercury and Venus and as the fast reference for the exterior planets. A half Shighra correction sets the Manda argument. Apply Manda to the original mean position and Shighra to that result. Only the Manda correction applies to the luminaries.
+
+At day 1,721,500 (15 May 1612, Ujjain mean midnight) the reconstructed Mars longitude is 334.732° against the printed 334°49′34″. The difference is about 5.6 arcminutes. The 10 May 2017 day count is also tested. The comparison does not include regional corrections, local almanac constants or the entire printed tables. The named editions on the roadmap still need dated reference values.

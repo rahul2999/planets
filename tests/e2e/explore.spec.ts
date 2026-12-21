@@ -377,3 +377,15 @@ test('optional Drik model runs inside Ephemeris', async ({ page }) => {
   await button(page, 'Close Drik chart').click();
   await expect(page.getByRole('figure', { name: 'Drik chart' })).toHaveCount(0);
 });
+
+test('inspect a traditional model and expand the intermediate values', async ({ page }) => {
+  await option(page, 'Advanced tool', 'Ephemeris').click();
+  await button(page, 'Surya Siddhanta · Makaranda').click();
+  await expect(page.getByRole('figure', { name: 'Traditional chart' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Traditional positions' }).locator('tbody tr')).toHaveCount(
+    9,
+  );
+  await page.getByText('Check the corrections').click();
+  await expect(page.getByRole('region', { name: 'Three stages' }).locator('tbody tr')).toHaveCount(7);
+  await fits(page);
+});
