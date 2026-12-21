@@ -1,9 +1,11 @@
+import { Models } from './Models';
 import { spatial, type Sky } from '../../astrology/sky';
 import { Month } from '../panchang/Month';
 import { Grid } from '../reports/ReportSections';
 export function Ephemeris({ data }: { data: Sky }) {
   return (
     <>
+      <Models data={data} />
       <section className="panel report">
         <h2>Planet positions and motion</h2>
         <p>

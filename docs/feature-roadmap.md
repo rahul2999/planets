@@ -180,7 +180,7 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 
 ### Siddhantas and the atlas
 
-- [ ] **Partial** · **Drik Siddhanta.** Keep local astronomical calculations. Test a modern NASA planetary and lunar ephemeris against reference positions before offering it as a separate model.
+- [x] **Drik Siddhanta.** Compare a separate D1 chart using JPL DE440s in Explore → Ephemeris. Seven apparent longitudes at two UTC instants are checked against JPL Horizons. See [model notes](models.md) for scope and accuracy limits.
 - [ ] **Sri Surya Siddhanta.** Implement generalized Makaranda as a selectable model. Compare against worked dates from Aadityavaahini, Aaditya, Sanskrit Academy, Surya, Prayaagraaja, Mithilaa, Parmaartha and Paaraankusha Panchangas.
 - [x] **World atlas.** The December 2026 GeoNames sample had 514,361 US records (193,778 populated places plus areas and named sites) and 5,039,733 elsewhere. Choose a country for extended search. The small city index, aliases and manual entry remain available. Calculations use the selected coordinates and time zone locally.
 - [x] **Historical charts.** Enter Gregorian or Julian dates from 5400 BCE to 5400 CE. Keep estimates clearly labeled for remote eras.

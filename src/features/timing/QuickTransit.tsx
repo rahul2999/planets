@@ -92,7 +92,15 @@ export function TransitControls({ clock }: { clock: ReturnType<typeof useTransit
     </>
   );
 }
-export function QuickTransit({ live, reference }: { live: Sky; reference?: number }) {
+export function QuickTransit({
+  live,
+  reference,
+  label = 'Transit chart',
+}: {
+  live: Sky;
+  reference?: number;
+  label?: string;
+}) {
   const [selected, select] = useState(1);
   const [base, choose] = useState('Transit Lagna');
   const sky = chartFor(live, 'D1');
@@ -113,7 +121,7 @@ export function QuickTransit({ live, reference }: { live: Sky; reference?: numbe
           display={(x) => (x === 'Transit Lagna' ? x : 'Birth · ' + signs[signOf(reference)])}
         />
       )}
-      <figure aria-label="Transit chart" className="quick-transit">
+      <figure aria-label={label} className="quick-transit">
         <Kundli
           {...chart}
           selected={body}

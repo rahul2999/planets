@@ -20,7 +20,7 @@ export const extras = {
   Gochar: 'Transit calendar, overlays, Tara and Vedha',
   Events: 'Returns, eclipses, ingresses, Saham searches and swearing-in terms',
   'Historical chart': 'Julian or Gregorian dates, 5400 BCE to 5400 CE',
-  Ephemeris: 'Monthly positions, Panchang and transit tables',
+  Ephemeris: 'Drik Siddhanta, JPL DE440s, monthly positions, Panchang and transits',
   'Special points': 'Gulika, Hora, Sahams, Tara and Latta',
   'Special degrees': 'Mrityu Bhaga, Pushkara Bhaga and Drekkana images',
   Chakras: 'Sudarsana, Kota, Sarvatobhadra and annual diagrams',
