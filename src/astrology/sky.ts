@@ -61,8 +61,10 @@ export const stars = [
 export const lords = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
 export const cycle = [8, 5, 0, 1, 2, 7, 4, 6, 3];
 
+const lahiri = 23.85709235;
 export const bases = {
-  Lahiri: 23.85709235,
+  Lahiri: lahiri,
+  'Deva-datta': lahiri - (22 * 60 + 37) / 3600,
   Raman: 22.4108,
   KP: 23.76024,
   'Usha-Shashi': 20.057541,

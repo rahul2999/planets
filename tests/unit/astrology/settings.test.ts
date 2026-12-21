@@ -58,3 +58,16 @@ test('approximate Deva-datta advances like the corresponding custom epoch', () =
     );
   }
 });
+
+test('Giri Deva-datta subtracts 22 minutes and 37 seconds at every epoch', () => {
+  for (const y of [1900, 2000, 2026, 2100]) {
+    const at = Date.UTC(y, 0, 1, 12);
+    const a = sky(at, site, defaults),
+      b = sky(at, site, { ...defaults, zodiac: 'Deva-datta' });
+    expect(validSettings(b.settings)).toBe(true);
+    expect((a.offset - b.offset) * 3600).toBeCloseTo(1357, 7);
+    expect(((b.asc - a.asc + 360) % 360) * 3600).toBeCloseTo(1357, 6);
+    for (const [i, x] of b.longitudes.entries())
+      expect(((x - a.longitudes[i] + 360) % 360) * 3600).toBeCloseTo(1357, 6);
+  }
+});

@@ -54,6 +54,8 @@ Appearance settings stay in the current browser or private session and are exclu
 
 Use **Add chart** to extend the stack and **Edit layout** to reorder it. Under **Reading panels**, add positions, birth Panchang, Dashas, transits or strengths below your charts. Download charts as SVG or PNG, positions as CSV and Dasha periods as ICS, or print the current view.
 
+Choose **Deva-datta** in chart settings for the Giri offset. The older approximation stays available. Under **Explore → Special points**, switch the way Vyatipata is calculated.
+
 ### Understanding a Yoga
 
 Select **Yogas** on a chart, or go to **Analysis → Yogas and Doshas**. Choose a division to show its matches, the matches it shares with D1 or those found in only one chart. Open a planet row for the houses, signs and Nakshatras behind a match. Search by name, theme or source. Try **Mahabhagya**, **leadership** or **Phaladipika 6.35**. Unmatched rules have their own section.

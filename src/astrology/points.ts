@@ -60,6 +60,22 @@ export function sphutas(asc: number, sun: number, moon: number, g: number) {
     Trisphuta: norm(asc + moon + g),
   };
 }
+export const vyatipataMethods = ['Reflection', 'Add 53°20′'] as const;
+export type Vyatipata = (typeof vyatipataMethods)[number];
+export function solarPoints(sun: number, method: Vyatipata) {
+  const dhuma = norm(sun + 400 / 3);
+  const reflected = method === 'Reflection';
+  const vyati = norm(reflected ? -dhuma : dhuma + 160 / 3);
+  const parivesha = norm(vyati + 180);
+  const chapa = norm(reflected ? -parivesha : parivesha - 160 / 3);
+  return {
+    Dhuma: dhuma,
+    Vyatipata: vyati,
+    Parivesha: parivesha,
+    Indrachapa: chapa,
+    Upaketu: norm(chapa + 50 / 3),
+  };
+}
 export function points(
   s: Sky,
   clock: Clock = 'Sunrise',
@@ -68,14 +84,11 @@ export function points(
   phase = 0,
   mPhase = 0.5,
   other = 0,
+  method: Vyatipata = 'Reflection',
 ) {
   const [sun, moon] = s.longitudes,
     rahu = s.longitudes[7],
     a = s.asc;
-  const dhuma = norm(sun + 400 / 3),
-    vyati = norm(-dhuma),
-    parivesha = norm(vyati + 180),
-    chapa = norm(-parivesha);
   const yogi = norm(sun + moon + 280 / 3);
   const ninth = (x: number) => [30, 16, 6, 8, 10, 12, 1][lords[(signOf(x) + 8) % 12]];
   const indu = norm(30 * (signOf(moon) + ((ninth(a) + ninth(moon) + 11) % 12)) + (moon % 30));
@@ -84,11 +97,7 @@ export function points(
     'Indu Lagna': indu,
     Kunda: norm(a * 81),
     'Bhrigu Bindu': norm(rahu + norm(moon - rahu) / 2),
-    Dhuma: dhuma,
-    Vyatipata: vyati,
-    Parivesha: parivesha,
-    Indrachapa: chapa,
-    Upaketu: norm(chapa + 50 / 3),
+    ...solarPoints(sun, method),
     Yogi: yogi,
     Avayogi: norm(yogi + 560 / 3),
   };

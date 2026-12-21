@@ -82,8 +82,10 @@ test('KP subs, quadrant settings and numbered Prasna', async ({ page }) => {
 test('change observation settings and calculate monthly tables locally', async ({ page }) => {
   await option(page, 'Advanced tool', 'Ephemeris').click();
   await page.locator('.settings summary').first().click();
+  await page.getByRole('combobox', { name: 'Ayanamsa', exact: true }).selectOption('Deva-datta');
+  await expect(page.getByText(/subtract 22′37″/)).toBeVisible();
   await page.getByRole('combobox', { name: 'Ayanamsa', exact: true }).selectOption('Deva-datta (approx.)');
-  await expect(page.getByText(/Approximate J2000 origin/)).toBeVisible();
+  await expect(page.getByText(/Legacy J2000 value/)).toBeVisible();
   await page.getByRole('combobox', { name: 'Ayanamsa', exact: true }).selectOption('Lahiri');
   await page.getByLabel('Viewpoint').selectOption('Topocentric');
   await page.getByLabel('Solar horizon').selectOption('True center');
@@ -126,6 +128,12 @@ test('find a solar return, switch the D9 event view and cast a Dasha entry', asy
 test('inspect moving points and compare clocks', async ({ page }) => {
   await option(page, 'Advanced tool', 'Special points').click();
   await page.getByLabel('Day begins').selectOption('06:00 mean solar');
+  const vyati = page.getByRole('row', { name: /^Vyatipata / });
+  const first = await vyati.innerText();
+  await option(page, 'Vyatipata method', 'Add 53°20′').click();
+  await expect(vyati).not.toHaveText(first);
+  await option(page, 'Vyatipata method', 'Reflection').click();
+  expect(await vyati.innerText()).toBe(first);
   await page.getByText('Time portion settings').click();
   await page.getByLabel('Gulika portion').selectOption('Eighth');
   await expect(page.getByRole('region', { name: 'Special longitudes' })).toContainText('Trisphuta');
