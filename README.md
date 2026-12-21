@@ -60,7 +60,7 @@ Choose **Deva-datta** in chart settings for the Giri offset. The older approxima
 
 Select **Yogas** on a chart, or go to **Analysis → Yogas and Doshas**. Choose a division to show its matches, the matches it shares with D1 or those found in only one chart. Open a planet row for the houses, signs and Nakshatras behind a match. Search by name, theme or source. Try **Mahabhagya**, **leadership** or **Phaladipika 6.35**. Unmatched rules have their own section.
 
-The [rule library](docs/yoga-rules.md) includes named Yogas, house exchanges and exact conjunctions. Each entry explains the condition, a potential benefit or constructive response, and a possible challenge. In **Compare**, switching D1 and D9 also updates the list of shared Yogas.
+Use **Yoga index** to browse [184 numbered definitions](docs/yoga-index.md), or type a number such as **Y39** to see the Kurma rule. The [rule library](docs/yoga-rules.md) includes named Yogas, house exchanges and exact conjunctions. Each entry explains the condition, a potential benefit or constructive response, and a possible challenge. In **Compare**, switching D1 and D9 also updates the list of shared Yogas.
 
 In **Reports**, choose **Yogas and Doshas** for a printable copy of the matches, or add this section to a custom report. The readings are traditional interpretations and prompts for reflection. They cannot predict personal outcomes.
 

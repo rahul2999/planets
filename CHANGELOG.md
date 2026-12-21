@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Find 184 numbered Yogas in every chart and search by number or source.
+- Check 12 more patterns involving resources and see a corrected Kurma rule.
+
+## Traditional chart
+
 - Compare positions with a traditional Surya Siddhanta calculation.
 - Inspect each correction and see how the reconstruction differs from a printed example.
 

@@ -1,10 +1,13 @@
+import { yogaNumber } from '../../astrology/yogas/indexed';
 import { definitionByName } from '../../astrology/yogas/catalogue';
 import type { Combination } from '../../astrology/analysis';
 import { interpretations } from './interpretations';
 
 const aliases: Record<string, string[]> = {
   'Gaja Kesari': ['Kesari', 'Gajakesari'],
-  'Budha Aditya': ['Budhaditya'],
+  'Budha Aditya': ['Budhaditya', 'Nipuna'],
+  Kurma: ['Koorma'],
+  Resources: ['Daridra'],
   'Chandra Mangala': ['Chandra Mangal'],
   'Neecha Bhanga': ['Neech Bhanga', 'Nicha Bhanga'],
   'Kalpadruma · Parijata': ['Kalpa Vriksha', 'Parijatha'],
@@ -32,6 +35,18 @@ const aliases: Record<string, string[]> = {
   'Kala Sarpa': ['Kaal Sarp'],
 };
 const references: Record<string, string> = {
+  'Budha Aditya': 'Vedic Astrology 11.2.4',
+  'Chandra Mangala': 'Vedic Astrology 11.3.5',
+  'Dharma Karmadhipati': 'Vedic Astrology 11.7.1 · conjunction',
+  'Viparita Raja': 'Vedic Astrology 11.7.1 · placement in another difficult house',
+  'Raja · angular and trinal lords': 'Vedic Astrology 11.7.1 · conjunction',
+  Dhana: 'Vedic Astrology 11.9 · conjunction with a resource lord',
+  Lakshmi: 'Adapted from Vedic Astrology 11.6 · trines also accepted here',
+  Ruchaka: 'Vedic Astrology 11.4.1',
+  Bhadra: 'Vedic Astrology 11.4.2',
+  Hamsa: 'Vedic Astrology 11.4.5',
+  Malavya: 'Vedic Astrology 11.4.4',
+  Shasha: 'Vedic Astrology 11.4.3',
   'Gaja Kesari': 'Phaladipika 6.14 · Kesari condition',
   Amala: 'Brihat Parashara Hora Shastra 36 · Amala',
   Adhi: 'Phaladipika 6.42 · Moon reference',
@@ -52,6 +67,7 @@ export function normalizeSearch(input: string) {
 }
 export function matchesQuery([name, , rule]: Combination, query: string) {
   if (!query) return true;
+  if (/^y\d+$/.test(query)) return yogaNumber.get(name)?.toLowerCase() === query;
   const { benefit, challenge } = interpretations[name];
   const names = [name, ...(aliases[name] ?? aliases[name.split(' · ')[0]] ?? [])];
   return (

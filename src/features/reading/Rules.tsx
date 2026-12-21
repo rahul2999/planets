@@ -1,3 +1,4 @@
+import { yogaNumber } from '../../astrology/yogas/indexed';
 import { ButtonRow } from '../../components/ButtonRow';
 import { useMemo, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
@@ -9,6 +10,7 @@ import { Kundli } from '../charts/Kundli';
 import { matchesQuery, normalizeSearch } from './ruleSearch';
 import { ReadingNote, RuleMeaning } from './RuleMeaning';
 
+const indexLabel = 'Yoga index · ' + yogaNumber.size;
 const houseThemes = [
   'Identity and self-expression',
   'Speech, family and resources',
@@ -162,7 +164,9 @@ export function Rules({
   const query = normalizeSearch(search);
   const selected =
     comparingD1 && natalHits ? natalHits.filter((r) => active.some((a) => a[0] === r[0])) : active;
-  const results = selected.filter((r) => (!group || groupOf(r[0]) === group) && matchesQuery(r, query));
+  const inGroup = (name: string) =>
+    group === indexLabel ? yogaNumber.has(name) : !group || groupOf(name) === group;
+  const results = selected.filter((r) => inGroup(r[0]) && matchesQuery(r, query));
   const chart = chartFor(source, 'D1');
   return (
     <section className="panel report rule-list">
@@ -201,6 +205,10 @@ export function Rules({
             birth chart. Kala Sarpa uses the natal node axis and is excluded here.
           </p>
         )}
+        <p>
+          The Yoga index gives one number to each selected definition. Search by number, such as Y1. All
+          groups also includes alternate readings, individual exchanges, conjunctions and Doshas.
+        </p>
         <ReadingNote />
       </details>
       <div className="fields">
@@ -208,7 +216,7 @@ export function Rules({
           Find a rule
           <input
             type="search"
-            placeholder="Name, theme or source"
+            placeholder="Name, Y number, theme or source"
             value={search}
             onChange={(e) => find(e.target.value)}
           />
@@ -218,10 +226,13 @@ export function Rules({
           label="Rule group"
           value={group}
           set={show}
-          items={['', ...new Set(all.map(([name]) => groupOf(name)))]}
+          items={['', indexLabel, ...new Set(all.map(([name]) => groupOf(name)))]}
           display={(v) => v || 'All groups'}
         />
       </div>
+      {group === indexLabel && (
+        <p>Search Y1 to Y{yogaNumber.size} or open a match. Numbers identify definitions in Planets.</p>
+      )}
       {!results.length && <p role="status">No matching rules.</p>}
       {[true, false].map((hit) => {
         const items = results.filter((r) => r[1] === hit);
@@ -229,7 +240,7 @@ export function Rules({
         return (
           <details
             key={String(hit) + group + query + scope + mode}
-            open={hit || !!query || !!group}
+            open={hit || !!query || (!!group && group !== indexLabel)}
             onToggle={(e) => {
               if (!hit) unfold(e.currentTarget.open);
             }}
@@ -238,7 +249,7 @@ export function Rules({
               {hit ? 'Matched' : 'Unmatched'} ({items.length})
             </summary>
             {!hit && <p>These rules do not match this chart. Their meanings are included for comparison.</p>}
-            {(hit || expanded || !!query || !!group) && (
+            {(hit || expanded || !!query || (!!group && group !== indexLabel)) && (
               <div className="rule-grid">
                 {items.map((result) => (
                   <RuleCard
