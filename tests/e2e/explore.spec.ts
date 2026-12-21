@@ -389,6 +389,20 @@ test('inspect a traditional model and expand the intermediate values', async ({ 
   const old = await mars.innerText();
   await option(page, 'Manda correction', 'Tables').click();
   expect(await mars.innerText()).not.toEqual(old);
+  await expect(page.getByRole('region', { name: 'Traditional Panchang' }).locator('tbody tr')).toHaveCount(4);
+  await page.getByText('Compare printed Panchangas').click();
+  const printed = page.getByRole('region', { name: 'Darbhanga · 30 Jan 2025' });
+  const mercury = printed.getByRole('row', { name: /Mercury/ });
+  await expect(mercury).toContainText('-107.6′');
+  await option(page, 'Mean motion · Bija', 'Burgess').click();
+  await expect(mercury).toContainText('-217.6′');
+  await option(page, 'Mean motion · Bija', 'Mercury +16').click();
+  await expect(mercury).toContainText('+0.4′');
+  await expect(
+    page.getByRole('region', { name: 'Tithi and Nakshatra endings' }).locator('tbody tr'),
+  ).toHaveCount(10);
+  await fits(page);
+  await option(page, 'Mean motion · Bija', 'Original').click();
   await page.getByText('Check the corrections').click();
   const checks = page.getByRole('region', { name: 'Mars · worked examples' });
   await expect(checks).toContainText('+0.24′');

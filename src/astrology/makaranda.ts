@@ -1,9 +1,12 @@
 import { tabularManda } from './manda';
 import { day, difference, norm, rad } from './sky';
 
+export type MandaMethod = 'Tables' | 'Epicycles';
+export const bijaOptions = ['Original', 'Burgess', 'Mercury +16'] as const;
+export type Bija = (typeof bijaOptions)[number];
+
 // Surya Siddhanta I.29–44. The Sun's mean position is also the
 // mean longitude of the two interior planets in this construction.
-export type MandaMethod = 'Tables' | 'Epicycles';
 const days = 1577917828;
 const revolutions = [4320000, 57753336, 2296832, 17937060, 364220, 7022376, 146568];
 const apses = [387, 0, 204, 368, 900, 535, 39];
@@ -59,23 +62,32 @@ export function traditionalPlace(
   const last = i < 2 ? 0 : equation(fast - (mean + slow), sighra[i - 2], true);
   return { mean, half, slow, last, longitude: norm(mean + slow + last) };
 }
-export function makaranda(elapsed: number, method: MandaMethod = 'Epicycles') {
-  const raw = revolutions.map((n) => revolution(n, elapsed));
+// Burgess, note to I.34. Counts are per 4,320,000 years from Kali.
+// Mercury +16 isolates the alternate sign discussed by V. Jha.
+export function meanElements(elapsed: number, bija: Bija = 'Original') {
+  const corrected = bija !== 'Original';
+  const delta = [0, 0, 0, bija === 'Mercury +16' ? 16 : -16, -8, -12, 12];
+  const raw = revolutions.map((n, i) => revolution(n + (corrected ? delta[i] : 0), elapsed));
+  const apogees = apses.map((n, i) =>
+    i === 1
+      ? norm(90 + revolution(corrected ? 488199 : 488203, elapsed))
+      : norm(360 * n * (1955880000 / 4320000000 + elapsed / (days * 1000))),
+  );
+  const ketu = revolution(corrected ? -232242 : -232238, elapsed);
+  return { raw, apogees, ketu };
+}
+export function makaranda(elapsed: number, method: MandaMethod = 'Epicycles', bija: Bija = 'Original') {
+  const { raw, apogees, ketu } = meanElements(elapsed, bija);
   const rows = raw.map((v, i) => {
     const inner = i === 3 || i === 5;
-    const apogee =
-      i === 1
-        ? norm(90 + revolution(488203, elapsed))
-        : norm(360 * apses[i] * (1955880000 / 4320000000 + elapsed / (days * 1000)));
-    return traditionalPlace(i, inner ? raw[0] : v, apogee, inner ? v : raw[0], method);
+    return traditionalPlace(i, inner ? raw[0] : v, apogees[i], inner ? v : raw[0], method);
   });
-  const ketu = revolution(-232238, elapsed);
   return { rows, longitudes: [...rows.map((r) => r.longitude), norm(ketu + 180), ketu] };
 }
-export function historicalLongitudes(ms: number, method: MandaMethod = 'Epicycles') {
+export function historicalLongitudes(ms: number, method: MandaMethod = 'Epicycles', bija: Bija = 'Original') {
   const elapsed = kaliDays(ms);
-  const result = makaranda(elapsed, method);
-  const before = makaranda(elapsed - 1 / 48, method).longitudes;
-  const after = makaranda(elapsed + 1 / 48, method).longitudes;
+  const result = makaranda(elapsed, method, bija);
+  const before = makaranda(elapsed - 1 / 48, method, bija).longitudes;
+  const after = makaranda(elapsed + 1 / 48, method, bija).longitudes;
   return { ...result, elapsed, speed: after.map((v, i) => difference(v, before[i]) * 24) };
 }

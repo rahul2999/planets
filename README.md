@@ -16,7 +16,7 @@ Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts
 
 **Historical dates.** Open **Home → Optional details → Julian and historical dates**, or find **Historical chart** in Tools. Explore Gregorian and Julian dates from 5400 BCE to 5400 CE. The historical chart is temporary. Distant positions are estimates, and you choose the time convention yourself.
 
-**Traditional planetary positions.** In **Explore → Ephemeris → Surya Siddhanta · Makaranda**, switch between **Epicycles** and **Tables**. Open **Check the corrections** to inspect each step and see [two published Mars examples](docs/models.md#choosing-a-correction).
+**Traditional planetary positions.** In **Explore → Ephemeris → Surya Siddhanta · Makaranda**, switch between **Epicycles** and **Tables**. Open **Check the corrections** to inspect each step and see [two published Mars examples](docs/models.md#choosing-a-correction). Use **Compare printed Panchangas** to see how the selected Bija and Manda corrections compare with dated positions and end times from Darbhanga and Patna.
 
 ## What you can explore
 
