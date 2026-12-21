@@ -1,3 +1,4 @@
+import { natural } from '../relationships';
 import { lords, planets } from '../sky';
 import { house, exalted, signOf, angular } from '../placements';
 import { divide } from '../varga';
@@ -167,18 +168,19 @@ export const named: Definition[] = [
     'Sensitivity to contrasting needs may support mediation.',
     'Trying to reconcile every position can be exhausting.',
   ),
-  yoga(
+  define('Classical', 'Brihat Parashara Hora Shastra · Kurma, mitrocca variant')(
     'Kurma',
-    'Benefics cover H5–H7 in own, exalted or naturally friendly Navamshas. Malefics cover H1, H3 and H11 in own or exaltation signs.',
+    'Benefics cover H5–H7 with own, exalted or friendly signs here or in natal D9. Sun, Mars and Saturn cover H1, H3 and H11 in friendly or exaltation signs.',
     (c) => {
-      const friends: Record<number, number[]> = { 3: [0, 5], 4: [0, 1, 2], 5: [3, 6] };
+      const friendly = (i: number, s: number) => natural(i, lords[s]) === 1 || s === exalted[i];
+      const supported = (i: number, s: number) => lords[s] === i || friendly(i, s);
       return (
         [5, 6, 7].every((n) => c.at(n, good).length > 0) &&
         [1, 3, 11].every((n) => c.at(n, tough).length > 0) &&
-        tough.every(c.strong) &&
+        tough.every((i) => friendly(i, c.s[i])) &&
         good.every((i) => {
           const nav = signOf(divide(c.natal.longitudes[i], 'D9'));
-          return lords[nav] === i || exalted[i] === nav || friends[i].includes(lords[nav]);
+          return supported(i, c.s[i]) || supported(i, nav);
         }) && [...good, ...tough]
       );
     },

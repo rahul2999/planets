@@ -4,11 +4,13 @@ import { exchanges, houseYogas, conjunctions } from './families';
 import { nabhasa } from './nabhasa';
 import { phala } from './phaladipika';
 import { studyRules } from './study';
+import { resources } from './resources';
 import { named } from './named';
 
 export const catalogue = [
   ...named,
   ...studyRules,
+  ...resources,
   ...phala,
   ...nabhasa,
   ...houseYogas,
