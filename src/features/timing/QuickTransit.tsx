@@ -3,7 +3,6 @@ import { ButtonRow } from '../../components/ButtonRow';
 import { TimeSteps } from '../../components/TimeSteps';
 import { localClock, type LocalClock } from '../../locations/step';
 import { resolveWall, utcLabel } from '../../locations/time';
-import { useViewOption } from '../../app/chartReload';
 import { chartFor } from '../../astrology/varga';
 import { position, planets, nakshatraLabel, type Sky } from '../../astrology/sky';
 import { signOf } from '../../astrology/placements';
@@ -11,8 +10,10 @@ import { signs } from '../../astrology/chart';
 import { readFrom } from '../charts/reference';
 import { Kundli } from '../charts/Kundli';
 
-export function useTransitClock(zone: string) {
-  const [fixed, save] = useViewOption('transitAt', null);
+export function useTransitClock(
+  zone: string,
+  [fixed, save]: readonly [number | null, (at: number | null) => void],
+) {
   const [now, tick] = useState(Date.now);
   const [draft, edit] = useState<LocalClock>();
   const [inspect, setInspect] = useState<number>();
@@ -91,22 +92,27 @@ export function TransitControls({ clock }: { clock: ReturnType<typeof useTransit
     </>
   );
 }
-export function QuickTransit({ live, reference }: { live: Sky; reference: number }) {
+export function QuickTransit({ live, reference }: { live: Sky; reference?: number }) {
   const [selected, select] = useState(1);
   const [base, choose] = useState('Transit Lagna');
   const sky = chartFor(live, 'D1');
-  const chart = readFrom(sky, base === 'Transit Lagna' ? sky.ascendant : signOf(reference));
+  const chart = readFrom(
+    sky,
+    reference === undefined || base === 'Transit Lagna' ? sky.ascendant : signOf(reference),
+  );
   const body = chart.bodies[selected];
   const star = nakshatraLabel(live.longitudes[selected]);
   return (
     <>
-      <ButtonRow
-        label="Transit chart houses"
-        items={['Transit Lagna', 'Birth reference']}
-        value={base}
-        set={choose}
-        display={(x) => (x === 'Transit Lagna' ? x : 'Birth · ' + signs[signOf(reference)])}
-      />
+      {reference !== undefined && (
+        <ButtonRow
+          label="Transit chart houses"
+          items={['Transit Lagna', 'Birth reference']}
+          value={base}
+          set={choose}
+          display={(x) => (x === 'Transit Lagna' ? x : 'Birth · ' + signs[signOf(reference)])}
+        />
+      )}
       <figure aria-label="Transit chart" className="quick-transit">
         <Kundli
           {...chart}

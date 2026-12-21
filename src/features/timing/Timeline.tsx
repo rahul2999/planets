@@ -109,7 +109,7 @@ export function Timing({
 }) {
   const [note, write] = useState('');
   const zone = data.site.zone;
-  const clock = useTransitClock(zone);
+  const clock = useTransitClock(zone, useViewOption('transitAt', null));
   const { ms, start, inspect, setInspect } = clock;
   const heading = useRef<HTMLHeadingElement>(null);
   const list = dasha(data.at, data.longitudes[1], data.settings.year);

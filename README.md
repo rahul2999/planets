@@ -66,6 +66,8 @@ In **Reports**, choose **Yogas and Doshas** for a printable copy of the matches,
 
 ## Privacy and portability
 
+Open **Quick transits** on Home for a live chart at the daily city. Step through dates or tap **Now**. **Clear** resets the birth form. Use the trash button for a single saved chart or **Clear saved charts** to review the option to delete all.
+
 Calculations and city searches run locally. The browser loads static files from the host, including a city index on demand. Planets uses no remote calculation service or analytics. Location access is optional. The daily city and birthplace are separate.
 
 **Reports** leaves names, birth details and notes out of the preview by default. Check the preview for identifying dates or placements before printing or saving a PDF. Change automatic location use in the daily Panchang location picker.

@@ -118,3 +118,7 @@
 
 .time-steps.calendar-steps {grid-template-columns:repeat(4,minmax(0,1fr))}
 .time-steps button{overflow-wrap:normal}
+
+.composer > button.home-transit {margin:0 0 12px;padding:8px 12px;min-height:44px;width:100%;border:1px solid var(--rule);background:var(--wash);color:var(--accent);gap:8px;border-radius:9px}
+.sky-position {border-top:1px solid var(--rule);padding-block:6px;text-align:right}
+.sky-position small {display:block;color:var(--muted)}
