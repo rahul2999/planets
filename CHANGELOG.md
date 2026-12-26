@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Tap any house in Quick transits to make it H1. The Ascendant stays marked.
+- Keep the same sign as H1 when stepping through dates, or choose Transit Lagna to follow the rising sign.
+
+## Checking a printed entry
+
 - Check a time or planet position from a printed Panchanga and export the comparison.
 - See Yoga and Karana examples and tell when an event ends the following day.
 

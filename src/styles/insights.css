@@ -112,7 +112,7 @@
 .clock-inputs input {margin:0;padding-inline:4px;max-width:100%;font-size:.95rem}
 .transit-clock button {min-height:36px}
 .quick-transit {margin:4px auto 8px;max-width:350px;text-align:center}
-.quick-transit svg {width:100%;height:auto;display:block}
+.quick-transit > svg {width:100%;height:auto;display:block}
 .quick-transit small {display:block;margin-top:2px}
 @media(max-width:359px){.time-steps button{font-size:.73rem}.transit-shortcut {padding:0;font-size:.77rem}.transit-shortcut svg{display:none}}
 
@@ -159,3 +159,15 @@
 }
 .page-inputs input { width: 100%; min-width: 0; }
 .explore .page-inputs.angle { grid-template-columns: repeat(3,minmax(0,1fr)); }
+
+.modal-body:has(> .transit-clock) { grid-template-columns: minmax(0, 1fr); padding: 10px 14px; gap: 5px; }
+.quick-transit .house-hit { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.quick-transit figcaption { margin-top: 6px; }
+.transit-first, .transit-first > div { display: flex; align-items: center; justify-content: center; }
+.transit-first { flex-wrap: wrap; margin-bottom: 4px; gap: 4px; }
+.transit-first > div { flex: 1 0 11.75rem; max-width: 100%; min-width: 0; }
+.transit-first strong { flex: 1; font-size: .88rem; }
+.transit-first button { color: var(--accent); min-height: 38px; }
+.transit-first .icon { width: 36px; }
+.transit-lagna { border: 1px solid var(--rule); border-radius: 9px; padding-inline: 7px; font-size: .84rem; }
+.transit-lagna[aria-pressed=true] { background: var(--action); border-color: var(--action); color: var(--contrast); }

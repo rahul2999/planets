@@ -8,7 +8,9 @@ import type { ChartChoice, HomePair } from '../features/reading/comparison';
 
 const key = 'planets.open-chart.1';
 
+export type TransitBase = 'Transit Lagna' | 'Birth reference' | number;
 type View = {
+  transitBase: TransitBase;
   transitAt: number | null;
   transitOrigin: number;
   destination: Destination;
@@ -114,6 +116,14 @@ function restoreView(input: ReadingView): ReadingView {
       input.transitAt < Date.UTC(2101, 0, 2)
         ? input.transitAt
         : null,
+    transitBase:
+      input.transitBase === 'Birth reference' ||
+      (typeof input.transitBase === 'number' &&
+        Number.isInteger(input.transitBase) &&
+        input.transitBase >= 0 &&
+        input.transitBase < 12)
+        ? input.transitBase
+        : 'Transit Lagna',
     transitOrigin:
       typeof input.transitOrigin === 'number' &&
       Number.isInteger(input.transitOrigin) &&
