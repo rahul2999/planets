@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits } from './setup';
+import { start, button, fits, option } from './setup';
 
 test.beforeEach(start);
 
@@ -103,9 +103,34 @@ test('Panchang changes month and filters the seven-day finder', async ({ page })
   await page.getByLabel('Panchang date').fill('2024-04-08');
   await expect(page.getByText(/Amavasya · touches/)).toBeVisible();
   await expect(page.getByText('Nishita', { exact: true })).toBeVisible();
-  await page.getByLabel('Hora lord').selectOption('Sun');
-  await page.getByRole('combobox', { name: 'Choghadiya', exact: true }).selectOption('');
+  await option(page, 'Hora lord', 'Sun').click();
+  await option(page, 'Choghadiya', 'Any').click();
   const matching = page.getByRole('region', { name: 'Matching windows' });
   await expect(matching).toContainText('Sun');
   await expect(matching).not.toContainText('Venus');
+});
+test('search a personal Muhurta range and explain the filters on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 790 });
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+  await button(page, 'Panchang').click();
+  await page.getByLabel('Panchang date').fill('2024-02-22');
+  await option(page, 'Search length', '30 days').tap();
+  await expect(page.getByLabel('Last date')).toHaveValue('2024-03-22');
+  await option(page, 'Activity', 'Travel').tap();
+  await option(page, 'Personal filters', 'Both').tap();
+  const results = page.getByRole('region', { name: 'Matching windows' });
+  await expect(results).toContainText('Char');
+  await expect(results).toContainText(/Tara .*\(match\).*Chandra .*\(match\)/);
+  await fits(page);
+  await page.getByLabel('Last date').fill('2024-02-01');
+  await expect(results).toHaveCount(0);
+  await expect(page.getByText(/Choose an end date/)).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByLabel('Last date').fill('2024-03-15');
+  await expect(results).toContainText('Char');
+  await fits(page);
 });

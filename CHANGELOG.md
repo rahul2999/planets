@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Search up to 90 days in the Muhurta finder and choose an activity or minimum duration.
+- Filter times by your birth Moon and see how each window matches.
+
+## Quick transit houses
+
 - Tap any house in Quick transits to make it H1. The Ascendant stays marked.
 - Keep the same sign as H1 when stepping through dates, or choose Transit Lagna to follow the rising sign.
 
