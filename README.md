@@ -68,7 +68,9 @@ In **Reports**, choose **Yogas and Doshas** for a printable copy of the matches,
 
 ## Privacy and portability
 
-Open **Quick transits** on Home for a live chart at the daily city. Step through dates or tap **Now**. **Clear** resets the birth form. Use the trash button for a single saved chart or **Clear saved charts** to review the option to delete all.
+Open **Quick transits** on Home for a live chart at the daily city. Tap a sign or an empty part of a house to make it H1, or use the arrows above the diagram. Tap a planet to see its details. **Asc** stays on the rising sign as you step through time. **Transit Lagna** returns H1 to that moving sign. **Now** resets the clock. In a birth chart, **Transits** also lets you follow the birth reference. Your choice of H1 survives a chart refresh and leaves the birth comparison table unchanged.
+
+**Clear** resets the birth form. Use the trash button for a single saved chart or **Clear saved charts** to review the option to delete all.
 
 Calculations and city searches run locally. The browser loads static files from the host, including a city index on demand. Planets uses no remote calculation service or analytics. Location access is optional. The daily city and birthplace are separate. Use **More places by country** to load a larger local index for one country (up to 11 MB). A country file contains populated places and, in the US, some named sites. Confirm the location and zone before using it. The host can see which country file was requested. Search text stays in the browser.
 
