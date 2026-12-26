@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Compare two possible birth times and inspect changes to Lagna and the Moon.
+- Check major and minor periods on the dates in your notes.
+
+## Muhurta date ranges
+
 - Search up to 90 days in the Muhurta finder and choose an activity or minimum duration.
 - Filter times by your birth Moon and see how each window matches.
 

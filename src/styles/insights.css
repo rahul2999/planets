@@ -171,3 +171,10 @@
 .transit-first .icon { width: 36px; }
 .transit-lagna { border: 1px solid var(--rule); border-radius: 9px; padding-inline: 7px; font-size: .84rem; }
 .transit-lagna[aria-pressed=true] { background: var(--action); border-color: var(--action); color: var(--contrast); }
+
+.birth-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+.birth-pair section {min-width:0;text-align:center}
+.birth-pair small,.birth-pair svg {display:block;margin:4px auto}
+.birth-pair input {width:100%;padding:0;accent-color:var(--action)}
+.birth-pair button {min-height:36px}
+.birth-pair figure {max-width:315px;margin:auto}

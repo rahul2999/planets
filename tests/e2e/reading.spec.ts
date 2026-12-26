@@ -134,3 +134,34 @@ test('search a personal Muhurta range and explain the filters on a phone', async
   await expect(results).toContainText('Char');
   await fits(page);
 });
+test('compare birth times without overwriting an uncertain birth', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Time accuracy').selectOption('Time range');
+  await page.getByLabel('Start time', { exact: true }).fill('16:00');
+  await page.getByLabel('End time', { exact: true }).fill('19:00');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+  await page.getByText('Birth Time Explorer', { exact: true }).tap();
+  const a = page.getByRole('slider', { name: 'Candidate A time' }),
+    b = page.getByRole('slider', { name: 'Candidate B time' });
+  expect(Number(await b.inputValue()) - Number(await a.inputValue())).toBe(10800000);
+  await option(page, 'Filter transitions', 'D9 Lagna').tap();
+  await page.getByRole('region', { name: 'Birth time transitions' }).getByRole('button').first().tap();
+  expect(Number(await b.inputValue()) - Number(await a.inputValue())).toBe(1000);
+  await expect(page.locator('.birth-pair figure')).toHaveCount(2);
+  await expect(option(page, 'Candidate division', 'D9')).toHaveAttribute('aria-pressed', 'true');
+  await fits(page);
+  await page.getByLabel('Event date', { exact: true }).fill('2020-01-01');
+  await page.getByLabel('Event note', { exact: true }).fill('Study example');
+  await button(page, 'Add event note').tap();
+  await expect(page.getByRole('button', { name: /2020-01-01 · Study example/ })).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 860 });
+  await option(page, 'Candidate division', 'D10').click();
+  await fits(page);
+  await button(page, 'Hide details').click();
+  await expect(page.getByText('Birth Time Explorer')).toHaveCount(0);
+  await button(page, 'Show details').click();
+  await expect(page.getByText(/16:00.*19:00/).first()).toBeVisible();
+});

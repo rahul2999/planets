@@ -297,4 +297,5 @@ Use feedback to prioritize improvements. Keep later work unnumbered until there 
 - [x] **Muhurta date-range search.** Search 1–90 sunrise dates with activity presets, personal Tara Bala and Chandra Bala, duration and period filters and reasons for each match.
 - Extend timing with Yogini, Ashtottari, Chara, Kalachakra, Narayana and other applicable Dasha systems. Explain eligibility for each.
 - Add specialist tools for Jaimini Karakas, Arudha and Upapada, special Lagnas, Upagrahas, KP, Prashna, Varshaphala, Tajika and Sudarshana Chakra.
-- Extend birth-time uncertainty checks into a Birth Time Explorer with candidate charts, transition timelines and event notes. Add further divisions and optional encrypted backups as needed.
+- [x] **Birth Time Explorer.** Compare candidate charts across divisions, inspect the timeline of Lagna and Moon changes and add dated notes.
+- Add further divisions and optional encrypted backups as needed.

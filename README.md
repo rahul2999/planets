@@ -38,6 +38,8 @@ Tap a style above the diagram to switch views. On narrow screens, swipe the row 
 
 **Nakshatras.** Each chart shows the Lagna and Moon stars above the diagram. Tap them to see the 27-star map with occupants, Padas, lords, aspects and Latta. The planet list gives the Nakshatra of each divisional longitude. The selected planet also shows its D1 placement when it differs.
 
+**Birth Time Explorer.** Open it above an unknown or ranged reading, or under **Positions** for a recorded time. Move the two sliders to compare hypothetical charts or tap a change to inspect both sides. Check major and minor periods on a dated note. The recorded birth time stays unchanged.
+
 **Read from any house.** Tap an empty part of a house or its sign, or pick the original house number and Rashi in the chart selector. The diagram, planet table and aspect houses update together. **Asc** stays on the division’s original rising sign. **H1** marks the selected first house. The caption gives the ascendant’s house number from that reference. Reset restores the original reference. Each division keeps its choice as you switch tools in the open chart. Saved birth data, other divisions, calculations and reports keep their original reference.
 
 ### Appearance

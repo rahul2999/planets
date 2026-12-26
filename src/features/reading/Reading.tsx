@@ -1,4 +1,5 @@
 import { lazy, Suspense, useMemo } from 'react';
+import { BirthTimes } from './BirthTimes';
 import { JumpRow } from './JumpRow';
 import { Summary } from './Summary';
 import { Navigator } from './Navigator';
@@ -293,6 +294,16 @@ function Results({
         </Suspense>
       )}
       {tab === 'Positions' && <Details data={data} approximate={birth.precision === 'Approximate'} />}
+      {!hidden && (tab === 'Positions' || (birth.precision === 'Approximate' && tab === 'Charts')) && (
+        <BirthTimes
+          start={start - 15 * 60000}
+          end={start + 15 * 60000}
+          site={site}
+          settings={settings}
+          events={birth.events}
+          update={updateEvents}
+        />
+      )}
     </References>
   );
 }
@@ -307,7 +318,22 @@ export function Reading({ birth, entries, setSettings, hidden, updateEvents }: R
     );
   try {
     const { start, end } = birthWindow(birth, site);
-    if (end !== start) return <Unknown birth={birth} site={site} start={start} end={end} />;
+    if (end !== start)
+      return (
+        <>
+          {!hidden && (
+            <BirthTimes
+              start={start}
+              end={end}
+              site={site}
+              settings={birth.settings}
+              events={birth.events}
+              update={updateEvents}
+            />
+          )}
+          <Unknown birth={birth} site={site} start={start} end={end} />
+        </>
+      );
     return (
       <Results
         hidden={hidden}
