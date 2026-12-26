@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Chart transits now show dates in your local time zone. Switch to birthplace time to check the same moment there.
+
+## Library backups
+
 - Choose a passphrase to protect a library backup.
 - Unlock the file in your browser and review the charts before saving them.
 

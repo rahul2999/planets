@@ -11,6 +11,7 @@ const key = 'planets.open-chart.1';
 export type TransitBase = 'Transit Lagna' | 'Birth reference' | number;
 type View = {
   transitBase: TransitBase;
+  birthClock: boolean;
   transitAt: number | null;
   transitOrigin: number;
   destination: Destination;
@@ -110,6 +111,7 @@ function restoreView(input: ReadingView): ReadingView {
     reverseReport: input.reverseReport === true,
     comparisonReport: input.comparisonReport === true,
     yogaDivision: options.find((d) => d.startsWith('D') && d === input.yogaDivision) ?? 'D1',
+    birthClock: input.birthClock === true,
     transitAt:
       typeof input.transitAt === 'number' &&
       input.transitAt >= Date.UTC(1899, 11, 31) &&

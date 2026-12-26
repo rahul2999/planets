@@ -12,10 +12,12 @@ interface Results {
 }
 
 export function TransitFinder({
+  zone,
   data,
   start,
   inspect,
 }: {
+  zone: string;
   data: Sky;
   start: number;
   inspect: (at: number) => void;
@@ -25,7 +27,6 @@ export function TransitFinder({
   const [days, span] = useState<31 | 90 | 366>(31);
   const [planet, setPlanet] = useState('');
   const [kind, setKind] = useState('');
-  const zone = data.site.zone;
   useEffect(() => {
     setResults(undefined);
     setError(false);
@@ -166,7 +167,7 @@ export function TransitFinder({
               </div>
             ))}
           </dl>
-          <p>Peak times use the chart’s time zone. Local visibility varies.</p>
+          <p>Peak times use {zone}. Local visibility varies.</p>
         </>
       )}
     </section>
