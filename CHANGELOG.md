@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Check a time or planet position from a printed Panchanga and export the comparison.
+- See Yoga and Karana examples and tell when an event ends the following day.
+
+## Printed Panchangas
+
 - Try different Bija corrections in the traditional chart.
 - See when Tithi, Nakshatra, Yoga and Karana change.
 - Compare calculations with printed Panchangas from Darbhanga and Patna.

@@ -75,7 +75,18 @@ Open **Compare printed Panchangas** for [dated comparisons](../src/astrology/pan
 
 | Source | Checked entries | Reading convention |
 | --- | --- | --- |
-| Mithila, Darbhanga University Panchang, Magha Shukla 2025, reproduced in *Pragya Panchang*, Ishtakala lesson | Sun, Mars, Mercury, Jupiter, Venus, Saturn and Ketu on 30 January. A second row on 1 February is tested separately. Tithi and Nakshatra end times on 30 and 31 January. | Mishramana is midnight ending the printed day. The first row has sunrise at 06:37 plus 43 ghatis and 28 palas, approximately 24:00 IST. The printed sign number starts at zero. |
+| Mithila, Darbhanga University Panchang, Magha Shukla 2025, reproduced in *Pragya Panchang*, Ishtakala lesson | Sun, Mars, Mercury, Jupiter, Venus, Saturn and Ketu on 30 January. A second row on 1 February is tested separately. Tithi and Nakshatra end times on 30 and 31 January and 5 February. Yoga and Karana endings on 30 January and 5 February. | Mishramana is midnight ending the printed day. The first row has sunrise at 06:37 plus 43 ghatis and 28 palas, approximately 24:00 IST. The printed sign number starts at zero. |
 | Maithili Panchang, Urvashi Prakashan, Patna, 2026–27, pp. 6 and 9 | Tithi and Nakshatra end times on 30 and 31 July and 12 September | Use the printed sunrise and clock in IST. For Nakshatra add 24 minutes per ghati and 24 seconds per pala. This is a separate regional publication. |
 
-With Tables and Mercury +16 the seven positions on 30 January differ by less than 5′ each. All ten events have the expected names, but their computed endings are about 5 to 22 minutes earlier. Printed rounding, transcription, local conventions and the reconstructed model limit the comparison. No per-date or regional offset is fitted. The other seven editions on the [roadmap](feature-roadmap.md) still lack confirmed dated entries.
+With Tables and Mercury +16 the seven positions on 30 January differ by less than 5′ each. All 16 events have the expected names. Their calculated endings are about 1 to 22 minutes earlier than printed. Printed rounding, transcription, local conventions and the reconstructed model limit the comparison. No per-date or regional offset is fitted. The other seven editions on the [roadmap](feature-roadmap.md) still lack confirmed dated entries.
+
+### Check a printed entry
+
+In **Compare printed Panchangas**, choose a tab and copy the values from a single dated page. **Use Darbhanga … example** fills in a sample for the selected part or for Mercury. The form uses Gregorian dates from 1900 to 2100 and fixed Indian Standard Time (UTC+05:30). Confirm that the page uses this convention before comparing.
+
+- **End time** compares the Tithi, Nakshatra, Yoga or Karana at the printed sunrise. Use **Next day** for an ending past midnight. On the 5 February 2025 page, Shukla Ashtami ends at 02:48 on 6 February. The table shows a day offset of +1. For ghati and pala, start at the printed sunrise. On the same page Vishti ends 23 ghatis and 29 palas after 06:33, or 15:56:36 IST. The difference is in minutes. An event with a different name is flagged and has no numerical difference.
+- **Position** accepts the sign and the degrees, minutes and seconds within that sign. Choose the sign by name if the book starts its count at one. **End of day** uses midnight starting the following date. **IST clock** uses the time on the date entered. The difference is the shortest signed arc in arcminutes, including across 0° Aries.
+
+Each row subtracts the printed value from the calculated one. The form compares the applicable corrections without changing the active chart. Mercury +16 and Burgess differ only for Mercury. The nodes have no Manda correction. The Sun and Mars are unaffected by these Bija choices.
+
+**Export check as JSON** includes the entered values, optional edition and page, time convention and comparison table. It omits the open birth chart. Keep the dated source page and its time legend with the check. The file records an observation for review and is separate from a restorable birth chart. Local entries do not change the built-in evidence.

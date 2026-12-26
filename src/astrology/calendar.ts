@@ -1,6 +1,17 @@
 import { Body, Observer, SearchAltitude, SearchRiseSet, SearchMoonPhase } from 'astronomy-engine';
 import { signs } from './chart';
-import { planets, day, defaults, luminaries, mansion, norm, rad, type Sky, type Settings } from './sky';
+import {
+  planets,
+  stars,
+  day,
+  defaults,
+  luminaries,
+  mansion,
+  norm,
+  rad,
+  type Sky,
+  type Settings,
+} from './sky';
 import { localDate, type Place } from '../locations/places';
 import { resolveWall } from '../locations/time';
 
@@ -53,21 +64,28 @@ const yogas = [
 ];
 const movable = ['Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti'];
 
+const lastKaranas = ['Shakuni', 'Chatushpada', 'Naga'];
+export const limbNames = {
+  Tithi: [
+    ...tithis.map((name) => 'Shukla ' + name),
+    ...tithis.slice(0, 14).map((name) => 'Krishna ' + name),
+    'Krishna Amavasya',
+  ],
+  Nakshatra: stars,
+  Yoga: yogas,
+  Karana: ['Kimstughna', ...movable, ...lastKaranas],
+};
+
 export function limbs(sun: number, moon: number) {
   const separation = norm(moon - sun);
   const half = Math.floor(separation / 6);
   const lunarDay = Math.floor(half / 2);
   const star = mansion(moon);
   return {
-    Tithi: (lunarDay < 15 ? 'Shukla ' : 'Krishna ') + (lunarDay === 29 ? 'Amavasya' : tithis[lunarDay % 15]),
+    Tithi: limbNames.Tithi[lunarDay],
     Nakshatra: star.name,
     Yoga: yogas[Math.floor((norm(moon + sun) * 27) / 360)],
-    Karana:
-      half === 0
-        ? 'Kimstughna'
-        : half > 56
-          ? ['Shakuni', 'Chatushpada', 'Naga'][half - 57]
-          : movable[(half - 1) % 7],
+    Karana: half === 0 ? limbNames.Karana[0] : half > 56 ? lastKaranas[half - 57] : movable[(half - 1) % 7],
   };
 }
 
