@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Choose a passphrase to protect a library backup.
+- Unlock the file in your browser and review the charts before saving them.
+
+## Birth Time Explorer
+
 - Compare two possible birth times and inspect changes to Lagna and the Moon.
 - Check major and minor periods on the dates in your notes.
 

@@ -295,7 +295,8 @@ Use feedback to prioritize improvements. Keep later work unnumbered until there 
 
 - Refine mobile layouts, speed, accessibility, explanations and Hindi localisation. Expand regional festival calendars, reference material and alternate calculation conventions.
 - [x] **Muhurta date-range search.** Search 1–90 sunrise dates with activity presets, personal Tara Bala and Chandra Bala, duration and period filters and reasons for each match.
-- Extend timing with Yogini, Ashtottari, Chara, Kalachakra, Narayana and other applicable Dasha systems. Explain eligibility for each.
-- Add specialist tools for Jaimini Karakas, Arudha and Upapada, special Lagnas, Upagrahas, KP, Prashna, Varshaphala, Tajika and Sudarshana Chakra.
+- [x] **Additional Dashas.** Yogini, Ashtottari, Chara, Kalachakra and Narayana are included in the [advanced feature inventory](#advanced-feature-inventory) with the other supported systems. The period views explain starting points and the conditions for conditional Dashas.
+- [x] **Specialist tools.** Jaimini Karakas, Arudha and Upapada, special Lagnas, Upagrahas, KP, Prashna, annual solar returns (Varshaphala), Tajaka and Sudarshana Chakra are available.
 - [x] **Birth Time Explorer.** Compare candidate charts across divisions, inspect the timeline of Lagna and Moon changes and add dated notes.
-- Add further divisions and optional encrypted backups as needed.
+- [x] **Encrypted backups.** Protect a library download with a passphrase and unlock it locally to preview the records before import.
+- Add further divisions as needed.

@@ -1,3 +1,5 @@
+import { ExportBackup, UnlockBackup } from './BackupProtection';
+import { maxFileBytes, protectedFormat } from './protection';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { useSession } from '../../app/session';
 import { Organize } from './Organize';
@@ -5,7 +7,7 @@ import { type SavedLayout, initial, isLayout, presets } from '../charts/layout';
 import { useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronRight, FolderOpen, Download, Trash2, Upload } from 'lucide-react';
 import { describeBirth, type Birth } from '../birth/birth';
-import { saveFile } from '../../downloads/reports';
+
 import {
   addRecords,
   backup,
@@ -136,26 +138,33 @@ export function Library({
       });
   if (order === 'Birthday') records.sort((a, b) => a.birth.date.localeCompare(b.birth.date));
   if (order === 'Name') records.sort((a, b) => a.birth.name.localeCompare(b.birth.name));
+  const [locked, setLocked] = useState<string>();
+  function previewFile(raw: string) {
+    const meta = backupInfo(raw);
+    const data = importData(raw);
+    preview(meta.layouts);
+    version(meta.changed);
+    withLayouts(false);
+    setError('');
+    if (Array.isArray(data)) {
+      choosePolicy('Skip');
+      setBatch(data);
+    } else {
+      open(
+        data,
+        undefined,
+        meta.changed ? 'This file used older or unknown methods. Results have been recalculated.' : '',
+      );
+    }
+  }
   async function load(file: File) {
     try {
-      if (file.size > 16000000) throw new Error();
+      if (file.size > maxFileBytes) throw new Error();
       const raw = await file.text();
-      const meta = backupInfo(raw);
-      const data = importData(raw);
-      preview(meta.layouts);
-      version(meta.changed);
-      withLayouts(false);
-      setError('');
-      if (Array.isArray(data)) {
-        choosePolicy('Skip');
-        setBatch(data);
-      } else {
-        open(
-          data,
-          undefined,
-          meta.changed ? 'This file used older or unknown methods. Results have been recalculated.' : '',
-        );
-      }
+      if (JSON.parse(raw)?.format === protectedFormat) {
+        setLocked(raw);
+        setError('');
+      } else previewFile(raw);
     } catch {
       setError('Choose a valid Planets chart or library JSON file up to 16 MB.');
     }
@@ -380,6 +389,7 @@ export function Library({
           </button>
         </Modal>
       )}
+      {locked && <UnlockBackup raw={locked} close={() => setLocked(undefined)} preview={previewFile} />}
       {exporting && (
         <Modal title="Back up charts" close={() => setExporting(false)}>
           <p>
@@ -411,27 +421,20 @@ export function Library({
           <BinaryChoice value={layouts} set={withLayouts}>
             Include named layouts and their names
           </BinaryChoice>
-          <button
-            type="button"
-            className="primary"
-            disabled={!selected.length}
-            onClick={() => {
-              const data = backup(
+          <ExportBackup
+            count={selected.length}
+            close={() => {
+              setError('');
+              setExporting(false);
+            }}
+            build={() =>
+              backup(
                 entries.filter((e) => selected.includes(e.id)).map((e) => e.birth),
                 personal,
                 layouts ? preferences().layouts : undefined,
-              );
-              if (new Blob([data]).size > 16000000) {
-                setError('Select fewer charts to keep each backup under 16 MB.');
-              } else {
-                setError('');
-                saveFile('planets-library.json', data, 'application/json');
-              }
-              setExporting(false);
-            }}
-          >
-            Export JSON ({selected.length})
-          </button>
+              )
+            }
+          />
         </Modal>
       )}
       {batch && (

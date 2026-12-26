@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
-import { start, button, fits, option } from './setup';
+import { start, button, fits, option, radio } from './setup';
 
 test.beforeEach(start);
 
@@ -94,4 +94,47 @@ test('loads the local index only on demand and filters saved charts by Moon and 
   await page.getByLabel('Moon sign').selectOption('Libra');
   await page.getByLabel('Nakshatra').selectOption('Swati');
   await expect(page.locator('.saved-row')).toContainText('Libra · Swati');
+});
+
+test('encrypted library backups require a matching passphrase and restore confirmation', async ({ page }) => {
+  await page.getByLabel('Birth date').fill('2001-01-01');
+  await page.getByLabel('Birth time').fill('10:00');
+  await page.getByLabel('Birthplace').fill('Chennai');
+  await page.locator('.suggestions button').first().click();
+  await page.getByText('Optional details').click();
+  await page.getByLabel('Name', { exact: true }).fill('Example');
+  await button(page, 'Calculate chart').click();
+  await button(page, 'Save').click();
+  await expect(button(page, 'Saved')).toBeVisible();
+  await page.getByRole('link', { name: 'Saved' }).click();
+  await button(page, 'Back up charts').click();
+  await radio(page, 'Encrypt backup').check();
+  const phrase = 'fictional test phrase';
+  await page.getByLabel('Passphrase', { exact: true }).fill(phrase);
+  await page.getByLabel('Confirm passphrase').fill('different test phrase');
+  const save = button(page, 'Export encrypted JSON (1)');
+  await save.click();
+  await expect(page.getByRole('dialog')).toContainText('Passphrases do not match');
+  await fits(page);
+  await page.getByLabel('Confirm passphrase').fill(phrase);
+  const download = page.waitForEvent('download');
+  await save.click();
+  const file = await (await download).path();
+  const data = await readFile(file, 'utf8');
+  expect(JSON.parse(data).format).toBe('planets-encrypted-library');
+  expect(data).not.toMatch(/Chennai|2001-01-01|fictional test phrase/);
+  await button(page, 'Delete Example').click();
+  await button(page, 'Delete chart').click();
+  await page.locator('input[type=file]').setInputFiles(file);
+  await page.getByLabel('Backup passphrase').fill('incorrect');
+  await button(page, 'Unlock and preview').click();
+  await expect(page.getByRole('dialog')).toContainText('Could not unlock');
+  await fits(page);
+  await page.getByLabel('Backup passphrase').fill(phrase);
+  await button(page, 'Unlock and preview').click();
+  await expect(button(page, 'Save records (1)')).toBeVisible();
+  await expect(page.getByText('No saved charts yet')).toBeAttached();
+  await button(page, 'Save records (1)').click();
+  await expect(button(page, 'Delete Example')).toBeVisible();
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain(phrase);
 });
