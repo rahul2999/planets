@@ -44,7 +44,11 @@ export function useTransitClock(
     save(null);
     setInspect(undefined);
   }
-  return { value, candidates, ms, start, automatic, inspect, setInspect, pick, reset, zone };
+  function clearDraft() {
+    edit(undefined);
+    if (fixed === null) tick(Date.now());
+  }
+  return { value, candidates, ms, start, automatic, inspect, setInspect, pick, reset, zone, clearDraft };
 }
 export function TransitControls({ clock }: { clock: ReturnType<typeof useTransitClock> }) {
   const { value, candidates, ms, automatic, inspect, pick, reset, zone } = clock;

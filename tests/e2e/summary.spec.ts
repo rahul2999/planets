@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { button, start, fits, option } from './setup';
+test.use({ timezoneId: 'Asia/Kolkata' });
 test.beforeEach(start);
 test.beforeEach(async ({ page }) => {
   await page.getByLabel('Birth date').fill('2000-01-01');
@@ -337,4 +338,51 @@ test('a return opens the selected chart, then restores its row and date', async 
   await expect(table).toContainText('Age 0');
   await expect(table).toContainText('Mahadasha');
   await fits(page);
+});
+test.describe('transits away from the birthplace', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+  test('keeps the same instant across local midnight, clock changes and reload', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    // Leave the navigation performance entries intact for chart reload.
+    await page.evaluate(() => {
+      Date.now = () => Date.parse('2025-01-01T04:30:00Z');
+    });
+    await button(page, 'Transits').click();
+    const date = page.getByLabel('Explore date');
+    const time = page.getByLabel('Transit time');
+    await expect(date).toHaveValue('2024-12-31');
+    await expect(time).toHaveValue(/20:30/);
+    await expect(page.getByText(/Next 31 days from/)).toContainText('31 Dec 2024');
+    await time.fill('23:15:00');
+    const chart = page.getByRole('region', { name: 'Transits compared with birth' });
+    const original = await chart.innerText();
+    await button(page, 'Birthplace time').click();
+    await expect(date).toHaveValue('2025-01-01');
+    await expect(time).toHaveValue(/12:45/);
+    await expect(page.getByText(/Next 31 days from/)).toContainText('1 Jan 2025');
+    expect(await chart.innerText()).toBe(original);
+    await fits(page);
+    await page.reload();
+    await expect(time).toHaveValue(/12:45/);
+    await button(page, 'Local time').click();
+    await expect(date).toHaveValue('2024-12-31');
+    await expect(time).toHaveValue(/23:15/);
+    await date.fill('2025-03-09');
+    await time.fill('02:15:00');
+    await expect(page.getByText(/Choose an existing local time/)).toBeVisible();
+    await date.fill('2025-11-02');
+    await time.fill('01:15:00');
+    await option(page, 'Repeated time', 'Second').click();
+    await expect(page.locator('.transit-clock')).toContainText('UTC−08:00');
+    await button(page, 'Birthplace time').click();
+    await expect(time).toHaveValue(/14:45/);
+    await button(page, 'Local time').click();
+    await expect(option(page, 'Repeated time', 'Second')).toHaveAttribute('aria-pressed', 'true');
+    await page.evaluate(() => {
+      Date.now = () => Date.parse('2025-01-01T04:30:00Z');
+    });
+    await button(page, 'Now').click();
+    await expect(date).toHaveValue('2024-12-31');
+    await fits(page);
+  });
 });

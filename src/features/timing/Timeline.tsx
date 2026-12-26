@@ -1,3 +1,4 @@
+import { ButtonRow } from '../../components/ButtonRow';
 import { ReturnTable, ReadingAtReturn, type Selection } from './ReturnTable';
 import { EventChart } from '../explore/EventChart';
 import type { LifeEvent } from '../birth/birth';
@@ -109,7 +110,10 @@ export function Timing({
   update?: (events: LifeEvent[]) => void;
 }) {
   const [note, write] = useState('');
-  const zone = data.site.zone;
+  const [birthClock, setBirthClock] = useViewOption('birthClock', false);
+  const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || data.site.zone;
+  const birthZone = Intl.DateTimeFormat('en', { timeZone: data.site.zone }).resolvedOptions().timeZone;
+  const zone = birthClock ? data.site.zone : localZone;
   const clock = useTransitClock(zone, useViewOption('transitAt', null));
   const { ms, start, inspect, setInspect } = clock;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -141,6 +145,18 @@ export function Timing({
         <h2 id="periods" tabIndex={-1} ref={heading}>
           Quick transits
         </h2>
+        {localZone !== birthZone && (
+          <ButtonRow
+            label="Time zone for transits"
+            items={['Local time', 'Birthplace time'] as const}
+            value={birthClock ? 'Birthplace time' : 'Local time'}
+            set={(value) => {
+              if (birthClock === (value === 'Birthplace time')) return;
+              clock.clearDraft();
+              setBirthClock(value === 'Birthplace time');
+            }}
+          />
+        )}
         <TransitControls clock={clock} />
         {live && (
           <QuickTransit
@@ -301,13 +317,14 @@ export function Timing({
         )}
       </section>
       <ReturnTable
+        zone={zone}
         birth={data}
         list={list}
         start={start}
         inspect={inspect}
         select={(row) => viewEvent(row.at, row)}
       />
-      {Number.isFinite(start) && <TransitFinder data={data} start={start} inspect={viewEvent} />}
+      {Number.isFinite(start) && <TransitFinder zone={zone} data={data} start={start} inspect={viewEvent} />}
       <section className="panel report">
         <label>
           Mahadasha lord

@@ -88,12 +88,14 @@ export function ReadingAtReturn({
 }
 
 export function ReturnTable({
+  zone,
   birth,
   list,
   start,
   inspect,
   select,
 }: {
+  zone: string;
   birth: Sky;
   list: Period[];
   start: number;
@@ -119,7 +121,6 @@ export function ReturnTable({
       fail(true);
     }
   }, [birth]);
-  const zone = birth.site.zone;
   const end = lifeEnd(birth);
   const date = (at: number) =>
     new Date(at).toLocaleDateString('en-GB', {
@@ -195,7 +196,7 @@ export function ReturnTable({
                     >
                       <th scope="row">
                         {wall.date.slice(0, 4)}
-                        <small>Age {ageAt(birth.at, at, zone)}</small>
+                        <small>Age {ageAt(birth.at, at, birth.site.zone)}</small>
                       </th>
                       <td>
                         <button

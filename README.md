@@ -70,7 +70,7 @@ In **Reports**, choose **Yogas and Doshas** for a printable copy of the matches,
 
 ## Privacy and portability
 
-Open **Quick transits** on Home for a live chart at the daily city. Tap a sign or an empty part of a house to make it H1, or use the arrows above the diagram. Tap a planet to see its details. **Asc** stays on the rising sign as you step through time. **Transit Lagna** returns H1 to that moving sign. **Now** resets the clock. In a birth chart, **Transits** also lets you follow the birth reference. Your choice of H1 survives a chart refresh and leaves the birth comparison table unchanged.
+Open **Quick transits** on Home for a live chart at the daily city. Tap a sign or an empty part of a house to make it H1, or use the arrows above the diagram. Tap a planet to see its details. **Asc** stays on the rising sign as you step through time. **Transit Lagna** returns H1 to that moving sign. **Now** resets the clock. In a birth chart, **Transits** uses your device’s local time by default. If the time zones differ, switch between **Local time** and **Birthplace time** to see the same instant on either clock. The finder, return timeline, period dates and new dated notes follow that choice. Transit houses still use the birthplace coordinates. **Transits** also lets you follow the birth reference. Your choice of H1 survives a chart refresh and leaves the birth comparison table unchanged.
 
 **Clear** resets the birth form. Use the trash button for a single saved chart or **Clear saved charts** to review the option to delete all.
 
