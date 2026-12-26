@@ -26,7 +26,7 @@ Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts
 | Summary | Birth chart highlights, all twelve houses, current periods, transits, Yogas and direct links to details |
 | Positions | Bhava Chalit, named profiles, sidereal and tropical coordinates, motion, Nakshatras, Padas, sign rulers and a sortable planet table |
 | Timing | [Saturn, Jupiter and nodal returns](docs/models.md) by year and age, nodal reversals, major periods and a live transit chart with year, month, week, day, hour and ten-minute controls. Six levels of Vimshottari Dasha, transits up to 366 days, Saturn phases, natal contacts, stations, Moon phases and upcoming global eclipses |
-| Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a seven-day Muhurta finder |
+| Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a 1–90 day Muhurta finder with activity presets, Tara Bala and Chandra Bala |
 | Analysis | Planetary and sign aspects, Chara Karakas, Arudha Padas, Navatara, Shadbala with six components, Bhava Bala, Yogas, Doshas and Ashtakavarga reductions |
 | Profile | House rulers, aspects, occupants, D9 placements and the chain of sign rulers |
 | Compare | House overlays, cross-chart aspects, shared Yogas, D1 and D9 placements, seventh houses, Tara Bala, Ashtakoota out of 36, ten Tamil Poruthams, a matching report and overlapping Mahadashas |

@@ -294,7 +294,7 @@ This inventory expands the 0.1 checklist. Unchecked items still need work. **Par
 Use feedback to prioritize improvements. Keep later work unnumbered until there is a clear reason to release it.
 
 - Refine mobile layouts, speed, accessibility, explanations and Hindi localisation. Expand regional festival calendars, reference material and alternate calculation conventions.
-- Add a Muhurta date-range search with activity presets, personal Tara Bala and Chandra Bala, custom filters and explanations for each candidate window.
+- [x] **Muhurta date-range search.** Search 1–90 sunrise dates with activity presets, personal Tara Bala and Chandra Bala, duration and period filters and reasons for each match.
 - Extend timing with Yogini, Ashtottari, Chara, Kalachakra, Narayana and other applicable Dasha systems. Explain eligibility for each.
 - Add specialist tools for Jaimini Karakas, Arudha and Upapada, special Lagnas, Upagrahas, KP, Prashna, Varshaphala, Tajika and Sudarshana Chakra.
 - Extend birth-time uncertainty checks into a Birth Time Explorer with candidate charts, transition timelines and event notes. Add further divisions and optional encrypted backups as needed.
