@@ -80,7 +80,11 @@ Calculations and city searches run locally. The browser loads static files from 
 
 **Refreshing Charts or Compare** restores the active chart, reading tab, comparison and chart selections when tab storage is available. Unsaved births stay separate from Saved. Reloading a live sky snapshot updates the time. Private sessions clear on reload. Open dialogs, unfinished forms and some tool filters reset. Print previews require you to opt back in to identifying fields.
 
-Saved charts live in IndexedDB. Clearing site data can remove them. **JSON is the restore format.** Single-chart exports include names and notes in plain text. Library backups can omit names, notes, events, tags and folders. Named layouts are opt-in. The private session under Saved uses memory until reload or exit. Downloads remain on disk. Hide details masks chart labels in the library and reading views. Use a private screen when entering data or opening detailed calculations. You can redact the optional fields, but birth times and locations remain sensitive. See [security and privacy](SECURITY.md).
+Saved charts live in IndexedDB. Clearing site data can remove them. **JSON is the restore format.** Single-chart exports include names and notes in plain text. Library backups can omit names, notes, events, tags and folders. Named layouts are opt-in.
+
+To protect a library file, open **Saved → Back up charts**, turn on **Encrypt backup** and enter a unique passphrase of at least 12 characters twice. Store it separately. Planets cannot recover a lost passphrase. Choose **Import JSON**, enter the passphrase, select **Unlock and preview**, then confirm which records to save. The 16 MB file limit includes encryption overhead.
+
+Encryption applies only to that download. The private session under Saved uses memory until reload or exit. Downloads remain on disk. Hide details masks chart labels in the library and reading views. Use a private screen when entering data or opening detailed calculations. You can redact the optional fields, but birth times and locations remain sensitive. See [security and privacy](SECURITY.md).
 
 ## Calculation scope
 
