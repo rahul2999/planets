@@ -2,6 +2,14 @@ import { expect, test } from 'vitest';
 import { kaliDays, meanElements, makaranda, bijaOptions } from '../../../src/astrology/makaranda';
 import { difference, norm, day } from '../../../src/astrology/sky';
 import { almanacEndings, darbhangaPositions } from '../../../src/astrology/panchangaChecks';
+import {
+  printedEnding,
+  printedClock,
+  printedInstant,
+  printedLongitude,
+  compareEnding,
+  comparePosition,
+} from '../../../src/astrology/printedEntry';
 import { traditionalEnd, traditionalLimbs } from '../../../src/astrology/traditionalCalendar';
 
 const dms = (d: number, m: number, s: number) => d + m / 60 + s / 3600;
@@ -60,20 +68,72 @@ test('compare end-of-day positions against separate Darbhanga rows', () => {
   for (const [k, i] of [2, 3, 4, 5, 6, 8].entries())
     expect(Math.abs(difference(longitudes[i], printed[k])) * 60).toBeLessThan(6);
 });
-test('ten almanac transitions keep their event identity and signed differences', () => {
+test('sixteen almanac transitions keep their event identity and signed differences', () => {
   const rows = almanacEndings('Tables', 'Burgess');
-  expect(rows).toHaveLength(10);
+  expect(rows).toHaveLength(16);
   expect(rows[1].reference).toBe(Date.parse('2025-01-30T08:35:00+05:30'));
-  expect(rows[5].reference).toBe(Date.parse('2026-07-30T18:08:24+05:30'));
+  expect(rows[2]).toMatchObject({ name: 'Vyatipata', reference: Date.parse('2025-01-30T20:22:36+05:30') });
+  expect(rows[3]).toMatchObject({ name: 'Bava', reference: Date.parse('2025-01-30T17:31:24+05:30') });
+  expect(rows[6]).toMatchObject({
+    name: 'Shukla Ashtami',
+    reference: Date.parse('2025-02-06T02:48:00+05:30'),
+  });
+  expect(rows[8]).toMatchObject({ name: 'Shukla', reference: Date.parse('2025-02-05T23:44:36+05:30') });
+  expect(rows[9]).toMatchObject({ name: 'Vishti', reference: Date.parse('2025-02-05T15:56:36+05:30') });
+  expect(rows[11].reference).toBe(Date.parse('2026-07-30T18:08:24+05:30'));
   for (const row of rows) {
     expect(row.name).toBe(row.expected);
-    expect(row.offset).toBeLessThan(-4);
+    expect(row.offset).toBeLessThan(row.date === '2025-02-05' ? -1 : -4);
     expect(row.offset).toBeGreaterThan(-22);
     expect(traditionalLimbs(row.end - 1000, 'Tables', 'Burgess')[row.key]).toBe(row.expected);
     expect(traditionalLimbs(row.end, 'Tables', 'Burgess')[row.key]).not.toBe(row.expected);
   }
   expect(almanacEndings('Tables', 'Original')[0].offset).toBeGreaterThan(3);
 });
+test('IST clock and elapsed time agree across a year boundary and beyond 60 ghatis', () => {
+  const date = '2025-12-31';
+  const clock = printedEnding(date, '06:00', { clock: '06:24:24', nextDay: true });
+  expect(clock?.reference).toBe(Date.UTC(2026, 0, 1, 0, 54, 24));
+  expect(printedEnding(date, '06:00', { ghati: 61, pala: 1 })).toEqual(clock);
+  expect(printedClock(Date.UTC(2026, 0, 1, 0, 54, 24), date)).toBe('06:24:24 +1');
+  expect(printedInstant('2024-02-29', '12:00')).toBe(Date.UTC(2024, 1, 29, 6, 30));
+  expect(printedInstant('2025-02-29', '12:00')).toBeUndefined();
+  expect(printedInstant('2025-01-30', '24:00')).toBeUndefined();
+  expect(printedEnding(date, '06:00', { clock: '01:00' })).toBeUndefined();
+  for (const [ghati, pala] of [
+    [-1, 0],
+    [0, 60],
+    [5.5, 0],
+    [120, 0],
+    [0, NaN],
+  ])
+    expect(printedEnding(date, '06:00', { ghati, pala })).toBeUndefined();
+});
+
+test('different events never produce a time difference', () => {
+  const entry = printedEnding('2025-01-30', '06:37', { ghati: 34, pala: 24 });
+  if (!entry) throw new Error('Missing example');
+  expect(compareEnding(entry, 'Yoga', 'Priti', 'Tables', 'Original')).toMatchObject({
+    name: 'Vyatipata',
+    offset: null,
+  });
+});
+
+test('printed signs start at Aries and position differences take the short path across zero', () => {
+  expect(printedLongitude(11, 29, 59, 59)).toBeCloseTo(360 - 1 / 3600);
+  for (const args of [
+    [-1, 0, 0, 0],
+    [12, 0, 0, 0],
+    [1, 30, 0, 0],
+    [0, 0, 60, 0],
+    [0, 0, 0, 60],
+    [0, 0, 0, NaN],
+  ] as const)
+    expect(printedLongitude(args[0], args[1], args[2], args[3])).toBeUndefined();
+  const venus = comparePosition(Date.parse('2025-01-31T00:00:00+05:30'), 5, 0, 'Tables', 'Mercury +16');
+  expect(venus.offset).toBeCloseTo((venus.computed - 360) * 60);
+});
+
 test('all four transitions advance at boundaries, including across midnight', () => {
   const at = Date.UTC(2000, 0, 1, 23, 59);
   for (const key of ['Tithi', 'Nakshatra', 'Yoga', 'Karana'] as const) {

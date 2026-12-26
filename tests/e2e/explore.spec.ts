@@ -398,9 +398,11 @@ test('inspect a traditional model and expand the intermediate values', async ({ 
   await expect(mercury).toContainText('-217.6′');
   await option(page, 'Mean motion · Bija', 'Mercury +16').click();
   await expect(mercury).toContainText('+0.4′');
-  await expect(
-    page.getByRole('region', { name: 'Tithi and Nakshatra endings' }).locator('tbody tr'),
-  ).toHaveCount(10);
+  const endings = page.getByRole('region', { name: 'Printed Panchanga endings' });
+  await expect(endings.locator('tbody tr')).toHaveCount(16);
+  await expect(endings.getByRole('row', { name: /Vyatipata/ })).toContainText('20:22:36');
+  await expect(endings.getByRole('row', { name: /Vishti/ })).toContainText('15:56:36');
+  await expect(endings.getByRole('row', { name: /Shukla Ashtami/ })).toContainText('02:48:00 +1');
   await fits(page);
   await option(page, 'Mean motion · Bija', 'Original').click();
   await page.getByText('Check the corrections').click();

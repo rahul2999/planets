@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { traditionalEnd } from '../../astrology/traditionalCalendar';
 import { darbhangaPositions, almanacEndings } from '../../astrology/panchangaChecks';
 import type { MandaMethod, Bija } from '../../astrology/makaranda';
+import { parts, printedClock } from '../../astrology/printedEntry';
 import { localClock } from '../../locations/step';
 import { Grid } from '../reports/ReportSections';
 
@@ -13,7 +14,7 @@ export function TraditionalCalendar({ at, zone, method, bija }: Options & { at: 
       <Grid
         title="Traditional Panchang"
         headers={['Part', 'At chart time', 'Ends · ' + zone]}
-        rows={(['Tithi', 'Nakshatra', 'Yoga', 'Karana'] as const).map((key) => {
+        rows={parts.map((key) => {
           const { name, end } = traditionalEnd(at, key, method, bija);
           const local = localClock(end, zone);
           return [key, name, local.date + ' · ' + local.time.slice(0, 5)];
@@ -28,7 +29,6 @@ export function TraditionalCalendar({ at, zone, method, bija }: Options & { at: 
 }
 
 const signed = (n: number) => (n > 0 ? '+' : '') + n.toFixed(1);
-const clock = (ms: number) => localClock(Math.round(ms / 60000) * 60000, 'Asia/Kolkata').time.slice(0, 5);
 function RegionalExamples({ method, bija }: Options) {
   const endings = almanacEndings(method, bija);
   return (
@@ -52,19 +52,20 @@ function RegionalExamples({ method, bija }: Options) {
         (′) means an arcminute.
       </p>
       <Grid
-        title="Tithi and Nakshatra endings"
-        headers={['Date', 'Printed event', 'IST', 'Difference']}
+        title="Printed Panchanga endings"
+        headers={['Date', 'Printed event', 'Printed IST', 'Calculated IST', 'Difference']}
         rows={endings.map((r) => [
           r.date + ' · ' + r.key,
           r.expected,
-          clock(r.reference),
+          printedClock(r.reference, r.date),
+          printedClock(r.end, r.date),
           r.offset === null ? 'Found ' + r.name : signed(r.offset) + ' min',
         ])}
       />
       <p>
-        2025 · Darbhanga University Panchang. 2026 · Maithili Panchang, Patna. The printed clock uses Indian
-        Standard Time. Nakshatra times use the printed sunrise and elapsed ghatis. A match on one date does
-        not establish agreement across editions.
+        2025 · Darbhanga University Panchang. 2026 · Maithili Panchang, Patna. All times use Indian Standard
+        Time. +1 means the following day. For Nakshatra, Yoga and Karana, add the printed ghatis and palas to
+        sunrise. Comparisons apply only to these dates.
       </p>
     </>
   );
