@@ -273,6 +273,43 @@ test('quick transits move a chart without changing the birth date', async ({ pag
   await expect(page.locator('.summary')).toContainText('Swati');
 });
 
+test('keep a transit house through time changes and reload without moving birth houses', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await button(page, 'Transits').click();
+  await page.getByLabel('Explore date').fill('2024-01-31');
+  await page.getByLabel('Transit time').fill('23:10:00');
+  const chart = page.getByRole('figure', { name: 'Transit chart' });
+  const first = chart.locator('.transit-first');
+  const table = page.getByRole('region', { name: 'Transits compared with birth' });
+  const before = await table.innerText();
+  await expect(first).toHaveText('H1 · Virgo');
+  await option(page, 'Transit chart houses', 'Birth · Gemini').tap();
+  await expect(first).toHaveText('H1 · Gemini');
+  // Rahu occupies the centre, so tap the clear left side of the diamond.
+  const target = chart.locator('.house-hit[data-sign="11"]');
+  const box = await target.boundingBox();
+  if (!box) throw new Error('Missing Pisces house');
+  await target.tap({ position: { x: box.width * 0.24, y: box.height / 2 } });
+  await expect(first).toHaveText('H1 · Pisces');
+  await button(page, 'Next sign for house 1').press('Enter');
+  await expect(first).toHaveText('H1 · Aries');
+  await button(page, 'Previous sign for house 1').press('Space');
+  await expect(first).toHaveText('H1 · Pisces');
+  expect(await table.innerText()).toBe(before);
+  await page.getByLabel('Transit time').fill('02:10:00');
+  await expect(first).toHaveText('H1 · Pisces');
+  await page.reload();
+  await expect(first).toHaveText('H1 · Pisces');
+  await expect(chart.locator('.asc-marker')).toHaveCount(1);
+  await fits(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await option(page, 'Transit chart houses', 'Transit Lagna').click();
+  await expect(chart.locator('.sign-tag').first()).toHaveClass(/asc-marker/);
+  await button(page, 'Charts').click();
+  await expect(page.getByLabel('D1 first house or Rashi')).toHaveValue('2');
+  await fits(page);
+});
+
 test('a return opens the selected chart, then restores its row and date', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   await button(page, 'Timing').click();

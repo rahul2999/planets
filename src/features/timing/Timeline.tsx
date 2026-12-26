@@ -127,6 +127,7 @@ export function Timing({
   const live = Number.isFinite(ms) ? sky(ms, data.site, data.settings) : null;
   const [filter, byPlanet] = useState('');
   const matrix = bindus(data);
+  const houses = useViewOption('transitBase', 'Transit Lagna');
   const [origin, setOrigin] = useViewOption('transitOrigin', -1);
   const reference = origin < 0 ? data.asc : data.longitudes[origin];
   const saturn =
@@ -146,6 +147,7 @@ export function Timing({
             key={selected?.at ?? 'clock'}
             live={live}
             reference={reference}
+            houses={houses}
             initial={selected?.hit?.body ?? (selected ? target?.lord : 1)}
           />
         )}

@@ -106,6 +106,39 @@ test('chart language, larger text and the uneven layout survive a reload', async
   await expect(page.locator('#view-D9 h2')).toContainText('Navamsha');
 });
 
+test('tap a house in standalone Quick transits and keep the real ascendant', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 790 });
+  await button(page, 'Quick transits').tap();
+  const dialog = page.getByRole('dialog', { name: 'Quick transits' });
+  await dialog.getByLabel('Explore date').fill('2024-02-29');
+  await dialog.getByLabel('Transit time').fill('12:00:00');
+  const chart = dialog.getByRole('figure', { name: 'Transit chart' });
+  const first = chart.locator('.transit-first strong');
+  const asc = chart.locator('.asc-marker');
+  await expect(chart.locator('.house-hit')).toHaveCount(12);
+  await expect(asc).toHaveText('Asc · 3');
+  await expect(first).toHaveText('H1 · Gemini');
+  await expect(chart.locator('figcaption')).toContainText(/Moon.*H5/);
+  const diagram = chart.locator('.kundli');
+  const before = await diagram.boundingBox();
+  await chart.locator('.house-hit[data-sign="8"]').tap();
+  expect(await diagram.boundingBox()).toEqual(before);
+  await expect(first).toHaveText('H1 · Sagittarius');
+  await expect(chart.locator('.sign-tag').first()).toHaveText('H1 · 9');
+  await expect(asc).toHaveText('Asc · 3');
+  await expect(chart.locator('figcaption')).toContainText(/Moon.*H11/);
+  await expect(chart.locator('figcaption')).toContainText(/Lagna · .*H7/);
+  await chart.locator('.marker.Sun').tap();
+  await expect(chart.locator('figcaption')).toContainText(/Sun.*H3/);
+  await expect(first).toHaveText('H1 · Sagittarius');
+  await dialog.getByRole('button', { name: 'Next year', exact: true }).tap();
+  await expect(first).toHaveText('H1 · Sagittarius');
+  await button(page, 'Transit Lagna').tap();
+  await expect(chart.locator('.sign-tag').first()).toHaveClass(/asc-marker/);
+  await expect(dialog.getByLabel('Explore date')).toHaveValue('2025-02-28');
+  await fits(page);
+});
+
 test('standalone sky transits and Clear leave saved charts alone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 790 });
   const date = page.getByLabel('Birth date');

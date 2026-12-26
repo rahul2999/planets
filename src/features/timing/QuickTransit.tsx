@@ -1,3 +1,5 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import type { TransitBase } from '../../app/chartReload';
 import { useEffect, useState } from 'react';
 import { ButtonRow } from '../../components/ButtonRow';
 import { TimeSteps } from '../../components/TimeSteps';
@@ -5,7 +7,7 @@ import { localClock, type LocalClock } from '../../locations/step';
 import { resolveWall, utcLabel } from '../../locations/time';
 import { chartFor } from '../../astrology/varga';
 import { position, planets, nakshatraLabel, type Sky } from '../../astrology/sky';
-import { signOf } from '../../astrology/placements';
+import { signOf, house } from '../../astrology/placements';
 import { signs } from '../../astrology/chart';
 import { readFrom } from '../charts/reference';
 import { Kundli } from '../charts/Kundli';
@@ -95,38 +97,77 @@ export function TransitControls({ clock }: { clock: ReturnType<typeof useTransit
 export function QuickTransit({
   live,
   reference,
+  houses,
   label = 'Transit chart',
   initial = 1,
 }: {
   live: Sky;
   reference?: number;
+  houses?: readonly [TransitBase, (base: TransitBase) => void];
   label?: string;
   initial?: number;
 }) {
   const [selected, select] = useState(initial);
-  const [base, choose] = useState('Transit Lagna');
+  const base = houses?.[0] ?? 'Transit Lagna';
   const sky = chartFor(live, 'D1');
-  const chart = readFrom(
-    sky,
-    reference === undefined || base === 'Transit Lagna' ? sky.ascendant : signOf(reference),
-  );
+  const first =
+    typeof base === 'number'
+      ? base
+      : base === 'Birth reference' && reference !== undefined
+        ? signOf(reference)
+        : sky.ascendant;
+  const chart = readFrom(sky, first);
   const body = chart.bodies[selected];
   const star = nakshatraLabel(live.longitudes[selected]);
   return (
     <>
-      {reference !== undefined && (
+      {houses && reference !== undefined && (
         <ButtonRow
           label="Transit chart houses"
-          items={['Transit Lagna', 'Birth reference']}
-          value={base}
-          set={choose}
+          items={['Transit Lagna', 'Birth reference'] as const}
+          value={typeof base === 'string' ? base : undefined}
+          set={houses[1]}
           display={(x) => (x === 'Transit Lagna' ? x : 'Birth · ' + signs[signOf(reference)])}
         />
       )}
       <figure aria-label={label} className="quick-transit">
+        {houses && (
+          <div className="transit-first">
+            {reference === undefined && (
+              <button
+                type="button"
+                className="transit-lagna"
+                aria-pressed={base === 'Transit Lagna'}
+                onClick={() => houses[1]('Transit Lagna')}
+              >
+                Transit Lagna
+              </button>
+            )}
+            <div>
+              <button
+                type="button"
+                className="icon"
+                aria-label="Previous sign for house 1"
+                onClick={() => houses[1]((first + 11) % 12)}
+              >
+                <ChevronLeft />
+              </button>
+              <strong aria-live="polite">H1 · {signs[first]}</strong>
+              <button
+                type="button"
+                className="icon"
+                aria-label="Next sign for house 1"
+                onClick={() => houses[1]((first + 1) % 12)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
+          </div>
+        )}
         <Kundli
           {...chart}
           selected={body}
+          onReference={houses?.[1]}
           onSelect={(p) => select(chart.bodies.indexOf(p))}
           south={false}
           east={false}
@@ -140,7 +181,15 @@ export function QuickTransit({
           <small>{star}</small>
           <small>
             Lagna · {position(live.asc)} · {nakshatraLabel(live.asc)}
+            {first !== sky.ascendant && ' · H' + house(sky.ascendant, first)}
           </small>
+          {houses && (
+            <small>
+              {typeof base === 'number'
+                ? 'Use Transit Lagna to follow the rising sign.'
+                : 'Tap a house to make it H1.'}
+            </small>
+          )}
         </figcaption>
       </figure>
     </>
