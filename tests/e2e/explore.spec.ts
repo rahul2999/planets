@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { start, button, fits, option } from './setup';
 test.beforeEach(start);
@@ -412,5 +413,59 @@ test('inspect a traditional model and expand the intermediate values', async ({ 
   await option(page, 'Manda correction', 'Epicycles').click();
   expect(await mars.innerText()).toEqual(old);
   await expect(page.getByRole('region', { name: 'Three stages' }).locator('tbody tr')).toHaveCount(7);
+  await fits(page);
+});
+test('check a printed event or position in IST without using the birth chart', async ({ page }) => {
+  await option(page, 'Advanced tool', 'Ephemeris').click();
+  await button(page, 'Surya Siddhanta · Makaranda').click();
+  await page.getByText('Compare printed Panchangas').click();
+  const choose = (name: string) => option(page, 'Panchanga comparison', name).click();
+  await option(page, 'Filter printed endings', 'Yoga').click();
+  await expect(
+    page.getByRole('region', { name: 'Printed Panchanga endings' }).locator('tbody tr'),
+  ).toHaveCount(2);
+  await choose('End time');
+  await button(page, 'Use Darbhanga Tithi example').click();
+  const result = page.getByRole('region', { name: /Shukla Ashtami · 02:48:00 \+1 IST/ });
+  await expect(result.locator('tbody tr')).toHaveCount(4);
+  await expect(result).toContainText('-5.8 min');
+  await option(page, 'End date', 'Same day').click();
+  await expect(result).toHaveCount(0);
+  await option(page, 'End date', 'Next day').click();
+  await option(page, 'Printed name', 'Shukla Navami').click();
+  await expect(page.getByRole('region', { name: /Shukla Navami ·/ })).toContainText('Found Shukla Ashtami');
+  await option(page, 'Printed part', 'Karana').click();
+  await button(page, 'Use Darbhanga Karana example').click();
+  const pala = page.getByLabel('Pala', { exact: true });
+  const ending = page.getByRole('region', { name: 'Vishti · 15:56:36 IST' });
+  await expect(ending).toContainText('-6.6 min');
+  await pala.fill('60');
+  await expect(ending).toHaveCount(0);
+  await pala.fill('29');
+  await page.getByLabel('Edition and page (optional)').fill('Test page 1');
+  const dl = page.waitForEvent('download');
+  await button(page, 'Export check as JSON').click();
+  const record = JSON.parse(await readFile(await (await dl).path(), 'utf8'));
+  expect(record).toMatchObject({
+    source: 'Test page 1',
+    entry: { date: '2025-02-05', rise: '06:33', name: 'Vishti', time: { ghati: 23, pala: 29 } },
+  });
+  expect(JSON.stringify(record)).not.toMatch(/New Delhi|2000-01-01/);
+  await fits(page);
+  await choose('Position');
+  await button(page, 'Use Darbhanga Mercury example').click();
+  const mercury = page.getByRole('region', { name: /Mercury · .*00:00:00 \+1 IST/ });
+  await expect(mercury.locator('tbody tr')).toHaveCount(6);
+  await expect(mercury).toContainText('+0.4′');
+  await page.getByLabel('Degrees', { exact: true }).fill('30');
+  await expect(mercury).toHaveCount(0);
+  await page.getByLabel('Degrees', { exact: true }).fill('14');
+  await option(page, 'Position time', 'IST clock').click();
+  await page.getByLabel('Position · IST').fill('00:00:00');
+  await expect(page.getByRole('region', { name: /Mercury · .*00:00:00 IST/ })).not.toContainText('+0.4′');
+  await fits(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await choose('End time');
+  await expect(ending).toBeVisible();
   await fits(page);
 });

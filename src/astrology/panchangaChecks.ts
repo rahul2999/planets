@@ -13,7 +13,7 @@ import {
 // Darbhanga University Panchang, Magha Shukla 2025. End-of-day IST.
 // Transcribed from the printed sign, degree, minute and second columns.
 // Keep only the legible rows. Each tuple begins with the Planets body index.
-const printed = [
+export const printedPositions = [
   [0, 9, 16, 43, 6],
   [2, 2, 27, 9, 20],
   [3, 9, 14, 30, 23],
@@ -26,7 +26,7 @@ const printed = [
 export function darbhangaPositions(method: MandaMethod, bija: Bija) {
   const midnight = printedInstant('2025-01-30', '00:00');
   if (midnight === undefined) throw new Error('Invalid printed date');
-  return printed.map(([body, sign, degrees, minutes, seconds]) => {
+  return printedPositions.map(([body, sign, degrees, minutes, seconds]) => {
     const reference = printedLongitude(sign, degrees, minutes, seconds);
     if (reference === undefined) throw new Error('Invalid printed position');
     return comparePosition(midnight + day, body, reference, method, bija);

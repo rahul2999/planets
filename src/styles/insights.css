@@ -151,3 +151,11 @@
 .cycle-filters button:nth-child(n+4){grid-column:span 3}
 .cycle-filters button[aria-pressed=true]{background:var(--action);color:var(--contrast)}
 .return-table .text-btn{white-space:normal}
+
+.explore .page-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 126px), 1fr));
+  gap: 8px;
+}
+.page-inputs input { width: 100%; min-width: 0; }
+.explore .page-inputs.angle { grid-template-columns: repeat(3,minmax(0,1fr)); }

@@ -1,4 +1,4 @@
-import { kaliDays, makaranda, type Bija, type MandaMethod } from './makaranda';
+import { bijaOptions, kaliDays, makaranda, type Bija, type MandaMethod } from './makaranda';
 import { day, difference, planets } from './sky';
 import { traditionalEnd } from './traditionalCalendar';
 
@@ -64,6 +64,21 @@ export function compareEnding(
 export function printedLongitude(sign: number, degrees: number, minutes: number, seconds: number) {
   if (within(sign, 12) && within(degrees, 30) && within(minutes, 60) && within(seconds, 60))
     return 30 * sign + degrees + minutes / 60 + seconds / 3600;
+}
+
+// Only show combinations that can change the requested quantity. Mercury's
+// alternative sign has no effect on any other body or on a Panchanga ending.
+export function distinctCorrections(body?: string) {
+  const nodes = body === 'Rahu' || body === 'Ketu';
+  const sameBija = body === 'Sun' || body === 'Mars';
+  const methods: MandaMethod[] = nodes ? ['Tables'] : ['Tables', 'Epicycles'];
+  const options = bijaOptions.slice(0, sameBija ? 1 : body === 'Mercury' ? 3 : 2);
+  return methods.flatMap((method) =>
+    options.map((bija) => {
+      const label = [nodes ? '' : method, sameBija ? '' : bija].filter(Boolean).join(' · ');
+      return { method, bija, label };
+    }),
+  );
 }
 
 export function comparePosition(

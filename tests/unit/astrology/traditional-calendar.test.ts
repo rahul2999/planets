@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { kaliDays, meanElements, makaranda, bijaOptions } from '../../../src/astrology/makaranda';
-import { difference, norm, day } from '../../../src/astrology/sky';
+import { limbNames, limbs } from '../../../src/astrology/calendar';
+import { planets, difference, norm, day } from '../../../src/astrology/sky';
 import { almanacEndings, darbhangaPositions } from '../../../src/astrology/panchangaChecks';
 import {
   printedEnding,
@@ -9,6 +10,7 @@ import {
   printedLongitude,
   compareEnding,
   comparePosition,
+  distinctCorrections,
 } from '../../../src/astrology/printedEntry';
 import { traditionalEnd, traditionalLimbs } from '../../../src/astrology/traditionalCalendar';
 
@@ -132,6 +134,29 @@ test('printed signs start at Aries and position differences take the short path 
     expect(printedLongitude(args[0], args[1], args[2], args[3])).toBeUndefined();
   const venus = comparePosition(Date.parse('2025-01-31T00:00:00+05:30'), 5, 0, 'Tables', 'Mercury +16');
   expect(venus.offset).toBeCloseTo((venus.computed - 360) * 60);
+});
+
+test('printed names cover the full cycle and match the calculation order', () => {
+  for (const key of ['Tithi', 'Nakshatra', 'Yoga', 'Karana'] as const) {
+    const names = new Set(Array.from({ length: 360 }, (_, n) => limbs(0, n)[key]));
+    expect([...names]).toEqual(limbNames[key]);
+  }
+  expect(limbNames.Tithi[14]).toBe('Shukla Purnima');
+  expect(limbNames.Tithi[29]).toBe('Krishna Amavasya');
+});
+
+test('the compact comparison covers every distinct correction without duplicate rows', () => {
+  const at = Date.UTC(2025, 0, 30);
+  const all = distinctCorrections('Mercury');
+  expect(all).toHaveLength(6);
+  expect(distinctCorrections()).toHaveLength(4);
+  for (const [i, body] of planets.entries()) {
+    const compact = distinctCorrections(body);
+    const calculate = ({ method, bija }: (typeof all)[number]) =>
+      comparePosition(at, i, 0, method, bija).computed;
+    expect(new Set(compact.map(calculate))).toEqual(new Set(all.map(calculate)));
+    expect(compact).toHaveLength([2, 4, 2, 6, 4, 4, 4, 2, 2][i]);
+  }
 });
 
 test('all four transitions advance at boundaries, including across midnight', () => {
