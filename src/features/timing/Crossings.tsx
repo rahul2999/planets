@@ -22,7 +22,7 @@ export function Crossings({
   planet: string;
   data: Sky;
   zone: string;
-  inspect: (at: number) => void;
+  inspect: (at: number, title: string) => void;
 }) {
   const [marker, setMarker] = useState(13);
   const [kind, choose] = useState('All');
@@ -68,10 +68,10 @@ export function Crossings({
     minute: '2-digit',
     second: '2-digit',
   });
-  function moment(at: number, label: string) {
+  function moment(at: number, label: string, prefix = '') {
     const { date, time } = localClock(at, zone);
     return (
-      <button type="button" disabled={date > '2100-12-31'} onClick={() => inspect(at)}>
+      <button type="button" disabled={date > '2100-12-31'} onClick={() => inspect(at, prefix + label)}>
         <span>{label}</span>
         <small>
           {format.format(at)} · {utcLabel(date, time, Math.floor(at / 1000) * 1000)}
@@ -270,10 +270,12 @@ export function Crossings({
                     {moment(
                       row.at,
                       row.active ? 'Active at start' : mode === 'Sky Yogas' ? 'Forms' : 'Enters',
+                      row.body + ' · ' + row.label + ' · ',
                     )}
                     {moment(
                       row.until,
                       row.continues ? 'Still active at end' : mode === 'Sky Yogas' ? 'Ends' : 'Leaves',
+                      row.body + ' · ' + row.label + ' · ',
                     )}
                   </>
                 ) : (
