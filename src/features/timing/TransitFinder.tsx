@@ -1,3 +1,5 @@
+import { Crossings } from './Crossings';
+import { ButtonRow } from '../../components/ButtonRow';
 import { useEffect, useState } from 'react';
 import { planets, type Sky } from '../../astrology/sky';
 import type { saturnCycles, retrogrades, Transit } from '../../astrology/transits';
@@ -26,6 +28,7 @@ export function TransitFinder({
   const [error, setError] = useState(false);
   const [days, span] = useState<31 | 90 | 366>(31);
   const [planet, setPlanet] = useState('');
+  const [mode, setMode] = useState('Overview');
   const [kind, setKind] = useState('');
   useEffect(() => {
     setResults(undefined);
@@ -67,6 +70,7 @@ export function TransitFinder({
         Next {days} days from {format(start)} in {zone}. Select an event to see the sky and Dasha at that
         moment.
       </p>
+      <ButtonRow label="Transit search" items={['Overview', 'Padas']} value={mode} set={setMode} />
       <div className="fields">
         <label>
           Search length
@@ -87,17 +91,21 @@ export function TransitFinder({
             ))}
           </select>
         </label>
-        <label>
-          Event type
-          <select value={kind} onChange={(e) => setKind(e.target.value)}>
-            <option value="">All events</option>
-            {['Sign', 'Nakshatra', 'Station', 'Natal contact', 'Lunar phase', 'Conjunction'].map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-        </label>
+        {mode === 'Overview' && (
+          <label>
+            Event type
+            <select value={kind} onChange={(e) => setKind(e.target.value)}>
+              <option value="">All events</option>
+              {['Sign', 'Nakshatra', 'Station', 'Natal contact', 'Lunar phase', 'Conjunction'].map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
-      {error ? (
+      {mode !== 'Overview' ? (
+        <Crossings start={start} days={days} planet={planet} zone={zone} data={data} inspect={inspect} />
+      ) : error ? (
         <p role="alert">Transit search is unavailable. Try reloading the site.</p>
       ) : !filtered ? (
         <p role="status">Finding events…</p>

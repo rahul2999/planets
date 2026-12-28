@@ -165,3 +165,36 @@ test('compare birth times without overwriting an uncertain birth', async ({ page
   await button(page, 'Show details').click();
   await expect(page.getByText(/16:00.*19:00/).first()).toBeVisible();
 });
+test.describe('transit crossings', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+  test('finds repeated Padas and inspects the same local instant', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.getByLabel('Birth date').fill('2000-01-01');
+    await page.getByLabel('Birth time').fill('17:30');
+    await page.getByLabel('Birthplace').fill('New Delhi');
+    await page.locator('.suggestions button').first().click();
+    await button(page, 'Calculate chart').click();
+    await button(page, 'Transits').click();
+    const date = page.getByLabel('Explore date');
+    await date.fill('2025-03-01');
+    await page.getByLabel('Transit time').fill('00:00:00');
+    await option(page, 'Transit search', 'Padas').click();
+    await page.getByLabel('Search length').selectOption('90');
+    await page.getByLabel('Transiting planet').selectOption('Mercury');
+    await page.getByLabel('Entering Nakshatra').selectOption('Uttara Bhadrapada');
+    await option(page, 'Entering Pada', '3').click();
+    const list = page.getByRole('region', { name: 'Transit crossings' });
+    await expect(list.getByRole('button')).toHaveCount(3);
+    const backwards = list.getByRole('button', { name: /4 → 3 · Retrograde/ });
+    await expect(backwards).toContainText('20 Mar 2025');
+    const time = (await backwards.locator('small').innerText()).match(/\d\d:\d\d:\d\d/)?.[0];
+    await fits(page);
+    await backwards.click();
+    await expect(date).toHaveValue('2025-03-20');
+    expect(await page.getByLabel('Transit time').inputValue()).toBe(time);
+    await button(page, 'Back to search date').click();
+    await expect(date).toHaveValue('2025-03-01');
+    await page.setViewportSize({ width: 1280, height: 860 });
+    await fits(page);
+  });
+});

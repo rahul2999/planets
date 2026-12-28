@@ -17,7 +17,7 @@ test('Mercury revisits Uttara Bhadrapada across both stations', () => {
     Date.UTC(2025, 2, 20, 21, 50, 53),
     Date.UTC(2025, 3, 24, 13, 43, 44),
   ];
-  hits.forEach((hit, i) => expect(Math.abs(hit.at - reference[i])).toBeLessThan(120000));
+  for (const [i, hit] of hits.entries()) expect(Math.abs(hit.at - reference[i])).toBeLessThan(120000);
   // Published 2025 Budha Pada Gochar times in Redmond (UTC−7).
   // Compare longitude because a slow planet amplifies small angular differences.
   for (const t of [
