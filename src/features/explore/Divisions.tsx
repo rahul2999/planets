@@ -81,6 +81,7 @@ export function Divisions({ data }: { data: Sky }) {
                 <Choice
                   buttons
                   label="Division method"
+                  display={(v) => (id === 'D3' && v === 'Cyclic' ? 'Cyclic · Parivritti' : v)}
                   value={mode}
                   set={change}
                   items={['Standard', ...(variants[id] ?? [])]}
