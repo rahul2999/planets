@@ -176,6 +176,28 @@ test.describe('transit crossings', () => {
     await button(page, 'Calculate chart').click();
     await button(page, 'Transits').click();
   });
+  test('finds moving exchanges by either planet and opens the beginning and end', async ({ page }) => {
+    const date = page.getByLabel('Explore date');
+    await date.fill('2025-01-01');
+    await page.getByLabel('Transit time').fill('00:00:00');
+    await option(page, 'Transit search', 'Sky Yogas').click();
+    await option(page, 'Moving Yoga', 'Parivartana').click();
+    await page.getByLabel('Transiting planet').selectOption('Mars');
+    const list = page.getByRole('region', { name: 'Transit crossings' });
+    await expect(list).toContainText('Moon + Mars · Parivartana · Aries / Cancer');
+    await fits(page);
+    await list.getByRole('button', { name: /Forms/ }).first().click();
+    await expect(date).toHaveValue('2025-01-07');
+    await button(page, 'Back to search date').click();
+    await page.getByLabel('Transiting planet').selectOption('Moon');
+    await list.getByRole('button', { name: /Ends/ }).first().click();
+    await expect(date).toHaveValue('2025-01-09');
+    await button(page, 'Back to search date').click();
+    await option(page, 'Moving Yoga', 'Gaja Kesari').click();
+    await expect(list).toContainText('Moon + Jupiter');
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await fits(page);
+  });
   test('distinguishes an exaltation visit from the exact peak', async ({ page }) => {
     const date = page.getByLabel('Explore date');
     await date.fill('2024-04-01');
