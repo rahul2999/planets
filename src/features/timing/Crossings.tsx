@@ -110,6 +110,50 @@ export function Crossings({
           </div>
           <p>Each Nakshatra has four Padas of 3°20′. The arrow points to the new Pada.</p>
         </>
+      ) : mode === 'Sky Yogas' ? (
+        <>
+          <ButtonRow
+            label="Moving Yoga"
+            items={['All', 'Parivartana', 'Gaja Kesari', 'Budha Aditya', 'Chandra Mangala']}
+            value={kind}
+            set={(k) => {
+              choose(k);
+              more(50);
+            }}
+          />
+          <p>
+            These combinations use only the moving sky from Sun through Saturn. For birth chart contacts,
+            choose Overview → Natal contact.
+          </p>
+          {planet === 'Rahu' || planet === 'Ketu' ? (
+            <p>Choose a classical planet or All planets for these rules.</p>
+          ) : null}
+          <details open>
+            <summary>Sign rules</summary>
+            {(kind === 'All' || kind === 'Parivartana') && (
+              <p>
+                <strong>Parivartana</strong> · Each planet occupies a sign ruled by the other. Signs follow
+                the order of the planets shown.
+              </p>
+            )}
+            {(kind === 'All' || kind === 'Gaja Kesari') && (
+              <p>
+                <strong>Gaja Kesari</strong> · Jupiter is in the first, fourth, seventh or tenth sign counted
+                from the Moon.
+              </p>
+            )}
+            {(kind === 'All' || kind === 'Budha Aditya') && (
+              <p>
+                <strong>Budha Aditya</strong> · The Sun and Mercury share a sign.
+              </p>
+            )}
+            {(kind === 'All' || kind === 'Chandra Mangala') && (
+              <p>
+                <strong>Chandra Mangala</strong> · The Moon and Mars share a sign.
+              </p>
+            )}
+          </details>
+        </>
       ) : mode === 'Conditions' ? (
         <>
           <ButtonRow
@@ -186,8 +230,14 @@ export function Crossings({
                     <strong>
                       {row.body} · {row.label}
                     </strong>
-                    {moment(row.at, row.active ? 'Active at start' : 'Enters')}
-                    {moment(row.until, row.continues ? 'Still active at end' : 'Leaves')}
+                    {moment(
+                      row.at,
+                      row.active ? 'Active at start' : mode === 'Sky Yogas' ? 'Forms' : 'Enters',
+                    )}
+                    {moment(
+                      row.until,
+                      row.continues ? 'Still active at end' : mode === 'Sky Yogas' ? 'Ends' : 'Leaves',
+                    )}
                   </>
                 ) : (
                   moment(row.at, row.body + ' · ' + row.label)

@@ -62,6 +62,12 @@ Combustion uses the chart's longitude-separation convention, with smaller limits
 
 Vargottama compares the moving D1 and standard D9 signs of all nine grahas. See Brihat Jataka I.14. A change from a dual sign's final ninth to a movable sign's first ninth starts a separate row even when the signs still match across divisions. [Reference tests](../tests/unit/astrology/conditionVisits.test.ts) check the April 2024 Sun, Moon and Mercury against independent Lahiri values.
 
+### Sky Yogas
+
+Transits → Transit finder → Sky Yogas uses moving signs only. [The search](../src/astrology/yogaVisits.ts) checks all 21 distinct pairs from Sun through Saturn for mutual sign rulership (Parivartana, Phaladipika VI.32–34). It also applies the sign rules for Gaja Kesari, Budha Aditya and Chandra Mangala in the [Yoga index](yoga-index.md). The rules identify a configuration. They do not assess its strength or predict a personal outcome.
+
+Only a change of sign by a participant can open or close a window. Filtering by either planet returns the same interval. [Regression tests](../tests/unit/astrology/yogaVisits.test.ts) compare independent Moshier/Lahiri ingresses in 2025, including overlapping Moon–Mars and Jupiter–Venus exchanges. The usual sampling and clipping limits apply.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

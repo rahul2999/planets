@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Find mutual sign exchanges and three Yogas in the moving sky. Open the chart when each combination forms or ends.
+
+## Planetary conditions
+
 - Find exaltation and debilitation dates, exact peak degrees, combustion and D1–D9 Vargottama in Transits.
 
 ## Sensitive crossings
