@@ -176,6 +176,27 @@ test.describe('transit crossings', () => {
     await button(page, 'Calculate chart').click();
     await button(page, 'Transits').click();
   });
+  test('distinguishes an exaltation visit from the exact peak', async ({ page }) => {
+    const date = page.getByLabel('Explore date');
+    await date.fill('2024-04-01');
+    await page.getByLabel('Transit time').fill('00:00:00');
+    await option(page, 'Transit search', 'Conditions').click();
+    await page.getByLabel('Transiting planet').selectOption('Sun');
+    await option(page, 'Planetary condition', 'Exaltation').click();
+    const list = page.getByRole('region', { name: 'Transit crossings' });
+    await expect(list).toContainText('Sun · Exaltation · Aries');
+    await expect(list).toContainText('Still active at end');
+    await fits(page);
+    await list.getByRole('button', { name: /Exaltation degree/ }).click();
+    await expect(date).toHaveValue('2024-04-23');
+    await button(page, 'Back to search date').click();
+    await option(page, 'Planetary condition', 'Combustion').click();
+    await expect(page.getByText(/No results. Try another planet/)).toBeVisible();
+    await page.getByLabel('Transiting planet').selectOption('Mercury');
+    await expect(list).toContainText('Mercury · Combustion');
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await fits(page);
+  });
   test('inspects both ends of a Gandanta visit and a Bhrigu Bindu contact', async ({ page }) => {
     const date = page.getByLabel('Explore date');
     await date.fill('2024-04-10');

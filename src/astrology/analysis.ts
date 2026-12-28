@@ -3,9 +3,17 @@ import { signs } from './chart';
 import { difference, lords, planets, type Sky } from './sky';
 import { divide } from './varga';
 
-import { angular, relative, exalted, signOf, house, dignity } from './placements';
+import {
+  peakDegrees,
+  combustionLimit,
+  angular,
+  relative,
+  exalted,
+  signOf,
+  house,
+  dignity,
+} from './placements';
 export { relative, signOf, house, dignity } from './placements';
-const exaltation = [10, 33, 298, 165, 95, 357, 200];
 export function conditions(data: Sky) {
   const positions = relative(data);
   const lagna = signOf(data.asc);
@@ -16,7 +24,7 @@ export function conditions(data: Sky) {
       (n) => ((houses[i] + n - 2) % 12) + 1,
     );
     const conjunction = positions.flatMap((s, j) => (s === sign && j !== i ? [planets[j]] : []));
-    const combustion = [0, 12, 17, data.speed[i] < 0 ? 12 : 14, 11, data.speed[i] < 0 ? 8 : 10, 15][i];
+    const combustion = combustionLimit(i, data.speed[i] < 0);
     return {
       name: planets[i],
       dignity: dignity(i, sign) || signs[sign] + ' · ' + planets[lords[sign]],
@@ -25,7 +33,7 @@ export function conditions(data: Sky) {
       house: houses[i],
       combust: Math.abs(difference(v, data.longitudes[0])) < combustion,
       vargottama: sign === signOf(divide(v, 'D9')),
-      uccha: 60 - Math.abs(difference(v, exaltation[i])) / 3,
+      uccha: 60 - Math.abs(difference(v, peakDegrees[i])) / 3,
       natural: ([7, 6, 2, 3, 5, 4, 1][i] * 60) / 7,
     };
   });

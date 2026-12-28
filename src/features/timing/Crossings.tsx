@@ -110,6 +110,30 @@ export function Crossings({
           </div>
           <p>Each Nakshatra has four Padas of 3°20′. The arrow points to the new Pada.</p>
         </>
+      ) : mode === 'Conditions' ? (
+        <>
+          <ButtonRow
+            label="Planetary condition"
+            items={['All', 'Exaltation', 'Debilitation', 'Combustion', 'Vargottama']}
+            value={kind}
+            set={(k) => {
+              choose(k);
+              more(50);
+            }}
+          />
+          <p>
+            Sign visits and exact degree crossings appear separately. Vargottama means the same sign in D1 and
+            D9. Rahu and Ketu show Vargottama only.
+          </p>
+          <details>
+            <summary>Combustion limits</summary>
+            <p>
+              Separation in longitude from the Sun must be below 12° for the Moon, 17° for Mars, 14° for
+              Mercury, 11° for Jupiter, 10° for Venus and 15° for Saturn. Retrograde Mercury uses 12° and
+              retrograde Venus uses 8°.
+            </p>
+          </details>
+        </>
       ) : (
         <>
           <ButtonRow
@@ -149,7 +173,10 @@ export function Crossings({
       ) : (
         <>
           <p role="status">
-            {filtered.length} crossings · Estimated times. Brief reversals between samples can be missed.
+            {filtered.length === 0
+              ? 'No results. Try another planet or a longer search.'
+              : filtered.length + ' results'}{' '}
+            · Estimated times. Brief reversals between samples can be missed.
           </p>
           <section className="event-list" aria-label="Transit crossings">
             {filtered.slice(0, limit).map((row) => (
