@@ -300,3 +300,64 @@ Use feedback to prioritize improvements. Keep later work unnumbered until there 
 - [x] **Birth Time Explorer.** Compare candidate charts across divisions, inspect the timeline of Lagna and Moon changes and add dated notes.
 - [x] **Encrypted backups.** Protect a library download with a passphrase and unlock it locally to preview the records before import.
 - Add further divisions as needed.
+
+### Phased feature backlog
+
+These phases describe an order of work after 0.1. Each checkbox covers a single user task. **Extend** means the underlying calculation or screen already exists. **Add** means the workflow is missing. **Verify** means we need a named convention and a worked example before deciding whether a new calculation is necessary.
+
+Keep the [product commitments](#product-commitments) throughout. Reuse the current chart, time zone and calculation settings. Put the next useful action beside the result, keep detailed evidence expandable and check each addition at 320 and 390 px. Check off a calculation only after testing an independent example and a boundary case.
+
+#### Phase 1 · Find important dates
+
+Start with the [transit finder](../src/features/timing/TransitFinder.tsx). It already finds sign and Nakshatra changes, conjunctions, stations, natal contacts and lunar phases. Use its existing date controls and event chart for the following searches.
+
+- [ ] **Extend · Pada crossings.** Filter by planet, Nakshatra and quarter. Show the previous and next Pada, exact local time and direction. Keep repeat visits during retrograde motion.
+- [ ] **Extend · Sensitive crossings.** Find entry and exit times for Gandanta, Pushkara Navamsha and Pushkara Bhaga. Label each definition separately. Add exact contacts with natal Bhrigu Bindu.
+- [ ] **Extend · Planetary condition.** Show intervals of exaltation, debilitation, combustion and D1–D9 Vargottama. Distinguish the time spent in a sign from the moment a planet reaches a specific degree.
+- [ ] **Add · Exchanges and Yogas.** Search for upcoming mutual sign exchanges and selected time-dependent Yogas. Show the planets, rule, start and end. Clearly distinguish combinations in the moving sky from contacts with a birth chart.
+- [ ] **Verify · Yogatara contacts.** Establish the reference stars, epoch, coordinate system and contact tolerance. Show which star was used and distinguish its position from a Nakshatra boundary.
+- [ ] **Extend · Personal month.** Combine the Gochar scores, ingresses, exact hits, eclipses and Dasha changes in one filterable calendar. Give each month a short summary. Open an event and return to the same day and filters.
+- [ ] **Extend · Reminders.** Let users choose events or a custom date, set a lead time and export one calendar file with optional alarms. Include Hora and return dates. Explain that the calendar app delivers reminders after the browser closes.
+
+Test a midnight crossing in two zones, an interval spanning the search boundary and a planet crossing the same point three times. Each result must open the same instant shown in the list.
+
+#### Phase 2 · Plan a day
+
+- [ ] **Extend · Daily timeline.** Align local Lagna changes, Hora, Choghadiya, Muhurtas and excluded intervals on a scrollable sunrise-to-sunrise view. Show what is active now and the next change. Allow filtering by Hora lord.
+- [ ] **Add · Regional timing.** Offer Gowri Panchang and Panchaka Rahita with separate rules, time boundaries and reasons. Let users apply either to the existing Muhurta search.
+- [ ] **Add · Pancha Pakshi.** Explain how the birth bird was selected. Show its changing activities by day and night, with the option to add them to the daily timeline.
+- [ ] **Verify · Bhuta and Vela.** Identify the intended time divisions and reference points before adding them to the day view. Keep lunar Vela calculations separately labelled.
+- [ ] **Extend · Birth and daily Panchang.** Explain the selected Tithi, its deity associations, Dina Nakshatra and combinations of weekday, Tithi and Nakshatra. List matching dates for a chosen planet and show which rule qualified each date.
+- [ ] **Extend · Lunar calendar.** Add a visual phase grid with illumination and local transition times. Link full and new Moons, Sankranti and observances to the daily view. Offer a printable personal year of selected dates.
+- [ ] **Extend · Vedic birthdays.** List upcoming Tithi and Nakshatra anniversaries across saved charts. Label the return method, open the existing Pravesha chart and offer calendar export.
+
+Check days with a skipped or repeated civil hour, a Tithi that changes before sunrise and locations without a sunrise. Explain unavailable results.
+
+#### Phase 3 · Study a chart in context
+
+- [ ] **Extend · Nakshatra explorer.** Browse stars and Padas by ruler, traditional attributes and deity. Select a planet to connect its natal and divisional stars to active periods, transits and the existing Latta and aspect tables.
+- [ ] **Extend · Tara Bala.** Build a table using each natal graha as the starting point. Show inclusive counts, Tara groups and the daily Moon alongside the existing Moon-based Tara Bala and Chandra Bala filters.
+- [ ] **Verify · Unequal Nakshatras.** Document the source boundaries and treatment of Abhijit. Offer an explicit comparison with the equal-star system and identify which calculations use each scheme.
+- [ ] **Add · Lunar subdivisions.** Show Chandra Kriya, Avastha and Vela with their input longitude and interval. Add a graha-by-graha Amsha and Tithi table with the reference point stated for each calculation.
+- [ ] **Extend · Divisional study.** Compare dignity across planets and Vargas in one matrix. Open the existing Amsa ruler and strength details from a cell. Add two-way Rashi Tulya Amsha and Amsha Tulya Rashi views with a labelled reference chart.
+- [ ] **Verify · Drekkana names.** Compare Jagannatha and Parivritti examples against the five existing D3 mappings. Add an alias when results agree across all signs and thirds. Add a method only for a distinct rule.
+- [ ] **Extend · Points and obstacles.** Show angular distance to Mrityu Bhaga alongside the existing range. Explain the Badhaka house and lord. Compare Fortuna with Punya Saham using explicit day and night conventions.
+- [ ] **Extend · Prashna.** Add a table of traditional cautions beside the Prashna Marga Sphutas. Show the matched condition, supporting values and any missing inputs for each rule.
+
+#### Phase 4 · Connect periods, events and comparisons
+
+- [ ] **Extend · Period changes.** Display Mahadasha and Antardasha junctions together, including the outgoing and incoming lords, their stars and concurrent transits. Let the user inspect either side of a boundary.
+- [ ] **Verify · Mudda Dasha.** Check the annual starting lord and duration against a worked solar return. Compare with compressed Vimshottari before adding a distinct annual option alongside Patyayini.
+- [ ] **Extend · Ashtakavarga interpretation.** Read the same transit from Lagna, Moon and the active Mahadasha lord. Link each explanation to the relevant Bindu contributions and reductions.
+- [ ] **Extend · Event journal.** Let a dated note include optional time, place and zone. Reopen the event with its Dashas, transits and Yoga matches. Mark date-only entries as approximate. Optionally read a photo timestamp locally, confirm the zone and discard the image.
+- [ ] **Extend · Two-person overlay.** Superimpose two people's chosen divisions in Compare. Label each person's planets, allow swapping the reference and keep the current side-by-side view available.
+- [ ] **Extend · Research filters.** Search saved records by Jaimini Karaka, planet, Nakshatra, Pada and division. Show counts, matching charts and the active seven- or eight-Karaka scheme. Provide fictional practice charts for repeatable comparisons.
+
+#### Phase 5 · Explain and personalize
+
+- [ ] **Extend · Guided readings.** Bring together D1 and D9 evidence for Rahu, Ketu and Atmakaraka. Explain cancellation of debilitation and other qualifying conditions using the existing rule results. Link each statement to the relevant placement.
+- [ ] **Add · Visual references.** Offer a searchable index of Karakas and traditional associations, including Nara Chakra, body and finger diagrams, planetary deities and divisional rulers. Describe the symbolism without making health predictions.
+- [ ] **Add · Optional practice notes.** Provide sourced cultural context for traditional practices connected with Nakshatras, Doshas, D30, Vimshottari periods, eclipses and transits. Explain any mantra or Vishnu Sahasranama verse selection. Keep spiritual interpretations optional and avoid numerical claims about karma.
+- [ ] **Extend · Personal workspace.** Let users pin a compact selection of current periods, daily timings, upcoming events and chart shortcuts to a named layout. Allow printing those selections together. Keep Home simple by default.
+
+Use local files and calendar exports for portable workflows. Keep account services, paid tiers, device extensions and background notification services outside the scope of the website.
