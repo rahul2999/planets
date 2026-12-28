@@ -76,6 +76,10 @@ Hipparcos right ascension and declination are in ICRS at epoch J1991.25. Apply l
 
 The [tests](../tests/unit/astrology/yogatara.test.ts) check selected 1950 longitudes within 4′, the Spica anchor under True Chitra and a Moon–Spica crossing on 21 January 2025 against an independent ephemeris. The contact time is invariant under a common change of zodiac origin.
 
+### Personal month
+
+The calendar groups instants by date in the selected transit time zone. It searches beyond month boundaries to include events near midnight, then filters by local date. Daily BAV and SAV use the moving planet’s sign at local noon. The event buttons open the chart at the event itself. Eclipse times are global maxima and do not imply local visibility. The April 2024 solar eclipse fixture checks local dates against NASA’s eclipse tables.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

@@ -116,11 +116,13 @@ export function Timing({
   const zone = birthClock ? data.site.zone : localZone;
   const clock = useTransitClock(zone, useViewOption('transitAt', null));
   const { ms, start, inspect, setInspect } = clock;
+  const previousEvent = useRef<HTMLElement | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const list = dasha(data.at, data.longitudes[1], data.settings.year);
   const [choice, choose] = useState<Selection>();
   const selected = choice?.at === inspect ? choice : undefined;
   function viewEvent(at: number, selection?: Selection) {
+    previousEvent.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     choose(selection);
     setInspect(at);
     heading.current?.focus();
@@ -187,7 +189,20 @@ export function Timing({
           </button>
         )}
         {inspect !== undefined && (
-          <button type="button" className="text-btn" onClick={() => setInspect(undefined)}>
+          <button
+            type="button"
+            className="text-btn"
+            onClick={() => {
+              setInspect(undefined);
+              requestAnimationFrame(() => {
+                const el = previousEvent.current;
+                if (el?.isConnected) {
+                  el.focus();
+                  el.scrollIntoView({ block: 'center' });
+                }
+              });
+            }}
+          >
             Back to search date
           </button>
         )}
