@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Check when planets enter and leave Gandanta and Pushkara, or meet your natal Bhrigu Bindu.
+
+## Pada crossings
+
 - Filter transits by planet, Nakshatra and entering Pada. Open any crossing to see the chart and local time.
 
 ## Bookmark icons

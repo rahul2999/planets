@@ -1,3 +1,4 @@
+import { gandanta, pushkaraNavamsha, pushkaraBhaga } from '../../astrology/sensitive';
 import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
 import { lords, planets, difference, type Sky } from '../../astrology/sky';
@@ -18,18 +19,12 @@ export function Relationships({ data: s }: { data: Sky }) {
   }
   const v = s.longitudes[i],
     d = v % 30;
-  const group = p[i] % 4;
   const markers = [
     moola(i, v) && 'Moolatrikona',
     Math.min(d, 30 - d) < 1 && 'Sandhi',
-    [0, 120, 240].some((x) => Math.abs(difference(x, v)) < 0.8) && 'Gandanta',
-    [
-      [7, 9],
-      [3, 5],
-      [6, 8],
-      [1, 3],
-    ][group].includes(Math.floor(d * 0.3) + 1) && 'Pushkara Navamsha',
-    Math.floor(d) + 1 === [21, 14, 24, 7][group] && 'Pushkara Bhaga',
+    gandanta(v) && 'Gandanta',
+    pushkaraNavamsha(v) && 'Pushkara Navamsha',
+    pushkaraBhaga(v) && 'Pushkara Bhaga',
     ...s.longitudes
       .slice(0, 7)
       .map(

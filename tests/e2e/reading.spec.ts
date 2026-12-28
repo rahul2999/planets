@@ -167,7 +167,7 @@ test('compare birth times without overwriting an uncertain birth', async ({ page
 });
 test.describe('transit crossings', () => {
   test.use({ timezoneId: 'America/Los_Angeles' });
-  test('finds repeated Padas and inspects the same local instant', async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.getByLabel('Birth date').fill('2000-01-01');
     await page.getByLabel('Birth time').fill('17:30');
@@ -175,6 +175,29 @@ test.describe('transit crossings', () => {
     await page.locator('.suggestions button').first().click();
     await button(page, 'Calculate chart').click();
     await button(page, 'Transits').click();
+  });
+  test('inspects both ends of a Gandanta visit and a Bhrigu Bindu contact', async ({ page }) => {
+    const date = page.getByLabel('Explore date');
+    await date.fill('2024-04-10');
+    await option(page, 'Transit search', 'Sensitive').click();
+    await page.getByLabel('Transiting planet').selectOption('Sun');
+    await option(page, 'Sensitive point', 'Gandanta').click();
+    const list = page.getByRole('region', { name: 'Transit crossings' });
+    await expect(list).toContainText('Sun · Gandanta');
+    await fits(page);
+    await list.getByRole('button', { name: /Enters/ }).click();
+    await expect(date).toHaveValue('2024-04-12');
+    await button(page, 'Back to search date').click();
+    await list.getByRole('button', { name: /Leaves/ }).click();
+    await expect(date).toHaveValue('2024-04-14');
+    await button(page, 'Back to search date').click();
+    await page.getByLabel('Transiting planet').selectOption('Moon');
+    await option(page, 'Sensitive point', 'Bhrigu Bindu').click();
+    await expect(list).toContainText('Moon · Bhrigu Bindu');
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await fits(page);
+  });
+  test('finds repeated Padas and inspects the same local instant', async ({ page }) => {
     const date = page.getByLabel('Explore date');
     await date.fill('2025-03-01');
     await page.getByLabel('Transit time').fill('00:00:00');

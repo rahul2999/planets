@@ -70,7 +70,12 @@ export function TransitFinder({
         Next {days} days from {format(start)} in {zone}. Select an event to see the sky and Dasha at that
         moment.
       </p>
-      <ButtonRow label="Transit search" items={['Overview', 'Padas']} value={mode} set={setMode} />
+      <ButtonRow
+        label="Transit search"
+        items={['Overview', 'Padas', 'Sensitive']}
+        value={mode}
+        set={setMode}
+      />
       <div className="fields">
         <label>
           Search length
@@ -104,7 +109,16 @@ export function TransitFinder({
         )}
       </div>
       {mode !== 'Overview' ? (
-        <Crossings start={start} days={days} planet={planet} zone={zone} data={data} inspect={inspect} />
+        <Crossings
+          key={mode}
+          mode={mode}
+          start={start}
+          days={days}
+          planet={planet}
+          zone={zone}
+          data={data}
+          inspect={inspect}
+        />
       ) : error ? (
         <p role="alert">Transit search is unavailable. Try reloading the site.</p>
       ) : !filtered ? (
