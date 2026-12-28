@@ -1,3 +1,4 @@
+import { PrashnaChecks } from './Prashna';
 import { badhaka } from '../../astrology/bhaga';
 import { Sahams } from './Sahams';
 import { useState } from 'react';
@@ -34,6 +35,7 @@ export function Points({ data: s }: { data: Sky }) {
   const [mode, choose] = useState('Standard'),
     [seed, change] = useState('Moon');
   const [vyati, pickVyati] = useState<Vyatipata>('Reflection');
+  const [deha, setDeha] = useState<'Gulika' | 'Mandi'>('Gulika');
   const x = points(
     s,
     clock,
@@ -43,6 +45,7 @@ export function Points({ data: s }: { data: Sky }) {
     phases.indexOf(m) / 2,
     phases.indexOf(o) / 2,
     vyati,
+    deha,
   );
   const [sun, moon] = s.longitudes,
     asc = s.asc,
@@ -118,6 +121,7 @@ export function Points({ data: s }: { data: Sky }) {
             mansion(v).name,
           ])}
         />
+        <PrashnaChecks values={x} deha={deha} set={setDeha} />
         <Grid
           title="Day and hour comparisons"
           headers={['Day begins', 'Day lord', 'Hora', 'Kaala', 'Twelfth of Hora']}

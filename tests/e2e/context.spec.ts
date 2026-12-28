@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 import { start, button, fits, option } from './setup';
 test.beforeEach(start);
@@ -60,4 +61,60 @@ test('compare both Tulya directions, D3 mappings and a dignity cell', async ({ p
   await expect(page.getByLabel('Study planet')).toHaveValue('Saturn');
   await expect(page.getByLabel('Study division')).toHaveValue('D9');
   await fits(page);
+});
+test('read degree distances and check both a chart and a numbered question', async ({ page }) => {
+  const tool = (name: string) => option(page, 'Advanced tool', name).click();
+  const panel = (name: string) => page.getByRole('region', { name, exact: true });
+  await tool('Special degrees');
+  const sun = panel('Mrityu Bhaga').getByRole('row').nth(1);
+  const distance = sun.getByRole('cell').nth(2);
+  const before = await distance.innerText();
+  expect(before).toMatch(/\d+\.\d{3}°/);
+  await page.getByLabel('Mrityu Bhaga degree').selectOption('Start');
+  await expect(distance).toHaveText(before);
+  await fits(page);
+  await tool('Special points');
+  await expect(page.getByRole('heading', { name: 'Badhaka · house 7 in Sagittarius' })).toBeVisible();
+  const fortune = panel('Fortuna and Punya Saham');
+  await expect(fortune.getByRole('row')).toHaveCount(3);
+  await expect(fortune).toContainText('· chart');
+  const checks = panel('Prashna cautions');
+  await expect(checks).toContainText('Needs birth star');
+  await page.getByLabel('Questioner’s birth star').selectOption('Revati');
+  await expect(checks).not.toContainText('Unavailable');
+  const deha = panel('Special longitudes').getByRole('row').filter({ hasText: 'Deha sphuta' });
+  const old = await deha.innerText();
+  await option(page, 'Deha input', 'Mandi').click();
+  expect(await deha.innerText()).not.toBe(old);
+  await fits(page);
+  await tool('KP & Prasna');
+  const q = panel('Question Sphutas');
+  const text = await q.innerText();
+  await page.getByLabel('Question number').fill('108');
+  expect(await q.innerText()).not.toBe(text);
+  await expect(checks.getByRole('row')).toHaveCount(6);
+  await fits(page);
+  await page.getByLabel('Question number').fill('0');
+  await expect(checks).toHaveCount(0);
+});
+test('study tools keep labels and contrast on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const tool of ['Strengths', 'Nakshatras', 'Special points', 'KP & Prasna']) {
+    await option(page, 'Advanced tool', tool).click();
+    if (tool === 'Strengths') await page.getByText('Dignity matrix', { exact: true }).click();
+    if (tool === 'Nakshatras') {
+      await page.getByText('Compare unequal Nakshatras').click();
+      await page.getByText('Lunar subdivisions and graha Tithis').click();
+    }
+    await fits(page);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect
+      .soft(
+        violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]),
+        tool,
+      )
+      .toEqual([]);
+  }
 });

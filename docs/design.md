@@ -138,6 +138,18 @@ In Divisions, Rashi Tulya Amsha reads the chosen division’s signs in D1 whole 
 
 Jyotish Digest (October–December 2009, Jagannatha Drekkana table) starts each element at its movable sign and advances four signs per third. Taurus gives Capricorn, Taurus and Virgo. Parivritti Drekkana runs continuously from Aries, giving Cancer, Leo and Virgo for Taurus. Across all 36 thirds, Parivritti agrees with Cyclic. Jagannatha differs from each of the five earlier choices. Exact 10° and 20° boundaries start the next third.
 
+### Special degrees and points
+
+Mrityu Bhaga distance is the absolute difference between the longitude within the sign and the numbered degree in the selected table. At 19.75° Aries the Sun is 0.25° from 20°. It is inside the End range [19°, 20°) and outside the Start range [20°, 21°). The Badhaka convention counts whole signs inclusively from D1 Lagna. Movable signs use house 11, fixed signs 9 and dual signs 7. Use the classical ruler of that sign. For Gemini it is Sagittarius, ruled by Jupiter.
+
+Fortuna follows the day and night lot of Fortune convention. Add Moon minus Sun to Lagna by day and reverse the luminaries at night. Punya uses the existing Tajaka arc test (Hayana Ratna, discussion of Punya Sahama). With Lagna 60°, Sun 350° and Moon 20°, the day arc crosses zero and excludes Lagna. Fortuna is 90° and Punya 120°. Both night results are 30°. Without a local solar day, both formulas remain visible and neither is assigned to the chart.
+
+### Prashna Marga comparisons
+
+Chapter 6 checks Trisphuta (Lagna + Moon + Gulika) in Ashlesha, Jyeshtha or Revati, and independently in the final ninth of a water sign, starting at 26°40′. Verse 46 uses Prana = 5 × Lagna + Gulika, Deha = 8 × Moon + Mandi and Mrityu = 7 × Gulika + Sun. Reduce to [0°, 360°) before comparing. Flag Deha or Mrityu only when strictly greatest. Check Mrityu against those same three stars and separately against the supplied birth star. Never infer that star from the question Moon.
+
+Special points retains Gulika for Deha by default and offers Mandi. The numbered Prasna comparison starts with Mandi. It substitutes the selected midpoint for Lagna only and keeps the chart time and location. These are selected traditional conditions for study. The table omits predictive outcomes and reports unavailable inputs separately from unmatched rules.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
