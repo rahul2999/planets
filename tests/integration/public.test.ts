@@ -13,8 +13,25 @@ test('the static bundle contains only local app assets and licenses', async () =
   const files = result.output.map((file) => file.fileName);
   assert.ok(files.includes('index.html') && files.includes('LICENSE.txt'));
   for (const file of result.output) {
-    assert.match(file.fileName, /^(index\.html|LICENSE\.txt|assets\/[\w-]+\.(css|js|svg))$/);
+    assert.match(file.fileName, /^(index\.html|LICENSE\.txt|assets\/[\w-]+\.(css|js|svg|png))$/);
     if (file.type === 'asset' && file.fileName === 'index.html') {
+      const html = String(file.source);
+      assert.match(html, /rel="icon" type="image\/svg\+xml" sizes="any" href="[^"]+\.svg"/);
+      for (const [rel, size] of [
+        ['icon', 512],
+        ['apple-touch-icon', 180],
+      ] as const) {
+        const tag = html.match(new RegExp(`<link rel="${rel}"[^>]*sizes="${size}x${size}"[^>]*>`))?.[0];
+        const href = tag?.match(/href="\.\/([^"]+\.png)"/)?.[1];
+        const icon: (typeof result.output)[number] | undefined = result.output.find(
+          (entry) => entry.fileName === href,
+        );
+        assert.ok(icon?.type === 'asset', rel);
+        const bytes: Buffer = Buffer.from(icon.source);
+        assert.equal(bytes.toString('ascii', 1, 4), 'PNG');
+        assert.equal(bytes.readUInt32BE(16), size);
+        assert.equal(bytes.readUInt32BE(20), size);
+      }
       for (const [, link] of String(file.source).matchAll(/(?:href|src)="([^"]+)"/g)) {
         assert.ok(link.startsWith('./') && files.includes(link.slice(2)), link);
       }
