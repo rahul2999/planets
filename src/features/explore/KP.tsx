@@ -1,3 +1,4 @@
+import { QuestionPoints } from './Prashna';
 import { namedPart } from '../../astrology/nadiNames';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { useState } from 'react';
@@ -68,6 +69,7 @@ export function KP({ data }: { data: Sky }) {
             </p>
             <p>Only the rising point changes. Planets stay at the chart time.</p>
             <Plot data={{ ...data, asc: r.asc }} />
+            <QuestionPoints data={data} asc={r.asc} />
             <Grid
               title="Prasna divisions"
               headers={['Division', 'Lagna']}

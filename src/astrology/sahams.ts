@@ -7,6 +7,12 @@ export function lot(a: number, b: number, c: number) {
   const correction = norm(c - b) > norm(a - b) ? 30 : 0;
   return { angle: norm(a - b + c + correction), correction };
 }
+export function fortune(s: Sky, daylight: boolean) {
+  const [sun, moon] = s.longitudes;
+  const [a, b] = daylight ? [moon, sun] : [sun, moon];
+  const punya = lot(a, b, s.asc);
+  return { fortuna: norm(a - b + s.asc), punya: punya.angle, correction: punya.correction };
+}
 export function sahams(s: Sky, daylight = solarClock(s)?.daylight) {
   if (daylight === undefined) return [];
   const bodies = s.longitudes.map((angle, i) => ({ name: planets[i], angle }));

@@ -28,17 +28,20 @@ export function Degrees({ data }: { data: Sky }) {
         </p>
         <Grid
           title="Mrityu Bhaga"
-          headers={['Planet', 'Birth position', 'Range', 'Inside']}
+          headers={['Planet', 'Birth position', 'Target', 'Distance', 'Range', 'Inside']}
           rows={report.planets.map((r, i) => [
             planets[i],
             position(data.longitudes[i]),
+            r.degree + '°',
+            r.distance.toFixed(3) + '°',
             range(r),
             r.inside ? 'Yes' : 'No',
           ])}
         />
         <p>
-          Each range includes its start and excludes its end. The Moon table changes the lunar Mrityu Bhaga
-          only. Pushkara uses the full numbered degree.
+          Distance measures the gap to the numbered degree within the sign. Changing the range keeps this
+          target fixed. Each range includes its start and excludes its end. The Moon table changes the lunar
+          Mrityu Bhaga only. Pushkara uses the full numbered degree.
         </p>
       </section>
       <section className="panel report">

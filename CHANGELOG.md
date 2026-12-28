@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Check the Badhaka house and lord, distance to Mrityu Bhaga and both day and night formulas for Fortuna and Punya.
+- Compare Prashna conditions with chart values and see which inputs are missing.
+
+## Divisional study
+
 - Compare dignity across divisions and open Amsa rulers and strength details from the table.
 - Switch the reference Lagna in Tulya overlays and try Jagannatha or Cyclic (Parivritti) D3.
 

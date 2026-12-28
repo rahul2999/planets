@@ -341,8 +341,8 @@ Check days with a skipped or repeated civil hour, a Tithi that changes before su
 - [x] **Add · Lunar subdivisions.** Show Chandra Kriya, Avastha and Vela with their input longitude and interval. Add a graha-by-graha Amsha and Tithi table with the reference point stated for each calculation.
 - [x] **Extend · Divisional study.** Compare dignity across planets and Vargas in one matrix. Open the existing Amsa ruler and strength details from a cell. Add two-way Rashi Tulya Amsha and Amsha Tulya Rashi views with a labelled reference chart.
 - [x] **Verify · Drekkana names.** Compare Jagannatha and Parivritti examples against the five existing D3 mappings. Add an alias when results agree across all signs and thirds. Add a method only for a distinct rule.
-- [ ] **Extend · Points and obstacles.** Show angular distance to Mrityu Bhaga alongside the existing range. Explain the Badhaka house and lord. Compare Fortuna with Punya Saham using explicit day and night conventions.
-- [ ] **Extend · Prashna.** Add a table of traditional cautions beside the Prashna Marga Sphutas. Show the matched condition, supporting values and any missing inputs for each rule.
+- [x] **Extend · Points and obstacles.** Show angular distance to Mrityu Bhaga alongside the existing range. Explain the Badhaka house and lord. Compare Fortuna with Punya Saham using explicit day and night conventions.
+- [x] **Extend · Prashna.** Add a table of traditional cautions beside the Prashna Marga Sphutas. Show the matched condition, supporting values and any missing inputs for each rule.
 
 #### Phase 4 · Connect periods, events and comparisons
 

@@ -1,5 +1,14 @@
-import { signOf } from './analysis';
-import type { Sky } from './sky';
+import { house, signOf } from './placements';
+import { lords, type Sky } from './sky';
+
+export function badhaka(s: Sky) {
+  const origin = signOf(s.asc);
+  const modality = ['movable', 'fixed', 'dual'][origin % 3];
+  const target = [11, 9, 7][origin % 3];
+  const sign = (origin + target - 1) % 12;
+  const lord = lords[sign];
+  return { origin, modality, target, sign, lord, occupied: house(signOf(s.longitudes[lord]), origin) };
+}
 
 // One entry per sign, Aries through Pisces. Lunar rows differ across traditions.
 const mrityu = [
@@ -27,7 +36,13 @@ export const placements = Object.keys(placement) as Placement[];
 export function interval(angle: number, degree: number, edge: Placement) {
   const start = degree - placement[edge];
   const within = angle % 30;
-  return { start, end: start + 1, degree, inside: within >= start && within < start + 1 };
+  return {
+    start,
+    end: start + 1,
+    degree,
+    distance: Math.abs(within - degree),
+    inside: within >= start && within < start + 1,
+  };
 }
 export function bhagas(s: Sky, table: LunarTable, edge: Placement) {
   return {
