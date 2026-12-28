@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Check Gowri and Panchaka Rahita periods and apply either or both to your Muhurta search.
+
+## Daily timeline
+
 - Follow Lagna, Hora, Choghadiya and Muhurta changes on one daily timeline. Filter by Hora lord.
 
 ## Calendar controls

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { regionalModes, type Regional } from '../../astrology/regional';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { ButtonRow } from '../../components/ButtonRow';
 import { ScrollRegion } from '../../components/ScrollRegion';
@@ -20,6 +21,7 @@ export function WindowFinder({
   settings: Settings;
   natalMoon?: number;
 }) {
+  const [regional, restrict] = useState<Regional>('Off');
   const [days, span] = useState(7),
     [custom, setCustom] = useState<string>();
   const last = shiftDate(date, 89, 'day');
@@ -43,9 +45,9 @@ export function WindowFinder({
     const worker = new Worker(new URL('../../workers/muhurta.ts', import.meta.url), { type: 'module' });
     worker.onmessage = (e: MessageEvent<Matches>) => show(e.data);
     worker.onerror = () => fail(true);
-    worker.postMessage({ start: date, end, site, settings, natalMoon });
+    worker.postMessage({ start: date, end, site, settings, natalMoon, regional });
     return () => worker.terminate();
-  }, [date, end, length, site, settings, natalMoon]);
+  }, [date, end, length, site, settings, natalMoon, regional]);
   const matches =
     data?.windows.filter(
       (w) =>
@@ -120,6 +122,13 @@ export function WindowFinder({
         value={minimum}
         set={setMinimum}
       />
+      <ButtonRow caption label="Regional filter" items={regionalModes} value={regional} set={restrict} />
+      {regional !== 'Off' && (
+        <p>
+          Only matching portions of each window remain. Gowri keeps favourable slots. Panchaka keeps Rahita
+          periods. Both requires both rules.
+        </p>
+      )}
       <BinaryChoice value={avoid} set={setAvoid}>
         Exclude Rahu Kalam, Yamaganda and Gulika
       </BinaryChoice>
@@ -159,7 +168,7 @@ export function WindowFinder({
                 <strong>{format.formatRange(w.from, w.to)}</strong> · {Math.floor((w.to - w.from) / 60000)}{' '}
                 min
                 <small>
-                  {w.planet} Hora · {w.slot} ·{' '}
+                  {w.planet} Hora · {w.slot} {w.regional} ·{' '}
                   {w.avoid ? 'Overlaps ' + w.overlaps.join(', ') : 'Clear of excluded periods'}
                 </small>
                 <small>

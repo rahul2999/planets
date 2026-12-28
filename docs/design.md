@@ -90,6 +90,10 @@ An RFC 5545 calendar contains UTC instants, event titles, generated identifiers 
 
 Open Daily timeline in either Panchang. The displayed instant selects a sunrise day, including the preceding night before dawn. Daylight and night each have fifteen equal Muhurtas. Rows split at changes, including the start and end of exclusion periods. The local eastern horizon is sampled every two minutes and refined to half a second at a sign change. Rapid polar reversals may be missed. For New Delhi on 9 June 2025 the published Udaya Lagna table gives Gemini from 05:50 to 08:05 IST. The regression allows two minutes for model and coordinate differences.
 
+### Regional timing
+
+The Tamil Gowri schedule uses the eight distinct slots per half-day convention, including Soram on Monday night and Rogam at the end of Saturday night. Monday daylight starts with Amirdha then Visham. Panchaka uses the full 30 Tithis and the sunrise weekday. On 9 June 2025 in Delhi, the published sequence starts with Chora, Rahita and Roga, with a lunar boundary around 09:35 IST. The worker splits windows before testing duration and midpoint strength. The optional Both setting intersects the two rules. Incomplete solar days are omitted when filtering.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
