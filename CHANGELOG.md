@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Open upcoming Tithi and Nakshatra birthdays from Saved, view their return charts and export dates to your calendar.
+
+## Lunar calendar
+
 - Browse Moon phases, open observances and solar ingresses, and print your chosen dates for the year.
 
 ## Panchang guide

@@ -189,3 +189,5 @@
  .lunar-print {display:block;color:black;background:white}
  .lunar-print p {break-inside:avoid;margin:10pt 0}
 }
+dialog:has(.report) .modal-body {grid-template-columns:minmax(0,1fr)}
+.library .event-list button {overflow-wrap:anywhere}

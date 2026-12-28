@@ -206,6 +206,16 @@ function find(q: Query, dir: number): number | undefined {
   };
   return crossing(at, dir, angle, day, (t) => !annual || Math.floor(sun(t) / 30) === sign, 1300);
 }
+export type BirthdayMethod = 'Tithi Pravesha' | 'Nakshatra Pravesha';
+export function nextBirthday(data: Sky, kind: BirthdayMethod, after: number) {
+  const at = Math.max(after, data.at + 300 * day);
+  if (!inRange(at)) return;
+  const when = find(
+    { data, at, kind, parts: 1, body: 1, other: 0, angle: 0, division: 'D1', mean: false, years: 1 },
+    1,
+  );
+  return when === undefined ? undefined : Math.round(when);
+}
 export function eventPair(q: Query) {
   return [-1, 1].map((dir) => {
     const t = find(q, dir);

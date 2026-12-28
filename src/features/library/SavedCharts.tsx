@@ -1,3 +1,4 @@
+import { Birthdays } from './Birthdays';
 import { ExportBackup, UnlockBackup } from './BackupProtection';
 import { maxFileBytes, protectedFormat } from './protection';
 import { BinaryChoice } from '../../components/BinaryChoice';
@@ -40,6 +41,7 @@ export function Library({
   remove: (id: string) => void;
   compact: boolean;
 }) {
+  const [birthdays, expandDates] = useState(false);
   const [batch, setBatch] = useState<Birth[]>();
   const { privateMode, storage } = useSession();
   const [policy, choosePolicy] = useState<Policy>('Skip');
@@ -191,6 +193,14 @@ export function Library({
         />
       </div>
       {error && <p role="alert">{error}</p>}
+      {!compact && !hidden && entries.length > 0 && (
+        <details onToggle={(e) => expandDates(e.currentTarget.open)}>
+          <summary>Vedic birthdays</summary>
+          {birthdays && (
+            <Birthdays key={entries.map((e) => e.id + ':' + e.updated).join('/')} entries={entries} />
+          )}
+        </details>
+      )}
       {compact && entries.length > 0 && (
         <button type="button" className="text-btn" onClick={() => confirmClear(true)}>
           Clear saved charts
