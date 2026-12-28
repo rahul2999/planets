@@ -100,6 +100,10 @@ In Daily timeline, choose Pancha Pakshi. Birth Moon stars 1–5, 6–11, 12–16
 
 For Bhuta, H. R. Seshadri Iyer’s New Techniques of Prediction, volume I, gives a Sunday sequence of Fire, Air, Ether, Earth and Water starting at sunrise for 18, 24, 30, 6 and 12 minutes, then reversed. Repeat fixed elapsed intervals until the following sunrise. Dina Vela uses the half-watch order from Jataka Parijata chapter 9. Eight equal intervals in each of daylight and night start on Sunday with Tamas, Sattva and Rajas in rotation. Monday begins with Sattva. The separately labelled Chandra Vela divides the Moon’s progress within its Nakshatra into 36 equal arcs.
 
+### Birth and daily Panchang
+
+Tithi and planet dates uses the deity sequence of Muhurta Chintamani 1.3. Dina Nakshatra means the star at the most recent local sunrise. The selected weekday, Tithi and star are checked together for Dwipushkar and Tripushkar. The published Delhi Tripushkar interval on 6 July 2025 includes 21:45 IST. A second regression checks the 24 April 2024 full Moon just before Delhi sunrise, while the previous weekday still applies. Planet dates use sunrise weekday and Vimshottari star rulers, including the nodes. They sample sunrise only. Opened dates use the regular noon view.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

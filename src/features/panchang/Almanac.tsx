@@ -1,3 +1,4 @@
+import { Guide } from './Guide';
 import { Regional } from './Regional';
 import { DayTimeline } from './DayTimeline';
 import { Month } from './Month';
@@ -22,6 +23,7 @@ export function Almanac({
   settings?: Settings;
   birth?: boolean;
 }) {
+  const [guide, explain] = useState(false);
   const [regional, showRegional] = useState(false);
   const [timeline, expand] = useState(false);
   const [monthly, toggle] = useState(false);
@@ -96,6 +98,10 @@ export function Almanac({
                 live={!birth && !selected}
               />
             )}
+          </details>
+          <details onToggle={(e) => explain(e.currentTarget.open)}>
+            <summary>Tithi and planet dates</summary>
+            {guide && <Guide at={ms} date={date} site={site} settings={settings} pick={setSelected} />}
           </details>
           <dl className="almanac-facts">
             <div>

@@ -53,3 +53,14 @@ test('explain the natal bird, add activity changes and distinguish Vela clocks',
   await expect(page.getByText(/Chandra Vela is separate/)).toBeVisible();
   await fits(page);
 });
+test('inspect a deity and jump to a date ruled by a lunar node', async ({ page }) => {
+  await page.getByText('Tithi and planet dates').click();
+  await expect(page.getByText(/Dina Nakshatra/)).toBeVisible();
+  await option(page, 'Find dates by planet', 'Rahu').click();
+  const first = page.getByRole('region', { name: 'Planet dates' }).getByRole('button').first();
+  await expect(first).toContainText(/Ardra|Swati|Shatabhisha/);
+  const date = await first.locator('strong').innerText();
+  await first.click();
+  await expect(page.getByLabel('Panchang date')).toHaveValue(date);
+  await fits(page);
+});
