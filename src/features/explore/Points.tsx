@@ -1,3 +1,4 @@
+import { badhaka } from '../../astrology/bhaga';
 import { Sahams } from './Sahams';
 import { useState } from 'react';
 import {
@@ -46,6 +47,7 @@ export function Points({ data: s }: { data: Sky }) {
   const [sun, moon] = s.longitudes,
     asc = s.asc,
     base = seed === 'Moon' ? moon : asc;
+  const b = badhaka(s);
   const special = specialStars(base);
   const third = mapping('D3', mode);
   const lord = (v: number) => planets[lords[signOf(v)]];
@@ -97,6 +99,14 @@ export function Points({ data: s }: { data: Sky }) {
           retains the Moon’s degree.
         </p>
         {x.Gulika === undefined && <p>No usable solar day. Choose a fixed clock for timed points.</p>}
+        <h3>
+          Badhaka · house {b.target} in {signs[b.sign]}
+        </h3>
+        <p>
+          {signs[b.origin]} is a {b.modality} Lagna. The traditional house of obstacles is the 11th for
+          movable, 9th for fixed and 7th for dual signs. Its lord <strong>{planets[b.lord]}</strong>{' '}
+          (Badhakesh) occupies house {b.occupied} in D1 by whole sign.
+        </p>
         <Sahams data={s} />
         <Grid
           title="Special longitudes"
