@@ -227,7 +227,7 @@ test.describe('transit crossings', () => {
     await option(page, 'Calendar events', 'Eclipse').click();
     await option(page, 'Gochar scores', 'Venus').click();
     const calendar = page.getByRole('group', { name: 'Personal calendar' });
-    const selected = calendar.getByRole('button', { name: /2024-04-08 .*1 events/ });
+    const selected = calendar.getByRole('button', { name: /^8 April 2024 SAV \d+ 1 event$/ });
     await selected.click();
     const event = page
       .getByRole('region', { name: 'Selected day events' })
@@ -240,7 +240,7 @@ test.describe('transit crossings', () => {
     await expect(selected).toHaveAttribute('aria-pressed', 'true');
     await expect(option(page, 'Gochar scores', 'Venus')).toHaveAttribute('aria-pressed', 'true');
     await expect(option(page, 'Calendar events', 'Eclipse')).toHaveAttribute('aria-pressed', 'true');
-    await button(page, 'Later month').click();
+    await button(page, '+1m · Later month').click();
     await expect(calendar.getByRole('button')).toHaveCount(31);
     await page.setViewportSize({ width: 1280, height: 860 });
     await fits(page);
