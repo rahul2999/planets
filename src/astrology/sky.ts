@@ -192,6 +192,10 @@ function frame(ms: number, settings: Settings) {
   return { time, t, tilt, offset };
 }
 
+export function zodiacOffset(ms: number, settings: Settings) {
+  return frame(ms, settings).offset;
+}
+
 function lunarNode(f: ReturnType<typeof frame>, osculating: boolean) {
   const { time, t, tilt } = f;
   if (!osculating) {
