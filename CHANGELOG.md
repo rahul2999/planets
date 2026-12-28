@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Explore all 108 Padas and compare a planet’s birth, divisional and transit stars with active periods.
+- Check daily Tara Bala from every birth planet in Panchang.
+
+## Vedic birthdays
+
 - Open upcoming Tithi and Nakshatra birthdays from Saved, view their return charts and export dates to your calendar.
 
 ## Lunar calendar

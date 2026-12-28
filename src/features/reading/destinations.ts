@@ -17,6 +17,7 @@ export const extras = {
   Strengths: 'Vimsopaka, Amsa rulers, Avasthas, aspects and Argala',
   Dashas: 'Planetary periods, Tithi, starting stars, transits and event charts',
   'Rasi Dashas': 'Compare sign periods, track transits and cast entry charts',
+  Nakshatras: 'Star explorer, Padas, deities, Tara Bala, periods, Latta and aspects',
   Gochar: 'Transit calendar, overlays, Tara and Vedha',
   Events: 'Returns, eclipses, ingresses, Saham searches and swearing-in terms',
   'Historical chart': 'Julian or Gregorian dates, 5400 BCE to 5400 CE',

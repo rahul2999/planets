@@ -7,6 +7,7 @@ import { KP } from './KP';
 import { Ephemeris } from './Ephemeris';
 import { Events } from './Events';
 import { Degrees } from './Degrees';
+import { Nakshatras } from './Nakshatras';
 import { Points } from './Points';
 import { Periods } from './Periods';
 import { Transits } from './Transits';
@@ -15,6 +16,7 @@ import type { SignChoice } from '../../astrology/signSystems';
 import { SignPeriods } from './SignPeriods';
 import { Chakras } from './Chakras';
 const tools = {
+  Nakshatras,
   Chakras: Chakras,
 
   Strengths: Learning,
