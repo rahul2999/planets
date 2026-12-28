@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Find your birth bird and follow its Pancha Pakshi activities through the day and night.
+- Add Bhuta or Dina Vela changes to the timeline and check lunar Vela separately.
+
+## Regional timing
+
 - Check Gowri and Panchaka Rahita periods and apply either or both to your Muhurta search.
 
 ## Daily timeline

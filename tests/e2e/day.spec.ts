@@ -32,3 +32,24 @@ test('regional schedules explain the filter and keep matching portions', async (
   await expect(page.getByRole('region', { name: 'Matching windows' })).toContainText('Rahita');
   await fits(page);
 });
+test('explain the natal bird, add activity changes and distinguish Vela clocks', async ({ page }) => {
+  await page.getByText('Daily timeline', { exact: true }).click();
+  await option(page, 'Daily cycles', 'Pancha Pakshi').click();
+  await expect(page.getByText(/Birth bird · Crow from Swati/)).toBeVisible();
+  const cycles = page.getByRole('region', { name: 'Cycle periods' });
+  await expect(cycles.locator('div')).toHaveCount(10);
+  await option(page, 'Bird', 'Vulture').click();
+  await expect(cycles).toContainText('Vulture');
+  await page
+    .getByRole('radiogroup', { name: 'Add cycle to timeline' })
+    .getByRole('radio', { name: 'On' })
+    .check();
+  const panel = page.getByRole('region', { name: 'Sunrise timeline' });
+  await expect(panel).toContainText('Vulture');
+  await option(page, 'Daily cycles', 'Bhuta').click();
+  await expect(panel).toContainText('Water · Aroha');
+  await option(page, 'Daily cycles', 'Dina Vela').click();
+  await expect(panel).toContainText('Dina Vela · Sattva');
+  await expect(page.getByText(/Chandra Vela is separate/)).toBeVisible();
+  await fits(page);
+});

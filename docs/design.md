@@ -94,6 +94,12 @@ Open Daily timeline in either Panchang. The displayed instant selects a sunrise 
 
 The Tamil Gowri schedule uses the eight distinct slots per half-day convention, including Soram on Monday night and Rogam at the end of Saturday night. Monday daylight starts with Amirdha then Visham. Panchaka uses the full 30 Tithis and the sunrise weekday. On 9 June 2025 in Delhi, the published sequence starts with Chora, Rahita and Roga, with a lunar boundary around 09:35 IST. The worker splits windows before testing duration and midpoint strength. The optional Both setting intersects the two rules. Incomplete solar days are omitted when filtering.
 
+### Pancha Pakshi and daily cycles
+
+In Daily timeline, choose Pancha Pakshi. Birth Moon stars 1–5, 6–11, 12–16, 17–21 and 22–27 follow the Vulture, Owl, Crow, Cock, Peacock sequence in Shukla and reverse in Krishna. This two-fortnight convention differs from fixed-star tables. The daily schedule uses the weekday and fortnight at sunrise. Each daylight and night fifth carries the main activity from G. R. Narasimhan’s Pancha Pakshi summary tables, scaled to actual local daylight and night. For example, a waxing Monday begins with Crow walking then ruling. Sub-activities are outside this schedule.
+
+For Bhuta, H. R. Seshadri Iyer’s New Techniques of Prediction, volume I, gives a Sunday sequence of Fire, Air, Ether, Earth and Water starting at sunrise for 18, 24, 30, 6 and 12 minutes, then reversed. Repeat fixed elapsed intervals until the following sunrise. Dina Vela uses the half-watch order from Jataka Parijata chapter 9. Eight equal intervals in each of daylight and night start on Sunday with Tamas, Sattva and Rajas in rotation. Monday begins with Sattva. The separately labelled Chandra Vela divides the Moon’s progress within its Nakshatra into 36 equal arcs.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

@@ -87,7 +87,15 @@ export function Almanac({
           )}
           <details onToggle={(e) => expand(e.currentTarget.open)}>
             <summary>Daily timeline</summary>
-            {timeline && <DayTimeline at={ms} site={site} settings={settings} live={!birth && !selected} />}
+            {timeline && (
+              <DayTimeline
+                birth={birth ? at : undefined}
+                at={ms}
+                site={site}
+                settings={settings}
+                live={!birth && !selected}
+              />
+            )}
           </details>
           <dl className="almanac-facts">
             <div>
