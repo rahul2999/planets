@@ -176,6 +176,31 @@ test.describe('transit crossings', () => {
     await button(page, 'Calculate chart').click();
     await button(page, 'Transits').click();
   });
+  test('keeps the personal month and filters after inspecting an eclipse', async ({ page }) => {
+    const date = page.getByLabel('Explore date');
+    await date.fill('2024-04-01');
+    await option(page, 'Transit search', 'Month').click();
+    await option(page, 'Calendar events', 'Eclipse').click();
+    await option(page, 'Gochar scores', 'Venus').click();
+    const calendar = page.getByRole('group', { name: 'Personal calendar' });
+    const selected = calendar.getByRole('button', { name: /2024-04-08 .*1 events/ });
+    await selected.click();
+    const event = page
+      .getByRole('region', { name: 'Selected day events' })
+      .getByRole('button', { name: /Solar eclipse/ });
+    await fits(page);
+    await event.click();
+    await expect(date).toHaveValue('2024-04-08');
+    await button(page, 'Back to search date').click();
+    await expect(event).toBeFocused();
+    await expect(selected).toHaveAttribute('aria-pressed', 'true');
+    await expect(option(page, 'Gochar scores', 'Venus')).toHaveAttribute('aria-pressed', 'true');
+    await expect(option(page, 'Calendar events', 'Eclipse')).toHaveAttribute('aria-pressed', 'true');
+    await button(page, 'Later month').click();
+    await expect(calendar.getByRole('button')).toHaveCount(31);
+    await page.setViewportSize({ width: 1280, height: 860 });
+    await fits(page);
+  });
   test('distinguishes a Yogatara contact from a star boundary', async ({ page }) => {
     const date = page.getByLabel('Explore date');
     await date.fill('2025-01-01');

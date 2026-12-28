@@ -1,3 +1,4 @@
+import { PersonalMonth } from './PersonalMonth';
 import { Crossings } from './Crossings';
 import { ButtonRow } from '../../components/ButtonRow';
 import { useEffect, useState } from 'react';
@@ -66,86 +67,96 @@ export function TransitFinder({
       <h2 tabIndex={-1} id="transit-finder">
         Transit finder
       </h2>
-      <p>
-        Next {days} days from {format(start)} in {zone}. Select an event to see the sky and Dasha at that
-        moment.
-      </p>
+      {mode !== 'Month' && (
+        <p>
+          Next {days} days from {format(start)} in {zone}. Select an event to see the sky and Dasha at that
+          moment.
+        </p>
+      )}
       <ButtonRow
         label="Transit search"
-        items={['Overview', 'Padas', 'Sensitive', 'Conditions', 'Sky Yogas', 'Yogatara']}
+        items={['Overview', 'Month', 'Padas', 'Sensitive', 'Conditions', 'Sky Yogas', 'Yogatara']}
         value={mode}
         set={setMode}
       />
-      <div className="fields">
-        <label>
-          Search length
-          <select value={days} onChange={(e) => span(+e.target.value as 31 | 90 | 366)}>
-            {[31, 90, 366].map((d) => (
-              <option key={d} value={d}>
-                {d} days
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Transiting planet
-          <select value={planet} onChange={(e) => setPlanet(e.target.value)}>
-            <option value="">All planets</option>
-            {planets.map((p) => (
-              <option key={p}>{p}</option>
-            ))}
-          </select>
-        </label>
-        {mode === 'Overview' && (
-          <label>
-            Event type
-            <select value={kind} onChange={(e) => setKind(e.target.value)}>
-              <option value="">All events</option>
-              {['Sign', 'Nakshatra', 'Station', 'Natal contact', 'Lunar phase', 'Conjunction'].map((t) => (
-                <option key={t}>{t}</option>
-              ))}
-            </select>
-          </label>
-        )}
-      </div>
-      {mode !== 'Overview' ? (
-        <Crossings
-          key={mode}
-          mode={mode}
-          start={start}
-          days={days}
-          planet={planet}
-          zone={zone}
-          data={data}
-          inspect={inspect}
-        />
-      ) : error ? (
-        <p role="alert">Transit search is unavailable. Try reloading the site.</p>
-      ) : !filtered ? (
-        <p role="status">Finding events…</p>
+      {mode === 'Month' ? (
+        <PersonalMonth data={data} zone={zone} start={start} inspect={inspect} />
       ) : (
         <>
-          <p role="status">
-            {filtered.length} events · Times are estimates. Very brief reversals may be missed.
-          </p>
-          <section className="event-list" aria-label="Upcoming transits">
-            {filtered.map((e) => (
-              <button
-                type="button"
-                key={[e.at, e.body, e.type, e.label].join('/')}
-                disabled={dateISO(localDate(new Date(e.at), zone)) > '2100-12-31'}
-                onClick={() => inspect(e.at)}
-              >
-                <span>
-                  {e.body} · {e.label}
-                </span>
-                <small>{format(e.at)}</small>
-              </button>
-            ))}
-          </section>
+          <div className="fields">
+            <label>
+              Search length
+              <select value={days} onChange={(e) => span(+e.target.value as 31 | 90 | 366)}>
+                {[31, 90, 366].map((d) => (
+                  <option key={d} value={d}>
+                    {d} days
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Transiting planet
+              <select value={planet} onChange={(e) => setPlanet(e.target.value)}>
+                <option value="">All planets</option>
+                {planets.map((p) => (
+                  <option key={p}>{p}</option>
+                ))}
+              </select>
+            </label>
+            {mode === 'Overview' && (
+              <label>
+                Event type
+                <select value={kind} onChange={(e) => setKind(e.target.value)}>
+                  <option value="">All events</option>
+                  {['Sign', 'Nakshatra', 'Station', 'Natal contact', 'Lunar phase', 'Conjunction'].map(
+                    (t) => (
+                      <option key={t}>{t}</option>
+                    ),
+                  )}
+                </select>
+              </label>
+            )}
+          </div>
+          {mode !== 'Overview' ? (
+            <Crossings
+              key={mode}
+              mode={mode}
+              start={start}
+              days={days}
+              planet={planet}
+              zone={zone}
+              data={data}
+              inspect={inspect}
+            />
+          ) : error ? (
+            <p role="alert">Transit search is unavailable. Try reloading the site.</p>
+          ) : !filtered ? (
+            <p role="status">Finding events…</p>
+          ) : (
+            <>
+              <p role="status">
+                {filtered.length} events · Times are estimates. Very brief reversals may be missed.
+              </p>
+              <section className="event-list" aria-label="Upcoming transits">
+                {filtered.map((e) => (
+                  <button
+                    type="button"
+                    key={[e.at, e.body, e.type, e.label].join('/')}
+                    disabled={dateISO(localDate(new Date(e.at), zone)) > '2100-12-31'}
+                    onClick={() => inspect(e.at)}
+                  >
+                    <span>
+                      {e.body} · {e.label}
+                    </span>
+                    <small>{format(e.at)}</small>
+                  </button>
+                ))}
+              </section>
+            </>
+          )}
         </>
       )}
-      {results && (
+      {mode === 'Overview' && results && (
         <>
           <details>
             <summary>Retrograde intervals · {results.retro.length}</summary>

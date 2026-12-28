@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Browse a month of transits, eclipses and Dasha changes. Pick a planet to see daily Gochar scores and return to the same day after opening a chart.
+
+## Yogatara contacts
+
 - Find when a planet crosses the longitude of a Nakshatra’s reference star. Inspect the star name, catalogue number and local time.
 
 ## Sky Yogas
