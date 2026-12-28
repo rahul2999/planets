@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Browse Moon phases, open observances and solar ingresses, and print your chosen dates for the year.
+
+## Panchang guide
+
 - Learn about a Tithi, compare the sunrise star with the current star and find dates ruled by a planet.
 
 ## Pancha Pakshi and daily cycles

@@ -104,6 +104,12 @@ For Bhuta, H. R. Seshadri Iyer’s New Techniques of Prediction, volume I, gives
 
 Tithi and planet dates uses the deity sequence of Muhurta Chintamani 1.3. Dina Nakshatra means the star at the most recent local sunrise. The selected weekday, Tithi and star are checked together for Dwipushkar and Tripushkar. The published Delhi Tripushkar interval on 6 July 2025 includes 21:45 IST. A second regression checks the 24 April 2024 full Moon just before Delhi sunrise, while the previous weekday still applies. Planet dates use sunrise weekday and Vimshottari star rulers, including the nodes. They sample sunrise only. Opened dates use the regular noon view.
 
+### Lunar calendar
+
+The lunar grid shows approximate illuminated fraction at local noon from Sun–Moon longitude separation. Brightness is drawn on the right while waxing, independent of the observer’s orientation. Six-hour brackets locate quadrant crossings, Ekadashi, Amavasya, Purnima starts and solar sign entries. The calculation refines each transition to 0.1 seconds and groups it by local civil date. These are angular transitions, not regional fasting decisions. April 2024 phase tests use the US Naval Observatory table with a two-minute tolerance and compare UTC with Tokyo.
+
+The grid updates the daily selection. Add dates across months, then print only the selected year. The list is held in memory and clears when leaving the Panchang. The print view omits the chart name, coordinates and birth details.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
