@@ -64,3 +64,31 @@ test('inspect a deity and jump to a date ruled by a lunar node', async ({ page }
   await expect(page.getByLabel('Panchang date')).toHaveValue(date);
   await fits(page);
 });
+test('open a lunar transition and print selected dates across months', async ({ page }) => {
+  const date = page.getByLabel('Panchang date');
+  await date.fill('2024-04-01');
+  await page.getByText('Lunar calendar', { exact: true }).click();
+  const grid = page.getByRole('group', { name: 'Lunar dates' });
+  await expect(grid.getByRole('button')).toHaveCount(30);
+  await page
+    .getByRole('region', { name: 'Lunar transitions' })
+    .getByRole('button', { name: /New Moon/ })
+    .click();
+  await expect(date).toHaveValue('2024-04-08');
+  await button(page, 'Add to year').click();
+  await date.fill('2024-05-01');
+  await button(page, 'Add to year').click();
+  await fits(page);
+  await page.emulateMedia({ media: 'print' });
+  await page.evaluate(() => {
+    window.print = () => {
+      // biome-ignore lint/performance/useDomNodeTextContent: Only text visible in print media belongs in this assertion.
+      document.body.dataset.print = document.body.innerText;
+    };
+  });
+  await button(page, 'Print 2024 · 2 selected').click();
+  const paper = await page.locator('body').getAttribute('data-print');
+  expect(paper).toContain('2024-04-08');
+  expect(paper).toContain('2024-05-01');
+  expect(paper).not.toContain('New Delhi');
+});

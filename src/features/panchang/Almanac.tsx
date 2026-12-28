@@ -1,3 +1,4 @@
+import { LunarCalendar } from './LunarCalendar';
 import { Guide } from './Guide';
 import { Regional } from './Regional';
 import { DayTimeline } from './DayTimeline';
@@ -23,6 +24,7 @@ export function Almanac({
   settings?: Settings;
   birth?: boolean;
 }) {
+  const [lunar, loadLunar] = useState(false);
   const [guide, explain] = useState(false);
   const [regional, showRegional] = useState(false);
   const [timeline, expand] = useState(false);
@@ -102,6 +104,22 @@ export function Almanac({
           <details onToggle={(e) => explain(e.currentTarget.open)}>
             <summary>Tithi and planet dates</summary>
             {guide && <Guide at={ms} date={date} site={site} settings={settings} pick={setSelected} />}
+          </details>
+          <details
+            onToggle={(e) => {
+              if (e.currentTarget.open) loadLunar(true);
+            }}
+          >
+            <summary>Lunar calendar</summary>
+            {lunar && (
+              <LunarCalendar
+                key={site.zone + JSON.stringify(settings)}
+                date={date}
+                zone={site.zone}
+                settings={settings}
+                pick={setSelected}
+              />
+            )}
           </details>
           <dl className="almanac-facts">
             <div>

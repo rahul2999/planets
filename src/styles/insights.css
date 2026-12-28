@@ -180,3 +180,12 @@
 .birth-pair input {width:100%;padding:0;accent-color:var(--action)}
 .birth-pair button {min-height:36px}
 .birth-pair figure {max-width:315px;margin:auto}
+.lunar-days button svg {justify-self:center}
+.lunar-days button small {letter-spacing:-.04em}
+.lunar-print {display:none}
+@media print {
+ body:has(> .lunar-print) > :not(.lunar-print), body:has(> .lunar-print) dialog {display:none!important}
+ body:has(> .lunar-print) {overflow:visible}
+ .lunar-print {display:block;color:black;background:white}
+ .lunar-print p {break-inside:avoid;margin:10pt 0}
+}
