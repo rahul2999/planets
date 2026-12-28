@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Learn about a Tithi, compare the sunrise star with the current star and find dates ruled by a planet.
+
+## Pancha Pakshi and daily cycles
+
 - Find your birth bird and follow its Pancha Pakshi activities through the day and night.
 - Add Bhuta or Dina Vela changes to the timeline and check lunar Vela separately.
 
