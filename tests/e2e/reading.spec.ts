@@ -176,6 +176,25 @@ test.describe('transit crossings', () => {
     await button(page, 'Calculate chart').click();
     await button(page, 'Transits').click();
   });
+  test('distinguishes a Yogatara contact from a star boundary', async ({ page }) => {
+    const date = page.getByLabel('Explore date');
+    await date.fill('2025-01-01');
+    await page.getByLabel('Transit time').fill('00:00:00');
+    await option(page, 'Transit search', 'Yogatara').click();
+    await page.getByLabel('Transiting planet').selectOption('Moon');
+    const list = page.getByRole('region', { name: 'Transit crossings' });
+    const star = page.getByLabel('Yogatara reference');
+    await expect(star.locator('option')).toHaveCount(27);
+    await expect(list).toContainText('Moon · Chitra · Alpha Vir (HIP 65474)');
+    await fits(page);
+    await list.getByRole('button').first().click();
+    await expect(date).toHaveValue('2025-01-20');
+    await button(page, 'Back to search date').click();
+    await star.selectOption('24');
+    await expect(list).toContainText('Purva Bhadrapada · Alpha Peg (HIP 113963)');
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await fits(page);
+  });
   test('finds moving exchanges by either planet and opens the beginning and end', async ({ page }) => {
     const date = page.getByLabel('Explore date');
     await date.fill('2025-01-01');

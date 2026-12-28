@@ -68,6 +68,14 @@ Transits → Transit finder → Sky Yogas uses moving signs only. [The search](.
 
 Only a change of sign by a participant can open or close a window. Filtering by either planet returns the same interval. [Regression tests](../tests/unit/astrology/yogaVisits.test.ts) compare independent Moshier/Lahiri ingresses in 2025, including overlapping Moon–Mars and Jupiter–Venus exchanges. The usual sampling and clipping limits apply.
 
+### Yogatara contacts
+
+Transits → Transit finder → Yogatara searches one of [27 reference stars](../src/astrology/yogatara.ts) at a time. Identifications follow the *Indian Nakshatras* table in Bhatnagar’s *Astronomical dating from Rigveda to Mahabharata*. There are alternative identifications. For Purva Bhadrapada, the table’s 1950 longitude of 352°47′ agrees with Alpha Pegasi (HIP 113963), although the table names Beta Pegasi. Planets uses Alpha, also identified in Roy, *Sidereal Ecliptic Coordinate System of Suryasiddhanta*, Indian Journal of History of Science 54.3 (2019). For doubles, the catalogue IDs specify the selected component.
+
+Hipparcos right ascension and declination are in ICRS at epoch J1991.25. Apply linear proper motion in Julian years, dividing the catalogue RA rate by the cosine of the starting declination. Rotate to the true ecliptic of date and apply the same zodiac offset as the planet. The stellar model omits annual aberration, parallax and radial velocity. The six-hour search refines a crossing of zero longitude difference to 0.1 seconds with no orb. This compares longitude only. Nakshatra boundaries, visibility and angular separation are distinct questions.
+
+The [tests](../tests/unit/astrology/yogatara.test.ts) check selected 1950 longitudes within 4′, the Spica anchor under True Chitra and a Moon–Spica crossing on 21 January 2025 against an independent ephemeris. The contact time is invariant under a common change of zodiac origin.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
