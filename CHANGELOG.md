@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Find when a planet crosses the longitude of a Nakshatra’s reference star. Inspect the star name, catalogue number and local time.
+
+## Sky Yogas
+
 - Find mutual sign exchanges and three Yogas in the moving sky. Open the chart when each combination forms or ends.
 
 ## Planetary conditions

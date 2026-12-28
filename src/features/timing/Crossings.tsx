@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ButtonRow } from '../../components/ButtonRow';
 import { bhriguBindu, sensitiveTypes } from '../../astrology/sensitive';
+import { markers, referenceLongitude } from '../../astrology/yogatara';
 import { stars, position, type Sky } from '../../astrology/sky';
 import type { Crossing } from '../../astrology/crossings';
 import { localClock } from '../../locations/step';
@@ -23,6 +24,7 @@ export function Crossings({
   zone: string;
   inspect: (at: number) => void;
 }) {
+  const [marker, setMarker] = useState(13);
   const [kind, choose] = useState('All');
   const bindu = bhriguBindu(data.longitudes[1], data.longitudes[7]);
   const [rows, show] = useState<Crossing[]>();
@@ -42,7 +44,7 @@ export function Crossings({
           worker?.terminate();
         };
         worker.onerror = () => fail(true);
-        worker.postMessage({ start, days, planet, mode, bindu, settings: data.settings });
+        worker.postMessage({ start, days, planet, mode, bindu, marker, settings: data.settings });
       } catch {
         fail(true);
       }
@@ -51,7 +53,7 @@ export function Crossings({
       clearTimeout(timer);
       worker?.terminate();
     };
-  }, [start, days, planet, data, mode, bindu]);
+  }, [start, days, planet, data, mode, bindu, marker]);
   const filtered = rows?.filter((r) =>
     mode === 'Padas'
       ? (!star || star === r.star) && (quarter === 'Any' || +quarter === r.pada)
@@ -109,6 +111,41 @@ export function Crossings({
             />
           </div>
           <p>Each Nakshatra has four Padas of 3°20′. The arrow points to the new Pada.</p>
+        </>
+      ) : mode === 'Yogatara' ? (
+        <>
+          <label>
+            Yogatara reference
+            <select
+              value={marker}
+              onChange={(e) => {
+                setMarker(+e.target.value);
+                more(50);
+              }}
+            >
+              {markers.map(([name, hip], i) => (
+                <option key={hip} value={i}>
+                  {stars[i]} · {name} · HIP {hip}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p>
+            At search start · {position(referenceLongitude(start, marker, data.settings))} ·{' '}
+            {data.settings.zodiac}
+          </p>
+          <p>
+            Find when a planet reaches the reference star’s longitude. This can occur far from the Nakshatra
+            boundary. The objects can still differ in latitude.
+          </p>
+          <details>
+            <summary>Star positions and accuracy</summary>
+            <p>
+              Planets uses one identification per Nakshatra. Traditions vary. Positions use Hipparcos
+              coordinates at J1991.25, proper motion and the true ecliptic of date. Contacts use zero orb and
+              a search tolerance of 0.1 seconds. Model uncertainty is larger.
+            </p>
+          </details>
         </>
       ) : mode === 'Sky Yogas' ? (
         <>

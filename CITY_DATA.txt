@@ -19,3 +19,8 @@ Optional planetary data derived from NASA/JPL Solar System Dynamics,
 DE440s (Park et al., 2021), https://ssd.jpl.nasa.gov/ephem.html
 Planets selects and repacks Chebyshev coefficients for 1900–2100.
 The software license does not cover third-party data.
+
+Yogatara positions use 27 stellar records from the Hipparcos Main Catalogue
+(ESA 1997, SP-1200, I/239/hip_main), accessed through VizieR, CDS, Strasbourg.
+Bayer and Flamsteed cross-identifications use the Bright Star Catalogue
+(Hoffleit and Warren, 5th revised edition, V/50).
