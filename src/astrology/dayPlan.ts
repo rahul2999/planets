@@ -49,7 +49,12 @@ export function cuts(start: number, end: number, periods: Window[]) {
 }
 export const active = (periods: Window[], at: number) =>
   periods.filter(([, a, b]) => a <= at && at < b).map(([name]) => name);
-export function dayPlan(at: number, site: Place, settings: Settings, extra: Window[] = []) {
+export function dayPlan(
+  at: number,
+  site: Place,
+  settings: Settings,
+  overlay?: (hours: Window[]) => Window[],
+) {
   const civil = localDate(new Date(at), site.zone);
   const noon = (date: number) => resolveWall(dateISO(date), '12:00', site.zone)[0];
   const today = calendar(at, site, settings);
@@ -74,6 +79,7 @@ export function dayPlan(at: number, site: Place, settings: Settings, extra: Wind
         : observance(ms, site, settings, offset === 0 ? hours : calendar(ms, site, settings).horas).windows;
     }),
   ].filter(([, a, b]) => a < end && b > start);
+  const extra = overlay?.(hours) ?? [];
   const edges = cuts(start, end, [...lagna, ...hours, ...slots, ...muhurtas, ...special, ...extra]);
   const rows = edges.slice(1).map((to, i) => {
     const from = edges[i],
