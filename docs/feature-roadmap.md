@@ -335,8 +335,8 @@ Check days with a skipped or repeated civil hour, a Tithi that changes before su
 
 #### Phase 3 · Study a chart in context
 
-- [ ] **Extend · Nakshatra explorer.** Browse stars and Padas by ruler, traditional attributes and deity. Select a planet to connect its natal and divisional stars to active periods, transits and the existing Latta and aspect tables.
-- [ ] **Extend · Tara Bala.** Build a table using each natal graha as the starting point. Show inclusive counts, Tara groups and the daily Moon alongside the existing Moon-based Tara Bala and Chandra Bala filters.
+- [x] **Extend · Nakshatra explorer.** Browse stars and Padas by ruler, traditional attributes and deity. Select a planet to connect its natal and divisional stars to active periods, transits and the existing Latta and aspect tables.
+- [x] **Extend · Tara Bala.** Build a table using each natal graha as the starting point. Show inclusive counts, Tara groups and the daily Moon alongside the existing Moon-based Tara Bala and Chandra Bala filters.
 - [ ] **Verify · Unequal Nakshatras.** Document the source boundaries and treatment of Abhijit. Offer an explicit comparison with the equal-star system and identify which calculations use each scheme.
 - [ ] **Add · Lunar subdivisions.** Show Chandra Kriya, Avastha and Vela with their input longitude and interval. Add a graha-by-graha Amsha and Tithi table with the reference point stated for each calculation.
 - [ ] **Extend · Divisional study.** Compare dignity across planets and Vargas in one matrix. Open the existing Amsa ruler and strength details from a cell. Add two-way Rashi Tulya Amsha and Amsha Tulya Rashi views with a labelled reference chart.

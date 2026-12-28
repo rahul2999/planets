@@ -1,3 +1,4 @@
+import { GrahaTaras } from '../explore/Nakshatras';
 import { LunarCalendar } from './LunarCalendar';
 import { Guide } from './Guide';
 import { Regional } from './Regional';
@@ -18,11 +19,13 @@ export function Almanac({
   site,
   settings = defaults,
   birth = false,
+  origins,
 }: {
   at: number;
   site: Place;
   settings?: Settings;
   birth?: boolean;
+  origins?: number[];
 }) {
   const [lunar, loadLunar] = useState(false);
   const [guide, explain] = useState(false);
@@ -200,6 +203,15 @@ export function Almanac({
             <summary>Gowri and Panchaka Rahita</summary>
             {regional && <Regional hours={result.horas} site={site} settings={settings} />}
           </details>
+          {origins && (
+            <details>
+              <summary>Tara Bala from each planet</summary>
+              <p>
+                {date} · {time(ms)} · {site.zone}
+              </p>
+              <GrahaTaras origins={origins} moon={luminaries(ms, settings)[1]} />
+            </details>
+          )}
           <WindowFinder
             date={date}
             site={site}

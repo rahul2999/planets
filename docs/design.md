@@ -116,6 +116,12 @@ Saved → Vedic birthdays calculates the next exact Tithi and Nakshatra Pravesha
 
 Annual Tithi Pravesha restores the natal Moon–Sun longitude difference. Nakshatra Pravesha restores the natal Moon longitude. Both use the existing requirement that the Sun occupy its birth sign. Search from the later of the current time and 300 days after birth to exclude the birth transit. A second match within 35 days is included. This lists exact returns rather than sunrise festival dates. For 1 January 2000 at 12:00 UTC, independent Lahiri Moshier calculations give Moon returns on 16 December 2025 and 12 January 2026, then a phase return on 13 January. Tests allow five minutes.
 
+### Nakshatra explorer and Tara Bala
+
+Explore → Nakshatras uses 27 equal arcs of 13°20′. Each Pada covers 3°20′. The directory uses the matching tables for syllables, Gana, Yoni and Nadi. The Swati example pairs Vayu with Rahu and its quarters run from Sagittarius to Pisces in D9. Use the chart source buttons to inspect a placement. The date selects local noon at the chart location. Ruler matches use the active birth Moon Vimshottari major period and subperiod. Transit contacts mean occupancy of the same equal star. Latta and aspects use the existing Special points rules.
+
+Tara Bala counts inclusively from each natal graha to the daily Moon, repeating every nine. For example Punarvasu to Pushya is Sampat and Pushya to itself is Janma. Panchang uses its displayed instant, including birth time on first opening a birth chart. Other starting planets are for comparison. Personal Muhurta filters still use the natal Moon.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
