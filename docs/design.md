@@ -110,6 +110,12 @@ The lunar grid shows approximate illuminated fraction at local noon from Sun–M
 
 The grid updates the daily selection. Add dates across months, then print only the selected year. The list is held in memory and clears when leaving the Panchang. The print view omits the chart name, coordinates and birth details.
 
+### Vedic birthdays
+
+Saved → Vedic birthdays calculates the next exact Tithi and Nakshatra Pravesha for each saved chart using its settings. The worker receives only calculation inputs. It skips unresolved locations, time ranges and unknown birth times. Hide details hides the birthday panel. Calendar titles contain a chart number and method only. Chart numbers follow the saved collection order at export time.
+
+Annual Tithi Pravesha restores the natal Moon–Sun longitude difference. Nakshatra Pravesha restores the natal Moon longitude. Both use the existing requirement that the Sun occupy its birth sign. Search from the later of the current time and 300 days after birth to exclude the birth transit. A second match within 35 days is included. This lists exact returns rather than sunrise festival dates. For 1 January 2000 at 12:00 UTC, independent Lahiri Moshier calculations give Moon returns on 16 December 2025 and 12 January 2026, then a phase return on 13 January. Tests allow five minutes.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

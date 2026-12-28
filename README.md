@@ -68,6 +68,12 @@ Use **Yoga index** to browse [184 numbered definitions](docs/yoga-index.md), or 
 
 In **Reports**, choose **Yogas and Doshas** for a printable copy of the matches, or add this section to a custom report. The readings are traditional interpretations and prompts for reflection. They cannot predict personal outcomes.
 
+### Plan a day
+
+Open **View Panchang** on Home or **Panchang** in a birth chart. **Daily timeline** aligns local periods from sunrise to sunrise. Filter by Hora or add Pancha Pakshi, Bhuta or Dina Vela. **Tithi and planet dates** explains the selected Tithi and finds dates by weekday or star ruler. To narrow a Muhurta search, use the optional **Gowri** and **Panchaka Rahita** filters.
+
+In **Lunar calendar**, tap a day or transition to update Panchang. Use **Add to year** across months and print before leaving the view. **Saved → Vedic birthdays** opens exact Tithi and Nakshatra return charts and exports dates to an ICS file. This panel requires a saved chart with one birth time and visible details.
+
 ## Privacy and portability
 
 Open **Quick transits** on Home for a live chart at the daily city. Tap a sign or an empty part of a house to make it H1, or use the arrows above the diagram. Tap a planet to see its details. **Asc** stays on the rising sign as you step through time. **Transit Lagna** returns H1 to that moving sign. **Now** resets the clock. In a birth chart, **Transits** uses your device’s local time by default. If the time zones differ, switch between **Local time** and **Birthplace time** to see the same instant on either clock. The finder, return timeline, period dates and new dated notes follow that choice. Transit houses still use the birthplace coordinates. **Transits** also lets you follow the birth reference. Your choice of H1 survives a chart refresh and leaves the birth comparison table unchanged.

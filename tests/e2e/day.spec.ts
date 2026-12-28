@@ -1,3 +1,5 @@
+import AxeBuilder from '@axe-core/playwright';
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { button, option, fits, start } from './setup';
 test.beforeEach(async ({ page }) => {
@@ -91,4 +93,41 @@ test('open a lunar transition and print selected dates across months', async ({ 
   expect(paper).toContain('2024-04-08');
   expect(paper).toContain('2024-05-01');
   expect(paper).not.toContain('New Delhi');
+});
+test('open a saved Pravesha chart and download birthdays without identifying text', async ({ page }) => {
+  await button(page, 'Save').click();
+  await expect(button(page, 'Saved')).toBeVisible();
+  await page.getByRole('link', { name: 'Saved', exact: true }).click();
+  await page.getByText('Vedic birthdays', { exact: true }).click();
+  const list = page.getByRole('region', { name: 'Vedic birthday dates' });
+  await expect(list).toContainText('Tithi Pravesha');
+  await expect(list).toContainText('Nakshatra Pravesha');
+  await option(page, 'Birthday method', 'Tithi Pravesha').click();
+  await expect(list).not.toContainText('Nakshatra Pravesha');
+  await list.getByRole('button').first().click();
+  await expect(page.getByRole('dialog', { name: 'Tithi Pravesha' })).toContainText('Lagna');
+  await fits(page);
+  await button(page, 'Close').click();
+  const dl = page.waitForEvent('download');
+  await page.getByRole('button', { name: /Export birthdays/ }).click();
+  const file = await readFile(await (await dl).path(), 'utf8');
+  expect(file).toContain('SUMMARY:Chart 1 · Tithi Pravesha');
+  expect(file).not.toMatch(/Delhi|20000101|Nakshatra/);
+  await fits(page);
+});
+test('expanded Panchang schedules remain accessible on phones', async ({ page }) => {
+  for (const title of [
+    'Daily timeline',
+    'Tithi and planet dates',
+    'Lunar calendar',
+    'Gowri and Panchaka Rahita',
+  ])
+    await page.getByText(title, { exact: true }).click();
+  await option(page, 'Daily cycles', 'Pancha Pakshi').click();
+  await expect(page.getByRole('region', { name: 'Cycle periods' })).toBeVisible();
+  await fits(page);
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary])).toEqual([]);
 });

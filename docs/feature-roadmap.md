@@ -329,7 +329,7 @@ Test a midnight crossing in two zones, an interval spanning the search boundary 
 - [x] **Verify · Bhuta and Vela.** Identify the intended time divisions and reference points before adding them to the day view. Keep lunar Vela calculations separately labelled.
 - [x] **Extend · Birth and daily Panchang.** Explain the selected Tithi, its deity associations, Dina Nakshatra and combinations of weekday, Tithi and Nakshatra. List matching dates for a chosen planet and show which rule qualified each date.
 - [x] **Extend · Lunar calendar.** Add a visual phase grid with illumination and local transition times. Link full and new Moons, Sankranti and observances to the daily view. Offer a printable personal year of selected dates.
-- [ ] **Extend · Vedic birthdays.** List upcoming Tithi and Nakshatra anniversaries across saved charts. Label the return method, open the existing Pravesha chart and offer calendar export.
+- [x] **Extend · Vedic birthdays.** List upcoming Tithi and Nakshatra anniversaries across saved charts. Label the return method, open the existing Pravesha chart and offer calendar export.
 
 Check days with a skipped or repeated civil hour, a Tithi that changes before sunrise and locations without a sunrise. Explain unavailable results.
 
