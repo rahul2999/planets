@@ -21,3 +21,14 @@ test('filter the sunrise timeline and find the selected time', async ({ page }) 
   await expect(panel.locator('[aria-current=time]')).toContainText('Abhijit');
   await fits(page);
 });
+test('regional schedules explain the filter and keep matching portions', async ({ page }) => {
+  await page.getByText('Gowri and Panchaka Rahita').click();
+  const list = page.getByRole('region', { name: 'Regional periods' });
+  await expect(list).toContainText('Amirdha');
+  await option(page, 'Regional schedule', 'Panchaka Rahita').click();
+  await expect(list).toContainText('Chora');
+  await option(page, 'Choghadiya', 'Any').click();
+  await option(page, 'Regional filter', 'Both').click();
+  await expect(page.getByRole('region', { name: 'Matching windows' })).toContainText('Rahita');
+  await fits(page);
+});

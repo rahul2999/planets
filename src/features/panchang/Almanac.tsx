@@ -1,3 +1,4 @@
+import { Regional } from './Regional';
 import { DayTimeline } from './DayTimeline';
 import { Month } from './Month';
 import { useMemo, useState } from 'react';
@@ -21,6 +22,7 @@ export function Almanac({
   settings?: Settings;
   birth?: boolean;
 }) {
+  const [regional, showRegional] = useState(false);
   const [timeline, expand] = useState(false);
   const [monthly, toggle] = useState(false);
   const [selected, setSelected] = useState('');
@@ -161,6 +163,10 @@ export function Almanac({
               sunrise. A missing rise or set omits dependent periods. +1 and −1 mean the next and previous
               civil dates.
             </p>
+          </details>
+          <details onToggle={(e) => showRegional(e.currentTarget.open)}>
+            <summary>Gowri and Panchaka Rahita</summary>
+            {regional && <Regional hours={result.horas} site={site} settings={settings} />}
           </details>
           <WindowFinder
             date={date}
