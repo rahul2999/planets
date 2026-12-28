@@ -1,3 +1,4 @@
+import { DayTimeline } from './DayTimeline';
 import { Month } from './Month';
 import { useMemo, useState } from 'react';
 import { observance } from '../../astrology/observance';
@@ -20,6 +21,7 @@ export function Almanac({
   settings?: Settings;
   birth?: boolean;
 }) {
+  const [timeline, expand] = useState(false);
   const [monthly, toggle] = useState(false);
   const [selected, setSelected] = useState('');
   const today = dateISO(localDate(new Date(at), site.zone));
@@ -81,6 +83,10 @@ export function Almanac({
               {result.marks.join(' · ')} · touches this local day. Regional fasting dates can differ.
             </p>
           )}
+          <details onToggle={(e) => expand(e.currentTarget.open)}>
+            <summary>Daily timeline</summary>
+            {timeline && <DayTimeline at={ms} site={site} settings={settings} live={!birth && !selected} />}
+          </details>
           <dl className="almanac-facts">
             <div>
               <dt>Vara</dt>
