@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { Matrix } from './VargaStudy';
+import { useState, useRef } from 'react';
 import { amsa } from '../../astrology/amsa';
 import { relative, signOf } from '../../astrology/analysis';
 import { signs } from '../../astrology/chart';
@@ -129,6 +130,7 @@ function Aids({ d, i }: { d: Sky; i: number }) {
   );
 }
 export function Learning({ data: s }: { data: Sky }) {
+  const focus = useRef<HTMLDivElement>(null);
   const [id, select] = useState<Division>('D1');
   const [planet, pick] = useState(seven[0]);
   const [basis, set] = useState<Basis>('compound');
@@ -153,7 +155,24 @@ export function Learning({ data: s }: { data: Sky }) {
           items={['Birth chart', 'Each division']}
         />
       </div>
-      <Aids d={d} i={i} />
+      <Matrix
+        data={s}
+        basis={basis}
+        natal={natal}
+        scores={scores}
+        inspect={(index, v) => {
+          select(v);
+          pick(seven[index]);
+          setScheme('Shodasa');
+          requestAnimationFrame(() => {
+            focus.current?.focus();
+            focus.current?.scrollIntoView({ block: 'center' });
+          });
+        }}
+      />
+      <div tabIndex={-1} ref={focus}>
+        <Aids d={d} i={i} />
+      </div>
       <Grid
         title={'Avasthas · ' + id}
         headers={['Planet', 'Age · D1', 'Sayanadi · D1', 'Alertness', 'Mood']}

@@ -1,3 +1,4 @@
+import { Tulya } from './VargaStudy';
 import { Graha } from '../reading/Graha';
 import { Changes } from './Changes';
 import { useState } from 'react';
@@ -106,10 +107,11 @@ export function Divisions({ data }: { data: Sky }) {
             <Choice
               buttons
               label="Study this division"
-              items={['Positions', 'Arudhas', 'Ashtakavarga', 'Yogas and Doshas']}
+              items={['Positions', 'Arudhas', 'Ashtakavarga', 'Yogas and Doshas', 'Tulya overlays']}
               value={scope}
               set={view}
             />
+            {scope === 'Tulya overlays' && <Tulya data={data} label={label} chart={chart} />}
             {scope === 'Positions' && (
               <>
                 <Plot data={chart} />

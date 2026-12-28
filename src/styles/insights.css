@@ -191,3 +191,8 @@
 }
 dialog:has(.report) .modal-body {grid-template-columns:minmax(0,1fr)}
 .library .event-list button {overflow-wrap:anywhere}
+.dignity-matrix {max-height:min(50vh,360px);scroll-padding-block-start:40px}
+.dignity-matrix thead th {position:sticky;top:0;background:var(--paper);z-index:2}
+.dignity-matrix thead th:first-child {z-index:3}
+.dignity-matrix button {position:relative;width:100%;text-align:left;padding:4px 7px}
+.dignity-matrix button[aria-pressed=true] small {color:var(--contrast)}

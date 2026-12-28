@@ -130,6 +130,14 @@ For comparison, Sewell and Dikshit, The Indian Calendar (1896), article 38, tabu
 
 The Prasna Marga arc method divides the Moon’s current 800′ star into 60 Kriyas, 12 Avasthas and 36 Velas. At 400′ into a star the one-based values are 31, 7 and 19. Intervals include the start and exclude the end. Amsha numbers count from the D1 sign boundary. Directed 12° steps from a chosen graha are exploratory. The calendar Tithi uses the Moon measured forward from the Sun.
 
+### Divisional study and Drekkana names
+
+Strengths uses the standard Vargas and the selected friendship settings. The seven classical planets have dignity and Vimsopaka details. Nodes show their signs. Amsa rulers and Shodasa contributions are available only for divisions in the sixteen-chart scheme.
+
+In Divisions, Rashi Tulya Amsha reads the chosen division’s signs in D1 whole houses. For example, D9 Venus in Aries falls in house 11 from a Gemini D1 Lagna. Amsha Tulya Rashi reads D1 signs from the chosen divisional Lagna. D9 is the Navamsha example. Other divisions extend this as a comparison tool. The chart keeps the reference Asc and the table includes the projected Lagna separately.
+
+Jyotish Digest (October–December 2009, Jagannatha Drekkana table) starts each element at its movable sign and advances four signs per third. Taurus gives Capricorn, Taurus and Virgo. Parivritti Drekkana runs continuously from Aries, giving Cancer, Leo and Virgo for Taurus. Across all 36 thirds, Parivritti agrees with Cyclic. Jagannatha differs from each of the five earlier choices. Exact 10° and 20° boundaries start the next third.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

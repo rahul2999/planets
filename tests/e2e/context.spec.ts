@@ -41,3 +41,23 @@ test('compare historical boundaries and change the angular reference', async ({ 
   await expect(page.getByRole('region', { name: 'Graha Amsha and Tithi' })).toContainText('Arc from Jupiter');
   await fits(page);
 });
+test('compare both Tulya directions, D3 mappings and a dignity cell', async ({ page }) => {
+  await option(page, 'Study this division', 'Tulya overlays').click();
+  await expect(page.getByRole('region', { name: 'D9 in D1 houses' })).toBeVisible();
+  await option(page, 'Overlay direction', 'Amsha Tulya Rashi').click();
+  await expect(page.getByRole('region', { name: 'D1 in D9 houses' })).toBeVisible();
+  await page.getByLabel('First division').selectOption('D3');
+  await option(page, 'Division method', 'Jagannatha').click();
+  await expect(page.getByText(/Start in the movable sign/)).toBeVisible();
+  await option(page, 'Division method', 'Cyclic · Parivritti').click();
+  await fits(page);
+  await option(page, 'Advanced tool', 'Strengths').click();
+  await page.getByText('Dignity matrix', { exact: true }).click();
+  const grid = page.getByRole('region', { name: 'Dignities by division' });
+  await grid.getByRole('button', { name: /Saturn D9 / }).click();
+  await expect(page.getByText(/Amsa ruler · .*Shodasa/)).toBeVisible();
+  await button(page, 'Open Saturn strength details').click();
+  await expect(page.getByLabel('Study planet')).toHaveValue('Saturn');
+  await expect(page.getByLabel('Study division')).toHaveValue('D9');
+  await fits(page);
+});

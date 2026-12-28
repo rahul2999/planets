@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Compare dignity across divisions and open Amsa rulers and strength details from the table.
+- Switch the reference Lagna in Tulya overlays and try Jagannatha or Cyclic (Parivritti) D3.
+
+## Unequal Nakshatras and lunar parts
+
 - Compare equal and unequal star boundaries, including two different spans for Abhijit.
 - Inspect the Moon’s Kriya, Avastha and Vela and change the starting planet for Tithi comparisons.
 
