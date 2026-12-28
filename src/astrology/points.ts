@@ -53,10 +53,10 @@ export function varnada(lagna: number, hora: number) {
   const n = (x % 2 === y % 2 ? x + y : Math.abs(x - y)) % 12 || 12;
   return n % 2 === 1 ? n - 1 : 12 - n;
 }
-export function sphutas(asc: number, sun: number, moon: number, g: number) {
+export function sphutas(asc: number, sun: number, moon: number, g: number, deha = g) {
   return {
     'Prana sphuta': norm(5 * asc + g),
-    'Deha sphuta': norm(8 * moon + g),
+    'Deha sphuta': norm(8 * moon + deha),
     'Mrityu sphuta': norm(7 * g + sun),
     Trisphuta: norm(asc + moon + g),
   };
@@ -86,6 +86,7 @@ export function points(
   mPhase = 0.5,
   other = 0,
   method: Vyatipata = 'Reflection',
+  deha: 'Gulika' | 'Mandi' = 'Gulika',
 ) {
   const [sun, moon] = s.longitudes,
     rahu = s.longitudes[7],
@@ -107,6 +108,7 @@ export function points(
     const minutes = (s.at - time.rise) / 60000,
       sunrise = longitudeAt(time.rise, 0, s.settings);
     const g = time.asc(time.portion(gulika), phase);
+    const m = time.asc(time.portion(mandi), mPhase);
     Object.assign(angles, {
       'Bhava Lagna': norm(sunrise + minutes / 4),
       'Hora Lagna': norm(sunrise + minutes / 2),
@@ -114,12 +116,12 @@ export function points(
       'Vighati Lagna': norm(sunrise + minutes * 15),
       'Pranapada Lagna': norm(sun + minutes * 5 + [0, 240, 120][signOf(sun) % 3]),
       Gulika: g,
-      Mandi: time.asc(time.portion(mandi), mPhase),
+      Mandi: m,
       Kala: time.asc(time.portion(0), other),
       Mrityu: time.asc(time.portion(2), other),
       Arthaprahara: time.asc(time.portion(3), other),
       Yamaghantaka: time.asc(time.portion(4), other),
-      ...sphutas(a, sun, moon, g),
+      ...sphutas(a, sun, moon, g, deha === 'Mandi' ? m : g),
     });
   }
   return angles;
