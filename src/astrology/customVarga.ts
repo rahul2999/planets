@@ -29,7 +29,7 @@ export function custom(
 }
 export const variants: Partial<Record<Division, string[]>> = {
   D2: ['Kashinatha', 'Cyclic', 'Own then opposite', 'Zigzag', 'From natal sign'],
-  D3: ['Somanatha', 'Cyclic', 'From natal sign', 'Modality · 1/5/9'],
+  D3: ['Jagannatha', 'Somanatha', 'Cyclic', 'From natal sign', 'Modality · 1/5/9'],
   D4: ['Cyclic'],
   D5: ['Cyclic'],
   D8: ['From natal sign'],
@@ -41,6 +41,8 @@ export const variants: Partial<Record<Division, string[]>> = {
 };
 export function method(id: Division, mode: string) {
   switch (mode) {
+    case 'Jagannatha':
+      return 'Start in the movable sign of the same element, then its fifth and ninth. Each third keeps the element and changes modality.';
     case 'Standard':
       return methods[id];
     case 'Somanatha':
@@ -48,7 +50,7 @@ export function method(id: Division, mode: string) {
     case 'Kashinatha':
       return 'The solar half takes the day sign of the ruler, the lunar half its night sign. Cancer and Leo form a pair.';
     case 'Cyclic':
-      return 'Count continuously from Aries across the zodiac.';
+      return (id === 'D3' ? 'Parivritti. ' : '') + 'Count continuously from Aries across the zodiac.';
     case 'Zigzag':
       return 'Count continuously from Aries, reversing the order of parts in even signs.';
     case 'From natal sign':
@@ -64,6 +66,7 @@ export function method(id: Division, mode: string) {
   }
 }
 export function mapping(id: Division, mode = 'Standard'): (x: number) => number {
+  if (id === 'D3' && mode === 'Parivritti') mode = 'Cyclic';
   if (mode === 'Standard' || !variants[id]?.includes(mode)) return (x) => divide(x, id);
   const n = Number(id.slice(1));
   return (x) => {
@@ -77,6 +80,8 @@ export function mapping(id: Division, mode = 'Standard'): (x: number) => number 
         const dest = day ? [7, 6, 5, 4, 4, 5, 6, 7, 11, 10, 10, 11] : [0, 1, 2, 3, 3, 2, 1, 0, 8, 9, 9, 8];
         return dest[s] * 30 + rem;
       }
+      case 'Jagannatha':
+        return norm(30 * ([0, 9, 6, 3][s % 4] + 4 * i) + rem);
       case 'Somanatha': {
         const start = s % 2 ? 11 - 3 * ((11 - s) / 2) : 3 * (s / 2);
         return norm(30 * (start + (s % 2 ? -i : i)) + rem);

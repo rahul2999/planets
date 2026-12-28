@@ -170,6 +170,7 @@ export function Points({ data: s }: { data: Sky }) {
         />
         <Choice
           label="Drekkana method"
+          display={(v) => (v === 'Cyclic' ? 'Cyclic · Parivritti' : v)}
           items={['Standard', ...(variants.D3 ?? [])]}
           value={mode}
           set={choose}
