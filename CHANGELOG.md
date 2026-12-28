@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Use the visible month shortcuts with voice controls.
+
+## Calendar reminders
+
 - Add events, returns, Hora intervals and custom dates to one calendar file. Choose how early you want alerts.
 
 ## Personal month

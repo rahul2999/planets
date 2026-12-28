@@ -20,6 +20,11 @@ export function PersonalMonth({
   const [chosen, pick] = useState('');
   const date = chosen || today,
     month = date.slice(0, 7);
+  const monthName = new Date(month + '-01').toLocaleDateString('en-GB', {
+    year: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  });
   const [kind, filter] = useState('All');
   const [planet, track] = useState('Moon');
   const [days, setDays] = useState<ReturnType<typeof personalMonth>>();
@@ -61,7 +66,7 @@ export function PersonalMonth({
       <div className="row">
         <button
           type="button"
-          aria-label="Earlier month"
+          aria-label="−1m · Earlier month"
           disabled={month === '1900-01'}
           onClick={() => pick(shiftDate(date, -1, 'month'))}
         >
@@ -81,7 +86,7 @@ export function PersonalMonth({
         </label>
         <button
           type="button"
-          aria-label="Later month"
+          aria-label="+1m · Later month"
           disabled={month === '2100-12'}
           onClick={() => pick(shiftDate(date, 1, 'month'))}
         >
@@ -120,18 +125,19 @@ export function PersonalMonth({
                 type="button"
                 style={!j ? { gridColumnStart: new Date(d.date).getUTCDay() + 1 } : undefined}
                 aria-pressed={d.date === date}
-                aria-label={
-                  d.date +
-                  ' · SAV ' +
-                  (d.scores[index]?.sav ?? 'unavailable') +
-                  ' · ' +
-                  d.events.length +
-                  ' events'
-                }
                 onClick={() => pick(d.date)}
               >
-                <strong>{j + 1}</strong>
-                <small>{d.scores[index]?.sav ?? '—'}</small>
+                <strong>
+                  {j + 1}
+                  <span className="sr-only"> {monthName}</span>
+                </strong>
+                <small>
+                  <span className="sr-only">SAV </span>
+                  {d.scores[index]?.sav ?? '—'}
+                </small>
+                <span className="sr-only">
+                  {d.events.length} {d.events.length === 1 ? 'event' : 'events'}
+                </span>
                 <span style={{ opacity: d.events.length ? 1 : 0 }} />
               </button>
             ))}

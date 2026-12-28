@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
-import { start, button } from './setup';
+import { start, button, option } from './setup';
 
 test.beforeEach(start);
 
@@ -43,5 +43,13 @@ test('audit Panchang and analysis widgets with a keyboard-accessible detail view
   await audit(page);
   await button(page, 'Timing').click();
   await page.getByRole('region', { name: 'Upcoming transits' }).waitFor();
+  await audit(page);
+  await page.getByLabel('Explore date').fill('2024-04-08');
+  await option(page, 'Transit search', 'Month').click();
+  await page.getByRole('group', { name: 'Personal calendar' }).waitFor();
+  await page.getByText('Calendar reminders (0)').click();
+  await button(page, 'Add custom date').click();
+  await page.getByText('Add a Hora', { exact: true }).click();
+  await page.getByRole('region', { name: 'Hora intervals' }).getByRole('button').first().waitFor();
   await audit(page);
 });
