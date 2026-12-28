@@ -1,3 +1,4 @@
+import { StarBoundaries } from './StarBoundaries';
 import { useMemo, useState } from 'react';
 import { dateISO } from '../../astrology/calendar';
 import { type Division, vargas } from '../../astrology/divisions';
@@ -119,6 +120,7 @@ export function Nakshatras({ data }: { data: Sky }) {
             setFocus(v);
           }}
         />
+        <StarBoundaries data={data} index={index} />
         <DateStepper date={date} pick={pick} label="Star study date" />
         {live && view ? (
           <>

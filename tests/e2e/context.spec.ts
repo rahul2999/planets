@@ -28,3 +28,16 @@ test('connect natal and divisional stars with the day and search all quarters', 
   await expect(page.getByRole('region', { name: 'Tara Bala by graha' }).getByRole('row')).toHaveCount(10);
   await fits(page);
 });
+test('compare historical boundaries and change the angular reference', async ({ page }) => {
+  await option(page, 'Advanced tool', 'Nakshatras').click();
+  await page.getByText('Compare unequal Nakshatras').click();
+  await expect(page.getByRole('region', { name: 'Star boundaries' })).toContainText('Vishakha');
+  await page.getByText('All ending longitudes').click();
+  await expect(page.getByRole('region', { name: 'Ending points' })).toContainText('280°56′30″');
+  await page.getByText('Lunar subdivisions and graha Tithis').click();
+  await expect(page.getByRole('region', { name: 'Chandra subdivisions' })).toContainText('Kriya');
+  await option(page, 'Tithi origin', 'Jupiter').click();
+  await option(page, 'Amsha division', 'D60').click();
+  await expect(page.getByRole('region', { name: 'Graha Amsha and Tithi' })).toContainText('Arc from Jupiter');
+  await fits(page);
+});

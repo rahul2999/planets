@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Compare equal and unequal star boundaries, including two different spans for Abhijit.
+- Inspect the Moon’s Kriya, Avastha and Vela and change the starting planet for Tithi comparisons.
+
+## Nakshatra explorer
+
 - Explore all 108 Padas and compare a planet’s birth, divisional and transit stars with active periods.
 - Check daily Tara Bala from every birth planet in Panchang.
 
