@@ -23,7 +23,7 @@ export function TransitFinder({
   zone: string;
   data: Sky;
   start: number;
-  inspect: (at: number) => void;
+  inspect: (at: number, title: string) => void;
 }) {
   const [results, setResults] = useState<Results>();
   const [error, setError] = useState(false);
@@ -143,7 +143,7 @@ export function TransitFinder({
                     type="button"
                     key={[e.at, e.body, e.type, e.label].join('/')}
                     disabled={dateISO(localDate(new Date(e.at), zone)) > '2100-12-31'}
-                    onClick={() => inspect(e.at)}
+                    onClick={() => inspect(e.at, e.body + ' · ' + e.label)}
                   >
                     <span>
                       {e.body} · {e.label}
@@ -176,7 +176,11 @@ export function TransitFinder({
             </p>
             <section className="event-list" aria-label="Saturn periods">
               {results.periods.map((r) => (
-                <button key={r.from} type="button" onClick={() => inspect(r.from)}>
+                <button
+                  key={r.from}
+                  type="button"
+                  onClick={() => inspect(r.from, r.phase + ' · ' + r.sign + (r.partial ? ' · partial' : ''))}
+                >
                   <span>
                     {r.phase} · {r.sign}
                     {r.again ? ' · re-entry' : ''}
@@ -196,7 +200,16 @@ export function TransitFinder({
                 <dt>
                   {e.body} · {e.kind}
                 </dt>
-                <dd>{format(e.at)}</dd>
+                <dd>
+                  <button
+                    type="button"
+                    className="text-btn"
+                    disabled={dateISO(localDate(new Date(e.at), zone)) > '2100-12-31'}
+                    onClick={() => inspect(e.at, e.body + ' eclipse · ' + e.kind + ' · global peak')}
+                  >
+                    {format(e.at)}
+                  </button>
+                </dd>
               </div>
             ))}
           </dl>

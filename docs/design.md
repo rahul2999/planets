@@ -80,6 +80,12 @@ The [tests](../tests/unit/astrology/yogatara.test.ts) check selected 1950 longit
 
 The calendar groups instants by date in the selected transit time zone. It searches beyond month boundaries to include events near midnight, then filters by local date. Daily BAV and SAV use the moving planet’s sign at local noon. The event buttons open the chart at the event itself. Eclipse times are global maxima and do not imply local visibility. The April 2024 solar eclipse fixture checks local dates against NASA’s eclipse tables.
 
+### Calendar reminders
+
+The reminder list stays in memory while Transits is open. A custom date uses the transit clock and its choice of occurrence during a repeated hour. Hora intervals use the chart location and its sunrise date. They divide daylight and the following night into twelve parts each, displayed in the selected transit zone. For example, noon in Los Angeles on 8 June 2025 corresponds to 00:30 on Monday in New Delhi. The first Hora there belongs to the Moon and begins at approximately 05:23 IST, matching the published Panchang sunrise to the minute.
+
+An RFC 5545 calendar contains UTC instants, event titles, generated identifiers and optional display alarms. Hora entries have end times. The lead time applies to the whole selection. Calendar apps control whether imported alarms are delivered. Planets adds no birth record, notes or location fields. The file can reveal any personal text entered as a custom title.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

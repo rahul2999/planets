@@ -1,5 +1,6 @@
 import { ButtonRow } from '../../components/ButtonRow';
-import { ReturnTable, ReadingAtReturn, type Selection } from './ReturnTable';
+import { Reminders } from './Reminders';
+import { describeReturn, ReturnTable, ReadingAtReturn, type Selection } from './ReturnTable';
 import { EventChart } from '../explore/EventChart';
 import type { LifeEvent } from '../birth/birth';
 import { bindus } from '../../astrology/analysis';
@@ -121,7 +122,9 @@ export function Timing({
   const list = dasha(data.at, data.longitudes[1], data.settings.year);
   const [choice, choose] = useState<Selection>();
   const selected = choice?.at === inspect ? choice : undefined;
-  function viewEvent(at: number, selection?: Selection) {
+  const [eventTitle, setEventTitle] = useState('');
+  function viewEvent(at: number, title: string, selection?: Selection) {
+    setEventTitle(title);
     previousEvent.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     choose(selection);
     setInspect(at);
@@ -206,6 +209,7 @@ export function Timing({
             Back to search date
           </button>
         )}
+        <Reminders data={data} zone={zone} at={ms} title={inspect === undefined ? undefined : eventTitle} />
         {update && Number.isFinite(ms) && (
           <details className="private-notes">
             <summary>Private timeline notes ({events.length})</summary>
@@ -337,7 +341,15 @@ export function Timing({
         list={list}
         start={start}
         inspect={inspect}
-        select={(row) => viewEvent(row.at, row)}
+        select={(row) =>
+          viewEvent(
+            row.at,
+            row.hit
+              ? describeReturn(row.hit)
+              : (planets[current(row.at, list)?.lord ?? -1] ?? 'Major') + ' period',
+            row,
+          )
+        }
       />
       {Number.isFinite(start) && <TransitFinder zone={zone} data={data} start={start} inspect={viewEvent} />}
       <section className="panel report">

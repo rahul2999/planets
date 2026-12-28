@@ -14,7 +14,7 @@ export function PersonalMonth({
   data: Sky;
   zone: string;
   start: number;
-  inspect: (at: number) => void;
+  inspect: (at: number, title: string) => void;
 }) {
   const today = localClock(start, zone).date;
   const [chosen, pick] = useState('');
@@ -151,7 +151,7 @@ export function PersonalMonth({
               )}
               <section className="event-list" aria-label="Selected day events">
                 {selected.events.map((e) => (
-                  <button type="button" key={e.at + '/' + e.label} onClick={() => inspect(e.at)}>
+                  <button type="button" key={e.at + '/' + e.label} onClick={() => inspect(e.at, e.label)}>
                     <span>{e.label}</span>
                     <small>{formatter.format(e.at)}</small>
                   </button>

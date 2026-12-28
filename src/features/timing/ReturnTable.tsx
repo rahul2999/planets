@@ -8,7 +8,7 @@ import { localClock } from '../../locations/step';
 
 export type Selection = { at: number; hit?: Crossing };
 const filters = ['All', 'Saturn', 'Jupiter', 'Rahu & Ketu', 'Major periods'] as const;
-function describe(hit: Crossing) {
+export function describeReturn(hit: Crossing) {
   const name = hit.kind.startsWith('Nodal') ? hit.kind : hit.kind + ' return';
   return name + ' ' + hit.cycle;
 }
@@ -30,7 +30,7 @@ export function ReadingAtReturn({
   const node = hit?.body === 7;
   return (
     <aside className="return-reading">
-      <h3>{hit ? describe(hit) : 'Major period'}</h3>
+      <h3>{hit ? describeReturn(hit) : 'Major period'}</h3>
       {hit && (
         <p>
           {hit.passes > 1 ? 'Pass ' + hit.pass + ' of ' + hit.passes + ' · ' : ''}
@@ -165,7 +165,7 @@ export function ReturnTable({
             <p>The first row starts at birth. Dates are clipped to the displayed range.</p>
           ) : next?.hit ? (
             <button className="text-btn" type="button" onClick={() => select(next)}>
-              Next · {describe(next.hit)} · {date(next.at)}
+              Next · {describeReturn(next.hit)} · {date(next.at)}
             </button>
           ) : (
             <p>No later crossings in this range.</p>
@@ -208,14 +208,14 @@ export function ReturnTable({
                           {dateText.slice(0, -5)}
                           <small>{wall.time}</small>
                           <span className="sr-only">
-                            {wall.date.slice(0, 4)} · {hit ? describe(hit) : 'Mahadasha'}
+                            {wall.date.slice(0, 4)} · {hit ? describeReturn(hit) : 'Mahadasha'}
                           </span>
                         </button>
                       </td>
                       <td>
                         {hit ? (
                           <>
-                            <strong>{describe(hit)}</strong>
+                            <strong>{describeReturn(hit)}</strong>
                             {hit.passes > 1 && (
                               <small>
                                 Pass {hit.pass}/{hit.passes} · {hit.retrograde ? 'retrograde' : 'direct'}

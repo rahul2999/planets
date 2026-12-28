@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { start, button, fits, option } from './setup';
 
@@ -175,6 +176,49 @@ test.describe('transit crossings', () => {
     await page.locator('.suggestions button').first().click();
     await button(page, 'Calculate chart').click();
     await button(page, 'Transits').click();
+  });
+  test('exports a custom date, a Hora and a return together without birth details', async ({ page }) => {
+    await page.getByLabel('Explore date').fill('2025-06-08');
+    await page.getByLabel('Transit time').fill('12:00:00');
+    await page.getByText('Calendar reminders (0)').click();
+    await page.getByLabel('Reminder title').fill('Study, review');
+    await button(page, 'Add custom date').click();
+    await expect(button(page, 'Added to calendar list')).toBeDisabled();
+    await page.getByText('Add a Hora', { exact: true }).click();
+    const hours = page.getByRole('region', { name: 'Hora intervals' }).getByRole('button');
+    await expect(hours).toHaveCount(24);
+    // Sunday noon in Los Angeles is already Monday in Delhi. Sunrise rounds to 05:23 IST.
+    await expect(page.getByText(/From sunrise on 2025-06-09/)).toBeVisible();
+    await expect(hours.first()).toContainText('Moon Hora');
+    await hours.first().click();
+    await expect(hours.first()).toBeDisabled();
+    await fits(page);
+    await option(page, 'Return timeline', 'Saturn').click();
+    await page.getByRole('region', { name: 'Personal timeline' }).getByRole('button').first().click();
+    await button(page, 'Add selected event').click();
+    await button(page, 'Back to timeline').click();
+    await expect(page.getByText('Calendar reminders (3)')).toBeVisible();
+    await option(page, 'Alert before each event', '1 hour').click();
+    const download = page.waitForEvent('download');
+    await button(page, 'Download calendar').click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe('planets-reminders.ics');
+    const content = await readFile(await file.path(), 'utf8');
+    expect(content.match(/BEGIN:VEVENT/g)).toHaveLength(3);
+    expect(content.match(/TRIGGER:-PT60M/g)).toHaveLength(3);
+    expect(content).toContain('DTSTART:20250608T190000Z');
+    expect(content).toContain('SUMMARY:Study\\, review');
+    expect(content).toContain('SUMMARY:Moon Hora');
+    const hora = content.match(/DTSTART:(\d{8}T\d{6}Z)\r\nDTEND:/)?.[1];
+    expect(hora).toMatch(/^20250608T235[23]\d{2}Z$/);
+    expect(content).toContain('DTEND:');
+    expect(content).toContain('SUMMARY:Saturn return 1');
+    expect(content).not.toMatch(/Delhi|20000101/);
+    await page.getByRole('button', { name: /Remove Study/ }).click();
+    await expect(page.getByText('Calendar reminders (2)')).toBeVisible();
+    await fits(page);
+    await page.setViewportSize({ width: 1280, height: 820 });
+    await fits(page);
   });
   test('keeps the personal month and filters after inspecting an eclipse', async ({ page }) => {
     const date = page.getByLabel('Explore date');

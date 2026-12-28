@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add events, returns, Hora intervals and custom dates to one calendar file. Choose how early you want alerts.
+
+## Personal month
+
 - Browse a month of transits, eclipses and Dasha changes. Pick a planet to see daily Gochar scores and return to the same day after opening a chart.
 
 ## Yogatara contacts
