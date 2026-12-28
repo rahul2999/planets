@@ -6,7 +6,7 @@ export interface SearchInput {
   start: number;
   settings: Settings;
   natal: number[];
-  days?: 31 | 90 | 366;
+  days?: 31 | 34 | 90 | 366;
 }
 export interface Transit {
   at: number;
