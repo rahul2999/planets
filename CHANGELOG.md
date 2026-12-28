@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Follow Lagna, Hora, Choghadiya and Muhurta changes on one daily timeline. Filter by Hora lord.
+
+## Calendar controls
+
 - Use the visible month shortcuts with voice controls.
 
 ## Calendar reminders

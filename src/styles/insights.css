@@ -42,6 +42,8 @@
 }
 .finder { border-block: 1px solid var(--rule); padding-bottom: 12px; }
 .window-list { max-height: 210px; overflow: auto; overscroll-behavior: contain; font-size: .86rem; }
+.day-plan {max-height: min(55vh, 460px);font-variant-numeric:tabular-nums}
+.day-plan [aria-current] {background:var(--wash);border-inline-start:3px solid var(--accent)}
 .window-list > div { border-top: 1px solid var(--rule); padding: 5px; }
 .window-list small { display: block; font-size: .8rem; color: var(--muted); }
 .almanac-facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); column-gap: 18px; }

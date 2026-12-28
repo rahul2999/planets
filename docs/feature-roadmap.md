@@ -323,7 +323,7 @@ Test a midnight crossing in two zones, an interval spanning the search boundary 
 
 #### Phase 2 · Plan a day
 
-- [ ] **Extend · Daily timeline.** Align local Lagna changes, Hora, Choghadiya, Muhurtas and excluded intervals on a scrollable sunrise-to-sunrise view. Show what is active now and the next change. Allow filtering by Hora lord.
+- [x] **Extend · Daily timeline.** Align local Lagna changes, Hora, Choghadiya, Muhurtas and excluded intervals on a scrollable sunrise-to-sunrise view. Show what is active now and the next change. Allow filtering by Hora lord.
 - [ ] **Add · Regional timing.** Offer Gowri Panchang and Panchaka Rahita with separate rules, time boundaries and reasons. Let users apply either to the existing Muhurta search.
 - [ ] **Add · Pancha Pakshi.** Explain how the birth bird was selected. Show its changing activities by day and night, with the option to add them to the daily timeline.
 - [ ] **Verify · Bhuta and Vela.** Identify the intended time divisions and reference points before adding them to the day view. Keep lunar Vela calculations separately labelled.

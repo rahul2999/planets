@@ -86,6 +86,10 @@ The reminder list stays in memory while Transits is open. A custom date uses the
 
 An RFC 5545 calendar contains UTC instants, event titles, generated identifiers and optional display alarms. Hora entries have end times. The lead time applies to the whole selection. Calendar apps control whether imported alarms are delivered. Planets adds no birth record, notes or location fields. The file can reveal any personal text entered as a custom title.
 
+### Daily timeline
+
+Open Daily timeline in either Panchang. The displayed instant selects a sunrise day, including the preceding night before dawn. Daylight and night each have fifteen equal Muhurtas. Rows split at changes, including the start and end of exclusion periods. The local eastern horizon is sampled every two minutes and refined to half a second at a sign change. Rapid polar reversals may be missed. For New Delhi on 9 June 2025 the published Udaya Lagna table gives Gemini from 05:50 to 08:05 IST. The regression allows two minutes for model and coordinate differences.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
