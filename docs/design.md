@@ -42,6 +42,12 @@ The rising sign fills house 1. Count forward from it, wrapping at twelve signs. 
 - [Muhurta search](../src/astrology/windows.ts) intersects planetary hours and Choghadiya windows in a local worker for 1–90 consecutive civil dates, starting at sunrise. The default is seven dates. The last night can extend into the next civil date. Daylight and night are each divided into twelve Horas and eight Choghadiya periods. Filters can remove overlaps with Rahu Kalam, Yamaganda and Gulika. Lunar details refer to the midpoint of the intersection. A date with missing solar events can have fewer windows. The activity shortcuts suggest Amrit for general use, Char for travel, Labh for study and Shubh for ceremonies. These are editable starting points. In a birth chart the simple nine-group Tara Bala filter accepts groups 2, 4, 6, 8 and 9. The Chandra Bala filter accepts counts 1, 3, 6, 7, 10 and 11. Both count inclusively from the natal Moon, by Nakshatra and sign respectively. These common rules omit occasion and fortnight exceptions. A match only describes the selected criteria.
 - A current-sky snapshot uses the selected city's local date and time, including which occurrence of a repeated hour corresponds to the instant. Opening a snapshot leaves the unfinished home form intact.
 
+### Pada crossings
+
+In Transits → Transit finder → Padas, choose the destination star and quarter. The [crossing search](../src/astrology/crossings.ts) tests all 108 boundaries at multiples of 3°20′ along each six-hour arc. It refines each crossing separately to within 0.1 seconds and opens the chart on the entering side. Direction follows longitude, including retrograde returns and the Revati–Ashwini boundary. An excursion that reverses entirely between samples can be missed.
+
+At 343°20′, Mercury crossed directly on 9 March 2025, returned on 20 March and crossed directly again on 24 April. With Lahiri, the [three tests](../tests/unit/astrology/crossings.test.ts) differ from independent Moshier times by at most 77 seconds. Against the 2025 Budha Pada Gochar table for Redmond, the time differences are about 9–16 minutes, with longitude differences below 0.5′. Slow motion near a station can amplify small differences in longitude.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

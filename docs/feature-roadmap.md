@@ -311,7 +311,7 @@ Keep the [product commitments](#product-commitments) throughout. Reuse the curre
 
 Start with the [transit finder](../src/features/timing/TransitFinder.tsx). It already finds sign and Nakshatra changes, conjunctions, stations, natal contacts and lunar phases. Use its existing date controls and event chart for the following searches.
 
-- [ ] **Extend · Pada crossings.** Filter by planet, Nakshatra and quarter. Show the previous and next Pada, exact local time and direction. Keep repeat visits during retrograde motion.
+- [x] **Extend · Pada crossings.** Filter by planet, Nakshatra and quarter. Show the previous and next Pada, exact local time and direction. Keep repeat visits during retrograde motion.
 - [ ] **Extend · Sensitive crossings.** Find entry and exit times for Gandanta, Pushkara Navamsha and Pushkara Bhaga. Label each definition separately. Add exact contacts with natal Bhrigu Bindu.
 - [ ] **Extend · Planetary condition.** Show intervals of exaltation, debilitation, combustion and D1–D9 Vargottama. Distinguish the time spent in a sign from the moment a planet reaches a specific degree.
 - [ ] **Add · Exchanges and Yogas.** Search for upcoming mutual sign exchanges and selected time-dependent Yogas. Show the planets, rule, start and end. Clearly distinguish combinations in the moving sky from contacts with a birth chart.

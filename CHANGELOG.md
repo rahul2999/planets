@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Filter transits by planet, Nakshatra and entering Pada. Open any crossing to see the chart and local time.
+
+## Bookmark icons
+
 - Safari bookmarks now have a higher-resolution star icon.
 
 ## Local transit dates
