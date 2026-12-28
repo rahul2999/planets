@@ -18,7 +18,7 @@ const lunar = {
   Saravali: [8, 9, 22, 12, 5, 1, 4, 23, 18, 20, 21, 10],
   'Jataka Parijata': [8, 25, 22, 22, 21, 1, 4, 23, 18, 20, 20, 10],
 };
-const pushkara = [21, 14, 18, 8, 19, 9, 24, 11, 23, 14, 19, 9];
+export const lunarPushkara = [21, 14, 18, 8, 19, 9, 24, 11, 23, 14, 19, 9];
 const placement = { Start: 0, Middle: 0.5, End: 1 };
 export type LunarTable = keyof typeof lunar;
 export type Placement = keyof typeof placement;
@@ -32,7 +32,7 @@ export function interval(angle: number, degree: number, edge: Placement) {
 export function bhagas(s: Sky, table: LunarTable, edge: Placement) {
   return {
     planets: s.longitudes.map((v, i) => interval(v, (i === 1 ? lunar[table] : mrityu[i])[signOf(v)], edge)),
-    moon: interval(s.longitudes[1], pushkara[signOf(s.longitudes[1])], 'End'),
+    moon: interval(s.longitudes[1], lunarPushkara[signOf(s.longitudes[1])], 'End'),
   };
 }
 

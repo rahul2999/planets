@@ -2,7 +2,17 @@ import { day, difference, longitudeAt, planets, stars, type Settings } from './s
 import { bisect } from './month';
 
 export type CrossingQuery = { start: number; days: number; settings: Settings; planet: string };
-export type Crossing = { at: number; body: string; label: string; star: string; pada: number };
+export type Crossing = {
+  at: number;
+  body: string;
+  label: string;
+  star?: string;
+  pada?: number;
+  kind?: string;
+  until?: number;
+  active?: boolean;
+  continues?: boolean;
+};
 
 // Inspect every boundary swept by the short arc. Even a single Moon step can
 // cross more than one edge of a narrow interval. Endpoints belong to the

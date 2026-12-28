@@ -1,3 +1,4 @@
+import { bhriguBindu } from './sensitive';
 import { signOf } from './analysis';
 import { day, horizon, longitudeAt, lords, mansion, norm, stars, cycle, planets, type Sky } from './sky';
 import { solarClock } from './strength';
@@ -96,7 +97,7 @@ export function points(
     'Sree Lagna': norm(a + moon * 27),
     'Indu Lagna': indu,
     Kunda: norm(a * 81),
-    'Bhrigu Bindu': norm(rahu + norm(moon - rahu) / 2),
+    'Bhrigu Bindu': bhriguBindu(moon, rahu),
     ...solarPoints(sun, method),
     Yogi: yogi,
     Avayogi: norm(yogi + 560 / 3),
