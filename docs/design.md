@@ -122,6 +122,14 @@ Explore → Nakshatras uses 27 equal arcs of 13°20′. Each Pada covers 3°20�
 
 Tara Bala counts inclusively from each natal graha to the daily Moon, repeating every nine. For example Punarvasu to Pushya is Sampat and Pushya to itself is Janma. Panchang uses its displayed instant, including birth time on first opening a birth chart. Other starting planets are for comparison. Personal Muhurta filters still use the natal Moon.
 
+### Star boundaries and lunar parts
+
+Explore → Nakshatras compares the same D1 longitude across four partitions. The equal 27-star grid is used by Padas, Tara Bala and Vimshottari. Muhurta Chintamani 6.53 assigns the last quarter of Uttara Ashadha and the first fifteenth of Shravana to Abhijit, from 276°40′ to 280°53′20″. This is the existing 28-star convention for special Taras, 28-star Chakras and the grouped Ashtottari and Shashtihayani Dashas.
+
+For comparison, Sewell and Dikshit, The Indian Calendar (1896), article 38, tabulate unequal ending points. Reconstruct them from the tabulated widths. Stars 2, 6, 9, 15, 18 and 24 use half a unit, and 4, 7, 12, 16, 21 and 26 use one and a half. Others use one unit. Garga takes 13°20′ per unit with no separate Abhijit. Brahma Siddhanta takes 13°10′35″ and places the 4°14′15″ balance after star 21, from 276°42′15″ to 280°56′30″. These tables do not change the chart. At 22° the two historical methods yield Krittika and the equal scheme yields Bharani.
+
+The Prasna Marga arc method divides the Moon’s current 800′ star into 60 Kriyas, 12 Avasthas and 36 Velas. At 400′ into a star the one-based values are 31, 7 and 19. Intervals include the start and exclude the end. Amsha numbers count from the D1 sign boundary. Directed 12° steps from a chosen graha are exploratory. The calendar Tithi uses the Moon measured forward from the Sun.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

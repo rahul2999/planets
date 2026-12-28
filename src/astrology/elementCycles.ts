@@ -1,6 +1,7 @@
 import { intervals } from './dayPlan';
 import type { Window } from './calendar';
-import { planets, norm } from './sky';
+import { planets } from './sky';
+import { lunarPart } from './lunarParts';
 const elements = ['Earth', 'Water', 'Fire', 'Air', 'Ether'];
 export function bhuta(hours: Window[]) {
   const result: Window[] = [];
@@ -22,5 +23,5 @@ export function dinaVela(hours: Window[]) {
   return intervals(hours, 8, (i) => 'Dina Vela · ' + ['Tamas', 'Sattva', 'Rajas'][(weekday + i) % 3]);
 }
 export function lunarVela(moon: number) {
-  return (Math.floor((((norm(moon) * 27) / 360) % 1) * 36 + 1e-10) % 36) + 1;
+  return lunarPart(moon, 36).part;
 }

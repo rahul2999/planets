@@ -337,8 +337,8 @@ Check days with a skipped or repeated civil hour, a Tithi that changes before su
 
 - [x] **Extend · Nakshatra explorer.** Browse stars and Padas by ruler, traditional attributes and deity. Select a planet to connect its natal and divisional stars to active periods, transits and the existing Latta and aspect tables.
 - [x] **Extend · Tara Bala.** Build a table using each natal graha as the starting point. Show inclusive counts, Tara groups and the daily Moon alongside the existing Moon-based Tara Bala and Chandra Bala filters.
-- [ ] **Verify · Unequal Nakshatras.** Document the source boundaries and treatment of Abhijit. Offer an explicit comparison with the equal-star system and identify which calculations use each scheme.
-- [ ] **Add · Lunar subdivisions.** Show Chandra Kriya, Avastha and Vela with their input longitude and interval. Add a graha-by-graha Amsha and Tithi table with the reference point stated for each calculation.
+- [x] **Verify · Unequal Nakshatras.** Document the source boundaries and treatment of Abhijit. Offer an explicit comparison with the equal-star system and identify which calculations use each scheme.
+- [x] **Add · Lunar subdivisions.** Show Chandra Kriya, Avastha and Vela with their input longitude and interval. Add a graha-by-graha Amsha and Tithi table with the reference point stated for each calculation.
 - [ ] **Extend · Divisional study.** Compare dignity across planets and Vargas in one matrix. Open the existing Amsa ruler and strength details from a cell. Add two-way Rashi Tulya Amsha and Amsha Tulya Rashi views with a labelled reference chart.
 - [ ] **Verify · Drekkana names.** Compare Jagannatha and Parivritti examples against the five existing D3 mappings. Add an alias when results agree across all signs and thirds. Add a method only for a distinct rule.
 - [ ] **Extend · Points and obstacles.** Show angular distance to Mrityu Bhaga alongside the existing range. Explain the Badhaka house and lord. Compare Fortuna with Punya Saham using explicit day and night conventions.
