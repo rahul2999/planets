@@ -313,7 +313,7 @@ Start with the [transit finder](../src/features/timing/TransitFinder.tsx). It al
 
 - [x] **Extend · Pada crossings.** Filter by planet, Nakshatra and quarter. Show the previous and next Pada, exact local time and direction. Keep repeat visits during retrograde motion.
 - [x] **Extend · Sensitive crossings.** Find entry and exit times for Gandanta, Pushkara Navamsha and Pushkara Bhaga. Label each definition separately. Add exact contacts with natal Bhrigu Bindu.
-- [ ] **Extend · Planetary condition.** Show intervals of exaltation, debilitation, combustion and D1–D9 Vargottama. Distinguish the time spent in a sign from the moment a planet reaches a specific degree.
+- [x] **Extend · Planetary condition.** Show intervals of exaltation, debilitation, combustion and D1–D9 Vargottama. Distinguish the time spent in a sign from the moment a planet reaches a specific degree.
 - [ ] **Add · Exchanges and Yogas.** Search for upcoming mutual sign exchanges and selected time-dependent Yogas. Show the planets, rule, start and end. Clearly distinguish combinations in the moving sky from contacts with a birth chart.
 - [ ] **Verify · Yogatara contacts.** Establish the reference stars, epoch, coordinate system and contact tolerance. Show which star was used and distinguish its position from a Nakshatra boundary.
 - [ ] **Extend · Personal month.** Combine the Gochar scores, ingresses, exact hits, eclipses and Dasha changes in one filterable calendar. Give each month a short summary. Open an event and return to the same day and filters.

@@ -72,7 +72,7 @@ export function TransitFinder({
       </p>
       <ButtonRow
         label="Transit search"
-        items={['Overview', 'Padas', 'Sensitive']}
+        items={['Overview', 'Padas', 'Sensitive', 'Conditions']}
         value={mode}
         set={setMode}
       />

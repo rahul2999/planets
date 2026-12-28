@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Find exaltation and debilitation dates, exact peak degrees, combustion and D1–D9 Vargottama in Transits.
+
+## Sensitive crossings
+
 - Check when planets enter and leave Gandanta and Pushkara, or meet your natal Bhrigu Bindu.
 
 ## Pada crossings

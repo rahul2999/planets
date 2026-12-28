@@ -54,6 +54,14 @@ Transits → Transit finder → Sensitive pairs entries and exits, including int
 
 The [reference tests](../tests/unit/astrology/sensitive.test.ts) check the April 2024 solar crossing through Pisces and Aries and the May Pushkara boundaries against independent Moshier/Lahiri times with a five-minute tolerance.
 
+### Planetary conditions
+
+Transits → Transit finder → Conditions uses the same [peak longitudes and combustion limits](../src/astrology/placements.ts) as chart analysis. Sun through Saturn have exaltation and debilitation signs. The opposite degrees are 180° apart. Each visit and each crossing of the degree within it can be inspected independently.
+
+Combustion uses the chart's longitude-separation convention, with smaller limits for retrograde Mercury and Venus. This is a traditional indicator. Actual visibility depends on observing conditions. Compare Surya Siddhanta IX.6–8 and X.1 for the underlying rising and setting measures. A six-hour sample can miss a very short interval.
+
+Vargottama compares the moving D1 and standard D9 signs of all nine grahas. See Brihat Jataka I.14. A change from a dual sign's final ninth to a movable sign's first ninth starts a separate row even when the signs still match across divisions. [Reference tests](../tests/unit/astrology/conditionVisits.test.ts) check the April 2024 Sun, Moon and Mercury against independent Lahiri values.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
