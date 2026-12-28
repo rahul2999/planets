@@ -90,7 +90,7 @@ test('worked Taurus 17 degrees 30 minutes checks every method in menu order', as
   const { mapping, variants } = await import('../../../src/astrology/customVarga');
   const rows = {
     D2: [4, 6, 3, 7, 2, 2],
-    D3: [5, 7, 4, 2, 5],
+    D3: [5, 1, 7, 4, 2, 5],
     D4: [7, 6],
     D5: [11, 7],
     D8: [0, 5],
