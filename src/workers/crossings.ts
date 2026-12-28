@@ -1,5 +1,7 @@
 import { padaCrossings, type CrossingQuery } from '../astrology/crossings';
 
-self.onmessage = ({ data }: MessageEvent<CrossingQuery>) => {
-  self.postMessage(padaCrossings(data));
+import { sensitiveCrossings } from '../astrology/zoneVisits';
+
+self.onmessage = ({ data }: MessageEvent<CrossingQuery & { mode: string; bindu: number }>) => {
+  self.postMessage(data.mode === 'Padas' ? padaCrossings(data) : sensitiveCrossings(data, data.bindu));
 };

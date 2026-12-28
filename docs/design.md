@@ -48,6 +48,12 @@ In Transits → Transit finder → Padas, choose the destination star and quarte
 
 At 343°20′, Mercury crossed directly on 9 March 2025, returned on 20 March and crossed directly again on 24 April. With Lahiri, the [three tests](../tests/unit/astrology/crossings.test.ts) differ from independent Moshier times by at most 77 seconds. Against the 2025 Budha Pada Gochar table for Redmond, the time differences are about 9–16 minutes, with longitude differences below 0.5′. Slow motion near a station can amplify small differences in longitude.
 
+### Sensitive crossings
+
+Transits → Transit finder → Sensitive pairs entries and exits, including intervals already active at the start or continuing past the end. Both timestamps open the corresponding chart. [Shared rules](../src/astrology/sensitive.ts) use half-open ranges including the lower longitude. Gandanta extends 48 arcminutes on each side of 0°, 120° and 240°. Pushkara Navamsha uses the two selected ninths per sign. Pushkara Bhaga counts the entire numbered degree (21st in fire, 14th in earth, 24th in air and 7th in water). Lunar Bhaga is a separate Moon-only convention from Jataka Parijata I.58, shared with Special degrees. Exact Bhrigu Bindu contacts use half the forward arc from natal Rahu to the Moon, added to Rahu. A wrap through Aries leaves the direction unchanged.
+
+The [reference tests](../tests/unit/astrology/sensitive.test.ts) check the April 2024 solar crossing through Pisces and Aries and the May Pushkara boundaries against independent Moshier/Lahiri times with a five-minute tolerance.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

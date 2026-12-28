@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ButtonRow } from '../../components/ButtonRow';
-import { stars, type Sky } from '../../astrology/sky';
+import { bhriguBindu, sensitiveTypes } from '../../astrology/sensitive';
+import { stars, position, type Sky } from '../../astrology/sky';
 import type { Crossing } from '../../astrology/crossings';
 import { localClock } from '../../locations/step';
 import { utcLabel } from '../../locations/time';
 
 export function Crossings({
+  mode,
   start,
   days,
   planet,
@@ -13,6 +15,7 @@ export function Crossings({
   zone,
   inspect,
 }: {
+  mode: string;
   start: number;
   days: number;
   planet: string;
@@ -20,6 +23,8 @@ export function Crossings({
   zone: string;
   inspect: (at: number) => void;
 }) {
+  const [kind, choose] = useState('All');
+  const bindu = bhriguBindu(data.longitudes[1], data.longitudes[7]);
   const [rows, show] = useState<Crossing[]>();
   const [failed, fail] = useState(false);
   const [star, select] = useState('');
@@ -37,7 +42,7 @@ export function Crossings({
           worker?.terminate();
         };
         worker.onerror = () => fail(true);
-        worker.postMessage({ start, days, planet, settings: data.settings });
+        worker.postMessage({ start, days, planet, mode, bindu, settings: data.settings });
       } catch {
         fail(true);
       }
@@ -46,9 +51,11 @@ export function Crossings({
       clearTimeout(timer);
       worker?.terminate();
     };
-  }, [start, days, planet, data]);
-  const filtered = rows?.filter(
-    (r) => (!star || star === r.star) && (quarter === 'Any' || +quarter === r.pada),
+  }, [start, days, planet, data, mode, bindu]);
+  const filtered = rows?.filter((r) =>
+    mode === 'Padas'
+      ? (!star || star === r.star) && (quarter === 'Any' || +quarter === r.pada)
+      : kind === 'All' || kind === r.kind,
   );
   const format = new Intl.DateTimeFormat('en-GB', {
     timeZone: zone,
@@ -59,36 +66,82 @@ export function Crossings({
     minute: '2-digit',
     second: '2-digit',
   });
+  function moment(at: number, label: string) {
+    const { date, time } = localClock(at, zone);
+    return (
+      <button type="button" disabled={date > '2100-12-31'} onClick={() => inspect(at)}>
+        <span>{label}</span>
+        <small>
+          {format.format(at)} · {utcLabel(date, time, Math.floor(at / 1000) * 1000)}
+        </small>
+      </button>
+    );
+  }
   return (
     <>
-      <div className="fields">
-        <label>
-          Entering Nakshatra
-          <select
-            value={star}
-            onChange={(e) => {
-              select(e.target.value);
+      {mode === 'Padas' ? (
+        <>
+          <div className="fields">
+            <label>
+              Entering Nakshatra
+              <select
+                value={star}
+                onChange={(e) => {
+                  select(e.target.value);
+                  more(50);
+                }}
+              >
+                <option value="">All Nakshatras</option>
+                {stars.map((name) => (
+                  <option key={name}>{name}</option>
+                ))}
+              </select>
+            </label>
+            <ButtonRow
+              label="Entering Pada"
+              caption
+              items={['Any', '1', '2', '3', '4']}
+              value={quarter}
+              set={(q) => {
+                pick(q);
+                more(50);
+              }}
+            />
+          </div>
+          <p>Each Nakshatra has four Padas of 3°20′. The arrow points to the new Pada.</p>
+        </>
+      ) : (
+        <>
+          <ButtonRow
+            label="Sensitive point"
+            items={['All', ...sensitiveTypes]}
+            value={kind}
+            set={(k) => {
+              choose(k);
               more(50);
             }}
-          >
-            <option value="">All Nakshatras</option>
-            {stars.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-        <ButtonRow
-          label="Entering Pada"
-          caption
-          items={['Any', '1', '2', '3', '4']}
-          value={quarter}
-          set={(q) => {
-            pick(q);
-            more(50);
-          }}
-        />
-      </div>
-      <p>Each Nakshatra has four Padas of 3°20′. The arrow points to the new Pada.</p>
+          />
+          <p>
+            Natal Bhrigu Bindu · {position(bindu)}. Tap an entry or exit to inspect that instant. Times stop
+            at the search limits.
+          </p>
+          <details>
+            <summary>Which degrees count?</summary>
+            <p>
+              Gandanta covers 48′ on either side of a water–fire junction. Pushkara Navamsha uses ninths 7 and
+              9 in fire, 3 and 5 in earth, 6 and 8 in air, 1 and 3 in water.
+            </p>
+            <p>
+              Pushkara Bhaga uses the full 21st, 14th, 24th and 7th degrees respectively. Lunar Bhaga uses the
+              separate Jataka Parijata Moon table. Choose Moon or All planets to see it.
+            </p>
+            <p>
+              Bhrigu Bindu is halfway along the forward arc from natal Rahu to the Moon. Contacts use the
+              exact longitude.
+            </p>
+          </details>
+        </>
+      )}
       {failed ? (
         <p role="alert">Could not calculate crossings. Please retry.</p>
       ) : !filtered ? (
@@ -99,24 +152,21 @@ export function Crossings({
             {filtered.length} crossings · Estimated times. Brief reversals between samples can be missed.
           </p>
           <section className="event-list" aria-label="Transit crossings">
-            {filtered.slice(0, limit).map((row) => {
-              const { date, time } = localClock(row.at, zone);
-              return (
-                <button
-                  type="button"
-                  key={[row.at, row.body, row.label].join('/')}
-                  disabled={date > '2100-12-31'}
-                  onClick={() => inspect(row.at)}
-                >
-                  <span>
-                    {row.body} · {row.label}
-                  </span>
-                  <small>
-                    {format.format(row.at)} · {utcLabel(date, time, Math.floor(row.at / 1000) * 1000)}
-                  </small>
-                </button>
-              );
-            })}
+            {filtered.slice(0, limit).map((row) => (
+              <div key={[row.at, row.body, row.label].join('/')}>
+                {row.until !== undefined ? (
+                  <>
+                    <strong>
+                      {row.body} · {row.label}
+                    </strong>
+                    {moment(row.at, row.active ? 'Active at start' : 'Enters')}
+                    {moment(row.until, row.continues ? 'Still active at end' : 'Leaves')}
+                  </>
+                ) : (
+                  moment(row.at, row.body + ' · ' + row.label)
+                )}
+              </div>
+            ))}
             {filtered.length > limit && (
               <button type="button" onClick={() => more(limit + 50)}>
                 Show more crossings

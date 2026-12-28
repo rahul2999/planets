@@ -44,7 +44,7 @@ export function sweep(
 
 const quarters = Array.from({ length: 108 }, (_, i) => (i * 360) / 108);
 export function padaCrossings({ start, days, settings, planet }: CrossingQuery) {
-  const rows: Crossing[] = [];
+  const rows: (Crossing & { star: string; pada: number })[] = [];
   planets.forEach((body, i) => {
     if (planet && body !== planet) return;
     sweep(
