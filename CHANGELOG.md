@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Safari bookmarks now have a higher-resolution star icon.
+
+## Local transit dates
+
 - Chart transits now show dates in your local time zone. Switch to birthplace time to check the same moment there.
 
 ## Library backups

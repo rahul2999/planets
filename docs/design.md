@@ -2,6 +2,10 @@
 
 Planets has one static entry point, [index.html](../index.html). Vite builds relative asset paths for hosting under a project subdirectory. Serve the bundle over HTTP. React renders the interface and strict TypeScript checks both the components and the calculation code. The app uses system fonts and draws the wheel with SVG.
 
+## Bookmark icons
+
+The header and scalable favicon share [stars.svg](../src/assets/stars.svg). After editing it, run `node scripts/icons.mjs` with Chrome installed to refresh the 512 px favicon and the 180 px Apple touch icon. Both render directly from the vector. The touch icon has an opaque background so Apple can apply its own corner mask.
+
 ## Chart model
 
 [chart.ts](../src/astrology/chart.ts) holds an invented chart and a pure placement function. Longitude is an integer number of arcminutes from 0 through 21599, starting at Aries. Sign indices run from 0 through 11. Dividing longitude by 1800 and taking the integer part gives the sign. The remainder gives degrees and minutes within the sign.
