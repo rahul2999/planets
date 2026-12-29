@@ -90,7 +90,8 @@ test('a search opens the precise sign system and keeps the event when switching'
   await button(page, 'Tools').click();
   const field = page.getByLabel('Find a chart tool');
   await field.fill('Brahma');
-  await expect(page.getByRole('dialog').getByRole('button', { name: /Jaimini roles/ })).toBeVisible();
+  await expect(button(page, 'Pin Jaimini roles')).toBeVisible();
+  await expect(page.getByRole('dialog').getByRole('button', { name: /^Jaimini roles/ })).toBeVisible();
   await field.press('Enter');
   await expect(option(page, 'Sign system', 'Brahma')).toHaveAttribute('aria-pressed', 'true');
   await button(page, 'Tools').click();
@@ -385,4 +386,29 @@ test.describe('transits away from the birthplace', () => {
     await expect(date).toHaveValue('2024-12-31');
     await fits(page);
   });
+});
+
+test('pin a section and a period system on a phone and reopen each after reload', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  const field = page.getByLabel('Find a chart tool');
+  await button(page, 'Tools').click();
+  await field.fill('Ṣaḍbala');
+  await button(page, 'Pin Shadbala').click();
+  await field.fill('Brahma');
+  await button(page, 'Pin Brahma').click();
+  await field.fill('नक्षत्र');
+  await field.press('Enter');
+  await expect(option(page, 'Advanced tool', 'Nakshatras')).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await button(page, 'Open pinned Shadbala').click();
+  await expect(page.locator('#power')).toBeFocused();
+  await button(page, 'Open pinned Brahma').click();
+  await expect(option(page, 'Sign system', 'Brahma')).toHaveAttribute('aria-pressed', 'true');
+  await fits(page);
+  await button(page, 'Tools').click();
+  await button(page, 'Remove Brahma shortcut').click();
+  await button(page, 'Unpin Shadbala').click();
+  await button(page, 'Close').click();
+  await expect(page.getByRole('group', { name: 'Pinned tools' })).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('planets.pinned-tools.1'))).toBeNull();
 });

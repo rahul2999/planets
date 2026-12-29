@@ -1,28 +1,50 @@
 import { useState, useLayoutEffect, useRef } from 'react';
-import { Search, ChevronRight } from 'lucide-react';
-import { focusOption } from '../../components/ButtonRow';
+import { Search, ChevronRight, Star } from 'lucide-react';
+import { useSession } from '../../app/session';
+import { pinLimit, readPins, savePins, toolId, type PinnedTool } from './toolPins';
+import { ButtonRow, focusOption } from '../../components/ButtonRow';
 import { Modal } from '../../components/Modal';
-import { directory, tabs, type Navigate, type Destination } from './destinations';
-function Finder({ go, close }: { go: Navigate; close: () => void }) {
+import { findTools } from './toolSearch';
+import { tabs, type Navigate, type Destination } from './destinations';
+
+function PinRow({
+  pins,
+  select,
+  remove = false,
+}: {
+  pins: PinnedTool[];
+  select: (item: PinnedTool) => void;
+  remove?: boolean;
+}) {
+  if (!pins.length) return null;
+  const byId = Object.fromEntries(pins.map((item) => [toolId(item), item]));
+  return (
+    <ButtonRow
+      className="no-print"
+      label={remove ? 'Remove pinned tools' : 'Pinned tools'}
+      items={Object.keys(byId)}
+      set={(id) => select(byId[id])}
+      display={(id) => byId[id].name + (remove ? ' ×' : '')}
+      accessible={(id) => (remove ? 'Remove ' + byId[id].name + ' shortcut' : 'Open pinned ' + byId[id].name)}
+    />
+  );
+}
+
+function Finder({
+  go,
+  close,
+  pins,
+  togglePin,
+  temporary,
+}: {
+  go: Navigate;
+  close: () => void;
+  pins: PinnedTool[];
+  togglePin: (item: PinnedTool) => void;
+  temporary: boolean;
+}) {
   const [query, edit] = useState('');
-  const normalize = (s: string) => s.trim().toLowerCase().replaceAll('aa', 'a').replaceAll('dasa', 'dasha');
-  const term = normalize(query);
-  const words = term.split(/\s+/);
-  const results = directory
-    .map((group) => ({
-      ...group,
-      items: group.items
-        .filter(
-          (t) =>
-            (!(t.sign || t.planetary) || term.length >= 2) &&
-            words.every((w) => normalize(t.name + ' ' + t.description).includes(w)),
-        )
-        .sort((a, b) => Number(normalize(b.name) === term) - Number(normalize(a.name) === term)),
-    }))
-    .filter((g) => g.items.length)
-    .sort(
-      (a, b) => Number(normalize(b.items[0].name) === term) - Number(normalize(a.items[0].name) === term),
-    );
+  const results = findTools(query);
   function visit(dest: Destination) {
     close();
     go(dest);
@@ -40,6 +62,14 @@ function Finder({ go, close }: { go: Navigate; close: () => void }) {
             if (e.key === 'Enter' && results.length) visit(results[0].items[0]);
           }}
         />
+        <p role="status" className="pin-hint">
+          {temporary
+            ? 'Storage unavailable. Pins last only in this view.'
+            : pins.length === pinLimit
+              ? 'All six places are full. Unpin a tool to add another.'
+              : 'Tap a star to pin up to six shortcuts below the chart tabs.'}
+        </p>
+        {!query && <PinRow pins={pins} select={togglePin} remove />}
         <div className="finder-list">
           {!results.length && <p role="status">Try a shorter tool name.</p>}
           {results.map((group) => (
@@ -49,13 +79,26 @@ function Finder({ go, close }: { go: Navigate; close: () => void }) {
             >
               <h3>{group.name}</h3>
               {group.items.map((row) => (
-                <button type="button" key={row.name} onClick={() => visit(row)}>
-                  <span>
-                    {row.name}
-                    <small>{row.description}</small>
-                  </span>
-                  <ChevronRight />
-                </button>
+                <div key={toolId(row)} className="finder-entry">
+                  <button type="button" onClick={() => visit(row)}>
+                    <span>
+                      {row.name}
+                      <small>{row.description}</small>
+                    </span>
+                    <ChevronRight />
+                  </button>
+                  {(row.tool || row.anchor) && (
+                    <button
+                      type="button"
+                      className="tool-star"
+                      aria-label={(pins.includes(row) ? 'Unpin ' : 'Pin ') + row.name}
+                      disabled={!pins.includes(row) && pins.length >= pinLimit}
+                      onClick={() => togglePin(row)}
+                    >
+                      <Star size={18} fill={pins.includes(row) ? 'currentColor' : 'none'} />
+                    </button>
+                  )}
+                </div>
               ))}
             </section>
           ))}
@@ -65,6 +108,14 @@ function Finder({ go, close }: { go: Navigate; close: () => void }) {
   );
 }
 export function Navigator({ dest, go }: { dest: Destination; go: Navigate }) {
+  const { storage } = useSession();
+  const [pins, setPins] = useState(() => readPins(storage));
+  const [temporary, warn] = useState(false);
+  function togglePin(item: PinnedTool) {
+    const next = pins.includes(item) ? pins.filter((p) => p !== item) : [...pins, item].slice(0, pinLimit);
+    setPins(next);
+    warn(!savePins(storage, next));
+  }
   const [open, toggle] = useState(false);
   const rail = useRef<HTMLDivElement>(null);
   const initial = useRef(dest);
@@ -110,7 +161,10 @@ export function Navigator({ dest, go }: { dest: Destination; go: Navigate }) {
           </div>
         </fieldset>
       </div>
-      {open && <Finder go={go} close={() => toggle(false)} />}
+      <PinRow pins={pins} select={go} />
+      {open && (
+        <Finder go={go} close={() => toggle(false)} pins={pins} togglePin={togglePin} temporary={temporary} />
+      )}
     </>
   );
 }

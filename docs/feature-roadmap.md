@@ -366,3 +366,4 @@ Use local files and calendar exports for portable workflows. Keep account servic
 
 - [x] Show remaining Hora and Kala time and add Kala Chakra to the daily timeline.
 - [x] Compare standard and alternate Arudha rulers in birth and divisional charts.
+- [x] Pin frequently used chart tools and find studies using accented spellings and common Hindi keywords.

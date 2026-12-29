@@ -390,6 +390,10 @@ fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
 .finder-list {overflow-y:auto;overscroll-behavior:contain;max-height:min(56dvh,500px)}
 .finder h3 {padding:10px 0;color:var(--accent);font:600 .8rem system-ui}
 .finder-list button {display:flex;justify-content:space-between;width:100%;border-top:1px solid var(--rule);text-align:left;padding-block:8px}
+.pin-hint {margin:0 0 6px;font-size:.82rem;color:var(--muted)}
+.finder-entry {display:flex;min-width:0}
+.finder-entry button {min-width:0;overflow-wrap:anywhere}
+.finder-list .tool-star {width:44px;min-height:44px;flex:none;justify-content:center;color:var(--accent)}
 .finder-list small {display:block;margin-top:2px;color:var(--muted);font-size:.82rem;font-weight:400}
 @media (max-width:870px){
   .reading-nav {margin-bottom:6px}
