@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ButtonRow } from '../../components/ButtonRow';
+import { aadityaChecks } from '../../astrology/aaditya';
 import { CheckEnding, CheckPosition } from './PrintedEntry';
 import { traditionalEnd } from '../../astrology/traditionalCalendar';
 import { darbhangaPositions, almanacEndings } from '../../astrology/panchangaChecks';
@@ -26,11 +27,12 @@ export function TraditionalCalendar({ at, zone, method, bija }: Options & { at: 
         <summary>Compare printed Panchangas</summary>
         <ButtonRow
           label="Panchanga comparison"
-          items={['Examples', 'End time', 'Position']}
+          items={['Examples', 'Editions', 'End time', 'Position']}
           value={mode}
           set={change}
         />
         {mode === 'Examples' && <RegionalExamples method={method} bija={bija} />}
+        {mode === 'Editions' && <Aaditya method={method} bija={bija} />}
         <div hidden={mode !== 'End time'}>
           <CheckEnding />
         </div>
@@ -84,5 +86,67 @@ function RegionalExamples({ method, bija }: Options) {
         sunrise. Comparisons apply only to these dates.
       </p>
     </>
+  );
+}
+
+function Aaditya({ method, bija }: Options) {
+  const rows = aadityaChecks(method, bija);
+  const count = rows.filter((r) => r.name === r.expected).length;
+  return (
+    <section aria-label="Aaditya checks">
+      <h3>Aaditya · Varanasi · 2083</h3>
+      <p>
+        {count} of {rows.length} Tithis match at sunrise · {method} · {bija}
+      </p>
+      <p>
+        The 2026–27 cover gives the day labels beside Jupiter and Venus notices. Their times describe
+        planetary events. The sunrise and Tithi endings below come from Vinay Jha’s separate Kashi daily
+        table, read in IST.
+      </p>
+      <div className="windows">
+        {rows.map((r) => (
+          <section key={r.date}>
+            <h4>
+              {r.date} · {r.notice}
+            </h4>
+            <dl>
+              <div>
+                <dt>Cover</dt>
+                <dd>{r.expected}</dd>
+              </div>
+              <div>
+                <dt>At {r.rise} sunrise</dt>
+                <dd>{r.name}</dd>
+              </div>
+              <div>
+                <dt>Kashi ending</dt>
+                <dd>{printedClock(r.reference, r.date)}</dd>
+              </div>
+              {r.offset === null ? (
+                <div>
+                  <dt>Different Tithi</dt>
+                  <dd>Times not compared</dd>
+                </div>
+              ) : (
+                <>
+                  <div>
+                    <dt>Calculated end</dt>
+                    <dd>{printedClock(r.end, r.date)}</dd>
+                  </div>
+                  <div>
+                    <dt>Difference</dt>
+                    <dd>{signed(r.offset)} min</dd>
+                  </div>
+                </>
+              )}
+            </dl>
+          </section>
+        ))}
+      </div>
+      <p>
+        On 28 October the Kashi sunrise positions put the Moon just 59″ past the 204° boundary from the Sun. A
+        small change can shift the day label. +1 means the following civil day.
+      </p>
+    </section>
   );
 }

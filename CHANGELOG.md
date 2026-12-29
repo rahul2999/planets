@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Compare four Aaditya day labels with the Tithi at sunrise.
+- See when a different Tithi prevents a time comparison.
+
+## Personal workspace
+
 - Pin periods, daily times, Moon events and chart shortcuts to a saved layout.
 - Print your pinned sections together without your name or birth details.
 
