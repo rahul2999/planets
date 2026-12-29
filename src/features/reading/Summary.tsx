@@ -11,6 +11,7 @@ import { lords, mansion, planets, sky, type Sky } from '../../astrology/sky';
 import { children, current, dasha } from '../../astrology/timing';
 import { shadbala } from '../../astrology/strength';
 import { chartFor } from '../../astrology/varga';
+import { Guided } from './Guided';
 import { BirthSummary } from '../charts/BirthSummary';
 import type { Destination, Navigate } from './destinations';
 
@@ -37,6 +38,7 @@ function Link({
   );
 }
 export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
+  const [eight, setEight] = useViewOption('eightKarakas', false);
   const [sun, moon] = s.longitudes;
   const natal = relative(s),
     asc = signOf(s.asc),
@@ -84,6 +86,7 @@ export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
         </button>
       </div>
       <BirthSummary data={s} />
+      <Guided s={s} eight={eight} setEight={setEight} />
       <div className="summary-grid">
         <section>
           <h3>Chart highlights</h3>
@@ -177,7 +180,7 @@ export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
               .join(' · ')}
           </Link>
           <Link go={go} title="Karakas and Arudhas" to={{ tab: 'Analysis', anchor: 'karakas' }}>
-            Atmakaraka · {karakas(s)[0].planet} · Arudha Lagna · {signs[arudhas(s)[0].index]}
+            Atmakaraka · {karakas(s, eight)[0].planet} · Arudha Lagna · {signs[arudhas(s)[0].index]}
           </Link>
         </section>
         <section>

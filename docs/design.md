@@ -174,6 +174,12 @@ The overlay uses the South Indian fixed-sign layout. Aries is the second cell of
 
 Research uses each saved chart’s own settings. Chara Karakas rank the natal arcs within each sign as in the existing Indicators view. The seven-body scheme combines parental roles. The eight-body scheme includes Rahu at 30° minus its degree, following Jaimini Upadesha Sutras, chapter 1. Ketu never receives a rank. Equal arcs are flagged. Apply the selected division to the planet’s longitude and use the equal 27-star grid with four 3°20′ Padas per star. All filters must match a single placement. Count each matching chart once. A missing place, unresolved clock, time range or unknown time is counted as skipped. The practice set uses three fictional inputs, calculated by the same functions as saved charts.
 
+### Guided readings
+
+Summary follows the natal Chara Karaka ranking into D9. For example, Rahu at 2° competes at 28° only in the eight-body scheme. Exact ties retain planet order. See Brihat Parashara Hora Shastra, chapters on Karakas and Karakamsha, and Jaimini Upadesha Sutras, book 1. The house prompts and node themes are interpretive.
+
+Phaladeepika 7.26–30 describes several cancellation conditions. The shared Neecha Bhanga test covers the occupied and exaltation sign lords in a kendra from Lagna or Moon. For a Sun in Libra these are Venus and Mars. Either lord in H1, H4, H7 or H10 from either origin suffices for this screen. Kemadruma uses the Yoga list’s companion and angular tests. These checks do not assert a Raja Yoga outcome. Repeating them on D9 is an exploratory convention. Each disclosure shows the chart-local positions used.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

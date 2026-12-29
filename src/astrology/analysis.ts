@@ -41,6 +41,24 @@ export function conditions(data: Sky) {
 
 export type Combination = [name: string, matched: boolean, rule: string, participants?: number[]];
 
+export function debilitationChecks(data: Sky) {
+  const p = relative(data),
+    asc = signOf(data.asc);
+  return p.slice(0, 7).flatMap((sign, planet) => {
+    if (sign !== (exalted[planet] + 6) % 12) return [];
+    const checks = [sign, exalted[planet]].map((target) => {
+      const lord = lords[target];
+      return {
+        target,
+        lord,
+        lagna: house(p[lord], asc),
+        moon: house(p[lord], p[1]),
+        qualifies: angular(p[lord], asc) || angular(p[lord], p[1]),
+      };
+    });
+    return [{ planet, checks }];
+  });
+}
 export function combinations(data: Sky, natal: Sky = data) {
   const p = relative(data);
   const first = signOf(data.asc);
@@ -108,12 +126,9 @@ export function combinations(data: Sky, natal: Sky = data) {
   const placement = (i: number) => house(p[i], first);
   const strong = (i: number) => lords[p[i]] === i || p[i] === exalted[i];
   const trika = [6, 8, 12];
-  const relief = p.slice(0, 7).flatMap((sign, i) => {
-    if (sign !== (exalted[i] + 6) % 12) return [];
-    const rulers = [lords[sign], lords[exalted[i]]].filter((lord) =>
-      [first, moon].some((origin) => angular(p[lord], origin)),
-    );
-    return rulers.length ? [[i, ...rulers]] : [];
+  const relief = debilitationChecks(data).flatMap(({ planet, checks }) => {
+    const rulers = checks.filter((check) => check.qualifies).map((check) => check.lord);
+    return rulers.length ? [[planet, ...rulers]] : [];
   });
   const benefic = [3, 4, 5];
   const beside = (origin: number, distance: number) =>

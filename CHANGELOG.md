@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Open Summary to compare Rahu, Ketu and Atmakaraka in D1 and D9.
+- Tap an explanation to check the placements behind a cancellation.
+
+## Chart overlay and research
+
 - Overlay two charts, choose each division and switch whose Lagna sets the houses.
 - Search saved charts by Karaka, planet, division, Nakshatra and Pada or try three fictional charts.
 

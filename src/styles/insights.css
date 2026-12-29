@@ -204,3 +204,22 @@ dialog:has(.report) .modal-body {grid-template-columns:minmax(0,1fr)}
 .private-notes .journal-note {overflow-wrap:anywhere;white-space:pre-wrap}
 .private-notes .row {flex-wrap:wrap}
 .private-notes [aria-label="Event reading"] {scroll-margin-top:5rem}
+
+.guide-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+}
+.guide-pair summary {
+  padding: 8px 0;
+  cursor: pointer;
+}
+.guide-pair summary span {
+  display: block;
+  font-weight: normal;
+  margin-top: 4px;
+}
+.guide-pair ul {
+  padding-inline-start: 18px;
+  margin: 4px 0 10px;
+}
