@@ -248,18 +248,29 @@ export function calendar(ms: number, site: Place, settings: Settings) {
 
 export type Window = [string, number, number];
 
-export function choghadiya(horas: Window[]): Window[] {
-  if (!horas.length) return [];
-  const dayOrder = ['Udveg', 'Char', 'Labh', 'Amrit', 'Kaal', 'Shubh', 'Rog'];
-  const nightOrder = ['Shubh', 'Amrit', 'Char', 'Rog', 'Kaal', 'Labh', 'Udveg'];
+function eighths(horas: Window[], label: (weekday: number, i: number) => string): Window[] {
+  if (horas.length !== 12 && horas.length !== 24) return [];
   const weekday = planets.indexOf(horas[0][0]);
   return Array.from({ length: horas.length === 24 ? 16 : 8 }, (_, i) => {
     const offset = i < 8 ? 0 : 12;
     const start = horas[offset][1];
     const length = (horas[offset + 11][2] - start) / 8;
-    const name = i < 8 ? dayOrder[(weekday * 3 + i) % 7] : nightOrder[(weekday * 2 + i - 8) % 7];
-    return [name, start + (i % 8) * length, start + ((i % 8) + 1) * length];
+    return [label(weekday, i), start + (i % 8) * length, start + ((i % 8) + 1) * length];
   });
+}
+
+export function choghadiya(horas: Window[]): Window[] {
+  const dayOrder = ['Udveg', 'Char', 'Labh', 'Amrit', 'Kaal', 'Shubh', 'Rog'];
+  const nightOrder = ['Shubh', 'Amrit', 'Char', 'Rog', 'Kaal', 'Labh', 'Udveg'];
+  return eighths(horas, (weekday, i) =>
+    i < 8 ? dayOrder[(weekday * 3 + i) % 7] : nightOrder[(weekday * 2 + i - 8) % 7],
+  );
+}
+
+// Count the fifth ruler inclusively on the same wheel at sunset.
+export function kalaChakra(horas: Window[]): Window[] {
+  const wheel = [0, 2, 4, 3, 5, 6, 1, 7];
+  return eighths(horas, (weekday, i) => planets[wheel[(wheel.indexOf(weekday) + i + (i < 8 ? 0 : 4)) % 8]]);
 }
 
 // The hours before sunrise belong to the preceding sunrise's schedule.
@@ -269,7 +280,11 @@ export function activeHours(ms: number, site: Place, settings: Settings, today: 
   const noon = previous && resolveWall(date, '12:00', site.zone)[0];
   const hours = noon ? calendar(noon, site, settings).horas : today.horas;
   const active = ([, start, end]: Window) => start <= ms && ms < end;
-  return { hora: hours.find(active), slot: choghadiya(hours).find(active) };
+  return {
+    hora: hours.find(active),
+    kala: kalaChakra(hours).find(active),
+    slot: choghadiya(hours).find(active),
+  };
 }
 
 export function shiftDate(date: string, amount: number, unit: 'day' | 'month' | 'year') {
