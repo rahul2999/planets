@@ -108,7 +108,9 @@ Open **Calendar reminders** beneath the transit chart to collect events, returns
 
 Calculations and city searches run locally. The browser loads static files from the host, including a city index on demand. Planets uses no remote calculation service or analytics. Location access is optional. The daily city and birthplace are separate. Use **More places by country** to load a larger local index for one country (up to 11 MB). A country file contains populated places and, in the US, some named sites. Confirm the location and zone before using it. The host can see which country file was requested. Search text stays in the browser.
 
-**Reports** leaves names, birth details and notes out of the preview by default. Check the preview for identifying dates or placements before printing or saving a PDF. Change automatic location use in the daily Panchang location picker.
+Open **Explore → Detailed report** or **Reports → Detailed Kundli** to read the chart in the browser. Start with the overview or tap a section such as **Houses**, **Special points** or **Sahams**. Search by name, star, sign or house number such as **H2**. **All** restores the full reading. The single-section reports are available under **Report type**.
+
+**Print or save PDF** is optional. It includes every row in every selected section, even when a search or section button narrows the screen. Use **Choose report sections and charts** to control the PDF. **Options** contains the paper size, orientation, chart style and personal fields. **Reports** leaves names, birth details and notes out of the preview by default. Check the preview for identifying dates or placements before printing or saving a PDF. Change automatic location use in the daily Panchang location picker.
 
 **Refreshing Charts or Compare** restores the active chart, reading tab, comparison and chart selections when tab storage is available. Unsaved births stay separate from Saved. Reloading a live sky snapshot updates the time. Private sessions clear on reload. Open dialogs, unfinished forms and some tool filters reset. Print previews require you to opt back in to identifying fields.
 
