@@ -355,7 +355,7 @@ Check days with a skipped or repeated civil hour, a Tithi that changes before su
 
 #### Phase 5 · Explain and personalize
 
-- [ ] **Extend · Guided readings.** Bring together D1 and D9 evidence for Rahu, Ketu and Atmakaraka. Explain cancellation of debilitation and other qualifying conditions using the existing rule results. Link each statement to the relevant placement.
+- [x] **Extend · Guided readings.** Bring together D1 and D9 evidence for Rahu, Ketu and Atmakaraka. Explain cancellation of debilitation and other qualifying conditions using the existing rule results. Link each statement to the relevant placement.
 - [ ] **Add · Visual references.** Offer a searchable index of Karakas and traditional associations, including Nara Chakra, body and finger diagrams, planetary deities and divisional rulers. Describe the symbolism without making health predictions.
 - [ ] **Add · Optional practice notes.** Provide sourced cultural context for traditional practices connected with Nakshatras, Doshas, D30, Vimshottari periods, eclipses and transits. Explain any mantra or Vishnu Sahasranama verse selection. Keep spiritual interpretations optional and avoid numerical claims about karma.
 - [ ] **Extend · Personal workspace.** Let users pin a compact selection of current periods, daily timings, upcoming events and chart shortcuts to a named layout. Allow printing those selections together. Keep Home simple by default.
