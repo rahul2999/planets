@@ -5,7 +5,21 @@ import { localDate, type Place } from '../../locations/places';
 export const precisions = ['Exact', 'Approximate', 'Time range', 'Unknown'] as const;
 export interface LifeEvent {
   date: string;
+  time?: string;
+  zone?: string;
+  site?: Place;
+  fold?: 'first' | 'second';
   note: string;
+}
+export function eventTimes(e: LifeEvent, fallback: string) {
+  return resolveWall(e.date, e.time ?? '12:00', e.zone ?? e.site?.zone ?? fallback);
+}
+export function eventInstant(e: LifeEvent, fallback: string) {
+  return eventTimes(e, fallback)[e.fold === 'second' ? 1 : 0];
+}
+function validEventTime(e: LifeEvent, fallback: string) {
+  const times = eventTimes(e, fallback);
+  return times.length === 2 ? !!e.fold : times.length === 1 && e.fold !== 'second';
 }
 export interface Birth {
   tags?: string;
@@ -69,6 +83,15 @@ export function validBirth(data: unknown): data is Birth {
             /^\d{4}-\d{2}-\d{2}$/.test(e.date) &&
             Number.isFinite(Date.parse(e.date)) &&
             new Date(e.date).toISOString().slice(0, 10) === e.date &&
+            (e.site === undefined || validPlace(e.site)) &&
+            (e.zone === undefined ||
+              (typeof e.zone === 'string' && validPlace({ name: 'Zone', lat: 0, lon: 0, zone: e.zone }))) &&
+            (e.fold === undefined || e.fold === 'first' || e.fold === 'second') &&
+            (e.time === undefined
+              ? e.fold === undefined
+              : typeof e.time === 'string' &&
+                clock.test(e.time) &&
+                validEventTime(e, value.site?.zone ?? 'UTC')) &&
             typeof e.note === 'string' &&
             e.note.length > 0 &&
             e.note.length <= 800,
