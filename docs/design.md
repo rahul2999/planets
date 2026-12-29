@@ -186,6 +186,12 @@ Explore groups the chart’s placements by the existing Amsa names for each of t
 
 The Nara Chakra diagram follows Nakshatra Mandala (British Association of Vedic Astrology, 7 March 2009, slide 24). Krittika always starts at the head. Birth placements annotate this fixed sequence without rotating it. Other traditions use different maps. The separate finger graphic shows the four finger mounts described in What You Should Know About Palmistry. Both are symbolic references only.
 
+### Optional practice notes
+
+Only Explore → Practice notes displays these interpretations. Each note separates the calculated detail, a historical practice or explicitly modern prompt, and its source. Taittiriya Brahmana 3.1 supplies the stellar ritual context. Brihat Parashara Hora Shastra 6–7, 46, 56 and 92 distinguish the uses of D30 and D20, Vimshottari and junction rites. The app’s existing 48′ Gandanta convention is an angular approximation independent of the time intervals in chapter 92. The full hymn example in chapter 56 refers to a particular sub-period discussion. Anushasana Parva 149 is the hymn source. There is no chart-specific assignment of verses.
+
+Bhagavata Purana 10.82 describes a solar eclipse gathering. The displayed next eclipse is the earlier global solar or lunar peak. The test checks 8 April 2024 at 18:17 UTC against NASA’s eclipse catalog. Brihat Samhita, Graha Gocara 1–3 and 47–48, supplies the lunar reference and offerings. No practice is required or scored.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

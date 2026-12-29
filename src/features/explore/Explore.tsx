@@ -15,6 +15,7 @@ import { Learning } from './Learning';
 import type { SignChoice } from '../../astrology/signSystems';
 import { SignPeriods } from './SignPeriods';
 import { Chakras } from './Chakras';
+import Practice from './Practice';
 import References from './References';
 const tools = {
   Nakshatras,
@@ -30,6 +31,7 @@ const tools = {
   'Historical chart': Historical,
   Divisions,
   References,
+  'Practice notes': Practice,
   'KP & Prasna': KP,
 };
 export default function Explore({
