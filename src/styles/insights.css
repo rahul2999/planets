@@ -230,3 +230,18 @@ dialog:has(.report) .modal-body {grid-template-columns:minmax(0,1fr)}
 .reference dl div { display: flex; flex-wrap: wrap; padding: 7px 0; border-bottom: 1px solid var(--rule); gap: 4px; }
 .reference dt { font-weight: 600; }
 .reference dd { margin-left: auto; }
+
+.pin-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 10px 20px; }
+.pin-grid section { min-width: 0; border-top: 1px solid var(--rule); break-inside: avoid; }
+.pin-grid dl, .pin-grid h3 { margin: 4px 0; }
+.pin-grid dd { flex-shrink: 0; max-width: 60%; }
+.pin-links { display: flex; flex-wrap: wrap; gap: 5px; }
+.pin-links button { background: var(--wash); font-size: .86rem; padding: 4px 9px; }
+.pin-links small { display: block; }
+.pin-print { display: none; }
+@media print {
+  body:has(> .pin-print) > :not(.pin-print) { display: none !important; }
+  .pin-print { display: block; background: white; color: black; }
+  .pin-print dt { color: black; }
+  .pin-print .pin-links p { margin: 6px 12px 6px 0; }
+}

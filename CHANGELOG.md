@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Pin periods, daily times, Moon events and chart shortcuts to a saved layout.
+- Print your pinned sections together without your name or birth details.
+
+## Practice notes
+
 - Choose Practice notes in Explore for traditional context on six topics.
 - See the chart detail and source behind each note.
 

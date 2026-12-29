@@ -36,6 +36,8 @@ Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts
 
 Tap a style above the diagram to switch views. On narrow screens, swipe the row to see any remaining choices. **Start with Summary** for Lagna, Moon, D9, aspects, combinations, strength, current periods and the twelve houses. Select a row to jump to the details. **Tools** searches all sections from anywhere in a calculated chart. On phones, two rows put every chart section within one tap at the default text size. Tap the buttons at the top of Analysis, Positions and Timing to jump straight to a section. In Explore, tap a study, Dasha system or chart view directly. Use the side arrows or swipe when the options extend beyond the screen. On a keyboard, use the arrow keys, Home or End to move between buttons and Enter or Space to choose one. The eye toggles personal details. **More chart actions** contains Print and New chart.
 
+**Guided readings.** In **Summary**, compare Rahu, Ketu, Atmakaraka and cancellation rules across D1 and D9. Expand any statement to see its placements. In **Explore → References**, search Karakas, the Nara Chakra, finger associations, deities or divisional rulers. **Explore → Practice notes** offers optional cultural readings with sources.
+
 **Nakshatras.** Each chart shows the Lagna and Moon stars above the diagram. Tap them to see the 27-star map with occupants, Padas, lords, aspects and Latta. The planet list gives the Nakshatra of each divisional longitude. The selected planet also shows its D1 placement when it differs.
 
 **Birth Time Explorer.** Open it above an unknown or ranged reading, or under **Positions** for a recorded time. Move the two sliders to compare hypothetical charts or tap a change to inspect both sides. Check major and minor periods on a dated note. The recorded birth time stays unchanged.
@@ -55,6 +57,8 @@ Open the palette icon in the header. Use the size buttons or adjust the slider f
 The chart stack supports English, Sanskrit in Latin script, Hindi, Marathi, Bengali, Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam. Controls and interpretations remain in English. Device fonts determine script support. Shared Sanskrit chart terms use regional scripts.
 
 Appearance settings stay in the current browser or private session and are excluded from chart exports. A saved heading appears when printing charts or reports. Check the print preview before sharing, or select **Hide details** to omit it.
+
+In **Charts → Edit layout → Pinned overview**, turn on the items you want in display order. Choose **Apply changes**, open the layout menu above the charts and **Save copy** under a name. **Print pins** prints only the selected sections with the current date and time zone. The overview uses the chart location for today’s timings. Shortcuts follow the charts in the layout.
 
 Use **Add chart** to extend the stack and **Edit layout** to reorder it. Under **Reading panels**, add positions, birth Panchang, Dashas, transits or strengths below your charts. Download charts as SVG or PNG, positions as CSV and Dasha periods as ICS, or print the current view.
 
