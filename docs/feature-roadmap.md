@@ -346,8 +346,8 @@ Check days with a skipped or repeated civil hour, a Tithi that changes before su
 
 #### Phase 4 · Connect periods, events and comparisons
 
-- [ ] **Extend · Period changes.** Display Mahadasha and Antardasha junctions together, including the outgoing and incoming lords, their stars and concurrent transits. Let the user inspect either side of a boundary.
-- [ ] **Verify · Mudda Dasha.** Check the annual starting lord and duration against a worked solar return. Compare with compressed Vimshottari before adding a distinct annual option alongside Patyayini.
+- [x] **Extend · Period changes.** Display Mahadasha and Antardasha junctions together, including the outgoing and incoming lords, their stars and concurrent transits. Let the user inspect either side of a boundary.
+- [x] **Verify · Mudda Dasha.** Check the annual starting lord and duration against a worked solar return. Compare with compressed Vimshottari before adding a distinct annual option alongside Patyayini.
 - [ ] **Extend · Ashtakavarga interpretation.** Read the same transit from Lagna, Moon and the active Mahadasha lord. Link each explanation to the relevant Bindu contributions and reductions.
 - [ ] **Extend · Event journal.** Let a dated note include optional time, place and zone. Reopen the event with its Dashas, transits and Yoga matches. Mark date-only entries as approximate. Optionally read a photo timestamp locally, confirm the zone and discard the image.
 - [ ] **Extend · Two-person overlay.** Superimpose two people's chosen divisions in Compare. Label each person's planets, allow swapping the reference and keep the current side-by-side view available.

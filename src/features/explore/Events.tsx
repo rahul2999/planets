@@ -244,6 +244,7 @@ export function Events({ data }: { data: Sky }) {
               <EventChart
                 data={data}
                 at={t}
+                solarYear={solar && parts === 1 && span === 'Event interval' && t >= data.at - 1000}
                 duration={duration && duration <= day * 365250 ? duration : undefined}
               />
             </>

@@ -1,3 +1,4 @@
+import { Junctions } from './Junctions';
 import { ButtonRow } from '../../components/ButtonRow';
 import { Reminders } from './Reminders';
 import { describeReturn, ReturnTable, ReadingAtReturn, type Selection } from './ReturnTable';
@@ -134,6 +135,7 @@ export function Timing({
   const target = current(ms, list);
   const sub = target && current(ms, children(target));
   const live = Number.isFinite(ms) ? sky(ms, data.site, data.settings) : null;
+  const [showChanges, show] = useState(false);
   const [filter, byPlanet] = useState('');
   const matrix = bindus(data);
   const houses = useViewOption('transitBase', 'Transit Lagna');
@@ -272,6 +274,10 @@ export function Timing({
           {planets[list[0].lord]}.
         </p>
 
+        <details onToggle={(e) => show(e.currentTarget.open)}>
+          <summary>Period changes · Mahadasha and Antardasha</summary>
+          {showChanges && <Junctions birth={data} zone={zone} list={list} at={start} inspect={viewEvent} />}
+        </details>
         {live && (
           <details open>
             <summary>Transits compared with birth</summary>

@@ -1,5 +1,5 @@
 import { BinaryChoice } from '../../components/BinaryChoice';
-import { progressed } from '../../astrology/annual';
+import { mudda, progressed } from '../../astrology/annual';
 import { schemes } from '../../astrology/dashas';
 import { planetarySystems } from '../../astrology/planetaryPeriods';
 import { signChoices } from '../../astrology/signSystems';
@@ -17,10 +17,22 @@ import { Choice, Plot } from './Controls';
 import { Grid } from '../reports/ReportSections';
 import { instant } from '../../locations/time';
 export { instant };
-export function EventChart({ data, at, duration }: { data: Sky; at: number; duration?: number }) {
+export function EventChart({
+  data,
+  at,
+  duration,
+  solarYear,
+}: {
+  data: Sky;
+  at: number;
+  duration?: number;
+  solarYear?: boolean;
+}) {
   const [id, set] = useState<Division>('D1'),
     [rise, toggle] = useState(false),
     [seed, pick] = useState('Event Moon');
+  const [showMudda, openMudda] = useState(false);
+  const annual = solarYear && duration ? mudda(data, at) : undefined;
   if (!inRange(at)) return <p>Chart time is outside 1900–2100.</p>;
   const time = rise ? events(at, data.site, data.settings).Sunrise : at;
   return (
@@ -34,7 +46,7 @@ export function EventChart({ data, at, duration }: { data: Sky; at: number; dura
         <Snapshot
           key={at}
           anchor={at}
-          year={Math.floor((at - data.at) / (365.25636 * day) + 0.001)}
+          year={annual?.completed ?? Math.floor((at - data.at) / (365.25636 * day) + 0.001)}
           data={data}
           time={time}
           duration={duration}
@@ -43,6 +55,32 @@ export function EventChart({ data, at, duration }: { data: Sky; at: number; dura
           id={id}
           set={set}
         />
+      )}
+      {annual && duration && (
+        <details onToggle={(e) => openMudda(e.currentTarget.open)}>
+          <summary>Mudda Dasha · {planets[annual.lord]}</summary>
+          <p>
+            {annual.completed} completed years · Birth Moon advanced one star per year. This matches
+            compressed Vimshottari with the progressed Moon. The event Moon can give a different start.
+          </p>
+          <p>
+            {planets[annual.lord]} · {annual.balance.toFixed(2)} of {annual.full} days left on the 360-day
+            scale. This gives {((annual.balance * duration) / (360 * day)).toFixed(2)} days from the solar
+            return. The elapsed share returns at the end of the year.
+          </p>
+          {showMudda && (
+            <CompressedPeriods
+              key={at}
+              system="Vimshottari"
+              event={sky(at, data.site, data.settings)}
+              start={at}
+              duration={duration}
+              seed={annual.seed}
+              entry={(ms) => <EventChart data={data} at={ms} />}
+              label="Mudda"
+            />
+          )}
+        </details>
       )}
     </div>
   );
