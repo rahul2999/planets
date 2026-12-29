@@ -20,6 +20,10 @@ type View = {
   partnerId: string;
   manual: Birth | null;
   division: 'D1' | 'D9';
+  overlay: boolean;
+  overlayFirst: Division;
+  overlaySecond: Division;
+  overlayReverse: boolean;
   tamil: boolean;
   swap: boolean;
   report: string;
@@ -87,6 +91,10 @@ function restoreView(input: ReadingView): ReadingView {
     partnerId: typeof input.partnerId === 'string' ? input.partnerId : undefined,
     manual: validBirth(input.manual) ? input.manual : null,
     division: input.division === 'D9' ? 'D9' : 'D1',
+    overlay: input.overlay === true,
+    overlayFirst: options.find((d) => d.startsWith('D') && d === input.overlayFirst),
+    overlaySecond: options.find((d) => d.startsWith('D') && d === input.overlaySecond),
+    overlayReverse: input.overlayReverse === true,
     tamil: input.tamil === true,
     swap: input.swap === true,
     report:

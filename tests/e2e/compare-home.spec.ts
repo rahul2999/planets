@@ -166,3 +166,30 @@ test('mix a saved chart and a new birth while keeping a choice after cancelling 
   await expect(page.locator('main')).not.toContainText(/Entered example|Library example/);
   await fits(page);
 });
+test('overlay two divisions, swap the house origin and restore the pair', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await enter(page, '2000-01-01', 'North example', 'First');
+  await enter(page, '1998-02-03', 'South example', 'Second');
+  await button(page, 'Compare charts').click();
+  await option(page, 'Comparison view', 'Overlay').click();
+  await option(page, 'Chart B division', 'D9').click();
+  await expect(page.getByRole('region', { name: 'Overlaid charts' })).toContainText('A · North example');
+  const cells = page.getByRole('group', { name: 'Planets by sign' }).getByRole('button');
+  await expect(cells).toHaveCount(12);
+  await expect(page.getByRole('button', { name: /^Gemini house 1, A Asc/ })).toBeVisible();
+  await option(page, 'Overlay houses from', 'B Lagna').click();
+  await expect(page.getByRole('button', { name: /house 1, .*B Asc/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await fits(page);
+  await page.reload();
+  await expect(option(page, 'Chart B division', 'D9')).toHaveAttribute('aria-pressed', 'true');
+  await expect(option(page, 'Overlay houses from', 'B Lagna')).toHaveAttribute('aria-pressed', 'true');
+  await button(page, 'Hide details').click();
+  await expect(page.getByRole('region', { name: 'Overlaid charts' })).not.toContainText(
+    /North example|South example/,
+  );
+  await option(page, 'Comparison view', 'Side by side').click();
+  await expect(page.getByRole('region', { name: 'Side by side charts' }).locator('figure')).toHaveCount(2);
+});

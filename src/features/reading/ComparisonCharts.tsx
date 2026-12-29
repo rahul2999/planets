@@ -1,3 +1,5 @@
+import { ChartOverlay } from './ChartOverlay';
+import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
 import { useViewOption } from '../../app/chartReload';
 import { Maximize2 } from 'lucide-react';
@@ -17,34 +19,47 @@ type Props = {
 export function ComparisonCharts({ first, second, births, hidden }: Props) {
   const labels = useNames();
   const [division, select] = useViewOption('division', 'D1');
+  const [layered, layer] = useViewOption('overlay', false);
   const [zoom, enlarge] = useState<number | null>(null);
   const charts = [first, second];
   const names = births.map((birth, i) =>
     hidden ? (i === 0 ? 'First chart' : 'Second chart') : birth.name || describeBirth(birth),
   );
   return (
-    <section aria-label="Side by side charts" className="chart-comparison">
-      <fieldset className="segments" aria-label="Comparison division">
-        {(['D1', 'D9'] as const).map((id) => (
-          <button key={id} type="button" aria-pressed={division === id} onClick={() => select(id)}>
-            {labels.title(id)}
-          </button>
-        ))}
-      </fieldset>
-      <div className="pair-diagrams">
-        {charts.map((data, i) => (
-          <div className="chart-preview" key={i === 0 ? 'first' : 'second'}>
-            <button type="button" aria-haspopup="dialog" onClick={() => enlarge(i)}>
-              <span className="sr-only">
-                Enlarge {i === 0 ? 'first' : 'second'} {division} chart ·{' '}
-              </span>
-              <span>{names[i]}</span>
-              <Maximize2 />
-            </button>
-            <Diagram data={data} id={division} style="North Indian" />
+    <section aria-label={layered ? 'Overlaid charts' : 'Side by side charts'} className="chart-comparison">
+      <ButtonRow
+        label="Comparison view"
+        items={['Side by side', 'Overlay']}
+        value={layered ? 'Overlay' : 'Side by side'}
+        set={(v) => layer(v === 'Overlay')}
+      />
+      {layered ? (
+        <ChartOverlay first={first} second={second} names={names} initial={division} />
+      ) : (
+        <>
+          <fieldset className="segments" aria-label="Comparison division">
+            {(['D1', 'D9'] as const).map((id) => (
+              <button key={id} type="button" aria-pressed={division === id} onClick={() => select(id)}>
+                {labels.title(id)}
+              </button>
+            ))}
+          </fieldset>
+          <div className="pair-diagrams">
+            {charts.map((data, i) => (
+              <div className="chart-preview" key={i === 0 ? 'first' : 'second'}>
+                <button type="button" aria-haspopup="dialog" onClick={() => enlarge(i)}>
+                  <span className="sr-only">
+                    Enlarge {i === 0 ? 'first' : 'second'} {division} chart ·{' '}
+                  </span>
+                  <span>{names[i]}</span>
+                  <Maximize2 />
+                </button>
+                <Diagram data={data} id={division} style="North Indian" />
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
       {zoom !== null && (
         <Modal title={names[zoom]} close={() => enlarge(null)}>
           <div className="chart-zoom">
