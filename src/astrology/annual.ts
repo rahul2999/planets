@@ -1,4 +1,15 @@
-import { norm, planets, type Sky } from './sky';
+import { starFraction, norm, planets, day, cycle, type Sky } from './sky';
+import { years } from './timing';
+
+export function mudda(birth: Sky, at: number) {
+  const completed = Math.round((at - birth.at) / (365.25636 * day));
+  const star = starFraction(birth.longitudes[1]);
+  const index = (Math.floor(star) + completed) % 9;
+  const full = years[index] * 3;
+  const balance = full * (1 - (star % 1));
+  const advanced = (star + completed) % 27;
+  return { completed, full, balance, lord: cycle[index], seed: (advanced * 360) / 27 };
+}
 
 export function progressed(s: Sky, steps: number, lagna: boolean) {
   return norm((lagna ? s.asc : s.longitudes[1]) + steps * (lagna ? 30 : 360 / 27));

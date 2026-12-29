@@ -1,4 +1,4 @@
-import { cycle, day } from './sky';
+import { starFraction, cycle, day } from './sky';
 
 export const years = [7, 20, 6, 10, 7, 18, 16, 19, 17];
 
@@ -21,7 +21,7 @@ function periods(first: number, start: number, duration: number, count: number) 
 
 export function dasha(at: number, moon: number, days = 365.25) {
   const year = days * day;
-  const star = (moon * 27) / 360;
+  const star = starFraction(moon);
   const first = Math.floor(star) % 9;
   const start = at - (star % 1) * years[first] * year;
   const list = periods(first, start, 120 * year, 10);
@@ -34,4 +34,17 @@ export function children(period: Period) {
 
 export function current(at: number, list: Period[]) {
   return list.find((p) => at >= p.start && at < p.end);
+}
+
+// One boundary even when both clocks change. Use the first whole second
+// inside the new interval so the visible transit clock can reproduce it.
+export function junctions(list: Period[], birth: number) {
+  const path = list.flatMap((major) =>
+    children(major).map((sub) => ({ major: major.lord, sub: sub.lord, start: sub.start })),
+  );
+  return path.slice(1).flatMap((after, i) => {
+    const before = path[i];
+    const at = Math.ceil(after.start / 1000) * 1000;
+    return after.start > birth ? [{ before, after, at, major: before.major !== after.major }] : [];
+  });
 }

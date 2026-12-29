@@ -1,4 +1,4 @@
-import { cycle, day, longitudeAt, difference, norm, planets, type Sky } from './sky';
+import { starFraction, cycle, day, longitudeAt, difference, norm, planets, type Sky } from './sky';
 import { years } from './timing';
 import { points } from './points';
 import { bisect } from './month';
@@ -104,7 +104,7 @@ export function opening(name: string, angle: number) {
       k -= n;
     }
   }
-  const star = (angle * 27) / 360,
+  const star = starFraction(angle),
     i = Math.floor(star);
   const n = name === 'Dwadasottari' ? 26 - i : start < 0 ? i - start : (i + 27 - start) % 27;
   return { index: n % order.length, used: star % 1 };
