@@ -483,3 +483,34 @@ test('separate Aaditya day labels from the Kashi clock and flag a boundary', asy
   await expect(region).toContainText('-7.9 min');
   await fits(page);
 });
+
+test('regional evidence distinguishes printed labels, online clocks and sunrise alone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await option(page, 'Advanced tool', 'Ephemeris').click();
+  await button(page, 'Surya Siddhanta · Makaranda').click();
+  await page.getByText('Compare printed Panchangas').click();
+  await option(page, 'Panchanga comparison', 'Editions').click();
+  await option(page, 'Aaditya source', 'City table').click();
+  const daily = page.getByRole('region', { name: 'City table endings' });
+  for (const [name, rise] of [
+    ['Aaditya', '05:18'],
+    ['Aadityavaahini', '05:18'],
+    ['Sanskrit Academy', '05:09'],
+    ['Surya', '05:32'],
+    ['Prayaagraaja', '05:22'],
+    ['Paaraankusha', '05:11'],
+  ]) {
+    await option(page, 'Print title', name).click();
+    await expect(page.getByRole('region', { name: 'City comparison' })).toContainText(rise);
+    await expect(daily.locator('tbody tr')).toHaveCount(4);
+    await expect(page.getByRole('region', { name: 'Sunrise positions' }).locator('tbody tr')).toHaveCount(2);
+    await fits(page);
+  }
+  await option(page, 'Reference date', '2026-12-25').click();
+  await expect(daily).toContainText('03:05:00 +1');
+  await option(page, 'Print title', 'Parmaartha').click();
+  await expect(daily).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'City comparison' })).toContainText('07:00 IST');
+  await expect(page.getByText('Model only at the reference sunrise')).toBeVisible();
+  await fits(page);
+});

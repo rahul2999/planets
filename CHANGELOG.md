@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Compare sunrise positions and calendar timings for six cities.
+- Check Mainpuri sunrise separately and see which printed tables still need evidence.
+
+## Aaditya dates
+
 - Compare four Aaditya day labels with the Tithi at sunrise.
 - See when a different Tithi prevents a time comparison.
 
