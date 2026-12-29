@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Inspect the transits and birth stars on either side of a major or minor period change.
+- Open Mudda Dasha on a yearly solar return and compare it with compressed Vimshottari.
+
+## Special points and Prashna
+
 - Check the Badhaka house and lord, distance to Mrityu Bhaga and both day and night formulas for Fortuna and Punya.
 - Compare Prashna conditions with chart values and see which inputs are missing.
 

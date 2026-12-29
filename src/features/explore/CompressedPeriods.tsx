@@ -12,6 +12,7 @@ import { ScrollRegion } from '../../components/ScrollRegion';
 import { Grid } from '../reports/ReportSections';
 
 interface Props {
+  label?: string;
   event: Sky;
   system: string;
   start: number;
@@ -53,15 +54,20 @@ export function CompressedPeriods(props: Props) {
   if (!cycle.major.length) return <p>No positive intervals.</p>;
   return (
     <>
-      <p>{cycle.help}</p>
+      {!props.label && <p>{cycle.help}</p>}
       <p>
         {timestamp(start)} – {timestamp(start + duration)} · {zone}
       </p>
-      <ButtonRow label={system + ' study'} items={['Browse', 'Find by time']} value={mode} set={choose} />
+      <ButtonRow
+        label={(props.label ?? system) + ' study'}
+        items={['Browse', 'Find by time']}
+        value={mode}
+        set={choose}
+      />
       {mode === 'Find by time' ? (
-        <FindPeriod {...props} cycle={cycle} />
+        <FindPeriod {...props} system={props.label ?? system} cycle={cycle} />
       ) : (
-        <Browse key={system + '-' + seed} {...props} cycle={cycle} />
+        <Browse key={system + '-' + seed} {...props} system={props.label ?? system} cycle={cycle} />
       )}
     </>
   );
@@ -164,7 +170,13 @@ function Browse({ cycle, system, event, entry }: Study) {
     rows = cycle.inside(rows[i], path.length - 1);
   }
   const depth = path.length;
-  const title = pat ? 'Patyayini periods' : depth ? levels[depth] + ' periods' : 'One cycle';
+  const title = pat
+    ? 'Patyayini periods'
+    : depth
+      ? levels[depth] + ' periods'
+      : system === 'Mudda'
+        ? 'Mudda periods'
+        : 'One cycle';
   const splitTime = (at: number) => {
     const [date, time] = fmt(at).split(', ');
     return (

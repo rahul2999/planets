@@ -150,8 +150,14 @@ export function outerPositions(s: Sky) {
 }
 export const defaults: Settings = { zodiac: 'Lahiri', trueNode: false };
 
+// Exact 13°20′ boundaries can round to just below an integer after conversion.
+export function starFraction(longitude: number) {
+  const value = (longitude * 27) / 360;
+  const nearest = Math.round(value);
+  return nearest < 27 && Math.abs(value - nearest) < 1e-13 ? nearest : value;
+}
 export function mansion(longitude: number) {
-  const fraction = (longitude * 27) / 360;
+  const fraction = starFraction(longitude);
   const index = Math.floor(fraction);
   return {
     index,
