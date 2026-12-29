@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Pin up to six chart tools and open a favourite study or period system in one tap.
+- Search tools using accented spellings and common Hindi words.
+
+## Kala and Arudhas
+
 - See how much time is left in the current Hora and Kala and follow the day and night schedule.
 - Compare Arudha rulers in birth and divisional charts.
 
