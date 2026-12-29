@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Choose Practice notes in Explore for traditional context on six topics.
+- See the chart detail and source behind each note.
+
+## Visual references
+
 - Search Karakas, deities and division rulers in Explore.
 - See which birth stars appear in each region of the Nara Chakra.
 

@@ -20,7 +20,7 @@ test('all practice entries identify a source and a separate chart fact', () => {
     expect(note.source).toBeTruthy();
     expect(note.fact).toBeTruthy();
   }
-  expect(practiceNote(natal, 'Eclipses', now).fact).toMatch(/Solar.*8 Apr 2024/);
+  expect(practiceNote(natal, 'Eclipses', now).fact).toMatch(/Solar.*8 Apr 2024.*18:17/);
   expect(practiceNote(natal, 'Nakshatras', now).fact).toContain('Ashvins');
   expect(practiceNote(natal, 'Doshas', now).fact).toContain('Inside');
   expect(practiceNote({ ...natal, longitudes: [10, 0.8] }, 'Doshas', now).fact).toContain('Outside');

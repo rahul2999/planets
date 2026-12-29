@@ -40,3 +40,17 @@ test('search visual references and focus the star map', async ({ page }) => {
   await expect(page.locator('.reference dt').first()).toContainText('D30');
   await fits(page);
 });
+test('open optional cultural context and check its sources', async ({ page }) => {
+  await button(page, 'Explore').click();
+  await expect(page.getByText(/Nakshatra Sukta/)).toHaveCount(0);
+  await option(page, 'Advanced tool', 'Practice notes').click();
+  await expect(page.getByRole('heading', { name: /Swati.*Vayu/ })).toBeVisible();
+  for (const topic of ['Nakshatras', 'Doshas', 'D30', 'Vimshottari', 'Eclipses', 'Transits']) {
+    await option(page, 'Practice topic', topic).click();
+    await expect(page.locator('.explore cite')).not.toBeEmpty();
+    if (topic === 'Vimshottari') await expect(page.getByText(/full hymn/)).toBeVisible();
+    await fits(page);
+  }
+  await option(page, 'Advanced tool', 'References').click();
+  await expect(page.getByText(/Varahamihira counts/)).toHaveCount(0);
+});
