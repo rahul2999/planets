@@ -1,13 +1,13 @@
 import { jaimini } from '../../astrology/graha';
 import { Graha } from './Graha';
 import { ScrollRegion } from '../../components/ScrollRegion';
-import { useState } from 'react';
+import { useViewOption } from '../../app/chartReload';
 import { signs } from '../../astrology/chart';
 import { arudhas, karakas, navatara, signAspects } from '../../astrology/indicators';
 import { degrees, planets, type Sky } from '../../astrology/sky';
 
 export function Indicators({ data }: { data: Sky }) {
-  const [eight, setEight] = useState(false);
+  const [eight, setEight] = useViewOption('eightKarakas', false);
   const j = jaimini(data, eight);
   return (
     <>

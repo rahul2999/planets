@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { photoFixture } from './photoFixture';
 import { test, expect } from '@playwright/test';
 import { start, button, fits, option } from './setup';
@@ -103,4 +104,54 @@ test('confirm photo zone, reopen an event across reload and edit to an approxima
   await button(page, '2024-11-03 · Approximate noon').click();
   await expect(read).toContainText('Approximate · noon');
   await fits(page);
+});
+test('search saved placements, change Karaka scheme and compare fictional charts without saving', async ({
+  page,
+}) => {
+  await button(page, 'Save').click();
+  await expect(button(page, 'Saved')).toBeVisible();
+  const saved = page.getByRole('link', { name: 'Saved', exact: true });
+  await saved.click();
+  await button(page, 'Research charts').click();
+  const search = page.locator('.research');
+  await option(page, 'Research planet', 'Moon').click();
+  await search.getByRole('combobox', { name: 'Nakshatra' }).selectOption('Swati');
+  await expect(search).toContainText('1 of 1 chart · 1 placement');
+  await option(page, 'Research division', 'D9').click();
+  await expect(search).toContainText('0 of 1 chart');
+  await search.getByRole('combobox', { name: 'Nakshatra' }).selectOption('Revati');
+  await expect(search.getByRole('article')).toContainText('Revati');
+  await fits(page);
+  await option(page, 'Research source', 'Practice').click();
+  await button(page, 'Reset filters').click();
+  await option(page, 'Karaka scheme', '8 bodies').click();
+  await option(page, 'Jaimini Karaka', 'Pitri · PiK').click();
+  await expect(search).toContainText('3 of 3 charts · 3 placements · 8 Karakas');
+  await option(page, 'Research Pada', '1').click();
+  await option(page, 'Research Pada', 'Any').click();
+  await option(page, 'Research division', 'D9').click();
+  await fits(page);
+  const check = async () => {
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect.soft(violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary])).toEqual([]);
+  };
+  await check();
+  for (const name of ['Practice A', 'Practice B']) {
+    await search.getByRole('article', { name }).getByRole('button', { name: 'Add to pair' }).click();
+  }
+  await button(page, 'Compare pair').click();
+  await expect(option(page, 'Chart A division', 'D9')).toHaveAttribute('aria-pressed', 'true');
+  await expect(option(page, 'Chart B division', 'D9')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('region', { name: 'Overlaid charts' })).toContainText('Practice B');
+  await fits(page);
+  await check();
+  await saved.click();
+  await expect(page.locator('.saved-row')).toHaveCount(1);
+  await button(page, 'Research charts').click();
+  await option(page, 'Karaka scheme', '8 bodies').click();
+  await page.getByRole('button', { name: /New Delhi.* · Open/ }).click();
+  await button(page, 'Analysis').click();
+  await expect(option(page, 'Karaka scheme', '8 bodies')).toHaveAttribute('aria-pressed', 'true');
 });

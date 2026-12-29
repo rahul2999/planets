@@ -2,7 +2,7 @@ import { house, relative, signOf } from './analysis';
 import { signs } from './chart';
 import { lords, mansion, norm, planets, stars, type Sky } from './sky';
 
-const roles = [
+export const karakaRoles = [
   ['AK', 'Atma', 'Self'],
   ['AmK', 'Amatya', 'Work'],
   ['BK', 'Bhratri', 'Siblings'],
@@ -14,7 +14,7 @@ const roles = [
 ];
 
 export function karakas(data: Sky, eight = false) {
-  const scheme = eight ? roles : roles.filter(([code]) => code !== 'PiK');
+  const scheme = eight ? karakaRoles : karakaRoles.filter(([code]) => code !== 'PiK');
   const rows = data.longitudes
     .slice(0, scheme.length)
     .map((value, i) => ({

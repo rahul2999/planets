@@ -350,8 +350,8 @@ Check days with a skipped or repeated civil hour, a Tithi that changes before su
 - [x] **Verify · Mudda Dasha.** Check the annual starting lord and duration against a worked solar return. Compare with compressed Vimshottari before adding a distinct annual option alongside Patyayini.
 - [x] **Extend · Ashtakavarga interpretation.** Read the same transit from Lagna, Moon and the active Mahadasha lord. Link each explanation to the relevant Bindu contributions and reductions.
 - [x] **Extend · Event journal.** Let a dated note include optional time, place and zone. Reopen the event with its Dashas, transits and Yoga matches. Mark date-only entries as approximate. Optionally read a photo timestamp locally, confirm the zone and discard the image.
-- [ ] **Extend · Two-person overlay.** Superimpose two people's chosen divisions in Compare. Label each person's planets, allow swapping the reference and keep the current side-by-side view available.
-- [ ] **Extend · Research filters.** Search saved records by Jaimini Karaka, planet, Nakshatra, Pada and division. Show counts, matching charts and the active seven- or eight-Karaka scheme. Provide fictional practice charts for repeatable comparisons.
+- [x] **Extend · Two-person overlay.** Superimpose two people's chosen divisions in Compare. Label each person's planets, allow swapping the reference and keep the current side-by-side view available.
+- [x] **Extend · Research filters.** Search saved records by Jaimini Karaka, planet, Nakshatra, Pada and division. Show counts, matching charts and the active seven- or eight-Karaka scheme. Provide fictional practice charts for repeatable comparisons.
 
 #### Phase 5 · Explain and personalize
 

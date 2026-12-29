@@ -86,6 +86,12 @@ In **Transits**, open **Period changes** to inspect a junction or **Ashtakavarga
 
 Use **Transits → Private timeline notes** to record or edit an event. Select its date to see the natal periods and event chart. Without a time, the chart uses approximate local noon. A JPEG can supply the camera time. Confirm the zone and check the offset before saving. The image stays on the device and is discarded after reading. Save the chart or export JSON to keep notes.
 
+### Compare two charts and search placements
+
+In **Compare → Overlay**, select a division for each person. Choose **A Lagna** or **B Lagna** to count the houses. Tap a sign to see full planet names, positions, Nakshatras and Padas. **Side by side** returns to the two diagrams.
+
+In **Saved → Research charts**, choose the seven- or eight-body Karaka scheme. Every filter applies to the same planet. Try **Practice**, select Moon and Swati in D1, then switch to D9 and Revati to follow Practice A. Use **Add to pair** on two results and **Compare pair** to open their overlay. The three fictional examples stay separate from saved records.
+
 ## Privacy and portability
 
 Open **Quick transits** on Home for a live chart at the daily city. Tap a sign or an empty part of a house to make it H1, or use the arrows above the diagram. Tap a planet to see its details. **Asc** stays on the rising sign as you step through time. **Transit Lagna** returns H1 to that moving sign. **Now** resets the clock. In a birth chart, **Transits** uses your device’s local time by default. If the time zones differ, switch between **Local time** and **Birthplace time** to see the same instant on either clock. The finder, return timeline, period dates and new dated notes follow that choice. Transit houses still use the birthplace coordinates. **Transits** also lets you follow the birth reference. Your choice of H1 survives a chart refresh and leaves the birth comparison table unchanged.

@@ -168,6 +168,12 @@ Transits → Private timeline notes stores the event wall clock, zone, optional 
 
 The optional JPEG reader inspects up to the first 512 KiB in memory. It uses Exif DateTimeOriginal (0x9003) and OffsetTimeOriginal (0x9011) in the APP1 Exif directory. A camera offset alone cannot identify a time zone. Confirm the zone and occurrence before adding the entry. The file input is cleared immediately. No image, path, GPS tags or camera details are stored. Enter times manually for other formats or unavailable metadata. The privacy option for anonymous backups excludes events.
 
+### Comparison overlay and research
+
+The overlay uses the South Indian fixed-sign layout. Aries is the second cell of the top row and signs continue clockwise. Each person’s planets and Asc are projected independently with the standard division method. Whole houses count inclusively from the selected Lagna. For example, 30° falls in Capricorn in D9 (the ninth sign from fixed Taurus). Aries is H4 from that Lagna and H2 from Pisces. Switching the reference changes only the house numbers. Compare retains the first chart’s calculation settings for both people. The existing connection tables continue to use the shared side-by-side division.
+
+Research uses each saved chart’s own settings. Chara Karakas rank the natal arcs within each sign as in the existing Indicators view. The seven-body scheme combines parental roles. The eight-body scheme includes Rahu at 30° minus its degree, following Jaimini Upadesha Sutras, chapter 1. Ketu never receives a rank. Equal arcs are flagged. Apply the selected division to the planet’s longitude and use the equal 27-star grid with four 3°20′ Padas per star. All filters must match a single placement. Count each matching chart once. A missing place, unresolved clock, time range or unknown time is counted as skipped. The practice set uses three fictional inputs, calculated by the same functions as saved charts.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Overlay two charts, choose each division and switch whose Lagna sets the houses.
+- Search saved charts by Karaka, planet, division, Nakshatra and Pada or try three fictional charts.
+
+## Event journal
+
 - Add a time, place and time zone to a dated note or read a JPEG capture time locally.
 - Reopen an event with its periods, transits and Yoga matches. Date-only notes use approximate noon.
 
