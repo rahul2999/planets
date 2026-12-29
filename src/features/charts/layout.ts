@@ -64,7 +64,10 @@ export function layoutPanels(layout: SavedLayout): Panel[] {
   if (layout.name === 'Detailed study') return ['Strengths'];
   return ['Positions', 'Birth Panchang'];
 }
+export const pins = ['Current periods', 'Daily timings', 'Upcoming events', 'Chart shortcuts'] as const;
+export type Pin = (typeof pins)[number];
 export interface SavedLayout {
+  pins?: Pin[];
   panels?: Panel[];
   name: string;
   charts: View[];
@@ -90,6 +93,10 @@ export function isLayout(value: SavedLayout) {
     value &&
     typeof value.name === 'string' &&
     typeof value.columns === 'boolean' &&
+    (value.pins === undefined ||
+      (Array.isArray(value.pins) &&
+        new Set(value.pins).size === value.pins.length &&
+        value.pins.every((p) => pins.includes(p)))) &&
     (value.panels === undefined ||
       (Array.isArray(value.panels) &&
         new Set(value.panels).size === value.panels.length &&

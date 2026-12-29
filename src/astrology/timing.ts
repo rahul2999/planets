@@ -1,4 +1,4 @@
-import { starFraction, cycle, day } from './sky';
+import { starFraction, cycle, day, type Sky } from './sky';
 
 export const years = [7, 20, 6, 10, 7, 18, 16, 19, 17];
 
@@ -34,6 +34,14 @@ export function children(period: Period) {
 
 export function current(at: number, list: Period[]) {
   return list.find((p) => at >= p.start && at < p.end);
+}
+
+export function runningPeriods(s: Sky, now: number) {
+  if (now < s.at || now >= s.at + 120 * (s.settings.year ?? 365.25) * day) return;
+  const major = current(now, dasha(s.at, s.longitudes[1], s.settings.year));
+  if (!major) return;
+  const minor = current(now, children(major));
+  return minor ? { major, minor } : undefined;
 }
 
 // One boundary even when both clocks change. Use the first whole second

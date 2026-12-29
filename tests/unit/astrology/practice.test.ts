@@ -1,6 +1,7 @@
 import { test, expect } from 'vitest';
 import { day, sky } from '../../../src/astrology/sky';
-import { practiceNote, runningPeriods, traditions } from '../../../src/astrology/practice';
+import { runningPeriods } from '../../../src/astrology/timing';
+import { practiceNote, traditions } from '../../../src/astrology/practice';
 const now = Date.UTC(2024, 3, 1);
 const natal = {
   ...sky(now, { name: 'Example', lat: 0, lon: 0, zone: 'UTC' }),

@@ -6,6 +6,7 @@ import { Check, ChevronDown, LayoutList, Plus, RotateCcw, SlidersHorizontal } fr
 import { ReadingPanels } from './ReadingPanels';
 import { BirthSummary } from './BirthSummary';
 import { ChartCard } from './ChartCard';
+import { WorkspacePins } from './WorkspacePins';
 import { LayoutEditor } from './LayoutEditor';
 import type { Sky } from '../../astrology/sky';
 import { Modal } from '../../components/Modal';
@@ -129,21 +130,23 @@ export function Workspace({ natal }: { natal: Sky }) {
           <ChevronDown />
         </button>
         <div className="quick-jump">
-          {charts.slice(0, 3).map((c) => (
-            <button
-              key={c.division}
-              type="button"
-              aria-label={'Go to ' + c.division}
-              onClick={() => moveTo(c.division)}
-            >
-              {c.division}
-            </button>
-          ))}
+          {!current.pins?.includes('Chart shortcuts') &&
+            charts.slice(0, 3).map((c) => (
+              <button
+                key={c.division}
+                type="button"
+                aria-label={'Go to ' + c.division}
+                onClick={() => moveTo(c.division)}
+              >
+                {c.division}
+              </button>
+            ))}
           <button type="button" aria-label="Jump to chart" title="Jump to chart" onClick={() => show('jump')}>
             <ChevronDown />
           </button>
         </div>
       </div>
+      {!!current.pins?.length && <WorkspacePins layout={current} data={natal} jump={moveTo} />}
       {error && <p role="alert">Layouts will last for this session only. Local storage is unavailable.</p>}
       <div className={'stack' + (current.columns ? ' compare' : '')}>
         {charts.map((c) => (

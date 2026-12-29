@@ -192,6 +192,12 @@ Only Explore → Practice notes displays these interpretations. Each note separa
 
 Bhagavata Purana 10.82 describes a solar eclipse gathering. The displayed next eclipse is the earlier global solar or lunar peak. The test checks 8 April 2024 at 18:17 UTC against NASA’s eclipse catalog. Brihat Samhita, Graha Gocara 1–3 and 47–48, supplies the lunar reference and offerings. No practice is required or scored.
 
+### Pinned overview
+
+The optional ordered list of pins belongs to a chart layout. The editor validates unique choices, including during JSON import. Old layouts have no pins. No additional personal record is stored. While visible, the overview refreshes every minute and on return to the tab. The print command renders just the chosen cards, the current date and the time zone. Shortcuts print as division names with the corresponding Moon stars and Padas. Record and layout names, notes and birth details are excluded.
+
+The current instant selects Vimshottari periods in the configured year convention and the civil day at the chart site. Daily timings use the existing Panchang sunrise settings. Monday’s Rahu Kalam occupies the second eighth of daylight, so 06:00–18:00 gives 07:30–09:00. If a crossing is missing, its dependent window is unavailable. The next geocentric New and Full Moon come from Astronomy Engine’s phase search. The April 2024 checks use the US Naval Observatory’s primary phases, 8 April 18:21 and 23 April 23:49 UT, with two minutes of tolerance. All displayed times use the chart zone.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.

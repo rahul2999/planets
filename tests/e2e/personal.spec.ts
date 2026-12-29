@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, button, fits, option } from './setup';
+import { start, button, fits, option, radio } from './setup';
 test.beforeEach(start);
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
@@ -35,6 +35,7 @@ test('search visual references and focus the star map', async ({ page }) => {
   await expect(page.locator('.reference dt')).toHaveCount(3);
   await option(page, 'Reference topic', 'Fingers').click();
   await expect(page.locator('.reference dt')).toHaveCount(4);
+  await expect(page.locator('.reference svg text').first()).toHaveCSS('text-anchor', 'start');
   await option(page, 'Reference topic', 'Rulers').click();
   await input.fill('D30');
   await expect(page.locator('.reference dt').first()).toContainText('D30');
@@ -53,4 +54,50 @@ test('open optional cultural context and check its sources', async ({ page }) =>
   }
   await option(page, 'Advanced tool', 'References').click();
   await expect(page.getByText(/Varahamihira counts/)).toHaveCount(0);
+});
+test('save pins to one layout, jump to a chart and print only the chosen cards', async ({ page }) => {
+  const pinned = page.getByRole('region', { name: 'Pinned overview' });
+  await expect(pinned).toHaveCount(0);
+  await button(page, 'Edit layout').click();
+  await page.getByText('Pinned overview', { exact: true }).click();
+  for (const pin of ['Upcoming events', 'Current periods', 'Chart shortcuts', 'Daily timings'])
+    await radio(page, pin).check();
+  await button(page, 'Apply changes').click();
+  await expect(pinned.getByRole('heading', { level: 3 }).first()).toHaveText('Upcoming events');
+  await expect(pinned).toContainText('Rahu Kalam');
+  await expect(pinned).toContainText('Antardasha');
+  await fits(page);
+  await page.locator('.toolbar button').first().click();
+  await page.getByLabel('Layout name').fill('Private label');
+  await button(page, 'Save copy').click();
+  await page.reload();
+  await pinned.getByRole('button', { name: /D9/ }).click();
+  await expect(page.locator('#view-D9')).toBeInViewport();
+  await button(page, 'Edit layout').click();
+  await page.getByText('Pinned overview', { exact: true }).last().click();
+  await radio(page, 'Current periods', 'Off').check();
+  await button(page, 'Apply changes').click();
+  await page.emulateMedia({ media: 'print' });
+  const paper = await page.evaluate(() => {
+    let printed = '';
+    window.print = () => {
+      // biome-ignore lint/performance/useDomNodeTextContent: Assert the actual visible print content.
+      printed = document.body.innerText;
+    };
+    document.querySelector<HTMLButtonElement>('.workspace-pins button')?.click();
+    return printed;
+  });
+  expect(paper).toMatch(/Full Moon/);
+  expect(paper).toContain('Rahu Kalam');
+  expect(paper).toContain('Navamsha');
+  expect(paper).not.toMatch(/New Delhi|Private label|Antardasha|2000|Birth chart/);
+  await page.emulateMedia({ media: 'screen' });
+  await expect(page.locator('.pin-print')).toHaveCount(0);
+  await page.locator('.toolbar button').first().click();
+  await page.getByRole('dialog').getByText('Essentials').click();
+  await expect(pinned).toHaveCount(0);
+  await page.locator('.toolbar button').first().click();
+  await page.getByRole('dialog').getByText('Private label').click();
+  await expect(pinned).toContainText('Antardasha');
+  await fits(page);
 });

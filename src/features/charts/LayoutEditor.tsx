@@ -2,7 +2,7 @@ import { BinaryChoice } from '../../components/BinaryChoice';
 import { useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, GripVertical, X } from 'lucide-react';
 import { Modal } from '../../components/Modal';
-import { panels, layoutPanels, reorder, title, type SavedLayout } from './layout';
+import { pins, panels, layoutPanels, reorder, title, type SavedLayout } from './layout';
 
 export function LayoutEditor({
   layout,
@@ -16,6 +16,7 @@ export function LayoutEditor({
   const [draft, setDraft] = useState(layout);
   const dragging = useRef<number | null>(null);
   const { charts } = draft;
+  const selected = draft.pins ?? [];
   const included = layoutPanels(draft);
   function move(from: number, to: number) {
     setDraft((current) => ({ ...current, charts: reorder(current.charts, from, to) }));
@@ -82,6 +83,25 @@ export function LayoutEditor({
           </div>
         ))}
       </div>
+      <details className="reading-panels">
+        <summary>Pinned overview</summary>
+        <p>
+          Show a compact view above your charts in the chart’s time zone. Turn items on in the order you want.
+          Apply changes, then use the layout menu to save a named copy.
+        </p>
+        {pins.map((pin) => (
+          <BinaryChoice
+            key={pin}
+            value={selected.includes(pin)}
+            set={(enabled) => {
+              const next = enabled ? [...selected, pin] : selected.filter((v) => v !== pin);
+              setDraft({ ...draft, pins: next.length ? next : undefined });
+            }}
+          >
+            {pin}
+          </BinaryChoice>
+        ))}
+      </details>
       <details className="reading-panels">
         <summary>Reading panels</summary>
         <p>

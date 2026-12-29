@@ -1,18 +1,11 @@
 import { amsa } from './amsa';
 import { house, signOf } from './placements';
 import { gandanta } from './sensitive';
-import { day, mansion, planets, sky, type Sky } from './sky';
+import { mansion, planets, sky, type Sky } from './sky';
 import { starGuide } from './starStudy';
-import { children, current, dasha } from './timing';
+import { runningPeriods } from './timing';
 import { eclipsePeaks } from './transits';
 
-export function runningPeriods(s: Sky, now: number) {
-  if (now < s.at || now >= s.at + 120 * (s.settings.year ?? 365.25) * day) return;
-  const major = current(now, dasha(s.at, s.longitudes[1], s.settings.year));
-  if (!major) return;
-  const minor = current(now, children(major));
-  return minor ? { major, minor } : undefined;
-}
 export const traditions = ['Nakshatras', 'Doshas', 'D30', 'Vimshottari', 'Eclipses', 'Transits'] as const;
 
 export function practiceNote(s: Sky, topic: (typeof traditions)[number], now: number) {
