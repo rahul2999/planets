@@ -80,6 +80,12 @@ In **Lunar calendar**, tap a day or transition to update Panchang. Use **Add to 
 - In **Explore → Strengths → Dignity matrix**, tap a cell for its sign, Amsa ruler and available strength details. In **Divisions → Tulya overlays**, switch which chart supplies the reference Lagna.
 - Open **Special degrees** for Mrityu Bhaga distances or **Special points** for Badhaka, Fortuna and Punya Saham. Check traditional Prashna conditions there or use **KP & Prasna** for a numbered question. The questioner’s birth star is optional.
 
+### Periods and event notes
+
+In **Transits**, open **Period changes** to inspect a junction or **Ashtakavarga** to compare a transit from three starting points. In **Explore → Events**, choose a yearly solar return and the event interval for Mudda Dasha.
+
+Use **Transits → Private timeline notes** to record or edit an event. Select its date to see the natal periods and event chart. Without a time, the chart uses approximate local noon. A JPEG can supply the camera time. Confirm the zone and check the offset before saving. The image stays on the device and is discarded after reading. Save the chart or export JSON to keep notes.
+
 ## Privacy and portability
 
 Open **Quick transits** on Home for a live chart at the daily city. Tap a sign or an empty part of a house to make it H1, or use the arrows above the diagram. Tap a planet to see its details. **Asc** stays on the rising sign as you step through time. **Transit Lagna** returns H1 to that moving sign. **Now** resets the clock. In a birth chart, **Transits** uses your device’s local time by default. If the time zones differ, switch between **Local time** and **Birthplace time** to see the same instant on either clock. The finder, return timeline, period dates and new dated notes follow that choice. Transit houses still use the birthplace coordinates. **Transits** also lets you follow the birth reference. Your choice of H1 survives a chart refresh and leaves the birth comparison table unchanged.

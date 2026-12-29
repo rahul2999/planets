@@ -64,7 +64,18 @@ function readChart(data: { format: string; version: number; birth: Birth }) {
   if (tags) result.tags = tags;
   if (folder) result.folder = folder;
   if (favourite) result.favourite = true;
-  if (events?.length) result.events = events.map(({ date, note }) => ({ date, note }));
+  if (events?.length)
+    result.events = events.map(({ date, note, time, zone, site, fold }) => {
+      const place = site ? { name: site.name, zone: site.zone, lat: site.lat, lon: site.lon } : undefined;
+      return {
+        date,
+        note,
+        ...(time && { time }),
+        ...(zone && { zone }),
+        ...(place && { site: place }),
+        ...(fold && { fold }),
+      };
+    });
   if (data.birth.fold) result.fold = data.birth.fold;
   return result;
 }

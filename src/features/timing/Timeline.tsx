@@ -11,8 +11,7 @@ import { TransitFinder } from './TransitFinder';
 import { useRef, useState } from 'react';
 import { day, mansion, planets, position, sky, type Sky } from '../../astrology/sky';
 import { children, current, dasha, type Period } from '../../astrology/timing';
-import { dateISO } from '../../astrology/calendar';
-import { localDate } from '../../locations/places';
+import { Journal } from './Journal';
 import { useViewOption } from '../../app/chartReload';
 import { calendarFile, saveFile } from '../../downloads/reports';
 import { taraBala } from '../../astrology/indicators';
@@ -112,7 +111,6 @@ export function Timing({
   events: LifeEvent[];
   update?: (events: LifeEvent[]) => void;
 }) {
-  const [note, write] = useState('');
   const [birthClock, setBirthClock] = useViewOption('birthClock', false);
   const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || data.site.zone;
   const birthZone = Intl.DateTimeFormat('en', { timeZone: data.site.zone }).resolvedOptions().timeZone;
@@ -215,51 +213,7 @@ export function Timing({
         )}
         <Reminders data={data} zone={zone} at={ms} title={inspect === undefined ? undefined : eventTitle} />
         {update && Number.isFinite(ms) && (
-          <details className="private-notes">
-            <summary>Private timeline notes ({events.length})</summary>
-            <p>
-              Notes use the selected date. Save the chart or export JSON to keep changes. Saving creates a
-              copy.
-            </p>
-            <label>
-              Note for {dateISO(localDate(new Date(ms), zone))}
-              <textarea value={note} maxLength={800} onChange={(e) => write(e.target.value)} />
-            </label>
-            <button
-              type="button"
-              className="text-btn"
-              disabled={!note.trim() || events.length >= 200}
-              onClick={() => {
-                update(
-                  [...events, { date: dateISO(localDate(new Date(ms), zone)), note: note.trim() }].sort(
-                    (a, b) => a.date.localeCompare(b.date),
-                  ),
-                );
-                write('');
-              }}
-            >
-              Add dated note
-            </button>
-            {events.map((e, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: Entries can have identical dates and text. Rows hold no local state.
-              <div className="row" key={i}>
-                <button
-                  type="button"
-                  className="text-btn"
-                  onClick={() => {
-                    setInspect(undefined);
-                    clock.pick({ date: e.date, time: '12:00:00' });
-                  }}
-                >
-                  {e.date}
-                </button>
-                <span>{e.note}</span>
-                <button type="button" onClick={() => update(events.filter((_, j) => j !== i))}>
-                  Remove note
-                </button>
-              </div>
-            ))}
-          </details>
+          <Journal data={data} events={events} update={update} zone={zone} at={ms} inspect={viewEvent} />
         )}
         <h3>
           {target && sub ? planets[target.lord] + ' / ' + planets[sub.lord] : 'Outside the displayed cycle'}

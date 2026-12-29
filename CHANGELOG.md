@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add a time, place and time zone to a dated note or read a JPEG capture time locally.
+- Reopen an event with its periods, transits and Yoga matches. Date-only notes use approximate noon.
+
+## Transit Ashtakavarga
+
 - Read a transit from Lagna, Moon and the active Mahadasha lord.
 - Check each planet’s contributions and follow both Ashtakavarga reductions.
 

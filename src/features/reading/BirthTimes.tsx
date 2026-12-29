@@ -7,7 +7,7 @@ import { localClock } from '../../locations/step';
 import { resolveWall, utcLabel } from '../../locations/time';
 import { ButtonRow } from '../../components/ButtonRow';
 import { Diagram, Grid } from '../reports/ReportSections';
-import type { LifeEvent } from '../birth/birth';
+import { eventInstant, type LifeEvent } from '../birth/birth';
 
 type Props = Interval & { events?: LifeEvent[]; update?: (values: LifeEvent[]) => void };
 function label(at: number, zone: string) {
@@ -69,6 +69,7 @@ function Explorer({ start, end, site, settings, events = [], update }: Props) {
     [b, setB] = useState(end);
   const [division, select] = useState<Division>('D1'),
     [filter, by] = useState('All');
+  const [selected, selectEntry] = useState<LifeEvent>();
   const [date, choose] = useState(''),
     [note, write] = useState('');
   const [rows, show] = useState<ReturnType<typeof birthChanges>>(),
@@ -85,7 +86,12 @@ function Explorer({ start, end, site, settings, events = [], update }: Props) {
   const pair = useMemo(() => [sky(a, site, settings), sky(b, site, settings)], [a, b, site, settings]);
   const charts = pair.map((s) => chartFor(s, division));
   const displayed = rows?.filter((r) => filter === 'All' || r.point === filter);
-  const eventDate = date ? resolveWall(date, '12:00', site.zone)[0] : undefined;
+  const entry = selected && events.includes(selected) ? selected : undefined;
+  const eventDate = entry
+    ? eventInstant(entry, site.zone)
+    : date
+      ? resolveWall(date, '12:00', site.zone)[0]
+      : undefined;
   return (
     <>
       <p>
@@ -145,8 +151,8 @@ function Explorer({ start, end, site, settings, events = [], update }: Props) {
         <>
           <h3>Dated notes</h3>
           <p>
-            Compare Vimshottari major and subperiods at local noon on an event date. Save or export the chart
-            to keep notes.
+            Compare Vimshottari periods at the recorded event time or approximate local noon. Add place and
+            time in Transits. Save or export the chart to keep notes.
           </p>
           <div className="fields">
             <label>
@@ -156,7 +162,10 @@ function Explorer({ start, end, site, settings, events = [], update }: Props) {
                 min="1900-01-01"
                 max="2100-12-31"
                 value={date}
-                onChange={(e) => choose(e.target.value)}
+                onChange={(e) => {
+                  choose(e.target.value);
+                  selectEntry(undefined);
+                }}
               />
             </label>
             <label>
@@ -166,7 +175,7 @@ function Explorer({ start, end, site, settings, events = [], update }: Props) {
           </div>
           {date &&
             (eventDate === undefined ? (
-              <p>Local noon unavailable.</p>
+              <p>Event time unavailable.</p>
             ) : (
               <p role="status">
                 A · {candidatePeriods(pair[0], eventDate)} · B · {candidatePeriods(pair[1], eventDate)}
@@ -192,8 +201,14 @@ function Explorer({ start, end, site, settings, events = [], update }: Props) {
           {events.map((e, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: Existing birth records may have identical notes.
             <div className="row" key={i}>
-              <button type="button" onClick={() => choose(e.date)}>
-                {e.date} · {e.note}
+              <button
+                type="button"
+                onClick={() => {
+                  choose(e.date);
+                  selectEntry(e);
+                }}
+              >
+                {e.date} · {e.note} · {e.time ?? 'Approximate noon'} · {e.zone ?? e.site?.zone ?? site.zone}
               </button>
               <button type="button" onClick={() => update(events.filter((_, j) => i !== j))}>
                 Remove note

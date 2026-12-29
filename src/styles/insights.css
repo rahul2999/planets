@@ -200,3 +200,7 @@ dialog:has(.report) .modal-body {grid-template-columns:minmax(0,1fr)}
 .bindu-views button {display:grid;gap:3px;text-align:start;padding:8px;border:1px solid var(--rule);border-radius:9px;font-size:.9rem}
 .bindu-views button[aria-pressed=true] {background:var(--wash);border-color:var(--accent)}
 .bindu-views small {color:var(--accent)}
+.private-notes .fields > *, .private-notes input {min-width:0;max-width:100%}
+.private-notes .journal-note {overflow-wrap:anywhere;white-space:pre-wrap}
+.private-notes .row {flex-wrap:wrap}
+.private-notes [aria-label="Event reading"] {scroll-margin-top:5rem}
