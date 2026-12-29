@@ -20,7 +20,7 @@ export function transitBindus(
     final: reduced[i].final[sign],
   }));
   const bases = [-1, 1, major].map((index, j) => {
-    if (index === undefined) return;
+    if (index === undefined) return undefined;
     const origin = signOf(index === -1 ? birth.asc : birth.longitudes[index]);
     const name = index === -1 ? 'Lagna' : planets[index];
     return {

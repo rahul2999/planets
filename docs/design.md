@@ -156,6 +156,12 @@ Transits → Period changes starts at the next available change near the search 
 
 Explore → Events → Solar return → Year offers Mudda Dasha for a full return interval starting at or after birth. K. S. Charak, A Textbook of Varshaphala, chapter V, advances the Moon’s birth star by the completed years, preserving the fraction traversed. In the worked 41st year, (40 + 11 − 2) modulo 9 gives 4 in Sun-first order, or Rahu. Of 54 nominal days, 54 × 572 / 800 = 38.61 remain and 15.39 wrap to the end. The latter follows subtraction to keep all 360 days. Scale the entire cycle to the actual interval between the two selected solar returns. This matches compressed Vimshottari with the progressed natal Moon and shares its subdivisions. The return Moon is a separate seed. Sunrise display does not shift the return instant.
 
+### Transit Ashtakavarga
+
+Transits → Ashtakavarga compares one transiting sign from three natal origins. Count inclusively from Lagna, Moon or the active Mahadasha lord’s natal sign. Reference changes affect the house and its theme. Natal BAV and SAV remain fixed for the sign. The Mahadasha view is an additional comparison. The eight contributors are the seven classical planets and Lagna. Nodes may serve as references, with no separate BAV or contribution.
+
+Use 4 as the midpoint of eight and 28 as the rounded 337 / 12 sign average. These benchmarks apply only to raw Bindus. The evidence table shows the selected classical planet first and lists the contributors to each raw value. Trikona removes the minimum across each trine (5, 3, 4 becomes 2, 0, 1). Ekadhipatya uses the existing paired-sign and occupancy rules before Pinda. See M. S. Mehta, Ashtakvarga, for the distinction between the initial points and the two reductions.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
