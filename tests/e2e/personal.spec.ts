@@ -24,3 +24,19 @@ test('follow the placements in a guided reading', async ({ page }) => {
     await fits(page);
   }
 });
+test('search visual references and focus the star map', async ({ page }) => {
+  await button(page, 'Explore').click();
+  await option(page, 'Advanced tool', 'References').click();
+  const input = page.getByLabel('Search references');
+  await input.fill('Swati');
+  await expect(page.locator('.reference dd')).toContainText('Chest');
+  await input.clear();
+  await option(page, 'Nara region', 'Hands').click();
+  await expect(page.locator('.reference dt')).toHaveCount(3);
+  await option(page, 'Reference topic', 'Fingers').click();
+  await expect(page.locator('.reference dt')).toHaveCount(4);
+  await option(page, 'Reference topic', 'Rulers').click();
+  await input.fill('D30');
+  await expect(page.locator('.reference dt').first()).toContainText('D30');
+  await fits(page);
+});

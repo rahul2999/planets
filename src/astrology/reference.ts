@@ -40,16 +40,16 @@ export function references(s: Sky, eight: boolean) {
         description: [part, ...bodies].join(' · '),
       });
     });
-  fingers.forEach((name, i) =>
+  fingers.forEach((name, i) => {
     entries.push({
       category: 'Fingers',
       name,
       description: ['Index', 'Middle', 'Ring', 'Little'][i] + ' finger',
-    }),
-  );
-  ['Agni', 'Varuna', 'Skanda', 'Vishnu', 'Indra', 'Shachi', 'Brahma'].forEach((description, i) =>
-    entries.push({ category: 'Deities', name: planets[i], description }),
-  );
+    });
+  });
+  ['Agni', 'Varuna', 'Skanda', 'Vishnu', 'Indra', 'Shachi', 'Brahma'].forEach((description, i) => {
+    entries.push({ category: 'Deities', name: planets[i], description });
+  });
   for (const id of Object.keys(weights) as (keyof typeof weights)[]) {
     const groups = new Map<string, string[]>();
     [...s.longitudes, s.asc].forEach((v, i) => {

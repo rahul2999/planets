@@ -180,6 +180,12 @@ Summary follows the natal Chara Karaka ranking into D9. For example, Rahu at 2°
 
 Phaladeepika 7.26–30 describes several cancellation conditions. The shared Neecha Bhanga test covers the occupied and exaltation sign lords in a kendra from Lagna or Moon. For a Sun in Libra these are Venus and Mars. Either lord in H1, H4, H7 or H10 from either origin suffices for this screen. Kemadruma uses the Yoga list’s companion and angular tests. These checks do not assert a Raja Yoga outcome. Repeating them on D9 is an exploratory convention. Each disclosure shows the chart-local positions used.
 
+### Visual references
+
+Explore groups the chart’s placements by the existing Amsa names for each of the sixteen divisions. Brihat Parashara Hora Shastra 3.18 lists the seven planetary deities. Chapter 6 gives the division sequences. In D30, 5° Aries begins Vayu while 5° Taurus begins Kubera. The sign lord is shown for D1. Chara roles use the same scheme as Analysis.
+
+The Nara Chakra diagram follows Nakshatra Mandala (British Association of Vedic Astrology, 7 March 2009, slide 24). Krittika always starts at the head. Birth placements annotate this fixed sequence without rotating it. Other traditions use different maps. The separate finger graphic shows the four finger mounts described in What You Should Know About Palmistry. Both are symbolic references only.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
