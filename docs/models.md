@@ -78,7 +78,22 @@ Open **Compare printed Panchangas** for [dated comparisons](../src/astrology/pan
 | Mithila, Darbhanga University Panchang, Magha Shukla 2025, reproduced in *Pragya Panchang*, Ishtakala lesson | Sun, Mars, Mercury, Jupiter, Venus, Saturn and Ketu on 30 January. A second row on 1 February is tested separately. Tithi and Nakshatra end times on 30 and 31 January and 5 February. Yoga and Karana endings on 30 January and 5 February. | Mishramana is midnight ending the printed day. The first row has sunrise at 06:37 plus 43 ghatis and 28 palas, approximately 24:00 IST. The printed sign number starts at zero. |
 | Maithili Panchang, Urvashi Prakashan, Patna, 2026–27, pp. 6 and 9 | Tithi and Nakshatra end times on 30 and 31 July and 12 September | Use the printed sunrise and clock in IST. For Nakshatra add 24 minutes per ghati and 24 seconds per pala. This is a separate regional publication. |
 
-With Tables and Mercury +16 the seven positions on 30 January differ by less than 5′ each. All 16 events have the expected names. Their calculated endings are about 1 to 22 minutes earlier than printed. Printed rounding, transcription, local conventions and the reconstructed model limit the comparison. No per-date or regional offset is fitted. The other seven editions on the [roadmap](feature-roadmap.md) still lack confirmed dated entries.
+With Tables and Mercury +16 the seven positions on 30 January differ by less than 5′ each. All 16 events have the expected names. Their calculated endings are about 1 to 22 minutes earlier than printed. Printed rounding, transcription, local conventions and the reconstructed model limit the comparison. No per-date or regional offset is fitted.
+
+### Aaditya day labels
+
+Choose **Compare printed Panchangas → Editions**. The front cover of *Shri Aditya Panchangam*, Vikram Samvat 2083 (Varanasi, editor Parasnath Ojha, calculator Vinay Jha), has four dated notices in the lower right. The dates, weekdays and Tithis come from the Guru and Shukra lines. Their event clocks cannot serve as Tithi endings.
+
+For the comparison, use the Hindu day label at local sunrise, as in the Positional Astronomy Centre’s *Rashtriya Panchanga*, Explanations. The sunrise times and Tithi endings are separate observations from the *Shri Suryasiddhantiya Sthaniya Panchanga*, Kashi selection, credited to Vinay Jha. Read the Indian local 24-hour clock as IST. The cover alone does not establish the time standard of the interior tables. No claim is made about matching the printed planetary rising or setting calculations.
+
+| Gregorian date | Cover label | Kashi sunrise | Kashi Tithi end | Tables with Mercury +16 minus Kashi |
+| --- | --- | --- | --- | --- |
+| 15 July 2026 | Shukla Pratipada | 05:18 | 13:33 | −7.0 min |
+| 10 August 2026 | Krishna Dwadashi | 05:30 | 05:59 | −7.9 min |
+| 13 October 2026 | Shukla Tritiya | 05:56 | 21:49 | +15.8 min |
+| 28 October 2026 | Krishna Tritiya | 06:05 | 03:57 on 29 October | Different Tithi at sunrise |
+
+The [independent check](../tests/unit/astrology/aaditya.test.ts) converts the Kashi sunrise Sun and Moon positions to integer arcseconds. Subtract Sun from Moon, reduce to a full circle, then count completed 12° arcs from zero. On 28 October, 33°50′01″ minus 189°49′02″ wraps to 204°00′59″, just inside Krishna Tritiya. Both Manda methods with all three Bija settings still give Krishna Dwitiya at 06:05. A timing residual would compare different events, so it stays blank. No correction has been fitted to these dates.
 
 ### Check a printed entry
 

@@ -469,3 +469,17 @@ test('check a printed event or position in IST without using the birth chart', a
   await expect(ending).toBeVisible();
   await fits(page);
 });
+test('separate Aaditya day labels from the Kashi clock and flag a boundary', async ({ page }) => {
+  await option(page, 'Advanced tool', 'Ephemeris').click();
+  await button(page, 'Surya Siddhanta · Makaranda').click();
+  await page.getByText('Compare printed Panchangas').click();
+  await option(page, 'Panchanga comparison', 'Editions').click();
+  const region = page.getByRole('region', { name: 'Aaditya checks' });
+  await expect(region).toContainText('3 of 4');
+  await expect(region).toContainText('03:57:00 +1');
+  await expect(region).toContainText('Times not compared');
+  await option(page, 'Manda correction', 'Tables').click();
+  await option(page, 'Mean motion · Bija', 'Burgess').click();
+  await expect(region).toContainText('-7.9 min');
+  await fits(page);
+});
