@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Search Karakas, deities and division rulers in Explore.
+- See which birth stars appear in each region of the Nara Chakra.
+
+## Guided readings
+
 - Open Summary to compare Rahu, Ketu and Atmakaraka in D1 and D9.
 - Tap an explanation to check the placements behind a cancellation.
 
