@@ -2,27 +2,11 @@ import { useState, useLayoutEffect, useRef } from 'react';
 import { Search, ChevronRight } from 'lucide-react';
 import { focusOption } from '../../components/ButtonRow';
 import { Modal } from '../../components/Modal';
-import { directory, tabs, type Navigate, type Destination } from './destinations';
+import { findTools } from './toolSearch';
+import { tabs, type Navigate, type Destination } from './destinations';
 function Finder({ go, close }: { go: Navigate; close: () => void }) {
   const [query, edit] = useState('');
-  const normalize = (s: string) => s.trim().toLowerCase().replaceAll('aa', 'a').replaceAll('dasa', 'dasha');
-  const term = normalize(query);
-  const words = term.split(/\s+/);
-  const results = directory
-    .map((group) => ({
-      ...group,
-      items: group.items
-        .filter(
-          (t) =>
-            (!(t.sign || t.planetary) || term.length >= 2) &&
-            words.every((w) => normalize(t.name + ' ' + t.description).includes(w)),
-        )
-        .sort((a, b) => Number(normalize(b.name) === term) - Number(normalize(a.name) === term)),
-    }))
-    .filter((g) => g.items.length)
-    .sort(
-      (a, b) => Number(normalize(b.items[0].name) === term) - Number(normalize(a.items[0].name) === term),
-    );
+  const results = findTools(query);
   function visit(dest: Destination) {
     close();
     go(dest);
