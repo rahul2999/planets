@@ -95,6 +95,39 @@ For the comparison, use the Hindu day label at local sunrise, as in the Position
 
 The [independent check](../tests/unit/astrology/aaditya.test.ts) converts the Kashi sunrise Sun and Moon positions to integer arcseconds. Subtract Sun from Moon, reduce to a full circle, then count completed 12° arcs from zero. On 28 October, 33°50′01″ minus 189°49′02″ wraps to 204°00′59″, just inside Krishna Tritiya. Both Manda methods with all three Bija settings still give Krishna Dwitiya at 06:05. A timing residual would compare different events, so it stays blank. No correction has been fitted to these dates.
 
+### Regional evidence
+
+In **Editions**, choosing a title locates its city. Only the Aaditya cover supplies printed labels among these seven. Vinay Jha’s *Profile of Vinay Jha*, section “Almanac-maker”, identifies the publications and their editors or locations. It supplies no daily entries. The six city tables below are from the separate online *Shri Suryasiddhantiya Sthaniya Panchanga*, credited to the same compiler. They do not establish that the respective print editions use identical rules, sunrise times or corrections.
+
+| Print title | Identifying detail | Available comparison | Missing print evidence |
+| --- | --- | --- | --- |
+| Aadityavaahini | Govardhana Math, Jagannath Puri | Jagannath Puri daily table | Dated almanac page and time legend. The monthly magazine listing does not establish a Panchanga entry. |
+| Aaditya | Parasnath Ojha, Varanasi | Four [cover labels](#aaditya-day-labels) and the separate Kashi table | Interior page with time legend and endings |
+| Sanskrit Academy | Bihar Rajya Sanskrit Academy, Patna | Patna daily table | Academy issue and legend. The existing Urvashi example belongs to a different publisher. |
+| Surya | Murari Vajpeyi, Raipur, Chhattisgarh | Raipur daily table | Raipur issue and legend. Same-title calendars from Nepal are excluded. |
+| Prayaagraaja | Girija Shankar Shastri, Allahabad | Prayagraj daily table | Dated issue and legend |
+| Parmaartha | Mainpuri, Uttar Pradesh | Independent sunrise only | Dated issue and legend. Mainpuri is absent from the six-city source. |
+| Paaraankusha | Gaya, Bihar | Gaya daily table | Dated issue and legend |
+
+#### Reproduce the city checks
+
+Select India and the named location in the daily calendar. Read the sunrise, Tithi, Nakshatra, Yoga, first Karana and the Sun and Moon under sunrise positions. The source uses 24-hour local time and sunrise days. For these Indian locations use IST (UTC+05:30), keeping the Gregorian date and rolling night endings past midnight. On 10 August, Dwadashi ends at 05:59. A second Tithi also ends before the next sunrise. Only the first is in force at the reference sunrise. The [observations](../src/astrology/regionalPanchangas.ts) preserve the one-minute differences in the July Tithi and Karana and the August Yoga.
+
+| 2026 sunrise IST | 15 July | 10 August | 25 December |
+| --- | --- | --- | --- |
+| Jagannath Puri | 05:18 | 05:27 | 06:23 |
+| Kashi | 05:18 | 05:30 | 06:46 |
+| Patna | 05:09 | 05:21 | 06:38 |
+| Raipur | 05:32 | 05:41 | 06:43 |
+| Prayagraj | 05:22 | 05:34 | 06:51 |
+| Gaya | 05:11 | 05:23 | 06:37 |
+
+The [regression tests](../tests/unit/astrology/regional-panchangas.test.ts) reconstruct all four names from the source positions and compare them with Planets. With Tables and Mercury +16 the names agree on all 18 city-days. For the 72 ending comparisons the model is 1.1 to 8.0 minutes early. Absolute position differences are below 0.25′ for the Sun and 5′ for the Moon. These are observations on three dates, with many shared events across cities. They overlap two Kashi dates above. They are neither independent samples nor accuracy guarantees for other dates.
+
+Mainpuri uses the July, August and December 2026 *Time and Date* sunrise tables (local Gregorian dates, refraction included). The reference times are 05:28, 05:42 and 07:00 IST. The app’s apparent upper-limb calculation at 27.23° N, 79.02° E differs by about +0.9, +0.4 and +1.0 minutes respectively. Only sunrise is checked. The four Panchanga entries are computed at those reference times without borrowing observations from another city.
+
+To verify an edition, retain its title or imprint, year, dated page, column key and time convention. Establish the clock origin, handling of midnight, and whether a time marks sunrise, an ending or another event before using the local checker. Keep the transcription independent of the model result.
+
 ### Check a printed entry
 
 In **Compare printed Panchangas**, choose a tab and copy the values from a single dated page. **Use Darbhanga … example** fills in a sample for the selected part or for Mercury. The form uses Gregorian dates from 1900 to 2100 and fixed Indian Standard Time (UTC+05:30). Confirm that the page uses this convention before comparing.
