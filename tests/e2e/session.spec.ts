@@ -28,6 +28,12 @@ test('a private session isolates charts and settings from the normal library', a
   await button(page, 'Start private session').click();
   await button(page, 'Continue privately').click();
   await expect(page.locator('.saved-row')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Charts' }).click();
+  await button(page, 'Tools').click();
+  await button(page, 'Pin Shadbala').click();
+  await button(page, 'Close').click();
+  await expect(button(page, 'Open pinned Shadbala')).toBeVisible();
+  await page.getByRole('link', { name: 'Home' }).click();
   await save(page, 'Session example');
   await expect(page.locator('.saved-row')).toContainText('Session example');
   expect(await page.evaluate(() => JSON.stringify(localStorage))).toEqual(storage);
