@@ -11,10 +11,12 @@ import { Grid } from '../reports/ReportSections';
 import { Rules } from '../reading/Rules';
 import { PointTable } from '../reading/Study';
 import { Choice, Plot, Varga } from './Controls';
-import { arudhas } from '../../astrology/indicators';
+import { ArudhaRulers } from '../reading/ArudhaRulers';
+import { type RulerMode, arudhas } from '../../astrology/indicators';
 import { signs } from '../../astrology/chart';
 
 export function Divisions({ data }: { data: Sky }) {
+  const [rulers, setRulers] = useState<RulerMode>('Standard');
   const [id, set] = useState<Division>('D9'),
     [next, second] = useState<Division>('D1');
   const [mode, change] = useState('Standard'),
@@ -32,7 +34,7 @@ export function Divisions({ data }: { data: Sky }) {
     isCustom && valid ? custom(x, +n, base, pattern) : nested ? divide(first(x), next) : first(x);
   const chart = !nested && !isCustom && id === 'D1' ? data : project(data, map);
   const refs = [chart.asc, chart.longitudes[1], chart.longitudes[0]].map((asc) =>
-    arudhas({ ...chart, asc, longitudes: source === 'Natal' ? data.longitudes : chart.longitudes }),
+    arudhas({ ...chart, asc, longitudes: source === 'Natal' ? data.longitudes : chart.longitudes }, rulers),
   );
   const label = isCustom ? 'Custom D' + n : nested ? id + ' × ' + next : id;
   return (
@@ -146,6 +148,7 @@ export function Divisions({ data }: { data: Sky }) {
                   value={source}
                   set={selectSource}
                 />
+                <ArudhaRulers mode={rulers} set={setRulers} />
                 <Grid
                   title="Arudha Padas"
                   headers={['Pada', 'Lagna', 'Moon', 'Sun']}

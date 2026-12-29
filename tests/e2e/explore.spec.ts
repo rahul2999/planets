@@ -50,7 +50,9 @@ test('subdivide, change Hora and inspect a custom chart', async ({ page }) => {
   await option(page, 'Study this division', 'Arudhas').click();
   await expect(page.getByRole('region', { name: 'Arudha Padas' }).getByRole('row')).toHaveCount(13);
   await expect(page.getByRole('region', { name: 'Planet projections' }).getByRole('row')).toHaveCount(10);
+  await option(page, 'Arudha rulers', 'Extended').click();
   await option(page, 'Ruler positions', 'Natal').click();
+  await expect(option(page, 'Arudha rulers', 'Extended')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('region', { name: 'Planet projections' })).toContainText('Rahu');
   await fits(page);
   await option(page, 'Study this division', 'Ashtakavarga').click();

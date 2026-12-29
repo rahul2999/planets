@@ -101,3 +101,20 @@ test('save pins to one layout, jump to a chart and print only the chosen cards',
   await expect(pinned).toContainText('Antardasha');
   await fits(page);
 });
+
+test('compare Arudha rulers and restore the original projections', async ({ page }) => {
+  await button(page, 'Analysis').click();
+  const table = page.getByRole('region', { name: 'Arudha and sign aspects' });
+  const original = await table.innerText();
+  await option(page, 'Arudha rulers', 'Co-rulers').click();
+  await expect(
+    table.locator('tbody tr').filter({ has: page.locator('td:first-of-type', { hasText: 'Scorpio' }) }),
+  ).toContainText('Ketu');
+  await option(page, 'Arudha rulers', 'Extended').click();
+  await expect(
+    table.locator('tbody tr').filter({ has: page.locator('td:first-of-type', { hasText: 'Taurus' }) }),
+  ).toContainText('Moon');
+  await fits(page);
+  await option(page, 'Arudha rulers', 'Standard').click();
+  expect(await table.innerText()).toBe(original);
+});

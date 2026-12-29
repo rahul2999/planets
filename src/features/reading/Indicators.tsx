@@ -3,10 +3,13 @@ import { Graha } from './Graha';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { useViewOption } from '../../app/chartReload';
 import { signs } from '../../astrology/chart';
-import { arudhas, karakas, navatara, signAspects } from '../../astrology/indicators';
+import { ArudhaRulers } from './ArudhaRulers';
+import { useState } from 'react';
+import { type RulerMode, arudhas, karakas, navatara, signAspects } from '../../astrology/indicators';
 import { degrees, planets, type Sky } from '../../astrology/sky';
 
 export function Indicators({ data }: { data: Sky }) {
+  const [rulers, setRulers] = useState<RulerMode>('Standard');
   const [eight, setEight] = useViewOption('eightKarakas', false);
   const j = jaimini(data, eight);
   return (
@@ -94,6 +97,7 @@ export function Indicators({ data }: { data: Sky }) {
           Arudha Padas
         </h2>
         <p>AL · Arudha Lagna. UL · Upapada. * · Axis correction.</p>
+        <ArudhaRulers mode={rulers} set={setRulers} />
         <ScrollRegion label="Arudha and sign aspects">
           <table>
             <thead>
@@ -106,7 +110,7 @@ export function Indicators({ data }: { data: Sky }) {
               </tr>
             </thead>
             <tbody>
-              {arudhas(data).map((row) => (
+              {arudhas(data, rulers).map((row) => (
                 <tr key={row.code}>
                   <th scope="row">{row.code}</th>
                   <td>{signs[row.source]}</td>

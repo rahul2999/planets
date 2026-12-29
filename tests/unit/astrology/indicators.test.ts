@@ -35,3 +35,21 @@ test('counts lunar mansions inclusively and wraps past Revati', () => {
   expect(remaining(359, 5).Tithi).toBe(50);
   expect(remaining(0, 0).Nakshatra).toBe(100);
 });
+
+test('only the requested house rulers change, including across the ascendant', () => {
+  const chart = { ...data, asc: 210 };
+  const standard = arudhas(chart);
+  const co = arudhas(chart, 'Co-rulers');
+  const extra = arudhas(chart, 'Extended');
+  expect(standard).toEqual(arudhas(chart, 'Standard'));
+  expect(co[0]).toMatchObject({ code: 'AL', source: 7, lord: 8, index: 5, house: 11 });
+  expect(co[3]).toMatchObject({ source: 10, lord: 7, index: 2 });
+  expect(co.filter((r, i) => r.lord !== standard[i].lord)).toHaveLength(2);
+  expect(extra.filter((r, i) => r.lord !== co[i].lord).map((r) => [r.source, r.lord])).toEqual([
+    [11, 8],
+    [1, 1],
+    [5, 7],
+  ]);
+  expect(extra[6]).toMatchObject({ source: 1, lord: 1, index: 10, adjusted: true });
+  expect(arudhas(data, 'Extended')[11]).toMatchObject({ code: 'UL', lord: 8, index: 1 });
+});
