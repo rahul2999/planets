@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { kalaChakra } from '../../astrology/calendar';
 import { bhuta, dinaVela, lunarVela } from '../../astrology/elementCycles';
 import { birthBird, birds, pakshi } from '../../astrology/pakshi';
 import { BinaryChoice } from '../../components/BinaryChoice';
@@ -37,7 +38,9 @@ export function DayTimeline({
           ? bhuta(hours)
           : cycle === 'Dina Vela'
             ? dinaVela(hours)
-            : [],
+            : cycle === 'Kala Chakra'
+              ? kalaChakra(hours).map(([lord, a, b]): [string, number, number] => [lord + ' Kala', a, b])
+              : [],
     [cycle, bird, settings],
   );
   const plan = useMemo(
@@ -75,7 +78,7 @@ export function DayTimeline({
       <ButtonRow
         caption
         label="Daily cycles"
-        items={['Off', 'Pancha Pakshi', 'Bhuta', 'Dina Vela']}
+        items={['Off', 'Pancha Pakshi', 'Bhuta', 'Dina Vela', 'Kala Chakra']}
         value={cycle}
         set={choose}
       />
@@ -104,6 +107,12 @@ export function DayTimeline({
                 a traditional activity label, not a prediction.
               </p>
             </>
+          ) : cycle === 'Kala Chakra' ? (
+            <p>
+              Day and night each have eight equal parts. Start with the weekday ruler at sunrise and the fifth
+              ruler from it at sunset. Count both on this wheel · Sun, Mars, Jupiter, Mercury, Venus, Saturn,
+              Moon, Rahu.
+            </p>
           ) : cycle === 'Bhuta' ? (
             <p>
               Bhuta starts at sunrise with the weekday element. Earth, Water, Fire, Air and Ether last 6, 12,

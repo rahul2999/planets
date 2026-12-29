@@ -361,3 +361,8 @@ Check days with a skipped or repeated civil hour, a Tithi that changes before su
 - [x] **Extend · Personal workspace.** Let users pin a compact selection of current periods, daily timings, upcoming events and chart shortcuts to a named layout. Allow printing those selections together. Keep Home simple by default.
 
 Use local files and calendar exports for portable workflows. Keep account services, paid tiers, device extensions and background notification services outside the scope of the website.
+
+### Further improvements
+
+- [x] Show remaining Hora and Kala time and add Kala Chakra to the daily timeline.
+- [x] Compare standard and alternate Arudha rulers in birth and divisional charts.

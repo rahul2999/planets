@@ -134,3 +134,11 @@ Explore any named division and choose the first house separately. The historical
 Each division uses its projected longitude before rounding to minutes, including for the ascendant. The Moon and Sun reference charts use those bodies as their initial anchor. Changing the first house only changes the reading order. D1 still supplies the birth star for timing and compatibility.
 
 Tap the star pair to open the 27-star map. In this convention count the occupied star as one. Sun and Moon reach 14 and 15, Mars 1, 3, 7, 8 and 15, Mercury and Venus 1 and 15, Jupiter 10, 15 and 19, Saturn 3, 5, 15 and 19. The nodes have Latta positions but no aspects in this scheme. The map names the senders for each receiving star. Explore → Special points shows the targets from each planet. The 28-star special Tara list is separate.
+
+## Daily Kala Chakra
+
+In **Panchang → Daily timeline**, select **Kala Chakra** to inspect individual periods or add their boundaries to the timeline. Divide sunrise to sunset into eight equal periods and sunset to the next sunrise into another eight. The weekday ruler starts the day. Count five places inclusively from it on the Sun, Mars, Jupiter, Mercury, Venus, Saturn, Moon, Rahu wheel to start the night. For example, Sunday starts with the Sun and its night starts with Venus. Before sunrise the preceding night still applies. A period includes its start and ends just as the next begins. Time left rounds up to a whole percent. Missing solar events leave the affected periods unavailable.
+
+## House Arudha rulers
+
+In **Analysis → Arudha Padas** or **Explore → Divisions → Arudhas**, compare projections using three conventions. **Standard** uses the seven traditional sign rulers. **Co-rulers** substitutes Ketu for Mars in Scorpio and Rahu for Saturn in Aquarius. **Extended** also uses the Moon in Taurus, Rahu in Virgo and Ketu in Pisces. All three use the same axis correction. The choice applies to the current house table only. Graha Arudhas, Yoga rules, summaries and period calculations keep their existing methods.

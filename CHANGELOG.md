@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- See how much time is left in the current Hora and Kala and follow the day and night schedule.
+- Compare Arudha rulers in birth and divisional charts.
+
+## Regional Panchangas
+
 - Compare sunrise positions and calendar timings for six cities.
 - Check Mainpuri sunrise separately and see which printed tables still need evidence.
 

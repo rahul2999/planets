@@ -53,7 +53,7 @@ test('a moonrise on the previous evening cannot hide a late moonrise', () => {
 });
 
 test('Sunday schedules span sunrise, sunset and the following early morning', async () => {
-  const { choghadiya, activeHours, shiftDate } = await import('../../../src/astrology/calendar');
+  const { choghadiya, kalaChakra, activeHours, shiftDate } = await import('../../../src/astrology/calendar');
   const site = { name: 'Test', lat: 0, lon: 0, zone: 'UTC' };
   const noon = Date.UTC(2025, 0, 5, 12);
   const result = calendar(noon, site, defaults);
@@ -63,8 +63,34 @@ test('Sunday schedules span sunrise, sunset and the following early morning', as
   expect(windows[8][0]).toBe('Shubh');
   assert(typeof result.times.Sunset === 'number');
   expect(windows[8][1]).toBeCloseTo(result.times.Sunset, 1);
+  const cycle = kalaChakra(result.horas);
+  expect(cycle.map(([name]) => name)).toEqual([
+    'Sun',
+    'Mars',
+    'Jupiter',
+    'Mercury',
+    'Venus',
+    'Saturn',
+    'Moon',
+    'Rahu',
+    'Venus',
+    'Saturn',
+    'Moon',
+    'Rahu',
+    'Sun',
+    'Mars',
+    'Jupiter',
+    'Mercury',
+  ]);
+  expect(kalaChakra([])).toEqual([]);
+  expect(kalaChakra(result.horas.slice(0, 12))).toEqual(cycle.slice(0, 8));
+  expect(activeHours(result.times.Sunset - 1, site, defaults, result).kala).toEqual(cycle[7]);
+  expect(activeHours(result.times.Sunset, site, defaults, result).kala).toEqual(cycle[8]);
   const morning = noon + 14 * 3600000;
   expect(activeHours(morning, site, defaults, calendar(morning, site, defaults)).hora).toBeDefined();
+  expect(activeHours(morning, site, defaults, calendar(morning, site, defaults)).kala).toEqual(
+    cycle.find(([, a, b]) => a <= morning && morning < b),
+  );
   expect(shiftDate('2024-01-31', 1, 'month')).toBe('2024-02-29');
   expect(shiftDate('2024-02-29', 1, 'year')).toBe('2025-02-28');
 });

@@ -36,14 +36,28 @@ export function projection(source: number, via: number) {
   return { index: (projected + (adjusted ? 9 : 0)) % 12, adjusted };
 }
 
-// Standard sign rulers, excluding nodes. Move ten signs inclusively from
-// the projected sign whenever it lands on the original axis.
-export function arudhas(data: Sky) {
+export const rulerModes = ['Standard', 'Co-rulers', 'Extended'] as const;
+export type RulerMode = (typeof rulerModes)[number];
+
+function padaLord(source: number, mode: RulerMode) {
+  if (mode !== 'Standard') {
+    if (source === 7) return 8;
+    if (source === 10) return 7;
+  }
+  if (mode === 'Extended') {
+    if (source === 1) return 1;
+    if (source === 5) return 7;
+    if (source === 11) return 8;
+  }
+  return lords[source];
+}
+
+export function arudhas(data: Sky, mode: RulerMode = 'Standard') {
   const first = signOf(data.asc);
   const p = relative(data);
   return signs.map((_, i) => {
     const source = (first + i) % 12;
-    const lord = lords[source];
+    const lord = padaLord(source, mode);
     const { index, adjusted } = projection(source, p[lord]);
     return {
       code: i === 0 ? 'AL' : i === 11 ? 'UL' : 'A' + (i + 1),

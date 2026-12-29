@@ -27,7 +27,7 @@ Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts
 | Positions | Bhava Chalit, named profiles, sidereal and tropical coordinates, motion, Nakshatras, Padas, sign rulers and a sortable planet table |
 | Timing | [Saturn, Jupiter and nodal returns](docs/models.md) by year and age, nodal reversals, major periods and a live transit chart with year, month, week, day, hour and ten-minute controls. Six levels of Vimshottari Dasha, transits up to 366 days, Saturn phases, natal contacts, stations, Moon phases and upcoming global eclipses |
 | Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a 1–90 day Muhurta finder with activity presets, Tara Bala and Chandra Bala |
-| Analysis | Planetary and sign aspects, Chara Karakas, Arudha Padas, Navatara, Shadbala with six components, Bhava Bala, Yogas, Doshas and Ashtakavarga reductions |
+| Analysis | Planetary and sign aspects, Chara Karakas, Arudha Padas with alternate rulers, Navatara, Shadbala with six components, Bhava Bala, Yogas, Doshas and Ashtakavarga reductions |
 | Profile | House rulers, aspects, occupants, D9 placements and the chain of sign rulers |
 | Compare | House overlays, cross-chart aspects, shared Yogas, D1 and D9 placements, seventh houses, Tara Bala, Ashtakoota out of 36, ten Tamil Poruthams, a matching report and overlapping Mahadashas |
 | Reports | Preview a one-page chart, a detailed Kundli, divisions, Dashas, transits, Panchang or matching. Choose sections, paper size and orientation. |
@@ -74,7 +74,7 @@ In **Reports**, choose **Yogas and Doshas** for a printable copy of the matches,
 
 ### Plan a day
 
-Open **View Panchang** on Home or **Panchang** in a birth chart. **Daily timeline** aligns local periods from sunrise to sunrise. Filter by Hora or add Pancha Pakshi, Bhuta or Dina Vela. **Tithi and planet dates** explains the selected Tithi and finds dates by weekday or star ruler. To narrow a Muhurta search, use the optional **Gowri** and **Panchaka Rahita** filters.
+Open **View Panchang** on Home or **Panchang** in a birth chart. **Daily timeline** aligns local periods from sunrise to sunrise. See how much of the current Hora and Kala is left. Filter by Hora or add Kala Chakra, Pancha Pakshi, Bhuta or Dina Vela. **Tithi and planet dates** explains the selected Tithi and finds dates by weekday or star ruler. To narrow a Muhurta search, use the optional **Gowri** and **Panchaka Rahita** filters.
 
 In **Lunar calendar**, tap a day or transition to update Panchang. Use **Add to year** across months and print before leaving the view. **Saved → Vedic birthdays** opens exact Tithi and Nakshatra return charts and exports dates to an ICS file. This panel requires a saved chart with one birth time and visible details.
 

@@ -131,3 +131,15 @@ test('expanded Panchang schedules remain accessible on phones', async ({ page })
     .analyze();
   expect(violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary])).toEqual([]);
 });
+
+test('follow Monday Kala rulers from sunrise into the night', async ({ page }) => {
+  await expect(page.locator('dt').filter({ hasText: 'Kala Chakra' }).locator('..')).toContainText(/% left/);
+  await page.getByText('Daily timeline', { exact: true }).click();
+  await option(page, 'Daily cycles', 'Kala Chakra').click();
+  const list = page.getByRole('region', { name: 'Cycle periods' });
+  await expect(list.locator('strong')).toHaveCount(16);
+  await expect(list.locator('strong').first()).toHaveText('Moon Kala');
+  await expect(list.locator('strong').nth(8)).toHaveText('Jupiter Kala');
+  await expect(list.locator('[aria-current=time]')).toHaveCount(1);
+  await fits(page);
+});

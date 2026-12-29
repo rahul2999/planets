@@ -146,10 +146,26 @@ export function Almanac({
                 </dd>
               </div>
             ))}
-            <div>
-              <dt>Hora</dt>
-              <dd>{result.hora ? result.hora[0] + ' · until ' + clock(result.hora[2]) : '—'}</dd>
-            </div>
+            {(
+              [
+                ['Hora', result.hora],
+                ['Kala Chakra', result.kala],
+              ] as const
+            ).map(([label, period]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  {period
+                    ? period[0] +
+                      ' · until ' +
+                      clock(period[2]) +
+                      ' · ' +
+                      Math.ceil((100 * (period[2] - ms)) / (period[2] - period[1])) +
+                      '% left'
+                    : '—'}
+                </dd>
+              </div>
+            ))}
             <div>
               <dt>Choghadiya</dt>
               <dd>{result.slot ? result.slot[0] + ' · until ' + clock(result.slot[2]) : '—'}</dd>
