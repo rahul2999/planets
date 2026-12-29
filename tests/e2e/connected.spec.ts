@@ -46,3 +46,18 @@ test('annual Mudda matches the progressed Moon and stays specific to solar years
   await option(page, 'Compress cycle to', 'Days').click();
   await expect(table).toHaveCount(0);
 });
+test('read a single transit from three origins with shared contributions', async ({ page }) => {
+  await button(page, 'Transits').click();
+  await page.getByLabel('Explore date').fill('2025-03-01');
+  await page.getByText('Ashtakavarga · three references').click();
+  const panel = page.getByRole('region', { name: /contributions and reductions/ });
+  await expect(panel.getByRole('row')).toHaveCount(8);
+  const snapshot = await panel.innerText();
+  await page.getByRole('button', { name: /Moon · Libra → H/ }).click();
+  await expect(page.getByLabel('Count houses from')).toHaveValue('1');
+  await page.getByRole('button', { name: /Mahadasha · .* → H/ }).click();
+  expect(await panel.innerText()).toBe(snapshot);
+  await option(page, 'Ashtakavarga transit', 'Rahu').click();
+  await expect(page.getByText(/Nodes have no separate BAV/)).toBeVisible();
+  await fits(page);
+});

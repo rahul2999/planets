@@ -196,3 +196,7 @@ dialog:has(.report) .modal-body {grid-template-columns:minmax(0,1fr)}
 .dignity-matrix thead th:first-child {z-index:3}
 .dignity-matrix button {position:relative;width:100%;text-align:left;padding:4px 7px}
 .dignity-matrix button[aria-pressed=true] small {color:var(--contrast)}
+.bindu-views {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:6px}
+.bindu-views button {display:grid;gap:3px;text-align:start;padding:8px;border:1px solid var(--rule);border-radius:9px;font-size:.9rem}
+.bindu-views button[aria-pressed=true] {background:var(--wash);border-color:var(--accent)}
+.bindu-views small {color:var(--accent)}

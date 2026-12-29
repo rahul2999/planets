@@ -1,3 +1,4 @@
+import { TransitPoints } from './TransitPoints';
 import { Junctions } from './Junctions';
 import { ButtonRow } from '../../components/ButtonRow';
 import { Reminders } from './Reminders';
@@ -135,6 +136,7 @@ export function Timing({
   const target = current(ms, list);
   const sub = target && current(ms, children(target));
   const live = Number.isFinite(ms) ? sky(ms, data.site, data.settings) : null;
+  const [showPoints, togglePoints] = useState(false);
   const [showChanges, show] = useState(false);
   const [filter, byPlanet] = useState('');
   const matrix = bindus(data);
@@ -338,6 +340,14 @@ export function Timing({
               BAV and SAV are the planet and total birth points in the transited sign. Houses counted from
               natal {signs[Math.floor(reference / 30)]} {origin < 0 ? 'Lagna' : planets[origin]}.
             </p>
+          </details>
+        )}
+        {live && (
+          <details onToggle={(e) => togglePoints(e.currentTarget.open)}>
+            <summary>Ashtakavarga · three references</summary>
+            {showPoints && (
+              <TransitPoints data={data} live={live} major={target?.lord} origin={origin} set={setOrigin} />
+            )}
           </details>
         )}
       </section>

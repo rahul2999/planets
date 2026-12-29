@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Read a transit from Lagna, Moon and the active Mahadasha lord.
+- Check each planet’s contributions and follow both Ashtakavarga reductions.
+
+## Period changes and annual Mudda
+
 - Inspect the transits and birth stars on either side of a major or minor period change.
 - Open Mudda Dasha on a yearly solar return and compare it with compressed Vimshottari.
 
