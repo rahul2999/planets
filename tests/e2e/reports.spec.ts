@@ -16,6 +16,7 @@ test('preview omits identifying text by default and fits one page on both paper 
   await expect(preview).toBeVisible();
   await expect(preview).not.toContainText(/Example person|New Delhi|Private example/);
   await fits(page);
+  await page.getByText('Chart format and print settings').click();
   for (const paper of ['A4', 'Letter']) {
     for (const orientation of ['Portrait', 'Landscape']) {
       await page.getByRole('combobox', { name: 'Paper', exact: true }).selectOption(paper);
@@ -50,6 +51,7 @@ test('preview omits identifying text by default and fits one page on both paper 
   await fits(page);
   await page.getByText('Choose report sections and charts').tap();
   await expect(preview).not.toContainText('Gaja Kesari');
+  await page.getByText('Personal details · Hidden').click();
   await radio(page, 'Include names').check();
   await expect(preview).toContainText('Example person');
   await option(page, 'Report type', 'Detailed Kundli').click();
@@ -65,4 +67,53 @@ test('preview omits identifying text by default and fits one page on both paper 
   await fits(page);
   await button(page, 'Hide details').click();
   await expect(preview).not.toContainText(/Example person|Private example/);
+});
+
+test('read a detailed report directly from Explore and print all sections after filtering', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.getByLabel('Birth date').fill('2000-01-01');
+  await page.getByLabel('Birth time').fill('17:30');
+  await page.getByLabel('Birthplace').fill('New Delhi');
+  await page.locator('.suggestions button').first().click();
+  await button(page, 'Calculate chart').click();
+  await button(page, 'Explore').click();
+  await option(page, 'Advanced tool', 'Detailed report').click();
+  const sheet = page.getByRole('region', { name: 'Printable report' });
+  await expect(sheet.getByText('Chart at a glance')).toBeVisible();
+  await expect(sheet).not.toContainText('New Delhi');
+  await expect(sheet.getByText('Special points · 26')).toBeVisible();
+  await expect(sheet.getByText('Sahams · 36')).toBeVisible();
+  await fits(page);
+  await button(page, 'Read Houses').click();
+  await expect(sheet.locator('.report-card:visible')).toHaveCount(12);
+  await expect(sheet).toContainText('Identity and direction');
+  await button(page, 'Read Special points').click();
+  await expect(sheet.locator('.report-card:visible')).toHaveCount(26);
+  const field = page.getByLabel('Find special points');
+  await field.fill('Bhrigu Bindu');
+  const card = sheet.locator('.report-card:visible');
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText(/Pada .*D9 .*Nearest/);
+  await field.fill('unknown');
+  await expect(sheet.getByRole('status')).toContainText('No matches');
+  await button(page, 'Clear search').click();
+  await field.fill('H1');
+  for (const h of await sheet.locator('.report-card:visible h5').allTextContents()) expect(h).toMatch(/H1$/);
+  await fits(page);
+  await page.emulateMedia({ media: 'print' });
+  await expect(field).toBeHidden();
+  await expect(sheet.locator('.report-card:visible')).toHaveCount(77);
+  const output = await page.pdf({ preferCSSPageSize: true });
+  expect(output.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length).toBeGreaterThan(2);
+  await page.emulateMedia({ media: 'screen' });
+  await option(page, 'Report type', 'Sahams').click();
+  await expect(sheet.locator('.report-card:visible')).toHaveCount(36);
+  await page.getByLabel('Find Sahams').fill('Vivaha');
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText('Venus');
+  await fits(page);
+  await page.reload();
+  await expect(sheet.getByText('Sahams · 36')).toBeVisible();
 });

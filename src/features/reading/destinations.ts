@@ -65,7 +65,7 @@ const guides: Record<Tab, string> = {
   Positions: 'Signs, degrees and houses',
   Panchang: 'Tithi, sunrise, Hora and Muhurta calendar',
   Profile: 'Read the twelve houses, their lords, aspects and placements',
-  Reports: 'Print, save a PDF and choose sections',
+  Reports: 'Detailed Kundli, house readings, special points, Sahams and PDF',
   Explore: 'Advanced chart tools',
 };
 export const directory: { name: string; items: Entry[] }[] = [

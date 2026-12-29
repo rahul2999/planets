@@ -1,3 +1,4 @@
+import { OverviewReport, HouseReport, SpecialReport, SahamReport } from './DetailReports';
 import { YogaDivision } from '../reading/YogaDivision';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { ButtonRow } from '../../components/ButtonRow';
@@ -46,6 +47,7 @@ export function Reports({
   const [included, include] = useViewOption('sections', presets[preset] ?? []);
   const [chosen, choose] = useViewOption('divisions', ['D1', 'D9']);
   const [style, draw] = useViewOption('format', 'North Indian');
+  const [focus, read] = useState('All');
   const [names, name] = useState(false);
   const [notes, note] = useState(false);
   const [details, show] = useState(false);
@@ -67,11 +69,39 @@ export function Reports({
     (!has('Transits') || !!transit) &&
     (!has('Charts') || chosen.length > 0);
   const setSection = (s: string, enabled: boolean) => {
+    read('All');
     pick('Custom');
     include(enabled ? [...included, s] : included.filter((k) => k !== s));
   };
   const page = paper.toLowerCase() + (horizontal ? '-wide' : '-tall');
   const labels = [birth, ...(has('Matching') && secondBirth ? [secondBirth] : [])];
+  const order = sections.filter(has);
+  const content: Record<string, React.ReactNode> = {
+    Overview: <OverviewReport data={data} />,
+    Charts: (
+      <div className="report-figures">
+        {chosen.map((id) => (
+          <Diagram key={id} data={data} style={style} id={id} />
+        ))}
+      </div>
+    ),
+    Positions: <PositionsReport data={data} />,
+    Houses: <HouseReport data={data} />,
+    'Special points': <SpecialReport data={data} />,
+    Sahams: <SahamReport data={data} />,
+    Panchang: <CalendarReport data={data} />,
+    Strengths: <StrengthReport data={data} />,
+    'Yogas and Doshas': <YogaReport data={data} division={yogaDivision} />,
+    Dashas: <PeriodReport data={data} />,
+    Transits: transit && (
+      <Grid
+        title={'Transits · ' + date + ' · local noon'}
+        headers={['Planet', 'Natal', 'Transit']}
+        rows={planets.map((p, i) => [p, position(data.longitudes[i]), position(transit.longitudes[i])])}
+      />
+    ),
+    Matching: second && <MatchingReport first={swap ? second : data} second={swap ? data : second} />,
+  };
   return (
     <div className="reports">
       <section className="panel report no-print">
@@ -81,50 +111,55 @@ export function Reports({
             Print or save PDF
           </button>
         </div>
-        <div className="fields">
-          <ButtonRow
-            caption
-            label="Report type"
-            value={preset}
-            set={(k) => {
-              pick(k);
-              if (presets[k]) include(presets[k]);
-              if (k === 'One-page chart') {
-                choose(['D1', 'D9']);
-                note(false);
-                show(false);
-                name(false);
-                draw('North Indian');
-              }
-            }}
-            items={[...Object.keys(presets), 'Custom']}
-          />
-          <label>
-            Chart format
-            <select value={style} onChange={(e) => draw(e.target.value as Style)}>
-              {styles.map((k) => (
-                <option key={k}>{k}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Paper
-            <select value={paper} onChange={(e) => size(e.target.value)}>
-              <option>A4</option>
-              <option>Letter</option>
-            </select>
-          </label>
-          <label>
-            Orientation
-            <select
-              value={horizontal ? 'Landscape' : 'Portrait'}
-              onChange={(e) => orient(e.target.value === 'Landscape')}
-            >
-              <option>Portrait</option>
-              <option>Landscape</option>
-            </select>
-          </label>
-        </div>
+        <ButtonRow
+          caption
+          label="Report type"
+          value={preset}
+          set={(k) => {
+            read('All');
+            pick(k);
+            if (presets[k]) include(presets[k]);
+            if (k === 'One-page chart') {
+              choose(['D1', 'D9']);
+              note(false);
+              show(false);
+              name(false);
+              draw('North Indian');
+            }
+          }}
+          items={[...Object.keys(presets), 'Custom']}
+        />
+        <details>
+          <summary>Chart format and print settings</summary>
+          <div className="fields">
+            <label>
+              Chart format
+              <select value={style} onChange={(e) => draw(e.target.value as Style)}>
+                {styles.map((k) => (
+                  <option key={k}>{k}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Paper
+              <select value={paper} onChange={(e) => size(e.target.value)}>
+                <option>A4</option>
+                <option>Letter</option>
+              </select>
+            </label>
+            <label>
+              Orientation
+              <select
+                value={horizontal ? 'Landscape' : 'Portrait'}
+                onChange={(e) => orient(e.target.value === 'Landscape')}
+              >
+                <option>Portrait</option>
+                <option>Landscape</option>
+              </select>
+            </label>
+          </div>
+          <p>Confirm the paper size in the print dialog. Chart positions and dates can be identifying.</p>
+        </details>
         <details>
           <summary>Choose report sections and charts</summary>
           <div className="report-choices">
@@ -151,7 +186,15 @@ export function Reports({
             </div>
           )}
         </details>
-        {has('Yogas and Doshas') && <YogaDivision />}
+        {has('Yogas and Doshas') &&
+          (preset === 'Yogas and Doshas' || focus === 'Yogas and Doshas' ? (
+            <YogaDivision />
+          ) : (
+            <details>
+              <summary>Yoga chart · {yogaDivision}</summary>
+              <YogaDivision />
+            </details>
+          ))}
         {has('Transits') && (
           <label>
             Transit date
@@ -192,28 +235,40 @@ export function Reports({
             <p>Enter another birth in Compare or save a second chart.</p>
           ))}
         {!hidden && (
-          <div className="report-choices">
-            <BinaryChoice value={names} set={name}>
-              Include names
-            </BinaryChoice>
-            <BinaryChoice value={details} set={show}>
-              Birth details
-            </BinaryChoice>
-            <BinaryChoice
-              value={notes}
-              set={(enabled) => {
-                note(enabled);
-                pick('Custom');
-              }}
-            >
-              Notes and events
-            </BinaryChoice>
-          </div>
+          <details>
+            <summary>Personal details · {names || details || notes ? 'Included' : 'Hidden'}</summary>
+            <div className="report-choices">
+              <BinaryChoice value={names} set={name}>
+                Include names
+              </BinaryChoice>
+              <BinaryChoice value={details} set={show}>
+                Birth details
+              </BinaryChoice>
+              <BinaryChoice
+                value={notes}
+                set={(enabled) => {
+                  note(enabled);
+                  pick('Custom');
+                }}
+              >
+                Notes and events
+              </BinaryChoice>
+            </div>
+          </details>
         )}
-        <p>
-          Review the preview before sharing. Chart positions and dates can be identifying. Confirm the paper
-          choice in the print dialog.
-        </p>
+        {valid && !onePage && order.length > 1 && (
+          <>
+            <ButtonRow
+              label="Read section"
+              caption
+              items={['All', ...order]}
+              value={focus}
+              set={read}
+              accessible={(s) => 'Read ' + s}
+            />
+            <p>Read one section here or scroll through all. The PDF includes all selected sections.</p>
+          </>
+        )}
         {!valid && <p role="alert">Choose at least one section, valid dates and any required charts.</p>}
       </section>
       {valid && (
@@ -251,28 +306,14 @@ export function Reports({
                 )}
               </div>
             ))}
-          {has('Charts') && (
-            <div className="report-figures">
-              {chosen.map((id) => (
-                <Diagram key={id} data={data} style={style} id={id} />
-              ))}
+          {order.map((key) => (
+            <div
+              key={key}
+              className={focus === 'All' || focus === key ? 'report-part' : 'report-part print-only-row'}
+            >
+              {content[key]}
             </div>
-          )}
-          {has('Positions') && <PositionsReport data={data} />}
-          {has('Panchang') && <CalendarReport data={data} />}
-          {has('Strengths') && <StrengthReport data={data} />}
-          {has('Yogas and Doshas') && <YogaReport data={data} division={yogaDivision} />}
-          {has('Dashas') && <PeriodReport data={data} />}
-          {has('Transits') && transit && (
-            <Grid
-              title={'Transits · ' + date + ' · local noon'}
-              headers={['Planet', 'Natal', 'Transit']}
-              rows={planets.map((p, i) => [p, position(data.longitudes[i]), position(transit.longitudes[i])])}
-            />
-          )}
-          {has('Matching') && second && (
-            <MatchingReport first={swap ? second : data} second={swap ? data : second} />
-          )}
+          ))}
         </section>
       )}
     </div>
