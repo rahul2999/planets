@@ -21,8 +21,8 @@ function PointGroups({ groups, label }: { groups: Group[]; label: string }) {
   return (
     <>
       <p>
-        H counts whole signs from the birth Lagna. The nearest planet or node is measured along the shorter
-        arc. Distance alone does not establish a conjunction.
+        H counts whole signs from the birth Lagna. Nearest shows the shortest angular distance to a planet or
+        node.
       </p>
       <div className="no-print report-search">
         <label>
@@ -31,7 +31,7 @@ function PointGroups({ groups, label }: { groups: Group[]; label: string }) {
             type="search"
             value={query}
             onChange={(e) => search(e.target.value)}
-            placeholder="Name, Nakshatra, sign or H1–H12"
+            placeholder="Name, star, sign or H1–H12"
           />
         </label>
         <span role="status">{count ? count + ' shown' : 'No matches'} · PDF includes all rows</span>
@@ -76,10 +76,7 @@ export function SpecialReport({ data }: { data: Sky }) {
   return (
     <>
       <h3>Special points · {groups.flatMap((g) => g.rows).length}</h3>
-      <p>
-        These traditional points use sunrise, reflected Vyatipata and Gulika for Deha. Timed points divide
-        daylight and night into eight portions each. Names such as Mrityu do not predict events.
-      </p>
+      <p>Sunrise · Reflected Vyatipata · Gulika for Deha. Names such as Mrityu do not predict events.</p>
       {groups.some((g) => !g.rows.length) && (
         <p className="notice">
           Solar times unavailable. Timed Lagnas, timed Upagrahas and Prashna Sphutas are omitted.

@@ -16,7 +16,7 @@ test('preview omits identifying text by default and fits one page on both paper 
   await expect(preview).toBeVisible();
   await expect(preview).not.toContainText(/Example person|New Delhi|Private example/);
   await fits(page);
-  await page.getByText('Chart format and print settings').click();
+  await page.getByText('Options · Personal details hidden').click();
   for (const paper of ['A4', 'Letter']) {
     for (const orientation of ['Portrait', 'Landscape']) {
       await page.getByRole('combobox', { name: 'Paper', exact: true }).selectOption(paper);
@@ -51,7 +51,6 @@ test('preview omits identifying text by default and fits one page on both paper 
   await fits(page);
   await page.getByText('Choose report sections and charts').tap();
   await expect(preview).not.toContainText('Gaja Kesari');
-  await page.getByText('Personal details · Hidden').click();
   await radio(page, 'Include names').check();
   await expect(preview).toContainText('Example person');
   await option(page, 'Report type', 'Detailed Kundli').click();
@@ -91,6 +90,8 @@ test('read a detailed report directly from Explore and print all sections after 
   await expect(sheet).toContainText('Identity and direction');
   await button(page, 'Read Special points').click();
   await expect(sheet.locator('.report-card:visible')).toHaveCount(26);
+  await page.reload();
+  await expect(button(page, 'Read Special points')).toHaveAttribute('aria-pressed', 'true');
   const field = page.getByLabel('Find special points');
   await field.fill('Bhrigu Bindu');
   const card = sheet.locator('.report-card:visible');

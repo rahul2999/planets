@@ -28,6 +28,7 @@ type View = {
   tamil: boolean;
   swap: boolean;
   report: string;
+  reportSection: string;
   sections: string[];
   divisions: Division[];
   format: Style;
@@ -103,6 +104,7 @@ function restoreView(input: ReadingView): ReadingView {
       typeof input.report === 'string' && (Object.hasOwn(presets, input.report) || input.report === 'Custom')
         ? input.report
         : undefined,
+    reportSection: sections.find((s) => s === input.reportSection) ?? 'All',
     sections: Array.isArray(input.sections)
       ? [...new Set(input.sections.filter((s) => sections.includes(s)))]
       : undefined,

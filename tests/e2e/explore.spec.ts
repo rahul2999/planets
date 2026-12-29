@@ -30,6 +30,9 @@ test('long tool rows support swiping, scroll buttons and keyboard navigation', a
   await last.press('Home');
   await expect(first).toBeFocused();
   await first.press('ArrowRight');
+  const report = option(page, 'Advanced tool', 'Detailed report');
+  await expect(report).toBeFocused();
+  await report.press('ArrowRight');
   await expect(option(page, 'Advanced tool', 'Strengths')).toBeFocused();
   await fits(page);
 });

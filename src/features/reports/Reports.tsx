@@ -47,7 +47,7 @@ export function Reports({
   const [included, include] = useViewOption('sections', presets[preset] ?? []);
   const [chosen, choose] = useViewOption('divisions', ['D1', 'D9']);
   const [style, draw] = useViewOption('format', 'North Indian');
-  const [focus, read] = useState('All');
+  const [view, read] = useViewOption('reportSection', 'All');
   const [names, name] = useState(false);
   const [notes, note] = useState(false);
   const [details, show] = useState(false);
@@ -76,6 +76,7 @@ export function Reports({
   const page = paper.toLowerCase() + (horizontal ? '-wide' : '-tall');
   const labels = [birth, ...(has('Matching') && secondBirth ? [secondBirth] : [])];
   const order = sections.filter(has);
+  const focus = order.includes(view) && order.length > 1 && !onePage ? view : 'All';
   const content: Record<string, React.ReactNode> = {
     Overview: <OverviewReport data={data} />,
     Charts: (
@@ -118,7 +119,10 @@ export function Reports({
           set={(k) => {
             read('All');
             pick(k);
-            if (presets[k]) include(presets[k]);
+            if (presets[k]) {
+              include(presets[k]);
+              if (!chosen.length && presets[k].includes('Charts')) choose(['D1', 'D9']);
+            }
             if (k === 'One-page chart') {
               choose(['D1', 'D9']);
               note(false);
@@ -130,7 +134,35 @@ export function Reports({
           items={[...Object.keys(presets), 'Custom']}
         />
         <details>
-          <summary>Chart format and print settings</summary>
+          <summary>
+            Options ·{' '}
+            {hidden || !(names || details || notes) ? 'Personal details hidden' : 'Personal details included'}
+          </summary>
+          {!hidden && (
+            <div className="report-choices">
+              <BinaryChoice value={names} set={name}>
+                Include names
+              </BinaryChoice>
+              <BinaryChoice value={details} set={show}>
+                Birth details
+              </BinaryChoice>
+              <BinaryChoice
+                value={notes}
+                set={(enabled) => {
+                  note(enabled);
+                  pick('Custom');
+                }}
+              >
+                Notes and events
+              </BinaryChoice>
+            </div>
+          )}
+          {has('Yogas and Doshas') && preset !== 'Yogas and Doshas' && focus !== 'Yogas and Doshas' && (
+            <>
+              <p>Yoga chart · {yogaDivision}</p>
+              <YogaDivision />
+            </>
+          )}
           <div className="fields">
             <label>
               Chart format
@@ -186,15 +218,9 @@ export function Reports({
             </div>
           )}
         </details>
-        {has('Yogas and Doshas') &&
-          (preset === 'Yogas and Doshas' || focus === 'Yogas and Doshas' ? (
-            <YogaDivision />
-          ) : (
-            <details>
-              <summary>Yoga chart · {yogaDivision}</summary>
-              <YogaDivision />
-            </details>
-          ))}
+        {has('Yogas and Doshas') && (preset === 'Yogas and Doshas' || focus === 'Yogas and Doshas') && (
+          <YogaDivision />
+        )}
         {has('Transits') && (
           <label>
             Transit date
@@ -234,39 +260,16 @@ export function Reports({
           ) : (
             <p>Enter another birth in Compare or save a second chart.</p>
           ))}
-        {!hidden && (
-          <details>
-            <summary>Personal details · {names || details || notes ? 'Included' : 'Hidden'}</summary>
-            <div className="report-choices">
-              <BinaryChoice value={names} set={name}>
-                Include names
-              </BinaryChoice>
-              <BinaryChoice value={details} set={show}>
-                Birth details
-              </BinaryChoice>
-              <BinaryChoice
-                value={notes}
-                set={(enabled) => {
-                  note(enabled);
-                  pick('Custom');
-                }}
-              >
-                Notes and events
-              </BinaryChoice>
-            </div>
-          </details>
-        )}
         {valid && !onePage && order.length > 1 && (
           <>
             <ButtonRow
               label="Read section"
-              caption
               items={['All', ...order]}
               value={focus}
               set={read}
               accessible={(s) => 'Read ' + s}
             />
-            <p>Read one section here or scroll through all. The PDF includes all selected sections.</p>
+            {focus !== 'All' && <p>PDF includes all selected sections.</p>}
           </>
         )}
         {!valid && <p role="alert">Choose at least one section, valid dates and any required charts.</p>}

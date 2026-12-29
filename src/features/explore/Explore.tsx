@@ -51,7 +51,8 @@ export default function Explore({
 }) {
   const [, report] = useViewOption('report', 'One-page chart');
   const [, include] = useViewOption('sections', []);
-  const [, choose] = useViewOption('divisions', []);
+  const [chosen, choose] = useViewOption('divisions', ['D1', 'D9']);
+  const [, read] = useViewOption('reportSection', 'All');
   const Tool = tool === 'Rasi Dashas' || tool === 'Dashas' ? null : tools[tool];
   return (
     <div className="explore">
@@ -63,7 +64,8 @@ export default function Explore({
           if (next !== 'Detailed report') return go({ tab: 'Explore', tool: next });
           report('Detailed Kundli');
           include(presets['Detailed Kundli']);
-          choose(['D1', 'D9']);
+          read('All');
+          if (!chosen.length) choose(['D1', 'D9']);
           go({ tab: 'Reports' });
         }}
         className="no-print jump-row"
