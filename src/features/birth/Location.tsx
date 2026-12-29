@@ -6,7 +6,15 @@ import type { Birth } from './birth';
 import { findPlaces, type Place } from '../../locations/places';
 import { useAtlas } from '../../locations/useAtlas';
 
-export function Location({ birth, change }: { birth: Birth; change: (patch: Partial<Birth>) => void }) {
+export function Location({
+  birth,
+  change,
+  label = 'Birthplace',
+}: {
+  birth: Birth;
+  change: (patch: Partial<Birth>) => void;
+  label?: string;
+}) {
   const request = useRef(0);
   const latest = useRef(change);
   latest.current = change;
@@ -60,7 +68,7 @@ export function Location({ birth, change }: { birth: Birth; change: (patch: Part
   return (
     <div className="location">
       <label>
-        Birthplace
+        {label}
         <span className="search">
           <MapPin />
           <input

@@ -244,7 +244,7 @@ export function Reports({
                     <p>{b.notes}</p>
                     {b.events?.map((e) => (
                       <p key={e.date + e.note}>
-                        {e.date} · {e.note}
+                        {e.date} · {e.time ?? 'Approximate noon'} {e.zone ?? e.site?.zone} · {e.note}
                       </p>
                     ))}
                   </>

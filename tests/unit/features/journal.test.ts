@@ -30,7 +30,7 @@ test('invalid imported zones, skipped times, ambiguous times and invalid coordin
     { zone: 'Test/Invalid' },
     { fold: undefined },
     { time: '29:01' },
-    { site: { ...entry.site, lat: 99 } },
+    { site: { name: 'Test', zone: 'UTC', lon: 0, lat: 99 } },
   ]) {
     expect(() => parseFile(exportFile({ ...base, events: [{ ...entry, ...patch }] }))).toThrow();
   }

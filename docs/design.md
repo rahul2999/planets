@@ -162,6 +162,12 @@ Transits → Ashtakavarga compares one transiting sign from three natal origins.
 
 Use 4 as the midpoint of eight and 28 as the rounded 337 / 12 sign average. These benchmarks apply only to raw Bindus. The evidence table shows the selected classical planet first and lists the contributors to each raw value. Trikona removes the minimum across each trine (5, 3, 4 becomes 2, 0, 1). Ekadhipatya uses the existing paired-sign and occupancy rules before Pinda. See M. S. Mehta, Ashtakvarga, for the distinction between the initial points and the two reductions.
 
+### Event journal
+
+Transits → Private timeline notes stores the event wall clock, zone, optional place and repeated-hour selection with the chart. The default location is the birthplace and the initial clock zone is the selected transit zone. An event place supplies its own zone unless overridden. Old entries without zones use the birth zone. Date-only entries use approximate local noon. Reject gaps and require an occurrence for repeated clock times. Resolve the absolute instant once for the natal Vimshottari periods and event chart. Yoga rules use the event D1 and its location. Transit houses in the table count from the natal Lagna.
+
+The optional JPEG reader inspects up to the first 512 KiB in memory. It uses Exif DateTimeOriginal (0x9003) and OffsetTimeOriginal (0x9011) in the APP1 Exif directory. A camera offset alone cannot identify a time zone. Confirm the zone and occurrence before adding the entry. The file input is cleared immediately. No image, path, GPS tags or camera details are stored. Enter times manually for other formats or unavailable metadata. The privacy option for anonymous backups excludes events.
+
 ## Measured differences
 
 An offline comparison used an independent Moshier ephemeris and Lahiri reference at 804 synthetic instants, one per quarter from 1900 through 2100. Latitudes ranged from 60° south to 60° north. Maximum absolute differences in arcminutes were as follows.
