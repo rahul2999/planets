@@ -86,12 +86,14 @@ test('refresh a custom report without re-enabling identifying fields', async ({ 
   await option(page, 'Report type', 'Divisional charts').tap();
   await page.getByText('Choose report sections and charts').tap();
   await radio(page, 'D10 · Dashamsha').tap();
+  await page.getByText('Options · Personal details hidden').click();
   await page.getByRole('combobox', { name: 'Paper', exact: true }).selectOption('Letter');
   await radio(page, 'Include names').tap();
   const preview = page.getByRole('region', { name: 'Printable report' });
   await expect(preview).toContainText('Reload example');
   await page.reload();
   await expect(preview).toContainText('D10 · Dashamsha');
+  await page.getByText('Options · Personal details hidden').click();
   await expect(page.getByRole('combobox', { name: 'Paper', exact: true })).toHaveValue('Letter');
   await expect(preview).not.toContainText('Reload example');
   await expect(radio(page, 'Include names', 'Off')).toBeChecked();

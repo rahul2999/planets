@@ -1,3 +1,5 @@
+import { useViewOption } from '../../app/chartReload';
+import { presets } from '../reports/presets';
 import { ButtonRow } from '../../components/ButtonRow';
 import { tools as options, type Tool, type Navigate } from '../reading/destinations';
 import type { Sky } from '../../astrology/sky';
@@ -47,14 +49,25 @@ export default function Explore({
   sign?: SignChoice;
   planetary?: string;
 }) {
+  const [, report] = useViewOption('report', 'One-page chart');
+  const [, include] = useViewOption('sections', []);
+  const [chosen, choose] = useViewOption('divisions', ['D1', 'D9']);
+  const [, read] = useViewOption('reportSection', 'All');
   const Tool = tool === 'Rasi Dashas' || tool === 'Dashas' ? null : tools[tool];
   return (
     <div className="explore">
       <ButtonRow
         label="Advanced tool"
         value={tool}
-        items={options}
-        set={(next) => go({ tab: 'Explore', tool: next })}
+        items={[options[0], 'Detailed report', ...options.slice(1)] as const}
+        set={(next) => {
+          if (next !== 'Detailed report') return go({ tab: 'Explore', tool: next });
+          report('Detailed Kundli');
+          include(presets['Detailed Kundli']);
+          read('All');
+          if (!chosen.length) choose(['D1', 'D9']);
+          go({ tab: 'Reports' });
+        }}
         className="no-print jump-row"
       />
       {tool === 'Rasi Dashas' ? (

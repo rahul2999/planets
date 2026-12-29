@@ -142,3 +142,11 @@ In **Panchang → Daily timeline**, select **Kala Chakra** to inspect individual
 ## House Arudha rulers
 
 In **Analysis → Arudha Padas** or **Explore → Divisions → Arudhas**, compare projections using three conventions. **Standard** uses the seven traditional sign rulers. **Co-rulers** substitutes Ketu for Mars in Scorpio and Rahu for Saturn in Aquarius. **Extended** also uses the Moon in Taurus, Rahu in Virgo and Ketu in Pisces. All three use the same axis correction. The choice applies to the current house table only. Graha Arudhas, Yoga rules, summaries and period calculations keep their existing methods.
+
+## Reading the detailed Kundli
+
+**Explore → Detailed report** opens a scrollable reading. The overview uses the current seven or eight Chara Karakas. Each house includes its occupants, full planetary aspects, the ruler's D1 and D9 placements and the standard Arudha. House cards and point cards use whole signs from the original D1 Lagna. The planetary positions table follows the selected house settings.
+
+The report uses the default special point conventions even after experiments in Explore. Local sunrise begins the day. Gulika uses the start of the Saturn portion and Mandi its middle. Other timed Upagrahas use the start of their portions. Vyatipata uses reflection and Deha uses Gulika. When solar events are unavailable, the eleven independent points remain visible. The other fifteen points and the day or night Sahams require solar times.
+
+Each card gives the D1 longitude, sign ruler, Nakshatra, Pada, star ruler and D9 sign. Nearest compares the absolute wrapped longitude difference against the nine chart bodies, including both nodes. It reports distance without applying an orb. The Saham cards show each day or night formula and any 30° correction. Search filters affect only the on-screen reading. The print dialog receives all rows in the selected report sections.
