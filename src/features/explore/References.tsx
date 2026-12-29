@@ -50,7 +50,7 @@ function Diagram({ hand, selected }: { hand: boolean; selected: string }) {
               [68, 105],
               [78, 153],
             ][i];
-        const end = hand ? [92, 15, 43, 70][i] : 20 + i * 36;
+        const end = hand ? [92, 15, 43, 70][i] : [20, 92, 56, 128, 164][i];
         return (
           <g key={label} fill={selected === label ? 'var(--accent)' : 'currentColor'}>
             <path
@@ -60,7 +60,7 @@ function Diagram({ hand, selected }: { hand: boolean; selected: string }) {
               fill="none"
             />
             <circle cx={x} cy={y} r={selected === label ? 6 : 3} />
-            <text x="170" y={end + 5} fontSize="14" fontWeight={selected === label ? 700 : 500}>
+            <text x="170" y={end} fontWeight={selected === label ? 700 : 500}>
               {label}
             </text>
           </g>

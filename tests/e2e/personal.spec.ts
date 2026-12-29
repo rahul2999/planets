@@ -35,6 +35,7 @@ test('search visual references and focus the star map', async ({ page }) => {
   await expect(page.locator('.reference dt')).toHaveCount(3);
   await option(page, 'Reference topic', 'Fingers').click();
   await expect(page.locator('.reference dt')).toHaveCount(4);
+  await expect(page.locator('.reference svg text').first()).toHaveCSS('text-anchor', 'start');
   await option(page, 'Reference topic', 'Rulers').click();
   await input.fill('D30');
   await expect(page.locator('.reference dt').first()).toContainText('D30');
