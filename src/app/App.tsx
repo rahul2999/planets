@@ -262,6 +262,22 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
 
   const library = (
     <Library
+      research={{
+        compare: (pair, id) => {
+          setHomePair(pair);
+          comparison[1]({
+            overlay: true,
+            overlayFirst: id,
+            overlaySecond: id,
+            division: id === 'D9' ? 'D9' : 'D1',
+          });
+          location.hash = 'compare';
+        },
+        read: (birth, id, eight) => {
+          open(birth, id);
+          setView({ eightKarakas: eight });
+        },
+      }}
       append={(added) => {
         const ids = new Set(added.map((e) => e.id));
         setEntries((rows) => [...added, ...rows.filter((e) => !ids.has(e.id))]);

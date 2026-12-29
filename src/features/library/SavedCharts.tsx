@@ -1,3 +1,4 @@
+import { Research, type ResearchActions } from './ChartResearch';
 import { Birthdays } from './Birthdays';
 import { ExportBackup, UnlockBackup } from './BackupProtection';
 import { maxFileBytes, protectedFormat } from './protection';
@@ -25,6 +26,7 @@ import { summaryFor } from './summary';
 import { Modal } from '../../components/Modal';
 
 export function Library({
+  research,
   entries,
   open,
   remove,
@@ -33,6 +35,7 @@ export function Library({
   clear,
   hidden,
 }: {
+  research: ResearchActions;
   entries: RecordEntry[];
   clear: () => Promise<void>;
   hidden: boolean;
@@ -41,6 +44,7 @@ export function Library({
   remove: (id: string) => void;
   compact: boolean;
 }) {
+  const [searching, search] = useState(false);
   const [birthdays, expandDates] = useState(false);
   const [batch, setBatch] = useState<Birth[]>();
   const { privateMode, storage } = useSession();
@@ -171,10 +175,17 @@ export function Library({
       setError('Choose a valid Planets chart or library JSON file up to 16 MB.');
     }
   }
+  if (!compact && searching)
+    return <Research entries={entries} actions={research} hidden={hidden} close={() => search(false)} />;
   return (
     <section className="panel library">
       <div className="row">
         {compact ? <h2>Saved charts</h2> : <h1>Saved charts</h1>}
+        {!compact && (
+          <button type="button" className="text-btn" onClick={() => search(true)}>
+            Research charts
+          </button>
+        )}
         <button type="button" className="text-btn" onClick={() => input.current?.click()}>
           <Upload />
           Import JSON

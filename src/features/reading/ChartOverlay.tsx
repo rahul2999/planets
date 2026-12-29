@@ -4,7 +4,6 @@ import { type Division, vargas } from '../../astrology/divisions';
 import { overlay } from '../../astrology/overlay';
 import { position, type Sky } from '../../astrology/sky';
 import { ButtonRow } from '../../components/ButtonRow';
-import { Grid } from '../reports/ReportSections';
 import { useNames } from '../charts/names';
 
 // South Indian sign positions. Leave the middle four squares for the selected house.
@@ -88,7 +87,7 @@ export function ChartOverlay({
               key={c.name}
               style={{ gridColumn: (slot % 4) + 1, gridRow: Math.floor(slot / 4) + 1 }}
               aria-pressed={focus === c}
-              aria-label={
+              aria-description={
                 c.name +
                 ' house ' +
                 c.house +
@@ -109,18 +108,20 @@ export function ChartOverlay({
         })}
       </fieldset>
       {focus.a.length + focus.b.length ? (
-        <Grid
-          title={focus.name + ' placements'}
-          headers={['Chart · point', 'Position', 'Star', 'Pada']}
-          rows={[focus.a, focus.b].flatMap((rows, j) =>
-            rows.map((r) => [
-              (j ? 'B' : 'A') + ' · ' + r.name,
-              position(r.angle),
-              r.star.name,
-              String(r.star.pada),
-            ]),
+        <section className="overlay-placements" aria-label={focus.name + ' placements'}>
+          {Object.entries({ A: focus.a, B: focus.b }).flatMap(([person, rows]) =>
+            rows.map((r) => (
+              <p key={person + r.name}>
+                <strong>
+                  {person} · {r.name}
+                </strong>{' '}
+                · {position(r.angle)}
+                <br />
+                {r.star.name} · Pada {r.star.pada}
+              </p>
+            )),
           )}
-        />
+        </section>
       ) : (
         <p>No placements in this sign.</p>
       )}

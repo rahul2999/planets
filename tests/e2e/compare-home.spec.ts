@@ -176,12 +176,9 @@ test('overlay two divisions, swap the house origin and restore the pair', async 
   await expect(page.getByRole('region', { name: 'Overlaid charts' })).toContainText('A · North example');
   const cells = page.getByRole('group', { name: 'Planets by sign' }).getByRole('button');
   await expect(cells).toHaveCount(12);
-  await expect(page.getByRole('button', { name: /^Gemini house 1, A Asc/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Gem · 1 A Asc/ })).toBeVisible();
   await option(page, 'Overlay houses from', 'B Lagna').click();
-  await expect(page.getByRole('button', { name: /house 1, .*B Asc/ })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await expect(page.getByRole('button', { name: /· 1 .*B Asc/ })).toHaveAttribute('aria-pressed', 'true');
   await fits(page);
   await page.reload();
   await expect(option(page, 'Chart B division', 'D9')).toHaveAttribute('aria-pressed', 'true');
