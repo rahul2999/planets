@@ -3,7 +3,7 @@ import { lordReadings, pairReading, outlookPeriods } from '../../../src/features
 import { runningPeriods } from '../../../src/astrology/timing';
 import { day, sky } from '../../../src/astrology/sky';
 import { highlights, placements } from '../../../src/features/predictions/placements';
-import { placementReading } from '../../../src/features/predictions/readings';
+import { periodExample, placementReading } from '../../../src/features/predictions/readings';
 
 const chart = {
   ...sky(0, { lat: 0, lon: 0, zone: 'UTC', name: 'Test' }),
@@ -82,3 +82,13 @@ test.each([360, 365.25])(
     });
   },
 );
+
+test('a mixed example includes both possibilities for the same house and neutral readings skip it', () => {
+  for (let h = 1; h <= 12; h++) {
+    const positive = periodExample(h, true, false)?.slice(0, -1);
+    const challenge = periodExample(h, false, true)?.toLowerCase();
+    const mixed = periodExample(h, true, true);
+    expect(mixed).toBe(positive + ', but ' + challenge);
+    expect(periodExample(h, false, false)).toBeUndefined();
+  }
+});

@@ -8,7 +8,7 @@ import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
 import { houseThemes } from '../reading/houseThemes';
 import { lordReadings, outlookPeriods, pairReading, type Placement, type LordReading } from './outlook';
-import { situations } from './readings';
+import { periodExample, situations } from './readings';
 
 function LordCard({
   lord,
@@ -71,6 +71,7 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
   const period = list[index];
   const reading = pairReading(lords[period.major], lords[period.minor]);
   const { major, minor, tone, same } = reading;
+  const example = periodExample(minor.home, reading.support.length > 0, reading.friction.length > 0);
   const stamp = selected < 0 ? period.from : (fixed ?? today);
   const date = (t: number) => dateISO(localDate(new Date(t), zone));
   const fmt = new Intl.DateTimeFormat('en-GB', {
@@ -199,6 +200,11 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
               situations[minor.home - 1] +
               '.'}
         </p>
+        {example && (
+          <p>
+            <strong>One possibility</strong> · {example}
+          </p>
+        )}
         {reading.support.length > 0 && (
           <p>
             <strong>Support</strong> · {reading.support.join(' ')}
