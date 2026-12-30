@@ -10,3 +10,20 @@
 .prediction-clues {display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
 .prediction-clues span {padding:4px 7px;font-size:.8rem;border-radius:6px;background:var(--wash);color:var(--ink)}
 .prediction-card .text-btn {font-size:.86rem;min-height:38px}
+
+.outlook-controls .button-row {margin-top:9px}
+.outlook-date {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px;margin:4px 0}
+.outlook-date button,.outlook-date input {background:var(--paper);border:1px solid var(--grid);border-radius:9px;color:var(--ink);font-size:.86rem;min-width:0;padding:5px 8px}
+.outlook-date input {width:100%;text-align:center}
+.outlook-controls .prediction-meta {margin-block:6px}
+.pair-outlook {scroll-margin-top:88px}
+.pair-outlook summary {display:flex;align-items:center;gap:8px;min-height:40px}
+.outlook-action {padding:8px 10px;border-left:3px solid var(--accent);background:var(--wash)}
+.outlook-row {display:flex;text-align:left;justify-content:space-between;align-items:center;gap:4px;width:100%;padding:9px 5px;border-top:1px solid var(--rule);color:var(--ink)}
+.outlook-row small {display:block;font-weight:400;color:var(--muted)}
+.outlook-row[aria-pressed=true] {background:var(--wash);box-shadow:inset 3px 0 var(--accent);padding-left:9px}
+.predictions .tone {display:inline-block;padding:4px 7px;font-size:.8rem;font-weight:650;border-radius:6px;background:var(--wash);color:var(--ink)}
+.predictions .tone[data-tone=Supportive] {color:#135640;background:#dfefe6}
+.predictions .tone[data-tone=Challenging] {color:#843722;background:#fae7dd}
+.predictions .tone[data-tone=Mixed] {color:#374d78;background:#e6ecfa}
+@media (max-width:360px){.outlook-date button,.outlook-date input {padding-inline:4px}}

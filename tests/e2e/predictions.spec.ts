@@ -28,3 +28,48 @@ test('explains the clues and follows a planet into the correct house profile', a
   await moon.getByRole('button').click();
   await expect(option(page, 'House to study', 'H5')).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('read a period, step across a boundary and restore the same pair on reload', async ({ page }) => {
+  await option(page, 'Prediction view', 'Dashas').click();
+  const date = page.getByLabel('Dasha date', { exact: true });
+  const result = page.getByRole('region', { name: 'Combined outlook' });
+  await date.fill('2000-01-01');
+  await expect(result.getByRole('heading')).toContainText('Rahu /');
+  await expect(button(page, 'Previous Antardasha')).toBeDisabled();
+  await expect(result).toContainText('Asia/Kolkata');
+  const initial = await result.getByRole('heading').innerText();
+  await button(page, 'Next Antardasha').click();
+  await expect(result.getByRole('heading')).not.toHaveText(initial);
+  const next = await result.getByRole('heading').innerText();
+  await page.reload();
+  await expect(result.getByRole('heading')).toHaveText(next);
+  await button(page, 'Previous Antardasha').click();
+  await expect(result.getByRole('heading')).toHaveText(initial);
+  await date.fill('2024-04-08');
+  await expect(page.getByRole('region', { name: 'Vimshottari outlook' })).toContainText('12:00:00');
+  const comparison = page.getByRole('region', { name: 'Subperiod comparison' });
+  await expect(comparison.getByRole('button')).toHaveCount(9);
+  await comparison.getByRole('button').last().click();
+  await expect(result).toBeFocused();
+  await expect(result.locator('.tone')).toHaveText(/Supportive|Challenging|Mixed|No clear lean/);
+  await result.getByText('How to read this period').click();
+  await expect(result).toContainText('120 Dasha years');
+  await fits(page);
+  await date.fill('1990-01-01');
+  await expect(page.getByRole('alert')).toContainText('valid local day');
+  await button(page, 'Now').click();
+  await expect(comparison.getByRole('button', { pressed: true })).toContainText('Now');
+});
+test('jump from Timing to the birth balance and a nested Antardasha', async ({ page }) => {
+  await button(page, 'Timing').click();
+  await page.locator('.periods').first().locator('button').first().click();
+  await button(page, 'Read Mahadasha').first().click();
+  await expect(page.getByLabel('Dasha date', { exact: true })).toHaveValue('2000-01-01');
+  await button(page, 'Timing').click();
+  await page.locator('.periods').first().locator('button').first().click();
+  await page.locator('.periods .periods').first().locator('button').last().click();
+  await button(page, 'Read Antardasha').click();
+  await expect(page.getByRole('region', { name: 'Combined outlook' }).getByRole('heading')).toHaveText(
+    'Rahu / Mars',
+  );
+});
