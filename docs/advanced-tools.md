@@ -156,3 +156,17 @@ Each card gives the D1 longitude, sign ruler, Nakshatra, Pada, star ruler and D9
 **Standouts** highlights bodies in the first house and the ruler of the rising sign. It also checks for a body within 3° of the Ascendant or another body, three or more bodies in a sign, exaltation, debilitation, own sign, combustion and a sign repeated in D9. The contact test uses the shorter ecliptic arc, including exactly 3°. Contacts may cross a sign boundary. Grouping by sign is a separate test. The thresholds are display choices for Planets. Whole-sign houses always start at the original D1 Lagna.
 
 First-house placements appear first. Within each group the number of matching clues determines the order. Nothing is compared with other people's charts. **All planets** shows the complete set in planetary order. The meaning of a planet is combined with the house it occupies. For example, the Moon's association with the mind in *Brihat Parashara Hora Shastra*, chapter 3, informs a reading of emotional expression in the first house. The examples and suggestions are original prompts for reflection. The rules do not measure personality or determine future events.
+
+### Dasha outlooks
+
+**Predictions → Dashas** uses the same birth Moon, Nakshatra fraction, year length and Vimshottari boundaries as Timing. The calculation divides the full Mahadasha into Antardashas before clipping to birth and 120 Dasha years. The start is inclusive. At the end instant the next period takes over. First and last dates show the part inside the window. Period buttons jump to the beginning of the visible interval. The calendar uses noon in the chart's time zone, limited to the visible interval on its first and last days. If today is outside the window the view starts at birth. Previous and Next cross Mahadasha boundaries.
+
+Planets uses a qualitative summary inspired by the Dasha and Antardasha chapters of *Brihat Parashara Hora Shastra*. The texts describe individual combinations and exceptions. The following simplified reading is specific to this app.
+
+- For each lord, occupancy in D1 whole-sign houses 1, 4, 5, 7, 9, 10 or 11, exaltation or own sign indicate support. Houses 6, 8 or 12, combustion or debilitation indicate pressure. Houses 2 and 3 give context only.
+- A possible cancellation adds a supporting clue while keeping the debilitation visible. The test checks whether the ruler of the debilitation sign or exaltation sign is angular from Lagna or the Moon.
+- Rahu and Ketu use their occupied house. Their sign ruler supplies dignity, possible cancellation and combustion. House ownership, Nakshatra, D9 and Shadbala provide context. Strength alone does not determine whether a period will be easy.
+- Compare the subperiod lord's D1 sign with the major lord's sign, counting the latter as one. The fifth and ninth suggest support. The sixth, eighth and twelfth suggest pressure. A repeated lord is read once.
+- Support alone gives **Supportive**, pressure alone gives **Challenging**, and both give **Mixed**. With neither the result is **No clear lean**. These labels describe which conditions are present. They give no probability or guarantee of an event.
+
+The concrete example follows the subperiod lord's occupied house. The action prompt follows the subperiod lord. These are original illustrations. Use **Timing** for finer subdivisions and transit dates.

@@ -90,3 +90,32 @@ export function placementReading(planet: number, house: number) {
   if (planet === 1) return moonReadings[house - 1];
   return tendencies[planet].theme + ' may be especially visible in ' + situations[house - 1] + '.';
 }
+
+// Each pair illustrates the occupied house of the subperiod lord.
+const examples = [
+  ['you find a clearer way to introduce yourself', 'you feel pressure to live up to a first impression'],
+  [
+    'a family conversation brings priorities into focus',
+    'a difference over what matters most takes time to resolve',
+  ],
+  ['regular practice makes it easier to share your work', 'too many messages interrupt the practice itself'],
+  ['a new routine makes home feel more settled', 'different needs at home compete for your attention'],
+  ['a creative idea finds an audience', 'feedback sends you back to revise the first version'],
+  ['a recurring task becomes easier to manage', 'extra responsibilities crowd out your usual routine'],
+  ['a partnership gives both people a clearer role', 'one person expects more than the other agreed to'],
+  [
+    'a change of plan helps clarify shared responsibilities',
+    'an unspoken assumption complicates the handover',
+  ],
+  ['a teacher opens up a new subject', 'a familiar belief becomes harder to reconcile with experience'],
+  ['a project gives you more visibility at work', 'greater visibility brings conflicting expectations'],
+  ['a group helps you move toward a goal', 'the group’s priorities pull you away from your own'],
+  ['quiet time helps you finish work behind the scenes', 'it becomes harder to protect time for rest'],
+];
+
+export function periodExample(home: number, supported: boolean, challenged: boolean) {
+  const [opening, pressure] = examples[home - 1];
+  if (!supported && !challenged) return;
+  const text = supported ? (challenged ? opening + ', but ' + pressure : opening) : pressure;
+  return text[0].toUpperCase() + text.slice(1) + '.';
+}

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- See the current Dasha reading or pick a date and compare subperiods.
+- See why the reading is supportive, challenging or mixed, with an example for each house.
+- Open a period in Timing to read its outlook.
+
+## Standout placements
+
 - Open Predictions to see which placements stand out and why.
 - Read strengths and challenges for each planet and jump to its house profile.
 

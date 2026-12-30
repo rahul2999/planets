@@ -29,6 +29,8 @@ test('check light and dark pages with automated accessibility rules', async ({ p
   await button(page, 'Predictions').click();
   await page.getByRole('region', { name: 'Predictions' }).waitFor();
   await audit(page);
+  await option(page, 'Prediction view', 'Dashas').click();
+  await audit(page);
   await button(page, 'Positions').click();
   await audit(page);
 });

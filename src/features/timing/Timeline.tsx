@@ -31,6 +31,9 @@ function Periods({
   selected: number;
   zone: string;
 }) {
+  const [, setView] = useViewOption('predictionView', 'Standouts');
+  const [, setAt] = useViewOption('outlookAt', null);
+  const [, go] = useViewOption('destination', { tab: 'Timing' });
   const [cast, display] = useState<number>();
   const [opened, setOpen] = useState<Period['index']>();
   const [first, setFirst] = useState<number>();
@@ -71,6 +74,21 @@ function Periods({
                 <small>
                   {precise(p.start)} – {precise(p.end)} · {zone}
                 </small>
+                {level < 2 &&
+                  p.end > data.at &&
+                  p.start < data.at + 120 * (data.settings.year ?? 365.25) * day && (
+                    <button
+                      type="button"
+                      className="text-btn"
+                      onClick={() => {
+                        setAt(Math.max(data.at, Math.ceil(p.start)));
+                        setView('Dashas');
+                        go({ tab: 'Predictions' });
+                      }}
+                    >
+                      Read {name}
+                    </button>
+                  )}
                 <button
                   type="button"
                   className="text-btn"
