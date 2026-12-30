@@ -4,11 +4,12 @@ export const tabs = [
   'Charts',
   'Summary',
   'Timing',
+  'Predictions',
   'Analysis',
-  'Positions',
-  'Panchang',
   'Profile',
+  'Panchang',
   'Reports',
+  'Positions',
   'Explore',
 ] as const;
 export type Tab = (typeof tabs)[number];
@@ -62,6 +63,7 @@ const guides: Record<Tab, string> = {
   Summary: 'Birth chart at a glance',
   Timing: 'Quick transit chart, periods and transits',
   Analysis: 'Strengths, combinations and aspects',
+  Predictions: 'Standout placements, strengths, challenges and unusual positions',
   Positions: 'Signs, degrees and houses',
   Panchang: 'Tithi, sunrise, Hora and Muhurta calendar',
   Profile: 'Read the twelve houses, their lords, aspects and placements',
