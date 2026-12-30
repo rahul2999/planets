@@ -1,14 +1,14 @@
-export const themes = [
-  'Identity and direction',
-  'Family and resources',
-  'Skills and initiative',
+export const houseThemes = [
+  'Identity and self-expression',
+  'Speech, family and resources',
+  'Initiative, skills and siblings',
   'Home and roots',
   'Learning and creativity',
-  'Service and obstacles',
-  'Partnership and agreements',
+  'Service, routines and obstacles',
+  'Partnerships and agreements',
   'Change and shared resources',
-  'Beliefs and travel',
+  'Beliefs, teachers and travel',
   'Work and public roles',
-  'Friends and goals',
-  'Rest and expenses',
+  'Friends, gains and goals',
+  'Rest, retreat and expenses',
 ];

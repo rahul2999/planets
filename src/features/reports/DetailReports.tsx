@@ -6,7 +6,7 @@ import { signs } from '../../astrology/chart';
 import { arudhas, karakas } from '../../astrology/indicators';
 import { lords, mansion, planets, position, type Sky } from '../../astrology/sky';
 import { chartFor } from '../../astrology/varga';
-import { themes } from '../reading/houseThemes';
+import { themes } from '../reading/PersonalProfile';
 import { specialGuide, sahamGuide } from './pointGuide';
 
 type Group = ReturnType<typeof specialGuide>[number];
