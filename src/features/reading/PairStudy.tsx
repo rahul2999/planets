@@ -3,7 +3,7 @@ import { yogaSky } from '../../astrology/yogas/division';
 import { chartFor } from '../../astrology/varga';
 import { planets, type Sky } from '../../astrology/sky';
 import { groupOf } from '../../astrology/rules';
-import { themes } from './PersonalProfile';
+import { themes } from './houseThemes';
 import { useViewOption } from '../../app/chartReload';
 
 export function PairStudy({ first, second }: { first: Sky; second: Sky }) {

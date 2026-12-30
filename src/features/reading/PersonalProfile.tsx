@@ -5,20 +5,7 @@ import { signs } from '../../astrology/chart';
 import { chartFor } from '../../astrology/varga';
 import { ButtonRow } from '../../components/ButtonRow';
 
-export const themes = [
-  'Identity and direction',
-  'Family and resources',
-  'Skills and initiative',
-  'Home and roots',
-  'Learning and creativity',
-  'Service and obstacles',
-  'Partnership and agreements',
-  'Change and shared resources',
-  'Beliefs and travel',
-  'Work and public roles',
-  'Friends and goals',
-  'Rest and expenses',
-];
+import { themes } from './houseThemes';
 
 export function PersonalProfile({ data }: { data: Sky }) {
   const [n, pick] = useViewOption('profileHouse', 1);

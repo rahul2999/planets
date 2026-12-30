@@ -1,0 +1,36 @@
+import { test, expect } from 'vitest';
+import { sky } from '../../../src/astrology/sky';
+import { highlights, placements } from '../../../src/features/predictions/placements';
+import { placementReading } from '../../../src/features/predictions/readings';
+
+const chart = {
+  ...sky(0, { lat: 0, lon: 0, zone: 'UTC', name: 'Test' }),
+  asc: 31,
+  longitudes: [150, 42, 28, 179, 79, 91, 221, 353, 173],
+};
+test('the Moon in H1 leads the standout placements and includes both sides', () => {
+  const rows = placements(chart);
+  const first = highlights(rows)[0];
+  expect(first).toMatchObject({ name: 'Moon', home: 1, status: 'Exalted' });
+  expect(first.reading).toContain('Feelings');
+  expect(first.gift).not.toBe(first.risk);
+  expect(rows[2].reasons).toContain('3° 00′ from the Ascendant');
+  expect(rows[2].home).toBe(12);
+  expect(placements({ ...chart, asc: 62 })[1].home).toBe(12);
+});
+test('three degree contacts wrap at Aries without treating adjacent signs as one house', () => {
+  const rows = placements({ ...chart, longitudes: [359, 2, 2.01, 3, 92, 98, 221, 110, 290] });
+  expect(rows[0].reasons.join(' ')).toContain('Moon (3° 00′)');
+  expect(rows[0].reasons.join(' ')).not.toContain('Mars');
+  expect(rows[1].reasons).toContain('3 bodies in Aries');
+  expect(rows[0].reasons.join(' ')).not.toContain('bodies');
+  expect(rows[7].status).toBe('');
+  expect(rows[8].combustion).toBe(false);
+});
+test('all nine bodies have readings for all twelve houses and every chart includes its rising ruler', () => {
+  for (let h = 1; h <= 12; h++) {
+    const rows = placements({ ...chart, asc: h * 30 - 1 });
+    expect(highlights(rows).some((row) => row.reasons.includes('Rules the rising sign'))).toBe(true);
+    for (const p of rows) expect(placementReading(p.i, h)).toBeTruthy();
+  }
+});
