@@ -369,3 +369,4 @@ Use local files and calendar exports for portable workflows. Keep account servic
 - [x] Pin frequently used chart tools and find studies using accented spellings and common Hindi keywords.
 - [x] Read the detailed Kundli from Explore. Browse house interpretations and search special points and Sahams on screen. Keep print and PDF optional.
 - [x] Highlight standout birth placements, show the supporting conditions and link each reading to its house profile.
+- [x] Compare Vimshottari major periods and subperiods, explain the balance of support and pressure, and open an outlook from Timing.

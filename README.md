@@ -24,7 +24,7 @@ Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts
 | --- | --- |
 | Charts | Twenty-three divisional charts, selectable first house or Rashi, six display styles, linked planet selection and saved layouts |
 | Summary | Birth chart highlights, all twelve houses, current periods, transits, Yogas and direct links to details |
-| Predictions | Standout placements in D1, possible strengths and challenges, D9 comparisons and links to house profiles |
+| Predictions | Standout placements in D1, D9 comparisons and [Vimshottari outlooks](docs/advanced-tools.md#dasha-outlooks) with opportunities, challenges and examples |
 | Positions | Bhava Chalit, named profiles, sidereal and tropical coordinates, motion, Nakshatras, Padas, sign rulers and a sortable planet table |
 | Timing | [Saturn, Jupiter and nodal returns](docs/models.md) by year and age, nodal reversals, major periods and a live transit chart with year, month, week, day, hour and ten-minute controls. Six levels of Vimshottari Dasha, transits up to 366 days, Saturn phases, natal contacts, stations, Moon phases and upcoming global eclipses |
 | Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a 1–90 day Muhurta finder with activity presets, Tara Bala and Chandra Bala |
@@ -42,6 +42,8 @@ Tap a style above the diagram to switch views. On narrow screens, swipe the row 
 **Nakshatras.** Each chart shows the Lagna and Moon stars above the diagram. Tap them to see the 27-star map with occupants, Padas, lords, aspects and Latta. The planet list gives the Nakshatra of each divisional longitude. The selected planet also shows its D1 placement when it differs.
 
 **Birth Time Explorer.** Open it above an unknown or ranged reading, or under **Positions** for a recorded time. Move the two sliders to compare hypothetical charts or tap a change to inspect both sides. Check major and minor periods on a dated note. The recorded birth time stays unchanged.
+
+**Explore a Dasha.** Open **Predictions → Dashas** for the current Mahadasha and Antardasha. Choose a date, switch lords or use **Previous** and **Next** to step through periods. Compare subperiods below the reading. You can also expand a major period or subperiod in **Timing** and open its reading directly. Labels summarise traditional factors and cannot establish what will happen.
 
 **Read from any house.** Tap an empty part of a house or its sign, or pick the original house number and Rashi in the chart selector. The diagram, planet table and aspect houses update together. **Asc** stays on the division’s original rising sign. **H1** marks the selected first house. The caption gives the ascendant’s house number from that reference. Reset restores the original reference. Each division keeps its choice as you switch tools in the open chart. Saved birth data, other divisions, calculations and reports keep their original reference.
 
