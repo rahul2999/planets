@@ -378,7 +378,7 @@ fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
 
 .reading-nav {display:flex;align-items:center;position:sticky;top:0;z-index:4;background:var(--canvas);border-bottom:1px solid var(--grid);margin-bottom:10px}
 .reading-nav fieldset {flex:1;min-width:0}
-.reading-tabs {display:flex;overflow-x:auto;position:relative;scrollbar-width:thin;gap:18px}
+.reading-tabs {display:flex;overflow-x:auto;position:relative;scrollbar-width:thin;gap:12px}
 .reading-nav fieldset button {flex:none;font-size:.9rem;color:var(--muted);border-bottom:3px solid transparent;min-height:42px;padding-inline:2px}
 .reading-nav fieldset button:focus-visible {outline-offset:-3px}
 .reading-nav fieldset [aria-pressed=true] {border-color:var(--accent);color:var(--ink);font-weight:700}
@@ -403,13 +403,16 @@ fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
   .find-tool svg {width:15px}
 }
 @media (max-width:735px) {
-  .reading-tabs {display:grid;grid-template-columns:repeat(5,auto);justify-content:stretch}
+  .reading-tabs {display:grid;grid-template-columns:repeat(5,auto) 36px;justify-content:stretch}
+  .reading-nav .reading-tabs .find-tool {grid-column:6;grid-row:1/3;margin:0;justify-content:center}
+  .find-tool span {display:none}
   .reading-nav fieldset button {font-size:.86rem;min-height:37px}
   .workspace :is(h2,h3)[id],#reading-top {scroll-margin-top:84px}
 }
 @media (max-width:361px){
   .reading-nav fieldset button {font-size:.8rem}
-  .find-tool svg {display:none}
+  .reading-tabs {grid-template-columns:repeat(5,auto) 29px}
+  .reading-nav fieldset button {padding-inline:0;letter-spacing:-.02em}
 }
 @media print{.reading-nav,.choose-advanced{display:none}}
 

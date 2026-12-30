@@ -1,0 +1,12 @@
+.predictions {display:grid;gap:12px;min-width:0}
+.prediction-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:12px;align-items:start}
+.predictions .panel {min-width:0;margin:0;overflow-wrap:break-word}
+.predictions p {margin:6px 0;font-size:.92rem}
+.prediction-head p,.prediction-meta {color:var(--muted);font-size:.86rem}
+.prediction-head details {margin-top:6px}
+.prediction-head summary {display:flex;align-items:center;gap:6px;min-height:36px}
+.prediction-card h3 {font:500 1.24rem/1.24 var(--serif);margin:3px 0}
+.prediction-label {font-size:.82rem;font-weight:650;color:var(--accent)}
+.prediction-clues {display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.prediction-clues span {padding:4px 7px;font-size:.8rem;border-radius:6px;background:var(--wash);color:var(--ink)}
+.prediction-card .text-btn {font-size:.86rem;min-height:38px}

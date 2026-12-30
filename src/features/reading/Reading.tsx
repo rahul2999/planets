@@ -35,6 +35,7 @@ import { References } from '../charts/References';
 import { Workspace } from '../charts/Workspace';
 
 const chartsTab = { tab: 'Charts' } as const;
+const Predictions = lazy(() => import('../predictions/Predictions'));
 const Explore = lazy(() => import('../explore/Explore'));
 const Reports = lazy(() => import('../reports/Reports').then((m) => ({ default: m.Reports })));
 function Unknown({ birth, site, start, end }: { birth: Birth; site: Place; start: number; end: number }) {
@@ -271,6 +272,11 @@ function Results({
       )}
       {tab === 'Charts' && <Workspace natal={data} />}
       {tab === 'Summary' && <Summary data={data} go={go} />}
+      {tab === 'Predictions' && (
+        <Suspense fallback={<p>Reading placements…</p>}>
+          <Predictions data={data} go={go} />
+        </Suspense>
+      )}
       {tab === 'Profile' && <PersonalProfile data={data} />}
       {tab === 'Analysis' && <Study key={settings.zodiac + settings.trueNode} data={data} />}
       {tab === 'Timing' && (

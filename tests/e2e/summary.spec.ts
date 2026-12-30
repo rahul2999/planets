@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
 test('all chart sections stay in sight on phones and desktops', async ({ page }) => {
   const nav = page.getByRole('group', { name: 'Chart tools' });
   const topics = nav.getByRole('button');
-  await expect(topics).toHaveCount(10);
+  await expect(topics).toHaveCount(11);
   for (const width of [320, 360, 362, 375, 390, 735, 736, 840, 871, 1280]) {
     await page.setViewportSize({ width, height: 780 });
     const { rows, visible } = await topics.evaluateAll((buttons) => {

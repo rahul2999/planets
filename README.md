@@ -24,6 +24,7 @@ Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts
 | --- | --- |
 | Charts | Twenty-three divisional charts, selectable first house or Rashi, six display styles, linked planet selection and saved layouts |
 | Summary | Birth chart highlights, all twelve houses, current periods, transits, Yogas and direct links to details |
+| Predictions | Standout placements in D1, possible strengths and challenges, D9 comparisons and links to house profiles |
 | Positions | Bhava Chalit, named profiles, sidereal and tropical coordinates, motion, Nakshatras, Padas, sign rulers and a sortable planet table |
 | Timing | [Saturn, Jupiter and nodal returns](docs/models.md) by year and age, nodal reversals, major periods and a live transit chart with year, month, week, day, hour and ten-minute controls. Six levels of Vimshottari Dasha, transits up to 366 days, Saturn phases, natal contacts, stations, Moon phases and upcoming global eclipses |
 | Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a 1–90 day Muhurta finder with activity presets, Tara Bala and Chandra Bala |
