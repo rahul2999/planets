@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Open Predictions to see which placements stand out and why.
+- Read strengths and challenges for each planet and jump to its house profile.
+
+## Detailed reports
+
 - Read a detailed Kundli from Explore and switch sections without downloading anything.
 - See all twelve houses and search special points and Sahams by name, star, sign or house.
 - Choose which sections to print or save as a PDF.
