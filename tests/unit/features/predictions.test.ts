@@ -1,5 +1,7 @@
 import { test, expect } from 'vitest';
-import { sky } from '../../../src/astrology/sky';
+import { lordReadings, pairReading, outlookPeriods } from '../../../src/features/predictions/outlook';
+import { runningPeriods } from '../../../src/astrology/timing';
+import { day, sky } from '../../../src/astrology/sky';
 import { highlights, placements } from '../../../src/features/predictions/placements';
 import { placementReading } from '../../../src/features/predictions/readings';
 
@@ -34,3 +36,49 @@ test('all nine bodies have readings for all twelve houses and every chart includ
     for (const p of rows) expect(placementReading(p.i, h)).toBeTruthy();
   }
 });
+
+test('the Dasha outlook explains supportive, challenging, mixed and inconclusive cases', () => {
+  const s = { ...chart, asc: 0, longitudes: [10, 54, 161, 213, 94, 336, 40, 182, 2] };
+  const rows = lordReadings(s, placements(s));
+  expect(rows[0].tone).toBe('Supportive');
+  expect(rows[2].tone).toBe('Challenging');
+  expect(rows[6].tone).toBe('No clear lean');
+  expect(rows[0].rules).toEqual([5]);
+  expect(rows[7].rules).toEqual([]);
+  expect(rows[7].support.join(' ')).toContain('Venus (sign ruler of Rahu)');
+  const mixed = pairReading(rows[0], rows[2]);
+  expect(mixed.tone).toBe('Mixed');
+  expect(mixed.distance).toBe(6);
+  expect(mixed.friction.join(' ')).toContain('competing priorities');
+  expect(pairReading(rows[0], rows[0]).support).toEqual(rows[0].support);
+  for (const major of rows)
+    for (const sub of rows) {
+      const r = pairReading(major, sub);
+      expect(r.distance).toBeGreaterThanOrEqual(1);
+      expect(r.distance).toBeLessThanOrEqual(12);
+      expect(r.tone === 'Mixed').toBe(!!r.support.length && !!r.friction.length);
+    }
+});
+test('debilitation with a possible cancellation retains both factors', () => {
+  const s = { ...chart, asc: 0, longitudes: [193, 41, 95, 88, 125, 279, 40, 182, 2] };
+  const sun = lordReadings(s, placements(s))[0];
+  expect(sun.support.join(' ')).toContain('soften');
+  expect(sun.friction.join(' ')).toContain('debilitated');
+  expect(sun.tone).toBe('Mixed');
+});
+test.each([360, 365.25])(
+  'periods span 120 years of %s days and agree with the existing Vimshottari clock',
+  (year) => {
+    const s = { ...chart, settings: { ...chart.settings, year } };
+    const list = outlookPeriods(s);
+    expect(list[0].from).toBe(s.at);
+    expect(list.at(-1)?.to).toBe(s.at + 120 * day * year);
+    list.forEach((period, i) => {
+      if (i) expect(period.from).toBe(list[i - 1].to);
+      for (const at of [period.from, period.to - 1]) {
+        const rulers = runningPeriods(s, at);
+        expect([rulers?.major.lord, rulers?.minor.lord]).toEqual([period.major, period.minor]);
+      }
+    });
+  },
+);
