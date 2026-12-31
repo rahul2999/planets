@@ -10,8 +10,8 @@
 .period-bar {display:block;position:relative;height:6px;border-radius:4px;background:var(--rule);margin-block:7px;print-color-adjust:exact}
 .period-bar>span {position:absolute;min-width:1px;inset-block:0;background:var(--muted);border-radius:inherit}
 .period-bar>i {position:absolute;top:-3px;bottom:-3px;width:2px;transform:translateX(-50%);background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
-.period-list tr[aria-current=time],.period-pick[aria-current=time] {background:var(--wash)}
-[aria-current=time] .period-bar>span {background:var(--accent)}
+.period-list tr[aria-current],.period-pick[aria-current=time] {background:var(--wash)}
+[aria-current=time] .period-bar>span,.period-list [aria-current=true] .period-bar>span {background:var(--accent)}
 @media print {.period-list tr{break-inside:avoid}.period-bar {height:4px}}
 
 .active-levels {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:6px;margin:10px 0}

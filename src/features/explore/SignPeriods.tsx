@@ -11,6 +11,7 @@ import { rasiDasha, type SignSystem, type Choices } from '../../astrology/rasiDa
 import { planets, sky, type Sky } from '../../astrology/sky';
 import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
+import { PeriodTable } from '../timing/PeriodTable';
 import { Grid } from '../reports/ReportSections';
 import { Choice, Varga } from './Controls';
 import { PeriodVisits } from './PeriodVisits';
@@ -249,16 +250,15 @@ export function SignPeriods({
   const shown = path[depth] ?? path[0];
   const transit = shown ? sky(t, s.site, s.settings) : undefined;
   const table = (title: string, rows: typeof list) => (
-    <Grid
+    <PeriodTable
       title={title}
-      headers={['No.', 'Sign', 'From', 'Until', 'Years']}
-      rows={rows.map((x, i) => [
-        String(i + 1),
-        signs[x.lord],
-        fmt(x.from),
-        fmt(x.to),
-        String(+(x.last - x.first).toFixed(5)),
-      ])}
+      at={shown ? t : undefined}
+      fmt={fmt}
+      rows={rows.map((r, i) => ({
+        ...r,
+        name: i + 1 + ' · ' + signs[r.lord],
+        note: String(+(r.last - r.first).toFixed(5)) + ' years',
+      }))}
     />
   );
   return (
@@ -361,10 +361,14 @@ export function SignPeriods({
         <p>Select a time from birth through the periods below.</p>
       ) : (
         <>
-          <Grid
+          <PeriodTable
             title="Running signs"
-            headers={['Level', 'Sign', 'Starts', 'Ends']}
-            rows={path.map((x, i) => [levels[i], signs[x.lord], fmt(x.from), fmt(x.to)])}
+            at={t}
+            nested
+            selected={depth}
+            fmt={fmt}
+            select={show}
+            rows={path.map((r, i) => ({ ...r, name: signs[r.lord], note: levels[i] }))}
           />
           <Grid
             title="Transits from period signs"

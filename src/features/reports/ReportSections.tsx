@@ -1,3 +1,4 @@
+import { PeriodTable } from '../timing/PeriodTable';
 import { yogaSky } from '../../astrology/yogas/division';
 import { combinations } from '../../astrology/analysis';
 import { ReadingNote, RuleMeaning } from '../reading/RuleMeaning';
@@ -119,10 +120,10 @@ export function PeriodReport({ data }: { data: Sky }) {
   const at = (ms: number) => new Date(ms).toISOString().slice(0, 10);
   const rows = dasha(data.at, data.longitudes[1], data.settings.year);
   return (
-    <Grid
+    <PeriodTable
       title="Vimshottari Mahadashas · UTC"
-      headers={['Period', 'Start', 'End']}
-      rows={rows.map((r, i) => [i + 1 + ' · ' + planets[r.lord], at(r.start), at(r.end)])}
+      fmt={at}
+      rows={rows.map((r, i) => ({ name: i + 1 + ' · ' + planets[r.lord], from: r.start, to: r.end }))}
     />
   );
 }

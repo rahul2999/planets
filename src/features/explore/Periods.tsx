@@ -1,3 +1,4 @@
+import { PeriodTable } from '../timing/PeriodTable';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { useState } from 'react';
 import { instantFor, levels, schemes, seeds, type Basis, type Segment } from '../../astrology/dashas';
@@ -152,15 +153,14 @@ export function Periods({ data: s, system, pick }: { data: Sky; system: string; 
           <p>Choose an event in the cycle starting at birth.</p>
         ) : (
           <>
-            <Grid
+            <PeriodTable
               title="Periods at event"
-              headers={[
-                'Level',
-                system === 'Rasi-Bhukta Vimshottari' ? 'Lord or sign' : 'Lord',
-                'Start',
-                'End',
-              ]}
-              rows={path.map((r, i) => [levels[i], label(r, i), fmt(r.from), fmt(r.to)])}
+              at={at}
+              nested
+              selected={shown}
+              fmt={fmt}
+              select={show}
+              rows={path.map((r, i) => ({ ...r, name: label(r, i), note: levels[i] }))}
             />
             {transits && (
               <Grid
@@ -198,20 +198,22 @@ export function Periods({ data: s, system, pick }: { data: Sky; system: string; 
               <summary>Period entry chart · {label(selected, shown)}</summary>
               <EventChart data={s} at={selected.from} duration={selected.to - selected.from} />
             </details>
-            <Grid
+            <PeriodTable
               title="Subperiods"
-              headers={[system === 'Rasi-Bhukta Vimshottari' ? 'Sign' : 'Lord', 'Start', 'End']}
+              at={at}
+              fmt={fmt}
               rows={children(selected, shown)
                 .map(row)
-                .map((r) => [label(r, shown + 1), fmt(r.from), fmt(r.to)])}
+                .map((r) => ({ ...r, name: label(r, shown + 1) }))}
             />
           </>
         )}
         {valid && (
-          <Grid
+          <PeriodTable
             title="Major periods"
-            headers={['Period', 'Lord', 'Starts', 'Ends']}
-            rows={list.map((r, i) => [String(i + 1), label(r, 0), fmt(r.from), fmt(r.to)])}
+            at={selected ? at : undefined}
+            fmt={fmt}
+            rows={list.map((r, i) => ({ ...r, name: i + 1 + ' · ' + label(r, 0) }))}
           />
         )}
       </section>

@@ -33,6 +33,7 @@ export function PeriodTable({
   fmt,
   at,
   nested = false,
+  selected,
   select,
 }: {
   title: string;
@@ -40,6 +41,7 @@ export function PeriodTable({
   fmt: (t: number) => string;
   at?: number;
   nested?: boolean;
+  selected?: number;
   select?: (index: number) => void;
 }) {
   const frame = extent(rows);
@@ -66,11 +68,13 @@ export function PeriodTable({
             return (
               <tr
                 key={r.from + '/' + r.name + '/' + r.note}
-                aria-current={progress !== undefined ? 'time' : undefined}
+                aria-current={
+                  nested ? (selected === i ? 'true' : undefined) : progress !== undefined ? 'time' : undefined
+                }
               >
                 <th scope="row">
                   {select ? (
-                    <button type="button" onClick={() => select(i)}>
+                    <button type="button" aria-pressed={selected === i} onClick={() => select(i)}>
                       {name}
                     </button>
                   ) : (

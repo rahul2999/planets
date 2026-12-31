@@ -9,7 +9,7 @@ import { dateISO } from '../../astrology/calendar';
 import { resolveWall } from '../../locations/time';
 import { ButtonRow } from '../../components/ButtonRow';
 import { ScrollRegion } from '../../components/ScrollRegion';
-import { Grid } from '../reports/ReportSections';
+import { PeriodBar, PeriodTable } from '../timing/PeriodTable';
 
 interface Props {
   label?: string;
@@ -118,10 +118,14 @@ function FindPeriod({ event, cycle, start, duration, entry, system }: Study) {
         <p role="status">Choose a time in the interval above.</p>
       ) : (
         <>
-          <Grid
+          <PeriodTable
             title={system + ' at lookup time'}
-            headers={['Level', 'Period', 'From', 'Until']}
-            rows={path.map((r, i) => [levels[i], r.name, stamp(r.from), stamp(r.to)])}
+            at={at}
+            nested
+            selected={levels.indexOf(level)}
+            fmt={stamp}
+            select={(i) => select(levels[i])}
+            rows={path.map((r, i) => ({ ...r, note: levels[i] }))}
           />
           {path.length > 0 && (
             <PeriodVisits at={at} zone={zone} settings={event.settings} ranges={path.slice(0, 2)} />
@@ -238,6 +242,7 @@ function Browse({ cycle, system, event, entry }: Study) {
                   ) : (
                     r.name
                   )}
+                  <PeriodBar span={r} frame={{ from: rows[0].from, to: rows[rows.length - 1].to }} />
                 </th>
                 <td>
                   <button

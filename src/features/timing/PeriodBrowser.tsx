@@ -39,6 +39,12 @@ export function PeriodBrowser({
   const choices = p ? (level === 5 ? [] : children(p)) : list;
   const frame = extent(choices.map(span));
   const precise = (ms: number) => new Date(ms).toLocaleString('en-GB', { timeZone: zone });
+  const until = new Intl.DateTimeFormat('en-GB', {
+    timeZone: zone,
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
   const date = new Intl.DateTimeFormat('en-GB', {
     timeZone: zone,
     day: 'numeric',
@@ -73,6 +79,7 @@ export function PeriodBrowser({
               <strong>{planets[r.lord]}</strong>
               <PeriodBar span={span(r)} frame={span(r)} at={selected} progress />
               <small>{scale(span(r), span(r), selected)?.elapsed}% elapsed</small>
+              <small>To {until.format(r.end)}</small>
             </button>
           ))}
         </fieldset>

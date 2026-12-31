@@ -156,7 +156,12 @@ test('find running periods and scale a term', async ({ page }) => {
   await page.getByLabel('Starting star from').selectOption('Gulika');
   await page.getByLabel('Event date').fill('2000-01-02');
   await page.getByLabel('Year measure').selectOption('360 Tithis');
-  await expect(page.getByRole('region', { name: 'Periods at event' })).toContainText('Deha');
+  const path = page.getByRole('region', { name: 'Periods at event' });
+  await expect(path).toContainText('Deha');
+  await expect(path.locator('.period-bar')).toHaveCount(6);
+  await path.getByRole('button', { name: /Antardasha/ }).click();
+  await expect(option(page, 'Inspect period', 'Antardasha')).toHaveAttribute('aria-pressed', 'true');
+  expect(await path.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.getByLabel('Cycle length').selectOption('Days');
   await page.getByLabel('Term length').fill('365');
   await option(page, 'Inspect period', 'Antardasha').click();
