@@ -71,6 +71,15 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
   const selected = fixed === null ? current : list.findIndex((s) => s.from <= fixed && fixed < s.to);
   const index = Math.max(0, selected);
   const period = list[index];
+  const after = list[index + 1];
+  const next = after && pairReading(lords[after.major], lords[after.minor]);
+  const [, area] = useViewOption('areaHouse', 10);
+  const [, view] = useViewOption('predictionView', 'Standouts');
+  function follow(at: number) {
+    jump(at);
+    result.current?.focus({ preventScroll: true });
+    result.current?.scrollIntoView({ block: 'start' });
+  }
   const reading = pairReading(lords[period.major], lords[period.minor]);
   const { major, minor, tone, same } = reading;
   const example = periodExample(minor.home, reading.support.length > 0, reading.friction.length > 0);
@@ -250,6 +259,59 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
           </p>
         </details>
       </section>
+      {next && (
+        <section className="panel prediction-card" aria-label="Next period change">
+          <div className="prediction-label">
+            Next change · {precise.format(after.from)} · {zone}
+          </div>
+          <h3>
+            {major.name} / {minor.name} → {next.major.name} / {next.minor.name}
+          </h3>
+          <p>
+            {next.major.i === major.i
+              ? major.name + ' continues as the major lord.'
+              : 'Both levels change. ' +
+                next.major.name +
+                ' begins a major period focused on ' +
+                houseThemes[next.major.home - 1].toLowerCase() +
+                '.'}{' '}
+            {next.minor.home === minor.home
+              ? 'The immediate focus stays in H' +
+                minor.home +
+                ' with a new emphasis on ' +
+                next.minor.theme.toLowerCase() +
+                '.'
+              : 'The immediate focus moves from ' +
+                houseThemes[minor.home - 1].toLowerCase() +
+                ' to ' +
+                houseThemes[next.minor.home - 1].toLowerCase() +
+                '.'}
+          </p>
+          <p>
+            <strong>Overall reading</strong> ·{' '}
+            {next.tone === tone ? tone + ' continues' : tone + ' → ' + next.tone}
+          </p>
+          <div className="row">
+            <button type="button" className="text-btn" onClick={() => follow(after.from)}>
+              Read next period →
+            </button>
+            <button
+              type="button"
+              className="text-btn"
+              onClick={() => {
+                jump(after.from);
+                area(next.minor.home);
+                view('Life areas');
+                requestAnimationFrame(() =>
+                  document.getElementById('prediction-title')?.scrollIntoView({ block: 'start' }),
+                );
+              }}
+            >
+              Explore next focus · H{next.minor.home}
+            </button>
+          </div>
+        </section>
+      )}
       <div className="prediction-grid">
         <LordCard
           lord={major}
@@ -280,11 +342,7 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
               type="button"
               className="outlook-row"
               aria-pressed={p === period}
-              onClick={() => {
-                jump(p.from);
-                result.current?.focus({ preventScroll: true });
-                result.current?.scrollIntoView({ block: 'start' });
-              }}
+              onClick={() => follow(p.from)}
             >
               <span>
                 <strong>{pair.minor.name}</strong>

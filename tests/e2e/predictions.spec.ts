@@ -123,3 +123,20 @@ test('connect a life topic to an upcoming period and return to the selected hous
   await button(page, 'Open H7 →').click();
   await expect(option(page, 'House to study', 'H7')).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('the next change follows the exact boundary and opens the upcoming house', async ({ page }) => {
+  await option(page, 'Prediction view', 'Dashas').click();
+  await page.getByLabel('Dasha date', { exact: true }).fill('2024-04-08');
+  const next = page.getByRole('region', { name: 'Next period change' });
+  const target = (await next.getByRole('heading').innerText()).split(' → ')[1];
+  await button(page, 'Read next period →').click();
+  const result = page.getByRole('region', { name: 'Combined outlook' });
+  await expect(result.getByRole('heading')).toHaveText(target);
+  await button(page, 'Previous Antardasha').click();
+  const focus = next.getByRole('button', { name: /Explore next focus/ });
+  const h = (await focus.innerText()).split(' · ')[1];
+  await focus.click();
+  await expect(page.getByRole('region', { name: 'Life area' })).toContainText(h + ' · ');
+  await expect(page.getByRole('region', { name: 'Period connections' })).toContainText(target);
+  await fits(page);
+});
