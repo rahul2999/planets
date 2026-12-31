@@ -29,7 +29,8 @@ type View = {
   swap: boolean;
   report: string;
   reportSection: string;
-  predictionView: 'Standouts' | 'Dashas' | 'All planets';
+  predictionView: 'Standouts' | 'Dashas' | 'Life areas' | 'All planets';
+  areaHouse: number;
   outlookAt: number | null;
   sections: string[];
   divisions: Division[];
@@ -106,8 +107,17 @@ function restoreView(input: ReadingView): ReadingView {
       typeof input.report === 'string' && (Object.hasOwn(presets, input.report) || input.report === 'Custom')
         ? input.report
         : undefined,
+    areaHouse:
+      typeof input.areaHouse === 'number' &&
+      Number.isInteger(input.areaHouse) &&
+      input.areaHouse >= 1 &&
+      input.areaHouse <= 12
+        ? input.areaHouse
+        : 10,
     predictionView:
-      input.predictionView === 'Dashas' || input.predictionView === 'All planets'
+      input.predictionView === 'Life areas' ||
+      input.predictionView === 'Dashas' ||
+      input.predictionView === 'All planets'
         ? input.predictionView
         : 'Standouts',
     outlookAt:
