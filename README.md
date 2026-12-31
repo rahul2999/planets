@@ -93,6 +93,8 @@ In **Lunar calendar**, tap a day or transition to update Panchang. Use **Add to 
 
 ### Periods and event notes
 
+In **Timing → Returns**, each row shows the latest sign entry alongside the exact return or reversal. Tap the row to see the sky at the crossing. **Major periods** pairs each start with its end on the same clock.
+
 In **Transits**, open **Period changes** to inspect a junction or **Ashtakavarga** to compare a transit from three starting points. In **Explore → Events**, choose a yearly solar return and the event interval for Mudda Dasha.
 
 Use **Transits → Private timeline notes** to record or edit an event. Select its date to see the natal periods and event chart. Without a time, the chart uses approximate local noon. A JPEG can supply the camera time. Confirm the zone and check the offset before saving. The image stays on the device and is discarded after reading. Save the chart or export JSON to keep notes.
