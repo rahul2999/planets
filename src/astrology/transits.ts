@@ -16,13 +16,16 @@ export interface Transit {
   label: string;
 }
 
-function refine(from: number, to: number, changed: (t: number) => boolean) {
-  while (to - from > 1000) {
-    const mid = Math.floor((from + to) / 2);
-    if (changed(mid)) to = mid;
-    else from = mid;
+// Resolve to the first whole second the chart clock can reproduce.
+export function refine(from: number, to: number, changed: (t: number) => boolean) {
+  let left = Math.floor(from / 1000);
+  let right = Math.ceil(to / 1000);
+  while (right - left > 1) {
+    const mid = Math.floor((left + right) / 2);
+    if (changed(mid * 1000)) right = mid;
+    else left = mid;
   }
-  return to;
+  return right * 1000;
 }
 
 // Six-hour brackets keep even the Moon's motion below a single Nakshatra.

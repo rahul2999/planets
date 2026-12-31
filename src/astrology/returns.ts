@@ -1,4 +1,6 @@
-import { day, difference, longitudeAt, type Sky } from './sky';
+import { refine } from './transits';
+import { signOf } from './placements';
+import { day, difference, longitudeAt, type Settings, type Sky } from './sky';
 import { localClock } from '../locations/step';
 import { resolveWall } from '../locations/time';
 import { type dasha, children, current } from './timing';
@@ -28,6 +30,18 @@ export function periodAt(list: ReturnType<typeof dasha>, at: number) {
   return major && minor ? { major, minor } : undefined;
 }
 
+// Match the period-change clock. Rounding a fractional boundary down can
+// open the previous Mahadasha when the displayed time is entered again.
+export function majorWindows(birth: Sky, list: ReturnType<typeof dasha>) {
+  const end = lifeEnd(birth);
+  const second = (at: number) => Math.ceil(at / 1000) * 1000;
+  return list.flatMap((major) => {
+    const at = second(Math.max(major.start, birth.at));
+    const until = second(Math.min(major.end, end));
+    return at < until ? [{ at, until, major }] : [];
+  });
+}
+
 // Track total travel so a brief retrograde loop near birth is not a return.
 // Within each approach, split at direction changes before solving for longitude.
 export function crossings(start: number, end: number, body: 4 | 6 | 7, longitude: (ms: number) => number) {
@@ -41,12 +55,7 @@ export function crossings(start: number, end: number, body: 4 | 6 | 7, longitude
     const target = initial + dir * n * step;
     const residual = (t: number) => dir * difference(longitude(t), target);
     if (residual(lo) >= 0 === up || residual(hi) >= 0 !== up) return;
-    while (hi - lo > 250) {
-      const mid = (lo + hi) / 2;
-      if (residual(mid) >= 0 === up) hi = mid;
-      else lo = mid;
-    }
-    const at = Math.round((lo + hi) / 2);
+    const at = refine(lo, hi, (ms) => residual(ms) >= 0 === up);
     if (at >= end || at - (hits.at(-1)?.at ?? -Infinity) < 1000) return;
     const reversal = nodes && n % 2 === 1;
     hits.push({
@@ -107,4 +116,40 @@ export function lifetimeReturns(data: Sky) {
   return ([4, 6, 7] as const)
     .flatMap((body) => crossings(data.at, end, body, (at) => longitudeAt(at, body, data.settings)))
     .sort((a, b) => a.at - b.at);
+}
+
+export interface SignChange {
+  at: number;
+  body: Crossing['body'];
+  from: number;
+  to: number;
+}
+
+// Pad the UTC year and filter the few hits by their actual local dates.
+// This also handles zones where midnight on New Year's Day doesn't exist.
+export function signChanges(year: number, zone: string, settings: Settings) {
+  const start = Date.UTC(year, 0, 1) - day;
+  const end = Date.UTC(year + 1, 0, 1) + day;
+  const changes: SignChange[] = [];
+  // Ketu is always opposite Rahu. Record both as one event.
+  for (const body of [4, 6, 7] as const) {
+    const angle = (ms: number) => longitudeAt(ms, body, settings);
+    let previous = angle(start);
+    for (let t = start; t < end; ) {
+      // These slow bodies travel less than a degree in two days. Use
+      // the transit finder's six-hour sampling near either edge.
+      const near = Math.abs((previous % 30) - 15) > 14;
+      const next = Math.min(end, t + (near ? day / 4 : 2 * day));
+      const value = angle(next);
+      const from = signOf(previous);
+      const to = signOf(value);
+      if (from !== to) {
+        const at = refine(t, next, (ms) => signOf(angle(ms)) !== from);
+        if (localClock(at, zone).date.startsWith(String(year))) changes.push({ at, body, from, to });
+      }
+      previous = value;
+      t = next;
+    }
+  }
+  return changes.sort((a, b) => a.at - b.at);
 }
