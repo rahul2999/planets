@@ -158,6 +158,14 @@ Transits → Period changes starts at the next available change near the search 
 
 Explore → Events → Solar return → Year offers Mudda Dasha for a full return interval starting at or after birth. K. S. Charak, A Textbook of Varshaphala, chapter V, advances the Moon’s birth star by the completed years, preserving the fraction traversed. In the worked 41st year, (40 + 11 − 2) modulo 9 gives 4 in Sun-first order, or Rahu. Of 54 nominal days, 54 × 572 / 800 = 38.61 remain and 15.39 wrap to the end. The latter follows subtraction to keep all 360 days. Scale the entire cycle to the actual interval between the two selected solar returns. This matches compressed Vimshottari with the progressed natal Moon and shares its subdivisions. The return Moon is a separate seed. Sunrise display does not shift the return instant.
 
+### Reading the Analysis tables
+
+Navatara uses each natal longitude counted from the Moon’s birth Nakshatra, inclusively, repeating after nine stars. For example, counts 5, 14 and 23 are all Pratyak. The Tara themes follow the traditional ninefold sequence used for Tara Bala. The short examples for natal planets and Lagna are editorial prompts. They are separate from the Moon’s daily Tara and make no claims about specific outcomes.
+
+Shadbala compares the full total with the planet’s minimum before rounding. Meeting the minimum suggests capacity to express the lord’s indications, including pressure. The Dasha cards use that distinction to explain supportive, mixed and challenging placements. The examples do not add votes to the period label. No individual Shadbala or BAV is assigned to Rahu or Ketu. If the required sunrise or sunset is missing the strength reading stays unavailable.
+
+For each active Vimshottari lord, use its transit sign at the selected instant to read the original D1 point matrix. Use the birth Lagna for the house number. Compare the planet’s raw BAV with 4 and the sign’s raw SAV with 28. A sign can have wider support while a particular planet has fewer than 4 points. SAV already includes BAV, so the reading compares them without adding them together. A date choice uses local noon in the birthplace, subject to the displayed period range. The date-specific reading covers 1900–2100 and applies only to the selected instant.
+
 ### Transit Ashtakavarga
 
 Transits → Ashtakavarga compares one transiting sign from three natal origins. Count inclusively from Lagna, Moon or the active Mahadasha lord’s natal sign. Reference changes affect the house and its theme. Natal BAV and SAV remain fixed for the sign. The Mahadasha view is an additional comparison. The eight contributors are the seven classical planets and Lagna. Nodes may serve as references, with no separate BAV or contribution.

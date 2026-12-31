@@ -17,6 +17,8 @@ test('review all six strengths, export the table and reduce Saturn points', asyn
   await expect(mercury).toContainText('94.8%');
   await expect(mercury).toContainText('Below');
   await expect(page.locator('.strength-readout')).toContainText('Mercury · 0.37 Rupas below');
+  await expect(page.locator('.strength-example')).toContainText('During Mercury periods · H7');
+  await expect(page.locator('.strength-example')).toContainText('Confirm the details in writing');
   await expect(page.locator('.six-strengths strong')).toHaveCount(6);
   await page.getByText('Compare all six strengths in Virupas').click();
   await expect(
@@ -39,6 +41,8 @@ test('review all six strengths, export the table and reduce Saturn points', asyn
   const janma = stars.getByRole('row').filter({ hasText: 'Janma' });
   await expect(janma).toContainText('SwatiMoon 4');
   await expect(janma).toContainText('ArdraLagna 3');
+  await expect(janma).toContainText('Familiar routines');
+  await expect(stars.getByRole('row').filter({ hasText: 'Pratyak' })).toContainText('A misunderstanding');
   const points = page.getByRole('region', { name: 'Ashtakavarga scores' });
   await expect(points.getByRole('button')).toHaveCount(84);
   await expect(points.locator('tbody tr').first()).toContainText('Gemini · H1');
@@ -48,6 +52,7 @@ test('review all six strengths, export the table and reduce Saturn points', asyn
   await expect(points.getByRole('status')).toContainText(
     'Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Lagna',
   );
+  await expect(points.getByRole('status')).toContainText('reaching a clear agreement');
   await option(page, 'Ashtakavarga order', 'Sign').click();
   await expect(points.locator('tbody tr').first()).toContainText('Aries · H11');
   await expect(points.getByRole('status')).toContainText('Mercury · Scorpio');

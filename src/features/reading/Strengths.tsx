@@ -1,3 +1,6 @@
+import { strengthReading } from './scoreReadings';
+import { house, signOf } from '../../astrology/placements';
+import { houseThemes } from './houseThemes';
 import { ScoreBar } from './ScoreBar';
 import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
@@ -25,6 +28,7 @@ export function Strengths({ data }: { data: Sky }) {
       </section>
     );
   const r = rows[selected];
+  const home = house(signOf(data.longitudes[selected]), signOf(data.asc));
   const labels = [
     'Planet',
     'Rupas',
@@ -80,7 +84,8 @@ export function Strengths({ data }: { data: Sky }) {
           {met} of {rows.length}
         </strong>{' '}
         {met === 1 ? 'meets' : 'meet'} the minimum. {rows[ratios.indexOf(highest)].name} has the highest
-        ratio. The mark on each bar is 100% of that planet’s minimum.
+        ratio. The mark on each bar is 100% of that planet’s minimum. Strength describes how strongly a planet
+        may express both its gifts and its challenges.
       </p>
       <div className="strength-layout">
         <ScrollRegion label="Shadbala components" className="matrix strength-grid">
@@ -133,10 +138,13 @@ export function Strengths({ data }: { data: Sky }) {
               </div>
             ))}
           </div>
-          <p>
-            Choose a planet to see its six strengths in Virupas. Strength alone does not tell you whether a
-            result is favourable.
+          <p className="strength-example">
+            <strong>
+              During {r.name} periods · H{home}
+            </strong>{' '}
+            · {houseThemes[home - 1]}. {strengthReading(selected, r)}
           </p>
+          <p>Choose another planet to compare. Meeting the minimum alone does not make a Dasha favourable.</p>
         </div>
       </div>
       <details>

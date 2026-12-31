@@ -3,6 +3,8 @@ import { signs } from '../../astrology/chart';
 import { house, dignity, signOf, relative } from '../../astrology/placements';
 import { difference, degrees, lords, mansion, planets, position, type Sky } from '../../astrology/sky';
 import { divide } from '../../astrology/varga';
+import { taraBala } from '../../astrology/indicators';
+import { taraReading } from '../reading/taraReadings';
 import { placementReading, tendencies } from './readings';
 
 export function placements(data: Sky) {
@@ -45,6 +47,7 @@ export function placements(data: Sky) {
       combustion,
       relief,
       star,
+      tara: taraReading(taraBala(data.longitudes[1], angle).index, planets[i]),
       longitude: position(angle),
       d9: signs[d9],
       reasons,
