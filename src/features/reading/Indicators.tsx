@@ -1,3 +1,4 @@
+import { taraThemes, taraReading } from './taraReadings';
 import { jaimini } from '../../astrology/graha';
 import { Graha } from './Graha';
 import { ScrollRegion } from '../../components/ScrollRegion';
@@ -140,7 +141,8 @@ export function Indicators({ data }: { data: Sky }) {
         </h2>
         <p>
           Count from the Moon in <strong>{mansion(data.longitudes[1]).name}</strong>. Each Tara repeats every
-          nine stars. The number beside a planet is its Pada (1–4).
+          nine stars. The number beside each planet is its Pada (1–4). These examples apply traditional Tara
+          themes to birth placements. They are prompts for reflection.
         </p>
         <ScrollRegion label="Tara Bala table" className="matrix tara-grid">
           <table>
@@ -151,9 +153,11 @@ export function Indicators({ data }: { data: Sky }) {
               </tr>
             </thead>
             <tbody>
-              {occupiedTaras(data).map((row) => (
+              {occupiedTaras(data).map((row, index) => (
                 <tr key={row.name}>
-                  <th scope="row">{row.name}</th>
+                  <th scope="row">
+                    {row.name} <small>{taraThemes[index]}</small>
+                  </th>
                   <td>
                     <div className="tara-stars">
                       {row.stars.map((star) => (
@@ -162,9 +166,12 @@ export function Indicators({ data }: { data: Sky }) {
                             <span className="star-count">{star.count}</span> {star.name}
                           </span>
                           {star.occupants.map((item) => (
-                            <strong key={item.name}>
-                              {item.name} {item.pada}
-                            </strong>
+                            <div key={item.name} className="tara-example">
+                              <strong>
+                                {item.name} {item.pada}
+                              </strong>{' '}
+                              {taraReading(index, item.name).example}
+                            </div>
                           ))}
                         </div>
                       ))}
