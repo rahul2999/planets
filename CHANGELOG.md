@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Timing stops after the last widget. You can still scroll through all returns in the list.
+
+## Chart editor
+
 - Edit birth details without leaving the chart or losing your reading tab.
 - Update a saved chart in place or try changes without saving.
 

@@ -427,3 +427,25 @@ test('pin a section and a period system on a phone and reopen each after reload'
   await expect(page.getByRole('group', { name: 'Pinned tools' })).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem('planets.pinned-tools.1'))).toBeNull();
 });
+
+test('Timing ends at the last widget while the returns list scrolls independently', async ({ page }) => {
+  await button(page, 'Timing').click();
+  const list = page.getByRole('region', { name: 'Personal timeline' });
+  await list.getByRole('button').last().waitFor();
+  await page.locator('.timing-grid .event-list:visible').first().waitFor();
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 740 });
+    await list.evaluate((el) => {
+      el.scrollTop = 0;
+    });
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const gap = await page
+      .locator('.timing-grid > :last-child')
+      .evaluate((el) => window.innerHeight - el.getBoundingClientRect().bottom);
+    expect(gap, String(width)).toBeLessThanOrEqual(100);
+    expect(gap, String(width)).toBeGreaterThanOrEqual(0);
+    await list.getByRole('button').last().scrollIntoViewIfNeeded();
+    expect(await list.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    await fits(page);
+  }
+});
