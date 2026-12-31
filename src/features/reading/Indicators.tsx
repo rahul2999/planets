@@ -5,8 +5,8 @@ import { useViewOption } from '../../app/chartReload';
 import { signs } from '../../astrology/chart';
 import { ArudhaRulers } from './ArudhaRulers';
 import { useState } from 'react';
-import { type RulerMode, arudhas, karakas, navatara, signAspects } from '../../astrology/indicators';
-import { degrees, planets, type Sky } from '../../astrology/sky';
+import { type RulerMode, arudhas, karakas, occupiedTaras, signAspects } from '../../astrology/indicators';
+import { degrees, mansion, planets, type Sky } from '../../astrology/sky';
 
 export function Indicators({ data }: { data: Sky }) {
   const [rulers, setRulers] = useState<RulerMode>('Standard');
@@ -139,26 +139,38 @@ export function Indicators({ data }: { data: Sky }) {
           Navatara
         </h2>
         <p>
-          Starting at the birth Moon, every ninth Nakshatra belongs to the same Tara. The Timing view shows
-          the Tara for your selected day.
+          Count from the Moon in <strong>{mansion(data.longitudes[1]).name}</strong>. Each Tara repeats every
+          nine stars. The number beside a planet is its Pada (1–4).
         </p>
-        <ScrollRegion label="Tara Bala table">
+        <ScrollRegion label="Tara Bala table" className="matrix tara-grid">
           <table>
             <thead>
               <tr>
                 <th>Tara</th>
-                <th>1–9</th>
-                <th>10–18</th>
-                <th>19–27</th>
+                <th>Nakshatras · planet and Pada</th>
               </tr>
             </thead>
             <tbody>
-              {navatara(data.longitudes[1]).map((row) => (
+              {occupiedTaras(data).map((row) => (
                 <tr key={row.name}>
                   <th scope="row">{row.name}</th>
-                  {row.group.map((s) => (
-                    <td key={s}>{s}</td>
-                  ))}
+                  <td>
+                    <div className="tara-stars">
+                      {row.stars.map((star) => (
+                        <div key={star.name} className={star.occupants.length ? 'occupied' : ''}>
+                          <span>
+                            <span className="star-count">{star.count}</span>
+                            {star.name}
+                          </span>
+                          {star.occupants.map((item) => (
+                            <strong key={item.name}>
+                              {item.name} {item.pada}
+                            </strong>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>

@@ -40,7 +40,7 @@ export const sections = {
     ['jaimini', 'Jaimini roles', 'Brahma, Rudra and Maheswara'],
     ['arudhas', 'Arudha Padas', 'House projections'],
     ['graha', 'Graha Arudhas', 'Primary and dual planet projections'],
-    ['navatara', 'Navatara', 'Nine stars from the Moon'],
+    ['navatara', 'Navatara', 'Nine Taras, Nakshatras, planets and Padas'],
     ['bindus', 'Ashtakavarga', 'Bindus, reductions and Pindas'],
   ],
   Positions: [

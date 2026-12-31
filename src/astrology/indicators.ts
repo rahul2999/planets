@@ -106,6 +106,23 @@ export function navatara(moon: number) {
   }));
 }
 
+// Assign by distance from the Moon, including the birth star as number 1.
+export function occupiedTaras(data: Pick<Sky, 'longitudes' | 'asc'>) {
+  const moon = data.longitudes[1];
+  const placements = [...data.longitudes, data.asc].map((longitude, i) => ({
+    name: planets[i] ?? 'Lagna',
+    pada: mansion(longitude).pada,
+    count: taraBala(moon, longitude).count,
+  }));
+  return navatara(moon).map((tara, i) => ({
+    name: tara.name,
+    stars: tara.group.map((name, j) => {
+      const count = i + 1 + j * 9;
+      return { name, count, occupants: placements.filter((item) => item.count === count) };
+    }),
+  }));
+}
+
 // Fraction remaining in the current angular subdivision.
 export function remaining(sun: number, moon: number) {
   const left = (angle: number, count: number) => 100 * (1 - (((norm(angle) * count) / 360) % 1));

@@ -1,3 +1,4 @@
+import './analysis.css';
 import { JumpRow } from './JumpRow';
 import { Relationships } from './Relationships';
 import { Strengths, Reductions } from './Strengths';

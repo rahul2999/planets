@@ -1,0 +1,12 @@
+.tara-grid {container-type:inline-size}
+.tara-grid.matrix td {white-space:normal;line-height:1.35}
+.tara-grid.matrix th:first-child {width:1%;white-space:normal;min-width:max-content}
+.tara-stars {display:grid;gap:5px}
+.tara-stars>div {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;color:var(--muted)}
+.tara-stars .occupied {color:var(--ink);font-weight:550}
+.tara-stars strong {border-radius:5px;background:var(--wash);color:var(--accent);font-size:.8rem;padding:2px 5px;white-space:nowrap}
+.star-count {display:inline-block;min-width:1.65em;color:var(--muted);font-weight:400;font-size:.78rem}
+@container (min-width: 39rem) {
+  .tara-stars{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .tara-stars>div>span{flex-basis:100%}
+}
