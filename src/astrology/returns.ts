@@ -1,6 +1,5 @@
-import { refine } from './transits';
 import { signOf } from './placements';
-import { day, difference, longitudeAt, type Settings, type Sky } from './sky';
+import { day, difference, longitudeAt, type Sky } from './sky';
 import { localClock } from '../locations/step';
 import { resolveWall } from '../locations/time';
 import { type dasha, children, current } from './timing';
@@ -30,18 +29,6 @@ export function periodAt(list: ReturnType<typeof dasha>, at: number) {
   return major && minor ? { major, minor } : undefined;
 }
 
-// Match the period-change clock. Rounding a fractional boundary down can
-// open the previous Mahadasha when the displayed time is entered again.
-export function majorWindows(birth: Sky, list: ReturnType<typeof dasha>) {
-  const end = lifeEnd(birth);
-  const second = (at: number) => Math.ceil(at / 1000) * 1000;
-  return list.flatMap((major) => {
-    const at = second(Math.max(major.start, birth.at));
-    const until = second(Math.min(major.end, end));
-    return at < until ? [{ at, until, major }] : [];
-  });
-}
-
 // Track total travel so a brief retrograde loop near birth is not a return.
 // Within each approach, split at direction changes before solving for longitude.
 export function crossings(start: number, end: number, body: 4 | 6 | 7, longitude: (ms: number) => number) {
@@ -55,7 +42,12 @@ export function crossings(start: number, end: number, body: 4 | 6 | 7, longitude
     const target = initial + dir * n * step;
     const residual = (t: number) => dir * difference(longitude(t), target);
     if (residual(lo) >= 0 === up || residual(hi) >= 0 !== up) return;
-    const at = refine(lo, hi, (ms) => residual(ms) >= 0 === up);
+    while (hi - lo > 250) {
+      const mid = (lo + hi) / 2;
+      if (residual(mid) >= 0 === up) hi = mid;
+      else lo = mid;
+    }
+    const at = Math.round((lo + hi) / 2);
     if (at >= end || at - (hits.at(-1)?.at ?? -Infinity) < 1000) return;
     const reversal = nodes && n % 2 === 1;
     hits.push({
@@ -118,59 +110,33 @@ export function lifetimeReturns(data: Sky) {
     .sort((a, b) => a.at - b.at);
 }
 
-export interface SignChange {
-  at: number;
-  body: Crossing['body'];
-  from: number;
-  to: number;
+export type DatedReturn = Crossing & { entered?: number };
+
+export function returnTarget(hit: Crossing) {
+  return hit.kind === 'Nodal reversal' ? 8 : hit.body;
 }
 
-// Use the transit finder's six-hour sampling close to either edge.
-function signStep(angle: number) {
-  return Math.abs((angle % 30) - 15) > 14 ? day / 4 : 2 * day;
-}
-
-// Pad the UTC year and filter the few hits by their actual local dates.
-// This also handles zones where midnight on New Year's Day doesn't exist.
-export function signChanges(year: number, zone: string, settings: Settings) {
-  const start = Date.UTC(year, 0, 1) - day;
-  const end = Date.UTC(year + 1, 0, 1) + day;
-  const changes: SignChange[] = [];
-  // Ketu is always opposite Rahu. Record both as one event.
-  for (const body of [4, 6, 7] as const) {
-    const angle = (ms: number) => longitudeAt(ms, body, settings);
-    let previous = angle(start);
-    for (let t = start; t < end; ) {
-      const next = Math.min(end, t + signStep(previous));
-      const value = angle(next);
-      const from = signOf(previous);
-      const to = signOf(value);
-      if (from !== to) {
-        const at = refine(t, next, (ms) => signOf(angle(ms)) !== from);
-        if (localClock(at, zone).date.startsWith(String(year))) changes.push({ at, body, from, to });
-      }
-      previous = value;
-      t = next;
-    }
-  }
-  return changes.sort((a, b) => a.at - b.at);
-}
-
-// Walk back from a pass to its most recent entry, including re-entries
-// during retrograde motion. Only needed when inspecting a single return.
+// Look backwards from the unchanged degree crossing. A retrograde pass
+// may have a different sign entry from the first pass of the same cycle.
 export function entryForReturn(birth: Sky, hit: Crossing) {
   const angle = (at: number) => longitudeAt(at, hit.body, birth.settings);
-  const to = signOf(birth.longitudes[hit.kind === 'Nodal reversal' ? 8 : hit.body]);
+  const target = signOf(birth.longitudes[returnTarget(hit)]);
   let value = angle(hit.at);
-  if (signOf(value) !== to) return;
-  for (let t = hit.at; t > birth.at; ) {
-    const previous = Math.max(birth.at, t - signStep(value));
-    value = angle(previous);
-    const from = signOf(value);
-    if (from !== to) {
-      const at = refine(previous, t, (ms) => signOf(angle(ms)) === to);
-      return { at, body: hit.body, from, to };
+  if (signOf(value) !== target) return;
+  let inside = hit.at;
+  while (inside > birth.at) {
+    // Near a boundary use the transit finder's six-hour sampling.
+    const near = Math.abs((value % 30) - 15) > 14;
+    let before = Math.max(birth.at, inside - (near ? day / 4 : 2 * day));
+    value = angle(before);
+    if (signOf(value) !== target) {
+      while (inside - before > 1) {
+        const mid = Math.floor((before + inside) / 2);
+        if (signOf(angle(mid)) === target) inside = mid;
+        else before = mid;
+      }
+      return inside;
     }
-    t = previous;
+    inside = before;
   }
 }
