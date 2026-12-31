@@ -1,4 +1,6 @@
 import { useMemo, useState, useRef } from 'react';
+import { PeriodBar } from '../timing/PeriodTable';
+import { duration, scale } from '../timing/periodScale';
 import { useViewOption } from '../../app/chartReload';
 import { dateISO } from '../../astrology/calendar';
 import { planets, type Sky } from '../../astrology/sky';
@@ -266,7 +268,10 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
       </div>
       <section className="panel" aria-label="Subperiod comparison">
         <h3>Within {major.name} Mahadasha</h3>
-        <p>Compare the combined outlook for each subperiod. Select a row to read it.</p>
+        <p>
+          Each bar shows a subperiod within this Mahadasha. The line marks your selected time. Tap a row to
+          read it.
+        </p>
         {subs.map((p) => {
           const pair = pairReading(major, lords[p.minor]);
           return (
@@ -284,11 +289,15 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
               <span>
                 <strong>{pair.minor.name}</strong>
                 {p.from <= today && today < p.to ? ' · Now' : ''}
-                <small>{range(p.from, p.to)}</small>
+                <small>
+                  {range(p.from, p.to)} · {duration(p)}
+                  {p === period ? ' · ' + scale(p, p, stamp)?.elapsed + '% elapsed' : ''}
+                </small>
               </span>
               <span className="tone" data-tone={pair.tone}>
                 {pair.tone}
               </span>
+              <PeriodBar span={p} frame={{ from: period.majorStart, to: period.majorEnd }} at={stamp} />
             </button>
           );
         })}

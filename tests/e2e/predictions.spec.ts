@@ -67,9 +67,35 @@ test('jump from Timing to the birth balance and a nested Antardasha', async ({ p
   await expect(page.getByLabel('Dasha date', { exact: true })).toHaveValue('2000-01-01');
   await button(page, 'Timing').click();
   await page.locator('.periods').first().locator('button').first().click();
-  await page.locator('.periods .periods').first().locator('button').last().click();
+  await page.getByRole('group', { name: 'Antardasha periods' }).locator('button').last().click();
   await button(page, 'Read Antardasha').click();
   await expect(page.getByRole('region', { name: 'Combined outlook' }).getByRole('heading')).toHaveText(
     'Rahu / Mars',
   );
+});
+
+test('follow the date down six levels without narrowing the list, then jump back', async ({ page }) => {
+  await button(page, 'Timing').click();
+  await page.getByLabel('Explore date').fill('2025-04-01');
+  await button(page, 'Go to Vimshottari').click();
+  await expect(page.locator('#vimshottari')).toBeFocused();
+  const active = page.getByRole('group', { name: 'Active periods' });
+  await expect(active.getByRole('button')).toHaveCount(6);
+  const browser = page.locator('.period-browser');
+  const list = browser.locator('.periods');
+  const width = await list.evaluate((e) => e.clientWidth);
+  for (let i = 0; i < 6; i++) {
+    await expect(list.locator('[aria-current=time]')).toHaveCount(1);
+    expect(await list.evaluate((e) => e.clientWidth)).toBe(width);
+    await list.locator('[aria-current=time]').click();
+    await fits(page);
+  }
+  await expect(browser.getByRole('heading', { name: /Deha/ })).toBeVisible();
+  await button(page, 'All periods').click();
+  await active.getByRole('button').nth(1).click();
+  await expect(page.getByRole('group', { name: 'Pratyantardasha periods' }).getByRole('button')).toHaveCount(
+    9,
+  );
+  await expect(list.locator('.period-bar i')).toHaveCount(9);
+  await fits(page);
 });

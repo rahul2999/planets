@@ -117,7 +117,7 @@ export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
         </section>
         <section>
           <h3>Timing and calendar</h3>
-          <Link go={go} title="Vimshottari Dasha" to={{ tab: 'Timing' }}>
+          <Link go={go} title="Vimshottari Dasha" to={{ tab: 'Timing', anchor: 'vimshottari' }}>
             {major && minor ? (
               <>
                 {planets[major.lord]} period until {format(major.end)}

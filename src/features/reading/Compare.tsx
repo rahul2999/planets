@@ -1,3 +1,4 @@
+import { PeriodTable } from '../timing/PeriodTable';
 import { Matching } from './Matching';
 import { ComparisonCharts } from './ComparisonCharts';
 import { HomeCompare } from '../birth/HomeCompare';
@@ -36,24 +37,15 @@ function Pair({ first, second }: { first: Sky; second: Sky }) {
   const a = profile(first);
   const b = profile(second);
   const periods = (s: Sky) => dasha(s.at, s.longitudes[1], s.settings.year);
-  const endOfWindow = Math.min(first.at, second.at) + 120 * (first.settings.year ?? 365.25) * 86400000;
+  const endOfWindow = Math.min(
+    ...[first, second].map((s) => s.at + 120 * (s.settings.year ?? 365.25) * 86400000),
+  );
   const date = (ms: number) => new Date(ms).toISOString().slice(0, 10);
   const overlap = periods(first).flatMap((x) =>
     periods(second).flatMap((y) => {
       const start = Math.max(first.at, second.at, x.start, y.start);
       const end = Math.min(x.end, y.end, endOfWindow);
-      return start < end
-        ? [
-            <div key={start}>
-              <dt>
-                {planets[x.lord]} / {planets[y.lord]}
-              </dt>
-              <dd>
-                {date(start)} – {date(end)}
-              </dd>
-            </div>,
-          ]
-        : [];
+      return start < end ? [{ from: start, to: end, name: planets[x.lord] + ' / ' + planets[y.lord] }] : [];
     }),
   );
   return (
@@ -93,7 +85,11 @@ function Pair({ first, second }: { first: Sky; second: Sky }) {
         <p>
           Periods follow the chart order above. Dates in UTC cover the shared part of both 120-year cycles.
         </p>
-        {overlap.length ? <dl>{overlap}</dl> : <p>No shared dates.</p>}
+        {overlap.length ? (
+          <PeriodTable title="Shared periods · UTC" fmt={date} rows={overlap} at={Date.now()} />
+        ) : (
+          <p>No shared dates.</p>
+        )}
       </details>
     </>
   );

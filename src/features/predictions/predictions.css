@@ -27,3 +27,6 @@
 .predictions .tone[data-tone=Challenging] {color:#843722;background:#fae7dd}
 .predictions .tone[data-tone=Mixed] {color:#374d78;background:#e6ecfa}
 @media (max-width:360px){.outlook-date button,.outlook-date input {padding-inline:4px}}
+.outlook-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
+.outlook-row .period-bar {grid-column:1/-1;margin-block:5px}
+.outlook-row[aria-pressed=true] .period-bar>span {background:var(--accent)}
