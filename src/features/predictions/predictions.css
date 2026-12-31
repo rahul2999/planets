@@ -39,3 +39,8 @@
 .predictions .period-link small {font-size:.82rem;margin-top:3px}
 .predictions details summary {min-height:40px;display:flex;align-items:center;gap:5px}
 @media(max-width:379px){.prediction-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.lord-context{border-top:1px solid var(--rule);margin-top:10px;padding-top:2px}
+.lord-context p{font-size:.87rem}
+.lord-transit{background:var(--wash);padding:10px 12px;border-radius:9px;margin-top:10px;font-size:.87rem}
+.lord-transit p:last-child{margin-bottom:0}

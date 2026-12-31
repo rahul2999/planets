@@ -1,5 +1,10 @@
 import { test, expect } from 'vitest';
-import { lordReadings, pairReading, outlookPeriods } from '../../../src/features/predictions/outlook';
+import {
+  periodStrength,
+  lordReadings,
+  pairReading,
+  outlookPeriods,
+} from '../../../src/features/predictions/outlook';
 import { runningPeriods } from '../../../src/astrology/timing';
 import { day, sky } from '../../../src/astrology/sky';
 import { highlights, placements } from '../../../src/features/predictions/placements';
@@ -42,6 +47,9 @@ test('the Dasha outlook explains supportive, challenging, mixed and inconclusive
   const rows = lordReadings(s, placements(s));
   expect(rows[0].tone).toBe('Supportive');
   expect(rows[2].tone).toBe('Challenging');
+  expect(periodStrength(rows[2], { total: 440, minimum: 300 })).toContain('does not cancel');
+  expect(periodStrength(rows[0], { total: 320, minimum: 390 })).toContain('opportunity remains');
+  expect(periodStrength(rows[7])).toContain('sign ruler');
   expect(rows[6].tone).toBe('No clear lean');
   expect(rows[0].rules).toEqual([5]);
   expect(rows[7].rules).toEqual([]);

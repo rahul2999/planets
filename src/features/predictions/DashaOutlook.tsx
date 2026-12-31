@@ -4,12 +4,21 @@ import { duration, scale } from '../timing/periodScale';
 import { useViewOption } from '../../app/chartReload';
 import { dateISO } from '../../astrology/calendar';
 import { planets, type Sky } from '../../astrology/sky';
+import { bindus } from '../../astrology/analysis';
+import { bavMidpoint, savBenchmark, lordTransit, type Strength } from '../reading/scoreReadings';
 import { shadbala } from '../../astrology/strength';
 import { ButtonRow } from '../../components/ButtonRow';
 import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
 import { houseThemes } from '../reading/houseThemes';
-import { lordReadings, outlookPeriods, pairReading, type Placement, type LordReading } from './outlook';
+import {
+  lordReadings,
+  outlookPeriods,
+  pairReading,
+  periodStrength,
+  type Placement,
+  type LordReading,
+} from './outlook';
 import { periodExample, situations } from './readings';
 
 function LordCard({
@@ -17,11 +26,15 @@ function LordCard({
   title,
   range,
   strength,
+  transit,
+  date,
 }: {
   lord: LordReading;
   title: string;
   range: string;
-  strength?: { total: number; minimum: number };
+  strength?: Strength;
+  transit?: ReturnType<typeof lordTransit>;
+  date: string;
 }) {
   return (
     <article className="panel prediction-card">
@@ -47,13 +60,37 @@ function LordCard({
       <p>
         <strong>Watch for</strong> · {lord.risk}
       </p>
-      {lord.i < 7 && (
-        <div className="prediction-meta">
-          {strength
-            ? 'Shadbala · ' + strength.total.toFixed(1) + ' Virupas · minimum ' + strength.minimum
-            : 'Shadbala unavailable without solar times'}
-        </div>
-      )}
+      <div className="lord-context">
+        <p>
+          <strong>Birth Tara · {lord.tara.name}</strong> · {lord.tara.theme}. {lord.tara.example}
+        </p>
+        <p>
+          {strength && (
+            <strong>
+              Shadbala · {strength.total.toFixed(1)} Virupas · minimum {strength.minimum} ·{' '}
+              {((100 * strength.total) / strength.minimum).toFixed(1)}%{' '}
+            </strong>
+          )}
+          {periodStrength(lord, strength)}
+        </p>
+        {transit ? (
+          <div className="lord-transit">
+            <strong>Transit · {date}</strong>
+            <p>
+              {lord.name} in {transit.sign} · H{transit.home} · {transit.topic}
+            </p>
+            <p>
+              <strong>
+                Ashtakavarga · {transit.bav === undefined ? 'No node BAV' : 'BAV ' + transit.bav + '/8'} · SAV{' '}
+                {transit.sav}
+              </strong>
+            </p>
+            <p>{transit.reading}</p>
+          </div>
+        ) : (
+          <p>Transit readings cover 1900–2100.</p>
+        )}
+      </div>
     </article>
   );
 }
@@ -62,6 +99,7 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
   const result = useRef<HTMLElement>(null);
   const list = useMemo(() => outlookPeriods(data), [data]);
   const lords = useMemo(() => lordReadings(data, rows), [data, rows]);
+  const matrix = useMemo(() => bindus(data), [data]);
   const strength = useMemo(() => shadbala(data), [data]);
   const [fixed, select] = useViewOption('outlookAt', null);
   const [invalid, warn] = useState<string>();
@@ -97,6 +135,8 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
     timeZone: zone,
   });
   const range = (from: number, to: number) => fmt.format(from) + ' – ' + fmt.format(to);
+  const transitAt = (planet: number) =>
+    date(stamp) > '2100-12-31' ? undefined : lordTransit(data, stamp, planet, matrix);
   const majors = list.filter((p) => p.from === p.majorStart);
   const subs = list.filter((p) => p.majorStart === period.majorStart);
   function jump(t: number | null) {
@@ -245,8 +285,7 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
           </p>
           <p>
             Count from the major lord’s sign to the minor lord’s sign, including both. The 5th or 9th adds
-            support. The 6th, 8th or 12th adds pressure. Both kinds of clues give a mixed reading. Shadbala
-            describes strength separately.
+            support. The 6th, 8th or 12th adds pressure. Both kinds of clues give a mixed reading.
           </p>
           <p>
             Birth Nakshatra · {rows[1].star.name} {rows[1].star.pada} · {data.settings.year ?? 365.25} days
@@ -312,12 +351,26 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
           </div>
         </section>
       )}
+      <section className="panel" aria-label="Reading the scores">
+        <h3>How the scores affect this reading</h3>
+        <p>
+          Birth Tara suggests a theme. Shadbala describes how readily it may show up, including challenges.
+          Ashtakavarga describes support as the lord crosses a sign on the selected date. These details refine
+          the examples and leave the period label unchanged.
+        </p>
+        <p className="prediction-meta">
+          Compare the planet with {bavMidpoint} BAV points and the sign with {savBenchmark} SAV points. Higher
+          suggests more support. The transit can change within the same Dasha.
+        </p>
+      </section>
       <div className="prediction-grid">
         <LordCard
           lord={major}
           title={same ? 'Mahadasha and Antardasha' : 'Mahadasha'}
           range={range(period.majorStart, period.majorEnd)}
           strength={strength?.[major.i]}
+          transit={transitAt(major.i)}
+          date={fmt.format(stamp)}
         />
         {!same && (
           <LordCard
@@ -325,6 +378,8 @@ export function DashaOutlook({ data, rows }: { data: Sky; rows: Placement[] }) {
             title="Antardasha"
             range={range(period.from, period.to)}
             strength={strength?.[minor.i]}
+            transit={transitAt(minor.i)}
+            date={fmt.format(stamp)}
           />
         )}
       </div>

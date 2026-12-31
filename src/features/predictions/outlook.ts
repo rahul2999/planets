@@ -1,6 +1,7 @@
 import { house, signOf } from '../../astrology/placements';
 import { children, dasha } from '../../astrology/timing';
 import { day, lords, type Sky } from '../../astrology/sky';
+import { strengthReading, type Strength } from '../reading/scoreReadings';
 import type { placements } from './placements';
 
 export type Placement = ReturnType<typeof placements>[number];
@@ -56,6 +57,30 @@ export function lordReadings(data: Sky, rows: Placement[]) {
 }
 
 export type LordReading = ReturnType<typeof lordReadings>[number];
+
+// Explain capacity against the individual lord's existing indications.
+// This does not change the pair's support or pressure conditions.
+export function periodStrength(lord: LordReading, strength?: Strength) {
+  if (!strength || lord.i >= 7) return strengthReading(lord.i, strength);
+  const strong = strength.total >= strength.minimum;
+  const theme = lord.theme.toLowerCase();
+  switch (lord.tone) {
+    case 'Challenging':
+      return strong
+        ? 'The pressure around ' + theme + ' may feel more pronounced. A high score does not cancel it.'
+        : 'With less capacity to manage pressure around ' + theme + ', allow time to work through setbacks.';
+    case 'Supportive':
+      return strong
+        ? 'This supports putting ' + theme + ' into practice when an opportunity arises.'
+        : 'The opportunity remains, but using ' + theme + ' may take extra practice or help.';
+    case 'Mixed':
+      return strong
+        ? 'Both the promise and the strain around ' + theme + ' may stand out. Watch which one shows up.'
+        : 'With mixed indications, start small and build up ' + theme + ' gradually.';
+    default:
+      return strengthReading(lord.i, strength);
+  }
+}
 
 export function pairReading(major: LordReading, minor: LordReading) {
   const distance = house(minor.sign, major.sign);

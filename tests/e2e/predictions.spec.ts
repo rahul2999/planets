@@ -24,6 +24,7 @@ test('explains the clues and follows a planet into the correct house profile', a
   const moon = region.getByRole('article', { name: 'Moon in house 5' });
   await expect(moon).toContainText('Swati');
   await expect(moon).toContainText('Watch for');
+  await expect(moon).toContainText('Janma · Identity');
   await fits(page);
   await moon.getByRole('button').click();
   await expect(option(page, 'House to study', 'H5')).toHaveAttribute('aria-pressed', 'true');
@@ -35,6 +36,8 @@ test('read a period, step across a boundary and restore the same pair on reload'
   const result = page.getByRole('region', { name: 'Combined outlook' });
   await date.fill('2000-01-01');
   await expect(result.getByRole('heading')).toContainText('Rahu /');
+  await expect(page.locator('.lord-context').first()).toContainText('no separate Shadbala');
+  await expect(page.locator('.lord-transit').first()).toContainText('No node BAV');
   await expect(button(page, 'Previous Antardasha')).toBeDisabled();
   await expect(result).toContainText('Asia/Kolkata');
   const initial = await result.getByRole('heading').innerText();
@@ -47,6 +50,20 @@ test('read a period, step across a boundary and restore the same pair on reload'
   await expect(result.getByRole('heading')).toHaveText(initial);
   await date.fill('2024-04-08');
   await expect(page.getByRole('region', { name: 'Vimshottari outlook' })).toContainText('12:00:00');
+  const major = page.locator('.lord-context').first();
+  await expect(major).toContainText('Birth Tara · Sadhana');
+  await expect(major).toContainText('106.6%');
+  await expect(major).toContainText('Saturn in Aquarius');
+  await expect(major).toContainText('BAV 2/8 · SAV 32');
+  await expect(major).toContainText('keeping a long-term commitment may take extra work');
+  const transit = page.locator('.lord-transit').last();
+  const firstSign = await transit.locator('p').first().innerText();
+  const label = await result.locator('.tone').innerText();
+  await date.fill('2024-07-08');
+  await expect(transit.locator('p').first()).not.toHaveText(firstSign);
+  await expect(result.locator('.tone')).toHaveText(label);
+  await expect(major).toContainText('106.6%');
+  await fits(page);
   const comparison = page.getByRole('region', { name: 'Subperiod comparison' });
   await expect(comparison.getByRole('button')).toHaveCount(9);
   await comparison.getByRole('button').last().click();
