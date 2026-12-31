@@ -125,6 +125,11 @@ export interface SignChange {
   to: number;
 }
 
+// Use the transit finder's six-hour sampling close to either edge.
+function signStep(angle: number) {
+  return Math.abs((angle % 30) - 15) > 14 ? day / 4 : 2 * day;
+}
+
 // Pad the UTC year and filter the few hits by their actual local dates.
 // This also handles zones where midnight on New Year's Day doesn't exist.
 export function signChanges(year: number, zone: string, settings: Settings) {
@@ -136,10 +141,7 @@ export function signChanges(year: number, zone: string, settings: Settings) {
     const angle = (ms: number) => longitudeAt(ms, body, settings);
     let previous = angle(start);
     for (let t = start; t < end; ) {
-      // These slow bodies travel less than a degree in two days. Use
-      // the transit finder's six-hour sampling near either edge.
-      const near = Math.abs((previous % 30) - 15) > 14;
-      const next = Math.min(end, t + (near ? day / 4 : 2 * day));
+      const next = Math.min(end, t + signStep(previous));
       const value = angle(next);
       const from = signOf(previous);
       const to = signOf(value);
@@ -152,4 +154,23 @@ export function signChanges(year: number, zone: string, settings: Settings) {
     }
   }
   return changes.sort((a, b) => a.at - b.at);
+}
+
+// Walk back from a pass to its most recent entry, including re-entries
+// during retrograde motion. Only needed when inspecting a single return.
+export function entryForReturn(birth: Sky, hit: Crossing) {
+  const angle = (at: number) => longitudeAt(at, hit.body, birth.settings);
+  const to = signOf(birth.longitudes[hit.kind === 'Nodal reversal' ? 8 : hit.body]);
+  let value = angle(hit.at);
+  if (signOf(value) !== to) return;
+  for (let t = hit.at; t > birth.at; ) {
+    const previous = Math.max(birth.at, t - signStep(value));
+    value = angle(previous);
+    const from = signOf(value);
+    if (from !== to) {
+      const at = refine(previous, t, (ms) => signOf(angle(ms)) === to);
+      return { at, body: hit.body, from, to };
+    }
+    t = previous;
+  }
 }

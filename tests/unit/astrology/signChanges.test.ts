@@ -1,5 +1,6 @@
 import { test, expect } from 'vitest';
 import {
+  entryForReturn,
   signChanges,
   lifetimeReturns,
   majorWindows,
@@ -87,5 +88,24 @@ test('every visible major period opens on the correct side of its junction', () 
       expect(periodAt(list, w.until - 1000)?.major).toBe(w.major);
       if (i) expect(w.at).toBe(windows[i - 1].until);
     }
+  }
+});
+
+test('a Capricorn Rahu must first enter Capricorn before the return', () => {
+  const birth = sky(Date.UTC(2008, 6, 1), site);
+  const returns = lifetimeReturns(birth);
+  expect(birth.longitudes.slice(7).map(signOf)).toEqual([9, 3]);
+  const hit = returns.find((r) => r.kind === 'Nodal return');
+  if (!hit) throw Error('Missing return');
+  expect(localClock(hit.at, site.zone).date).toBe('2027-02-05');
+  const entry = entryForReturn(birth, hit);
+  expect(entry && localClock(entry.at, site.zone).date).toBe('2026-12-05');
+  for (const h of returns) {
+    const change = entryForReturn(birth, h);
+    if (!change) throw Error('Missing entry for ' + h.kind);
+    expect(change.at).toBeLessThanOrEqual(h.at);
+    expect(change.to).toBe(signOf(birth.longitudes[h.kind === 'Nodal reversal' ? 8 : h.body]));
+    expect(signOf(sky(change.at, site).longitudes[h.body])).toBe(change.to);
+    expect(signOf(sky(change.at - 1000, site).longitudes[h.body])).toBe(change.from);
   }
 });
