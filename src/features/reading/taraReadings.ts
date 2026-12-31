@@ -128,5 +128,5 @@ const examples: Record<string, string[]> = {
 };
 
 export function taraReading(index: number, name: string) {
-  return { tara: taras[index], theme: taraThemes[index], example: examples[name][index] };
+  return { name: taras[index], theme: taraThemes[index], example: examples[name][index] };
 }

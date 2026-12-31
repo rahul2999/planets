@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { signs } from '../../astrology/chart';
 import { planets, type Sky } from '../../astrology/sky';
 import { transitBindus } from '../../astrology/transitBindus';
+import { pointReading, savBenchmark, bavMidpoint } from '../reading/scoreReadings';
 import { ButtonRow } from '../../components/ButtonRow';
 import { houseThemes } from '../reading/houseThemes';
 import { Grid } from '../reports/ReportSections';
@@ -34,15 +35,15 @@ export function TransitPoints({
         ·{' '}
         {own ? (
           <>
-            BAV {own.sources.length}/8, {compare(own.sources.length, 4)} the midpoint of 4.
+            BAV {own.sources.length}/8, {compare(own.sources.length, bavMidpoint)} the midpoint of 4.
           </>
         ) : (
           'Nodes have no separate BAV.'
         )}{' '}
-        SAV {total}, {compare(total, 28)} the usual benchmark of 28.
+        SAV {total}, {compare(total, savBenchmark)} the usual benchmark of 28.
       </p>
       <p>
-        Higher raw scores indicate more traditional support. Choose a reference to count houses in the transit
+        {pointReading(body, own?.sources.length, total)} Choose a reference to count houses in the transit
         table above. The sign and its points stay fixed.
       </p>
       <div className="bindu-views">

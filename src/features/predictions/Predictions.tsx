@@ -69,6 +69,12 @@ export default function Predictions({ data, go }: { data: Sky; go: Navigate }) {
               </div>
               <p>{p.reading}</p>
               <p>
+                <strong>
+                  {p.tara.name} · {p.tara.theme}
+                </strong>{' '}
+                · {p.tara.example}
+              </p>
+              <p>
                 <strong>Strength</strong> · {p.gift}
               </p>
               <p>
