@@ -13,3 +13,17 @@
 .period-list tr[aria-current=time],.period-pick[aria-current=time] {background:var(--wash)}
 [aria-current=time] .period-bar>span {background:var(--accent)}
 @media print {.period-list tr{break-inside:avoid}.period-bar {height:4px}}
+
+.active-levels {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:6px;margin:10px 0}
+.active-levels button {display:block;min-width:0;border-radius:9px;border:1px solid var(--rule);text-align:left;padding:8px;overflow-wrap:anywhere}
+.active-levels button[aria-pressed=true] {border-color:var(--accent);background:var(--wash)}
+.active-levels small,.period-pick small,.period-browser .axis-caption,.period-date small {font-size:.8rem;color:var(--muted)}
+.active-levels strong,.active-levels small {display:block}
+.period-path,.period-name {display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap}
+.period-path .text-btn {font-size:.82rem;min-height:36px}
+.period-name {justify-content:space-between}
+.period-name strong:after {content:" ›";color:var(--accent)}
+.period-date small {width:100%}
+.periods .period-pick {display:block;width:100%;padding:10px 7px;text-align:left;font-size:.9rem;border-top:1px solid var(--rule)}
+.period-pick:hover {background:var(--wash)}
+.period-browser .period-range {font-size:.84rem}

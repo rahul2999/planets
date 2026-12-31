@@ -3,122 +3,19 @@ import { Junctions } from './Junctions';
 import { ButtonRow } from '../../components/ButtonRow';
 import { Reminders } from './Reminders';
 import { describeReturn, ReturnTable, ReadingAtReturn, type Selection } from './ReturnTable';
-import { EventChart } from '../explore/EventChart';
 import type { LifeEvent } from '../birth/birth';
 import { bindus } from '../../astrology/analysis';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { TransitFinder } from './TransitFinder';
 import { useRef, useState } from 'react';
 import { day, mansion, planets, position, sky, type Sky } from '../../astrology/sky';
-import { children, current, dasha, type Period } from '../../astrology/timing';
+import { children, current, dasha } from '../../astrology/timing';
 import { Journal } from './Journal';
 import { useViewOption } from '../../app/chartReload';
-import { calendarFile, saveFile } from '../../downloads/reports';
+import { PeriodBrowser } from './PeriodBrowser';
 import { taraBala } from '../../astrology/indicators';
 import { useTransitClock, TransitControls, QuickTransit } from './QuickTransit';
 import { signs } from '../../astrology/chart';
-
-function Periods({
-  data,
-  list,
-  level,
-  selected,
-  zone,
-}: {
-  data: Sky;
-  list: Period[];
-  level: number;
-  selected: number;
-  zone: string;
-}) {
-  const [, setView] = useViewOption('predictionView', 'Standouts');
-  const [, setAt] = useViewOption('outlookAt', null);
-  const [, go] = useViewOption('destination', { tab: 'Timing' });
-  const [cast, display] = useState<number>();
-  const [opened, setOpen] = useState<Period['index']>();
-  const [first, setFirst] = useState<number>();
-  const format = (t: number) =>
-    new Date(t).toLocaleString('en-GB', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      timeZone: zone,
-      ...(level >= 2 ? { hour: '2-digit', minute: '2-digit' } : {}),
-    });
-  const name = ['Mahadasha', 'Antardasha', 'Pratyantardasha', 'Sookshma', 'Prana', 'Deha'][level];
-  const precise = (t: number) => new Date(t).toLocaleString('en-GB', { timeZone: zone });
-  return (
-    <div className="periods">
-      <h3>{name}</h3>
-      {list.map((p) => {
-        const open = p.index === opened && p.start === first;
-        return (
-          <div key={p.start}>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-current={selected >= p.start && selected < p.end}
-              onClick={() => {
-                setOpen(open ? undefined : p.index);
-                setFirst(p.start);
-              }}
-            >
-              {planets[p.lord]}
-              <small>
-                {format(p.start)} – {format(p.end)}
-              </small>
-              {level < 5 && (open ? '−' : '+')}
-            </button>
-            {open && (
-              <div className="row period-date">
-                <small>
-                  {precise(p.start)} – {precise(p.end)} · {zone}
-                </small>
-                {level < 2 &&
-                  p.end > data.at &&
-                  p.start < data.at + 120 * (data.settings.year ?? 365.25) * day && (
-                    <button
-                      type="button"
-                      className="text-btn"
-                      onClick={() => {
-                        setAt(Math.max(data.at, Math.ceil(p.start)));
-                        setView('Dashas');
-                        go({ tab: 'Predictions' });
-                      }}
-                    >
-                      Read {name}
-                    </button>
-                  )}
-                <button
-                  type="button"
-                  className="text-btn"
-                  onClick={() => saveFile('planets-' + name + '.ics', calendarFile(p, name), 'text/calendar')}
-                >
-                  Export ICS
-                </button>
-                <button
-                  type="button"
-                  className="text-btn"
-                  aria-expanded={cast === p.start}
-                  onClick={() => display(cast === p.start ? undefined : p.start)}
-                >
-                  Period start chart
-                </button>
-              </div>
-            )}
-            {open && cast === p.start && <EventChart data={data} at={p.start} duration={p.end - p.start} />}
-            {open &&
-              (level < 5 ? (
-                <Periods data={data} level={level + 1} list={children(p)} selected={selected} zone={zone} />
-              ) : (
-                <p>{((p.end - p.start) / 3600000).toFixed(2)} hours</p>
-              ))}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 export function Timing({
   data,
@@ -154,7 +51,7 @@ export function Timing({
   const live = Number.isFinite(ms) ? sky(ms, data.site, data.settings) : null;
   const [showPoints, togglePoints] = useState(false);
   const [showChanges, show] = useState(false);
-  const [filter, byPlanet] = useState('');
+
   const matrix = bindus(data);
   const houses = useViewOption('transitBase', 'Transit Lagna');
   const [origin, setOrigin] = useViewOption('transitOrigin', -1);
@@ -340,28 +237,7 @@ export function Timing({
         }
       />
       {Number.isFinite(start) && <TransitFinder zone={zone} data={data} start={start} inspect={viewEvent} />}
-      <section className="panel report">
-        <label>
-          Mahadasha lord
-          <select value={filter} onChange={(e) => byPlanet(e.target.value)}>
-            <option value="">All planets</option>
-            {planets.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-        <Periods
-          data={data}
-          list={filter ? list.filter((p) => planets[p.lord] === filter) : list}
-          selected={ms}
-          level={0}
-          zone={zone}
-        />
-        <p>
-          Open a period for its subdivisions. Dates use {zone} and {data.settings.year ?? 365.25} days per
-          year. Full periods at the edges extend beyond the 120-year window.
-        </p>
-      </section>
+      <PeriodBrowser key={data.at} data={data} list={list} selected={ms} zone={zone} />
     </div>
   );
 }

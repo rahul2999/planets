@@ -279,10 +279,6 @@ dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; font-v
 .day-text { background: linear-gradient(90deg,var(--skyline) 0%,color-mix(in srgb,var(--skyline) 81%,transparent) 42%,transparent 82%); }
 html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 .report p { margin: 8px 0; }
-.periods button { width: 100%; justify-content: space-between; min-height: 42px; border-bottom: 1px solid var(--rule); font-size: .86rem; }
-.periods button[aria-current=true] { background: var(--wash); color: var(--accent); }
-.periods button small { font-size: .74rem; font-weight: 450; }
-.periods .periods { padding-left: 8px; border-left: 1px solid var(--brass); }
 .pair { border-collapse: collapse; width: 100%; table-layout: fixed; overflow-wrap: anywhere; font-size: .88rem; }
 .pair th, .pair td { padding: var(--cell-pad, 10px) 4px; text-align: left; border-top: 1px solid var(--rule); }
 .pair th { color: var(--muted); font-weight: 550; }

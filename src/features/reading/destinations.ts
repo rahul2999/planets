@@ -49,7 +49,8 @@ export const sections = {
     ['all-vargas', 'All divisions', 'Compare signs across Vargas'],
   ],
   Timing: [
-    ['periods', 'Vimshottari', 'Current periods and timeline notes'],
+    ['periods', 'Quick transits', 'Current sky and timeline notes'],
+    ['vimshottari', 'Vimshottari', 'Current periods and subdivisions'],
     ['returns', 'Returns', 'Saturn and Jupiter return years, Rahu and Ketu reversals and major periods'],
     ['transit-finder', 'Transit finder', 'Contacts, retrogrades, Saturn cycles and stations'],
   ],

@@ -64,7 +64,10 @@ export function PeriodTable({
               </>
             );
             return (
-              <tr key={r.from + '/' + i} aria-current={progress !== undefined ? 'time' : undefined}>
+              <tr
+                key={r.from + '/' + r.name + '/' + r.note}
+                aria-current={progress !== undefined ? 'time' : undefined}
+              >
                 <th scope="row">
                   {select ? (
                     <button type="button" onClick={() => select(i)}>
