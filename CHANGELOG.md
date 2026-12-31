@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Read a short example beside each planet and Lagna in Navatara.
+- See what Shadbala and Ashtakavarga scores mean, including when the scores disagree.
+- Check each Dasha lord’s birth strengths and transit support on the date you choose.
+
+## Analysis tables
+
 - Compare each planet’s Shadbala with its minimum and see all six strengths.
 - See planets, Lagna and Pada numbers beside each Navatara star.
 - View Ashtakavarga by house or sign and tap a score to see its contributors.
