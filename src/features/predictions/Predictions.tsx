@@ -2,7 +2,8 @@ import { DashaOutlook } from './DashaOutlook';
 import { useMemo } from 'react';
 import { useViewOption } from '../../app/chartReload';
 import type { Sky } from '../../astrology/sky';
-import { ButtonRow } from '../../components/ButtonRow';
+import { focusOption } from '../../components/ButtonRow';
+import { LifeAreas } from './LifeAreas';
 import type { Navigate } from '../reading/destinations';
 import { houseThemes } from '../reading/houseThemes';
 import { highlights, placements } from './placements';
@@ -17,18 +18,19 @@ export default function Predictions({ data, go }: { data: Sky; go: Navigate }) {
   return (
     <section className="predictions" aria-label="Predictions">
       <div className="panel prediction-head">
-        <h2>Predictions</h2>
+        <h2 id="prediction-title">Predictions</h2>
         <p>
           Traditional readings for reflection. The chart cannot establish personality traits or predict events
           with certainty.
         </p>
-        <ButtonRow
-          label="Prediction view"
-          items={['Standouts', 'Dashas', 'All planets'] as const}
-          value={view}
-          set={choose}
-        />
-        {view !== 'Dashas' && (
+        <fieldset className="prediction-tabs" aria-label="Prediction view" onKeyDown={focusOption}>
+          {(['Standouts', 'Dashas', 'Life areas', 'All planets'] as const).map((item) => (
+            <button type="button" key={item} aria-pressed={item === view} onClick={() => choose(item)}>
+              {item}
+            </button>
+          ))}
+        </fieldset>
+        {(view === 'All planets' || view === 'Standouts') && (
           <details>
             <summary>What makes a placement stand out?</summary>
             <p>
@@ -44,7 +46,9 @@ export default function Predictions({ data, go }: { data: Sky; go: Navigate }) {
           </details>
         )}
       </div>
-      {view === 'Dashas' ? (
+      {view === 'Life areas' ? (
+        <LifeAreas data={data} rows={rows} />
+      ) : view === 'Dashas' ? (
         <DashaOutlook data={data} rows={rows} />
       ) : (
         <div className="prediction-grid">

@@ -99,3 +99,44 @@ test('follow the date down six levels without narrowing the list, then jump back
   await expect(list.locator('.period-bar i')).toHaveCount(9);
   await fits(page);
 });
+
+test('connect a life topic to an upcoming period and return to the selected house', async ({ page }) => {
+  await option(page, 'Prediction view', 'Life areas').click();
+  const area = page.getByRole('region', { name: 'Life area' });
+  const links = page.getByRole('region', { name: 'Period connections' });
+  await expect(area).toContainText('Work and public roles');
+  await expect(page.getByRole('group', { name: 'Life topic' }).getByRole('button')).toHaveCount(12);
+  await option(page, 'Life topic', 'Partnerships').click();
+  await expect(area).toContainText('Jupiter rules and aspects H7');
+  await expect(links.locator('.outlook-row')).toHaveCount(3);
+  await fits(page);
+  const first = links.locator('.outlook-row').first();
+  const headline = await first.locator('strong').innerText();
+  await first.click();
+  await expect(page.getByRole('region', { name: 'Combined outlook' }).getByRole('heading')).toHaveText(
+    headline,
+  );
+  await option(page, 'Prediction view', 'Life areas').click();
+  await page.reload();
+  await expect(option(page, 'Life topic', 'Partnerships')).toHaveAttribute('aria-pressed', 'true');
+  await expect(links).toContainText('Selected date');
+  await button(page, 'Open H7 →').click();
+  await expect(option(page, 'House to study', 'H7')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the next change follows the exact boundary and opens the upcoming house', async ({ page }) => {
+  await option(page, 'Prediction view', 'Dashas').click();
+  await page.getByLabel('Dasha date', { exact: true }).fill('2024-04-08');
+  const next = page.getByRole('region', { name: 'Next period change' });
+  const target = (await next.getByRole('heading').innerText()).split(' → ')[1];
+  await button(page, 'Read next period →').click();
+  const result = page.getByRole('region', { name: 'Combined outlook' });
+  await expect(result.getByRole('heading')).toHaveText(target);
+  await button(page, 'Previous Antardasha').click();
+  const focus = next.getByRole('button', { name: /Explore next focus/ });
+  const h = (await focus.innerText()).split(' · ')[1];
+  await focus.click();
+  await expect(page.getByRole('region', { name: 'Life area' })).toContainText(h + ' · ');
+  await expect(page.getByRole('region', { name: 'Period connections' })).toContainText(target);
+  await fits(page);
+});

@@ -30,3 +30,12 @@
 .outlook-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
 .outlook-row .period-bar {grid-column:1/-1;margin-block:5px}
 .outlook-row[aria-pressed=true] .period-bar>span {background:var(--accent)}
+
+.prediction-tabs,.topic-options {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0 4px}
+.topic-options {grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));margin:0 0 10px}
+.prediction-tabs button,.topic-options button {font-size:.82rem;min-height:39px;border-radius:8px;border:1px solid var(--grid);overflow-wrap:anywhere}
+.predictions .prediction-tabs button[aria-pressed=true],.predictions .topic-options button[aria-pressed=true] {color:var(--contrast);background:var(--action);border-color:var(--action)}
+.predictions .period-link {grid-column:1/-1;font-size:.84rem}
+.predictions .period-link small {font-size:.82rem;margin-top:3px}
+.predictions details summary {min-height:40px;display:flex;align-items:center;gap:5px}
+@media(max-width:379px){.prediction-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}

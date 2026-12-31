@@ -64,7 +64,7 @@ const guides: Record<Tab, string> = {
   Summary: 'Birth chart at a glance',
   Timing: 'Quick transit chart, periods and transits',
   Analysis: 'Strengths, combinations and aspects',
-  Predictions: 'Standout placements, strengths, challenges and unusual positions',
+  Predictions: 'Standout placements, life areas, period outlooks and challenges',
   Positions: 'Signs, degrees and houses',
   Panchang: 'Tithi, sunrise, Hora and Muhurta calendar',
   Profile: 'Read the twelve houses, their lords, aspects and placements',
