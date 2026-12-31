@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Edit birth details without leaving the chart or losing your reading tab.
+- Update a saved chart in place or try changes without saving.
+
+## Return dates
+
 - See when a planet entered a sign beside its exact return or reversal date.
 - Read each major period’s start and end together on your phone.
 
