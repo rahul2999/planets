@@ -9,7 +9,7 @@ import { offsets, mapping, variants, method, custom, project } from '../../astro
 import { combinations } from '../../astrology/analysis';
 import { Grid } from '../reports/ReportSections';
 import { Rules } from '../reading/Rules';
-import { PointTable } from '../reading/Study';
+import { PointTable } from '../reading/PointTable';
 import { Choice, Plot, Varga } from './Controls';
 import { ArudhaRulers } from '../reading/ArudhaRulers';
 import { type RulerMode, arudhas } from '../../astrology/indicators';

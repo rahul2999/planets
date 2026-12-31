@@ -159,8 +159,7 @@ export function Indicators({ data }: { data: Sky }) {
                       {row.stars.map((star) => (
                         <div key={star.name} className={star.occupants.length ? 'occupied' : ''}>
                           <span>
-                            <span className="star-count">{star.count}</span>
-                            {star.name}
+                            <span className="star-count">{star.count}</span> {star.name}
                           </span>
                           {star.occupants.map((item) => (
                             <strong key={item.name}>

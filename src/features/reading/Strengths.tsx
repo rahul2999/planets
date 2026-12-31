@@ -79,8 +79,8 @@ export function Strengths({ data }: { data: Sky }) {
         <strong>
           {met} of {rows.length}
         </strong>{' '}
-        meet their minimum. {rows[ratios.indexOf(highest)].name} has the highest ratio. The mark on each bar
-        is 100% of that planet’s minimum.
+        {met === 1 ? 'meets' : 'meet'} the minimum. {rows[ratios.indexOf(highest)].name} has the highest
+        ratio. The mark on each bar is 100% of that planet’s minimum.
       </p>
       <div className="strength-layout">
         <ScrollRegion label="Shadbala components" className="matrix strength-grid">
