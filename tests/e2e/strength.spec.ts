@@ -44,7 +44,7 @@ test('review all six strengths, export the table and reduce Saturn points', asyn
   await expect(points.locator('tbody tr').first()).toContainText('Gemini · H1');
   await expect(points.locator('tbody tr').first()).toContainText('23 Below avg');
   await expect(points.locator('tbody tr').nth(1)).toContainText('Rahu');
-  await points.getByRole('button', { name: 'Mercury in Scorpio, 8 points' }).click();
+  await points.getByRole('button', { name: 'Me 8 points for Mercury in Scorpio' }).click();
   await expect(points.getByRole('status')).toContainText(
     'Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Lagna',
   );

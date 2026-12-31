@@ -87,19 +87,15 @@ export function PointTable({ data }: { data: Sky }) {
                                 ? 'few-points'
                                 : undefined
                           }
-                          aria-label={
-                            planets[i] +
-                            ' in ' +
-                            row.sign +
-                            ', ' +
-                            sources.length +
-                            (sources.length === 1 ? ' point' : ' points')
-                          }
                           onClick={() => select(selected === i ? undefined : { sign: row.sign, planet: i })}
                         >
                           <span className="full-name">{planets[i]}</span>
                           <span className="short-name">{planets[i].slice(0, 2)}</span>
                           <strong>{sources.length}</strong>
+                          <span className="sr-only">
+                            {sources.length === 1 ? ' point' : ' points'}
+                            <span className="short-name"> for {planets[i]}</span> in {row.sign}
+                          </span>
                         </button>
                       ))}
                     </div>
