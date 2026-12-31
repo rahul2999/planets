@@ -170,3 +170,9 @@ Planets uses a qualitative summary inspired by the Dasha and Antardasha chapters
 - Support alone gives **Supportive**, pressure alone gives **Challenging**, and both give **Mixed**. With neither the result is **No clear lean**. These labels describe which conditions are present. They give no probability or guarantee of an event.
 
 The concrete example follows the subperiod lord's occupied house. The action prompt follows the subperiod lord. These are original illustrations. Use **Timing** for finer subdivisions and transit dates.
+
+### Reading period timelines
+
+In Timing, the six active rulers follow the selected transit instant. Each level shows its own elapsed percentage. The list below shares one time scale across siblings. A bar spans its start and end within the full list, even when a planet filter hides other entries. The vertical marker appears only if the selected instant falls in that range. A period includes its start and excludes its end. Selecting an active level or a row shows that period's exact times, export, entry chart and children. The parent buttons let you return directly to earlier levels.
+
+In Explore, select a ruler in the running planetary, sign or compressed period table to inspect that level. Each running row measures progress within its own interval. The major and subdivision lists compare lengths over a shared range. Duration labels use elapsed time with 24-hour days and 365.25-day years. The original Dasha year setting and any sign-year values stay separate. Reports and overlapping Mahadashas use UTC. The Predictions comparison uses the birth zone and only the part of the major period inside its reading window.

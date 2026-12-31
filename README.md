@@ -43,6 +43,8 @@ Tap a style above the diagram to switch views. On narrow screens, swipe the row 
 
 **Birth Time Explorer.** Open it above an unknown or ranged reading, or under **Positions** for a recorded time. Move the two sliders to compare hypothetical charts or tap a change to inspect both sides. Check major and minor periods on a dated note. The recorded birth time stays unchanged.
 
+**See how periods fit together.** Choose **Timing → Vimshottari**. Six buttons show the rulers active at the selected time, their progress and end dates. Tap any level to see its subdivisions at full width. Go back through the named parent periods or choose **All periods**. The line on the bars marks the selected instant. **Explore → Dashas** and **Rasi Dashas** show exact start and end times for an event.
+
 **Explore a Dasha.** Open **Predictions → Dashas** for the current Mahadasha and Antardasha. Choose a date, switch lords or use **Previous** and **Next** to step through periods. Compare subperiods below the reading. You can also expand a major period or subperiod in **Timing** and open its reading directly. Labels summarise traditional factors and cannot establish what will happen.
 
 **Read from any house.** Tap an empty part of a house or its sign, or pick the original house number and Rashi in the chart selector. The diagram, planet table and aspect houses update together. **Asc** stays on the division’s original rising sign. **H1** marks the selected first house. The caption gives the ascendant’s house number from that reference. Reset restores the original reference. Each division keeps its choice as you switch tools in the open chart. Saved birth data, other divisions, calculations and reports keep their original reference.

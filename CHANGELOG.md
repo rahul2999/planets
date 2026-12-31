@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Tap any active Vimshottari level to see its dates and shorter periods on a phone.
+- Compare periods with timeline bars and see where a selected date falls.
+
+## Dasha outlooks
+
 - See the current Dasha reading or pick a date and compare subperiods.
 - See why the reading is supportive, challenging or mixed, with an example for each house.
 - Open a period in Timing to read its outlook.
