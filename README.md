@@ -10,6 +10,8 @@
 2. Choose **Calculate chart**. Start with D1 (Rashi) and scroll to D9 (Navamsha). Select a planet to follow it across charts.
 3. Choose **Save** to keep the chart in this browser or **Export JSON** to keep a portable copy.
 
+**Edit a chart.** Choose **Edit** above the chart to change birth details without leaving your reading. **Save** adds a new record to this browser. **Save changes** updates the same saved record. **Apply without saving** lets you try another time or place while keeping the original in your library. **Cancel** discards the draft. In a private session, saves stay in memory until you leave or reload.
+
 Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts without a working record does the same. The snapshot uses your Panchang city, or an already permitted device location when enabled. London is the fallback. **Refresh sky** takes a new snapshot. Saving freezes that instant. Your birthplace stays separate. The **Chart guide** explains the terminology and controls inside the app.
 
 **Compare two charts.** On Home, choose **First chart** and **Second chart**. Search the saved library or enter either birth without saving it. Choose **Compare charts** to see both diagrams and the analysis. Switch both diagrams between D1 and D9, or tap one to enlarge it. The first chart supplies the calculation settings. Matching always uses the D1 Moon positions. **Compare** has its own page. Open it from Charts to start with the current person, or return to an existing pair. Your single chart stays open under **Charts**. Choose **Profile** there to study one house at a time.
