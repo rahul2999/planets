@@ -104,7 +104,14 @@ export function BirthForm({
   history,
   compare = false,
   submitLabel,
-}: Omit<HomeProps, 'children'> & { compare?: boolean; submitLabel?: string; history?: () => void }) {
+  editActions,
+}: Omit<HomeProps, 'children' | 'preview'> & {
+  preview: (birth: Birth, temporary: boolean) => void;
+  compare?: boolean;
+  submitLabel?: string;
+  history?: () => void;
+  editActions?: ReactNode;
+}) {
   const atlas = useAtlas(!!birth.place && !birth.site);
   const [repeated, setRepeated] = useState(false);
   const [error, setError] = useState('');
@@ -118,6 +125,12 @@ export function BirthForm({
     setError('');
   };
   const [typed, type] = useState(false);
+  const nameField = (
+    <label>
+      Name
+      <input maxLength={80} value={birth.name} onChange={(e) => change({ name: e.target.value })} />
+    </label>
+  );
   const clock = (key: 'time' | 'end', label: string) =>
     typed ? (
       <label>
@@ -183,7 +196,8 @@ export function BirthForm({
               'Choose a single time for a comparison. A range may include different stars and houses.',
             );
           update(data);
-          preview(data);
+          const button = (event.nativeEvent as SubmitEvent).submitter;
+          preview(data, button instanceof HTMLButtonElement && button.value === 'temporary');
         } catch (error) {
           const message = (error as Error).message;
           setRepeated(message.includes('twice'));
@@ -191,6 +205,7 @@ export function BirthForm({
         }
       }}
     >
+      {editActions && nameField}
       <div className="fields">
         <label>
           Birth date
@@ -253,10 +268,7 @@ export function BirthForm({
         <BinaryChoice value={typed} set={type}>
           Type a 12- or 24-hour time
         </BinaryChoice>
-        <label>
-          Name
-          <input maxLength={80} value={birth.name} onChange={(e) => change({ name: e.target.value })} />
-        </label>
+        {!editActions && nameField}
         <label>
           Notes
           <textarea
@@ -273,9 +285,11 @@ export function BirthForm({
         )}
       </details>
       {error && <p role="alert">{error}</p>}
-      <button type="submit" className="primary wide">
-        {submitLabel ?? (compare ? 'Compare without saving' : 'Calculate chart')} <ArrowRight />
-      </button>
+      {editActions ?? (
+        <button type="submit" className="primary wide">
+          {submitLabel ?? (compare ? 'Compare without saving' : 'Calculate chart')} <ArrowRight />
+        </button>
+      )}
       <p className="caption">
         {birth.settings?.zodiac ?? 'Lahiri'} · {birth.settings?.houses ?? 'Whole sign'} houses · 1900–2100
       </p>

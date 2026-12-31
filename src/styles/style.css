@@ -498,3 +498,14 @@ dialog:has(.historical) {width:min(94%,650px)}
 .star-pair:hover:not(:disabled){color:var(--ink);background:var(--wash)}
 dialog:has([aria-label="Nakshatra map"]) {width:min(94%,780px)}
 .modal-body:has([aria-label="Nakshatra map"]){grid-template-columns:minmax(0,1fr);text-align:left;padding:12px;gap:8px}
+
+.modal-body:has(> .chart-editor) {grid-template-columns:minmax(0,1fr);gap:8px;padding:14px}
+.chart-editor {min-width:0;margin:0;padding:0;border:0}
+.chart-editor .fields {margin-top:10px}
+.chart-editor .edit-buttons {display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:4px;padding-block:7px;background:var(--paper)}
+@media (min-height:420px) {
+  dialog:has(.chart-editor){scroll-padding-bottom:64px}
+  .chart-editor .edit-buttons{position:sticky;bottom:0;z-index:1}
+}
+.chart-editor .caption {margin-block:5px}
+.chart-editor .edit-buttons button {white-space:normal;min-width:0}

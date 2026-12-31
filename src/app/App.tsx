@@ -28,6 +28,7 @@ import { Modal } from '../components/Modal';
 import { Changelog } from './Changelog';
 import stars from '../assets/stars.svg';
 import { ChartGuide } from '../features/charts/ChartGuide';
+import { EditChart } from '../features/birth/EditChart';
 import { Home } from '../features/birth/Home';
 import { HomeCompare } from '../features/birth/HomeCompare';
 import { ComparisonPage } from '../features/reading/Compare';
@@ -75,6 +76,8 @@ export function App() {
 }
 function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () => void }) {
   const [confirm, ask] = useState(false);
+  const [editing, editChart] = useState(false);
+  const editButton = useRef<HTMLButtonElement>(null);
   const [more, moreActions] = useState(false);
   const [reload] = useState(() => (privateMode ? undefined : readChartReload()));
   const [hidden, hide] = useState(reload?.hidden ?? false);
@@ -152,6 +155,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   );
   useEffect(() => {
     const change = () => {
+      editChart(false);
       if (currentPage() === '#charts') capture(Date.now());
       setPage(currentPage());
     };
@@ -227,20 +231,22 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
     setSavedId(id);
     location.hash = 'charts';
   }
-  async function save(birth: Birth) {
+  async function save(birth: Birth, id?: string) {
     const current = revision.current;
     setSaving(true);
     try {
-      const entry = { id: crypto.randomUUID(), updated: Date.now(), birth };
+      const entry = { id: id ?? crypto.randomUUID(), updated: Date.now(), birth };
       if (!privateMode) await writeRecord(entry);
-      setEntries((rows) => [entry, ...rows]);
+      setEntries((rows) => [entry, ...rows.filter((row) => row.id !== entry.id)]);
       if (revision.current === current) {
         setActive(birth);
         setSavedId(entry.id);
       }
       setWarning('');
+      return true;
     } catch {
-      setWarning('Could not save. Export a JSON copy to keep your chart.');
+      if (!editing) setWarning('Could not save. Export a JSON copy to keep your chart.');
+      return false;
     } finally {
       setSaving(false);
     }
@@ -448,12 +454,12 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
               <div className="actions">
                 <button
                   type="button"
+                  ref={editButton}
                   aria-label="Edit"
                   title="Edit"
-                  onClick={() => {
-                    setDraft(active);
-                    location.hash = 'home';
-                  }}
+                  aria-haspopup="dialog"
+                  disabled={saving}
+                  onClick={() => editChart(true)}
                 >
                   <Pencil />
                   <span>Edit</span>
@@ -528,6 +534,24 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
                 )}
               </div>
             </div>
+            {editing && (
+              <EditChart
+                birth={active}
+                saved={!!savedId}
+                privateMode={privateMode}
+                close={() => {
+                  editChart(false);
+                  requestAnimationFrame(() => editButton.current?.focus({ preventScroll: true }));
+                }}
+                save={(birth) => save(birth, savedId)}
+                apply={(birth) => {
+                  revision.current++;
+                  setActive(birth);
+                  setSavedId(undefined);
+                  setWarning('');
+                }}
+              />
+            )}
             {!record && (
               <div className="sky-actions no-print">
                 <button type="button" onClick={() => capture(Date.now())}>
