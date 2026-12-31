@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Compare each planet’s Shadbala with its minimum and see all six strengths.
+- See planets, Lagna and Pada numbers beside each Navatara star.
+- View Ashtakavarga by house or sign and tap a score to see its contributors.
+
+## Timing scroll
+
 - Timing stops after the last widget. You can still scroll through all returns in the list.
 
 ## Chart editor

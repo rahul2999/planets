@@ -1,3 +1,4 @@
+import { ScoreBar } from './ScoreBar';
 import { ButtonRow } from '../../components/ButtonRow';
 import { useState } from 'react';
 import { shadbala } from '../../astrology/strength';
@@ -58,6 +59,12 @@ export function Strengths({ data }: { data: Sky }) {
       'text/csv',
     );
   const bhavas = bhavaBala(data, rows);
+  const ratios = rows.map((row) => row.total / row.minimum);
+  const highest = Math.max(...ratios);
+  const max = Math.max(1.25, highest);
+  const met = ratios.filter((value) => value >= 1).length;
+  const components = ['Position', 'Direction', 'Time', 'Motion', 'Natural', 'Aspects'];
+  const balance = (r.total - r.minimum) / 60;
   return (
     <section className="panel report">
       <div className="row">
@@ -68,32 +75,94 @@ export function Strengths({ data }: { data: Sky }) {
           Strength CSV
         </button>
       </div>
-      <p>1 Rupa = 60 Virupas. A ratio of 1 meets the minimum. Tap a planet to inspect its calculation.</p>
-      <ScrollRegion label="Shadbala components">
-        <table>
-          <thead>
-            <tr>
-              {labels.map((l) => (
-                <th key={l}>{l}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((x, i) => (
-              <tr key={x.name}>
-                <th scope="row">
-                  <button type="button" aria-pressed={i === selected} onClick={() => select(i)}>
-                    {x.name}
-                  </button>
+      <p>
+        <strong>
+          {met} of {rows.length}
+        </strong>{' '}
+        {met === 1 ? 'meets' : 'meet'} the minimum. {rows[ratios.indexOf(highest)].name} has the highest
+        ratio. The mark on each bar is 100% of that planet’s minimum.
+      </p>
+      <div className="strength-layout">
+        <ScrollRegion label="Shadbala components" className="matrix strength-grid">
+          <table>
+            <thead>
+              <tr>
+                <th>Planet</th>
+                <th>
+                  Rupas <span>/ min</span>
                 </th>
-                {values[i].map((v, j) => (
-                  <td key={labels[j + 1]}>{v}</td>
+                <th>Strength</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((x, i) => (
+                <tr key={x.name} className={selected === i ? 'selected-house' : ''}>
+                  <th scope="row">
+                    <button type="button" aria-pressed={i === selected} onClick={() => select(i)}>
+                      {x.name}
+                    </button>
+                  </th>
+                  <td>
+                    <strong>{values[i][0]}</strong> <span>/ {values[i][1]}</span>
+                  </td>
+                  <td>
+                    <span className="strength-ratio">
+                      <strong>{(ratios[i] * 100).toFixed(1)}%</strong> {ratios[i] >= 1 ? 'Met' : 'Below'}
+                    </span>
+                    <ScoreBar value={ratios[i]} reference={1} max={max} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ScrollRegion>
+        <div className="strength-readout" aria-live="polite">
+          <strong>
+            {r.name} ·{' '}
+            {balance === 0
+              ? 'At minimum'
+              : f(Math.abs(balance)) + ' Rupas ' + (balance > 0 ? 'above' : 'below') + ' minimum'}
+          </strong>
+          <p>{values[selected][3]} Virupas in total · 60 per Rupa</p>
+          <div className="six-strengths">
+            {components.map((name, i) => (
+              <div key={name}>
+                <span>{name}</span>
+                <strong>{values[selected][i + 4]}</strong>
+                <small>{labels[i + 5]}</small>
+              </div>
+            ))}
+          </div>
+          <p>
+            Choose a planet to see its six strengths in Virupas. Strength alone does not tell you whether a
+            result is favourable.
+          </p>
+        </div>
+      </div>
+      <details>
+        <summary>Compare all six strengths in Virupas</summary>
+        <ScrollRegion label="All Shadbala values">
+          <table>
+            <thead>
+              <tr>
+                {labels.map((l) => (
+                  <th key={l}>{l}</th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </ScrollRegion>
+            </thead>
+            <tbody>
+              {rows.map((x, i) => (
+                <tr key={x.name}>
+                  <th scope="row">{x.name}</th>
+                  {values[i].map((v, j) => (
+                    <td key={labels[j + 1]}>{v}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </ScrollRegion>
+      </details>
       <details>
         <summary>How these strengths add up · {r.name}</summary>
         <p>

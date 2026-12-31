@@ -3,6 +3,7 @@ import {
   arudhas,
   karakas,
   navatara,
+  occupiedTaras,
   remaining,
   signAspects,
   taraBala,
@@ -52,4 +53,29 @@ test('only the requested house rulers change, including across the ascendant', (
   ]);
   expect(extra[6]).toMatchObject({ source: 1, lord: 1, index: 10, adjusted: true });
   expect(arudhas(data, 'Extended')[11]).toMatchObject({ code: 'UL', lord: 8, index: 1 });
+});
+
+test('Navatara groups shared stars and wraps from Revati to Ashwini with each Pada', () => {
+  const rows = occupiedTaras({ longitudes: [359, 348, 0, 14, 11, 120, 239, 125, 305], asc: 359.5 });
+  const stars = rows.flatMap((row) => row.stars);
+  expect(stars).toHaveLength(27);
+  expect(rows[0].stars[0]).toMatchObject({
+    name: 'Revati',
+    count: 1,
+    occupants: [
+      { name: 'Sun', pada: 4 },
+      { name: 'Moon', pada: 1 },
+      { name: 'Lagna', pada: 4 },
+    ],
+  });
+  expect(rows[1].stars[0]).toMatchObject({
+    name: 'Ashwini',
+    count: 2,
+    occupants: [
+      { name: 'Mars', pada: 1 },
+      { name: 'Jupiter', pada: 4 },
+    ],
+  });
+  expect(stars.flatMap((s) => s.occupants)).toHaveLength(10);
+  expect(rows[1].stars[1].occupants[0].name).toBe('Venus');
 });

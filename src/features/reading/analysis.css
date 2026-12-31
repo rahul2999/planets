@@ -1,0 +1,62 @@
+.tara-grid {container-type:inline-size}
+.tara-grid.matrix td,.tara-grid.matrix th {white-space:normal;line-height:1.35}
+.tara-grid.matrix th:first-child {width:1%;white-space:normal;min-width:max-content}
+.tara-stars {display:grid;gap:5px}
+.tara-stars>div {min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;color:var(--muted)}
+.tara-stars>div>span{display:flex;align-items:baseline;gap:1px}
+.tara-stars .occupied {color:var(--ink);font-weight:550}
+.tara-stars strong {border-radius:5px;background:var(--wash);color:var(--accent);font-size:.8rem;padding:2px 5px;white-space:nowrap}
+.star-count {display:inline-block;min-width:1.65em;color:var(--muted);font-weight:400;font-size:.78rem}
+@container (min-width: 39rem) {
+  .tara-stars{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .tara-stars>div>span{flex-basis:100%}
+}
+
+.score-bar{display:block;position:relative;margin:4px 0;height:6px;border-radius:5px;background:var(--rule)}
+.score-bar>span{display:block;height:100%;border-radius:inherit}
+.score-bar .meets{background:var(--high)}
+.score-bar .below{background:var(--low)}
+.score-bar i{position:absolute;top:-2px;width:2px;height:10px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.strength-layout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:center;margin:12px 0}
+.strength-grid.matrix :is(td,th){padding:5px 4px;white-space:normal}
+.strength-grid.matrix th:first-child{padding:3px;width:1%}
+.strength-grid.matrix button{padding:4px 6px;width:100%;font-size:inherit;white-space:nowrap}
+.strength-grid.matrix td:nth-child(2) span{white-space:nowrap}
+.strength-grid.matrix td:last-child{width:40%}
+.strength-grid.matrix td span{color:var(--muted)}
+.strength-ratio{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:4px;font-size:.78rem}
+.strength-ratio strong{color:var(--ink);font-size:.85rem}
+.strength-readout{background:var(--wash);padding:12px;border-radius:12px;font-size:.94rem}
+.strength-readout p{font-size:.84rem;margin:6px 0}
+.six-strengths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(5.25rem,100%),1fr));gap:4px;margin:10px 0}
+.six-strengths div{display:grid;gap:1px;background:var(--paper);border-radius:8px;padding:6px 4px;text-align:center}
+.six-strengths strong{font-size:1rem;font-variant-numeric:tabular-nums}
+.six-strengths span,.six-strengths small{font-size:.8rem;color:var(--muted)}
+@media(min-width:840px){.strength-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.six-strengths{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.point-table .row{flex-wrap:wrap;gap:8px}
+.bindu-grid{container-type:inline-size}
+.bindu-grid.matrix th:first-child{min-width:0;width:23%;white-space:normal;max-width:none}
+.bindu-grid.matrix th span{display:block;font-size:.79rem;color:var(--muted);font-weight:400}
+.bindu-grid .sav-value{width:16%}
+.sav-value>span{font-size:.76rem;color:var(--muted)}
+.bindu-grid .bav-scores{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.bindu-grid .bav-scores button{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-width:0;min-height:44px;background-color:var(--canvas);color:var(--ink);font-size:.87rem}
+.bindu-grid .bav-scores button.many-points{background:var(--friend);color:var(--friend-text)}
+.bindu-grid .bav-scores button.few-points{background:var(--enemy);color:var(--enemy-text)}
+.bindu-grid .bav-scores button[aria-pressed=true]{background:var(--action);color:var(--contrast)}
+.bindu-grid .bav-scores button span{font-size:.76rem;font-weight:450}
+.bindu-grid.matrix p[role=status]{white-space:normal;font-size:.85rem;margin:6px 0}
+@container (max-width: 54rem) {
+ .bindu-grid.matrix table,.bindu-grid.matrix tbody,.bindu-grid.matrix thead{display:block}
+ .bindu-grid.matrix tr{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+ .bindu-grid.matrix th:first-child,.bindu-grid.matrix .sav-value{width:100%;padding:7px 2px;border-right:0;align-self:stretch}
+ .bindu-grid.matrix tbody td:last-child{grid-column:1/-1;border:0;padding:0 0 8px}
+ .bindu-grid.matrix thead th:last-child{grid-column:1/-1;border:0;padding:0 2px 6px}
+ .bindu-grid.matrix .sav-value{white-space:normal}
+}
+.bindu-grid .short-name{display:none}
+@container (max-width: 32rem) {
+ .bindu-grid .full-name{display:none}
+ .bindu-grid .short-name{display:block}
+}
