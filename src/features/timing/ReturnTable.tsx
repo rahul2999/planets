@@ -1,26 +1,32 @@
 import { useEffect, useState } from 'react';
 import { ScrollRegion } from '../../components/ScrollRegion';
-import { ageAt, lifeEnd, periodAt, type Crossing } from '../../astrology/returns';
+import { ReturnPass, describeReturn, targetText, signNames } from './ReturnPass';
+import { lifeEnd, periodAt, type DatedReturn } from '../../astrology/returns';
 import { type Period, current } from '../../astrology/timing';
 import { moving } from '../../astrology/gochar';
 import { planets, position, type Sky } from '../../astrology/sky';
-import { localClock } from '../../locations/step';
 
-export type Selection = { at: number; hit?: Crossing };
+export type Selection = { at: number; hit?: DatedReturn };
 const filters = ['All', 'Saturn', 'Jupiter', 'Rahu & Ketu', 'Major periods'] as const;
-export function describeReturn(hit: Crossing) {
-  const name = hit.kind.startsWith('Nodal') ? hit.kind : hit.kind + ' return';
-  return name + ' ' + hit.cycle;
+function dateInZone(at: number, zone: string) {
+  return new Date(at).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: zone,
+  });
 }
 export function ReadingAtReturn({
   birth,
   live,
   selection,
+  zone,
   list,
 }: {
   birth: Sky;
   live: Sky;
   selection: Selection;
+  zone: string;
   list: Period[];
 }) {
   const hit = selection.hit;
@@ -31,15 +37,19 @@ export function ReadingAtReturn({
   return (
     <aside className="return-reading">
       <h3>{hit ? describeReturn(hit) : 'Major period'}</h3>
+      {hit?.entered !== undefined && (
+        <p>
+          {signNames(birth, hit)} since {dateInZone(hit.entered, zone)}.
+        </p>
+      )}
       {hit && (
         <p>
           {hit.passes > 1 ? 'Pass ' + hit.pass + ' of ' + hit.passes + ' · ' : ''}
-          {hit.retrograde ? 'Retrograde' : 'Direct'} ·{' '}
-          {node
-            ? hit.kind === 'Nodal reversal'
-              ? 'Rahu reaches natal Ketu and Ketu reaches natal Rahu.'
-              : 'Rahu and Ketu each reach their own natal longitude.'
-            : planets[hit.body] + ' reaches its birth longitude.'}
+          {hit.retrograde ? 'Retrograde' : 'Direct'} · {targetText(birth, hit)}{' '}
+          {node &&
+            (hit.kind === 'Nodal reversal'
+              ? 'Ketu reaches natal Rahu.'
+              : 'Ketu returns to its own birth position.')}
         </p>
       )}
       {node && (
@@ -102,7 +112,7 @@ export function ReturnTable({
   inspect?: number;
   select: (selection: Selection) => void;
 }) {
-  const [hits, set] = useState<Crossing[]>();
+  const [hits, set] = useState<DatedReturn[]>();
   const [failed, fail] = useState(false);
   const [filter, show] = useState<(typeof filters)[number]>('All');
   useEffect(() => {
@@ -122,13 +132,7 @@ export function ReturnTable({
     }
   }, [birth]);
   const end = lifeEnd(birth);
-  const date = (at: number) =>
-    new Date(at).toLocaleDateString('en-GB', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      timeZone: zone,
-    });
+  const date = (at: number) => dateInZone(at, zone);
   const periods = filter === 'Major periods';
   const rows: Selection[] = periods
     ? list.filter((p) => p.start < end).map((p) => ({ at: Math.max(p.start, birth.at) }))
@@ -162,7 +166,9 @@ export function ReturnTable({
       ) : (
         <>
           {periods ? (
-            <p>The first row starts at birth. Dates are clipped to the displayed range.</p>
+            <p>
+              The first row shows the balance at birth. “Until” is the end of the period or the chart range.
+            </p>
           ) : next?.hit ? (
             <button className="text-btn" type="button" onClick={() => select(next)}>
               Next · {describeReturn(next.hit)} · {date(next.at)}
@@ -171,85 +177,47 @@ export function ReturnTable({
             <p>No later crossings in this range.</p>
           )}
           <ScrollRegion key={filter} className="return-scroll" label="Personal timeline">
-            <table>
-              <thead>
-                <tr>
-                  <th>Year · age</th>
-                  <th>{periods ? 'From' : 'Local date'}</th>
-                  <th>{periods ? 'Mahadasha · until' : 'Return · periods'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => {
-                  const { at, hit } = row;
-                  const wall = localClock(at, zone);
-                  const running = periodAt(list, at);
-                  const major = running?.major;
-                  const dateText = date(at);
-                  return (
-                    <tr
-                      key={at}
-                      aria-current={
-                        inspect === at ||
-                        (inspect === undefined && (periods ? active === major : next === row))
-                      }
+            <ol>
+              {rows.map((row) => {
+                const { at, hit } = row;
+                const running = periodAt(list, at);
+                const isCurrent =
+                  inspect === at ||
+                  (inspect === undefined && (periods ? active === running?.major : next === row));
+                return (
+                  <li key={at}>
+                    <button
+                      type="button"
+                      id={'crossing-' + at}
+                      className="return-pass"
+                      aria-current={isCurrent}
+                      onClick={() => select(row)}
                     >
-                      <th scope="row">
-                        {wall.date.slice(0, 4)}
-                        <small>Age {ageAt(birth.at, at, birth.site.zone)}</small>
-                      </th>
-                      <td>
-                        <button
-                          id={'crossing-' + at}
-                          type="button"
-                          className="text-btn"
-                          onClick={() => select(row)}
-                        >
-                          {dateText.slice(0, -5)}
-                          <small>{wall.time}</small>
-                          <span className="sr-only">
-                            {wall.date.slice(0, 4)} · {hit ? describeReturn(hit) : 'Mahadasha'}
-                          </span>
-                        </button>
-                      </td>
-                      <td>
-                        {hit ? (
-                          <>
-                            <strong>{describeReturn(hit)}</strong>
-                            {hit.passes > 1 && (
-                              <small>
-                                Pass {hit.pass}/{hit.passes} · {hit.retrograde ? 'retrograde' : 'direct'}
-                              </small>
-                            )}
-                            {running && (
-                              <small>
-                                {planets[running.major.lord]} / {planets[running.minor.lord]}
-                              </small>
-                            )}
-                          </>
-                        ) : (
-                          major && (
-                            <>
-                              <strong>{planets[major.lord]}</strong>
-                              <small>{date(Math.min(end, major.end) - 1)}</small>
-                            </>
-                          )
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                      <ReturnPass
+                        hit={hit}
+                        at={at}
+                        birth={birth}
+                        zone={zone}
+                        running={running}
+                        date={date}
+                        until={Math.min(end, running?.major.end ?? end)}
+                      />
+                      <span className="sr-only">{hit ? 'View exact crossing' : 'View period start'}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
           </ScrollRegion>
         </>
       )}
       <details>
         <summary>How to read these dates</summary>
         <p>
-          Tap a date to inspect that sky. Ages count completed local birthdays. Each return is a longitude
-          crossing after a full circuit. A reversal swaps the nodes after half a circuit. Repeated passes
-          share a cycle number. Times are model estimates.
+          Tap a row to inspect the exact crossing or the start of a period. Sign entry shows when the planet
+          most recently moved into the sign before that crossing. Ages count completed local birthdays. Each
+          return is a longitude crossing after a full circuit. A reversal swaps the nodes after half a
+          circuit. Repeated passes share a cycle number. Times are model estimates.
         </p>
         <p>
           Periods are Vimshottari major / subperiod lords based on the natal Moon, with{' '}
