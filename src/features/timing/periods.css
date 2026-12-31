@@ -1,0 +1,15 @@
+.period-list {min-width:0;margin:14px 0}
+.period-list table {width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.period-list th,.period-list td {border-bottom:1px solid var(--rule);padding:7px 4px;font-size:.84rem;overflow-wrap:anywhere}
+.period-list th:first-child {width:32%;max-width:11rem}
+.period-list thead th {font-size:.78rem;color:var(--muted)}
+.period-list small,.period-range {font-size:.8rem;font-weight:450;font-variant-numeric:tabular-nums}
+.period-list small {display:block;color:var(--muted)}
+.period-list button {width:100%;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;color:var(--accent);font-size:inherit;font-weight:650}
+.period-range {display:flex;gap:2px 8px;flex-wrap:wrap;justify-content:space-between}
+.period-bar {display:block;position:relative;height:6px;border-radius:4px;background:var(--rule);margin-block:7px;print-color-adjust:exact}
+.period-bar>span {position:absolute;min-width:1px;inset-block:0;background:var(--muted);border-radius:inherit}
+.period-bar>i {position:absolute;top:-3px;bottom:-3px;width:2px;transform:translateX(-50%);background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.period-list tr[aria-current=time],.period-pick[aria-current=time] {background:var(--wash)}
+[aria-current=time] .period-bar>span {background:var(--accent)}
+@media print {.period-list tr{break-inside:avoid}.period-bar {height:4px}}
