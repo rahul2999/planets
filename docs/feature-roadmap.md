@@ -371,3 +371,4 @@ Use local files and calendar exports for portable workflows. Keep account servic
 - [x] Highlight standout birth placements, show the supporting conditions and link each reading to its house profile.
 - [x] Compare Vimshottari major periods and subperiods, explain the balance of support and pressure, and open an outlook from Timing.
 - [x] Follow the six Vimshottari levels on mobile and compare period lengths across Timing, Explore, Predictions, Reports and chart comparisons.
+- [x] Connect twelve life topics to house rulers, occupants, full aspects and upcoming Dashas. Compare the next period change and open its house directly.

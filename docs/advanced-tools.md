@@ -176,3 +176,11 @@ The concrete example follows the subperiod lord's occupied house. The action pro
 In Timing, the six active rulers follow the selected transit instant. Each level shows its own elapsed percentage. The list below shares one time scale across siblings. A bar spans its start and end within the full list, even when a planet filter hides other entries. The vertical marker appears only if the selected instant falls in that range. A period includes its start and excludes its end. Selecting an active level or a row shows that period's exact times, export, entry chart and children. The parent buttons let you return directly to earlier levels.
 
 In Explore, select a ruler in the running planetary, sign or compressed period table to inspect that level. Each running row measures progress within its own interval. The major and subdivision lists compare lengths over a shared range. Duration labels use elapsed time with 24-hour days and 365.25-day years. The original Dasha year setting and any sign-year values stay separate. Reports and overlapping Mahadashas use UTC. The Predictions comparison uses the birth zone and only the part of the major period inside its reading window.
+
+### Life areas and the next change
+
+**Predictions → Life areas** connects twelve topics to the original D1 houses. Work opens H10 and partnerships opens H7. A direct link means that a period lord rules or occupies the house or casts a full planetary aspect on it under the same rules as Profile. Nodes participate through occupancy. A planet can have more than one connection.
+
+The date follows the Dasha outlook, defaulting to the current instant or birth outside the window. The next three links start when a connected subperiod begins or a connected major lord takes over. A continuing major link alone would repeat on every row, so it stays in the current reading. Labels describe the overall pair of lords. The topic examples and questions are prompts for reflection. Missing connections say nothing about whether an event can occur.
+
+**Next change** compares the lords, house topics and overall reading on each side of the exact subperiod boundary. It also handles simultaneous major and subperiod changes. **Explore next focus** opens the incoming subperiod lord’s occupied house at that instant. The preview ends at the end of the 120-year window.

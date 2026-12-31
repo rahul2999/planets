@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Choose a life area and see how current and upcoming periods relate to it.
+- Preview what changes at the next Dasha boundary and open the new reading.
+
+## Dasha timelines
+
 - Tap any active Vimshottari level to see its dates and shorter periods on a phone.
 - Compare periods with timeline bars and see where a selected date falls.
 
