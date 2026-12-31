@@ -95,6 +95,8 @@ In **Lunar calendar**, tap a day or transition to update Panchang. Use **Add to 
 
 ### Periods and event notes
 
+In **Analysis**, choose **Shadbala** to compare each planet’s strength with its own minimum. Tap a planet for the six components in Virupas. The full table and CSV include all seven planets. **Navatara** counts 27 Nakshatras from the Moon and shows the planets and Lagna beside their stars, with Pada numbers. **Ashtakavarga** starts at the rising sign. Switch to **Sign** for Aries first. Compare each sign total (SAV) with the average, then tap a planet score (BAV) to see which of the seven planets and Lagna contributed. Occupants are shown separately from contributors.
+
 In **Timing → Returns**, each row shows the latest sign entry alongside the exact return or reversal. Tap the row to see the sky at the crossing. **Major periods** pairs each start with its end on the same clock.
 
 In **Transits**, open **Period changes** to inspect a junction or **Ashtakavarga** to compare a transit from three starting points. In **Explore → Events**, choose a yearly solar return and the event interval for Mudda Dasha.
