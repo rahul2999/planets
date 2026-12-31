@@ -1,3 +1,4 @@
+import { signOf } from './placements';
 import { day, difference, longitudeAt, type Sky } from './sky';
 import { localClock } from '../locations/step';
 import { resolveWall } from '../locations/time';
@@ -107,4 +108,35 @@ export function lifetimeReturns(data: Sky) {
   return ([4, 6, 7] as const)
     .flatMap((body) => crossings(data.at, end, body, (at) => longitudeAt(at, body, data.settings)))
     .sort((a, b) => a.at - b.at);
+}
+
+export type DatedReturn = Crossing & { entered?: number };
+
+export function returnTarget(hit: Crossing) {
+  return hit.kind === 'Nodal reversal' ? 8 : hit.body;
+}
+
+// Look backwards from the unchanged degree crossing. A retrograde pass
+// may have a different sign entry from the first pass of the same cycle.
+export function entryForReturn(birth: Sky, hit: Crossing) {
+  const angle = (at: number) => longitudeAt(at, hit.body, birth.settings);
+  const target = signOf(birth.longitudes[returnTarget(hit)]);
+  let value = angle(hit.at);
+  if (signOf(value) !== target) return;
+  let inside = hit.at;
+  while (inside > birth.at) {
+    // Near a boundary use the transit finder's six-hour sampling.
+    const near = Math.abs((value % 30) - 15) > 14;
+    let before = Math.max(birth.at, inside - (near ? day / 4 : 2 * day));
+    value = angle(before);
+    if (signOf(value) !== target) {
+      while (inside - before > 1) {
+        const mid = Math.floor((before + inside) / 2);
+        if (signOf(angle(mid)) === target) inside = mid;
+        else before = mid;
+      }
+      return inside;
+    }
+    inside = before;
+  }
 }

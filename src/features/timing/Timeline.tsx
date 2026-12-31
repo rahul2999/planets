@@ -2,7 +2,8 @@ import { TransitPoints } from './TransitPoints';
 import { Junctions } from './Junctions';
 import { ButtonRow } from '../../components/ButtonRow';
 import { Reminders } from './Reminders';
-import { describeReturn, ReturnTable, ReadingAtReturn, type Selection } from './ReturnTable';
+import { describeReturn } from './ReturnPass';
+import { ReturnTable, ReadingAtReturn, type Selection } from './ReturnTable';
 import type { LifeEvent } from '../birth/birth';
 import { bindus } from '../../astrology/analysis';
 import { ScrollRegion } from '../../components/ScrollRegion';
@@ -89,7 +90,9 @@ export function Timing({
             initial={selected?.hit?.body ?? (selected ? target?.lord : 1)}
           />
         )}
-        {live && selected && <ReadingAtReturn birth={data} live={live} selection={selected} list={list} />}
+        {live && selected && (
+          <ReadingAtReturn zone={zone} birth={data} live={live} selection={selected} list={list} />
+        )}
         {selected && (
           <button
             type="button"

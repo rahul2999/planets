@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- See when a planet entered a sign beside its exact return or reversal date.
+- Read each major period’s start and end together on your phone.
+
+## Life areas
+
 - Choose a life area and see how current and upcoming periods relate to it.
 - Preview what changes at the next Dasha boundary and open the new reading.
 
