@@ -110,7 +110,7 @@ All sections in this checklist belong to the first release. Checked items are av
 
 ### Birth chart and planetary detail
 
-- [x] Calculate the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu and Lagna. Start with the sidereal zodiac, Lahiri ayanamsa, whole-sign houses and mean nodes. Offer true nodes and documented alternative settings. Keep optional outer planets hidden by default.
+- [x] Calculate the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu and Lagna. Start with the sidereal zodiac, Lahiri ayanamsa, whole-sign houses and mean nodes. Offer true nodes and documented alternative settings. Show Uranus, Neptune and Pluto by default alongside the nine grahas. Remember the choice to hide them in Appearance or Positions.
 - [x] Show Lagna, Moon and Sun signs, ruling planets, birth Nakshatra and Pada, current Mahadasha and Antardasha. Include birth Panchang, local sunrise and sunset, lunar month, Paksha, Gana, Nadi, Yoni, Varna, Vashya and naming syllables.
 - [x] Provide North Indian, South Indian, East Indian, circular and table views. Default to North Indian. Include Moon and Sun reference charts and Bhava Chalit.
 - [x] Show precise longitude, sign, house, Nakshatra, Pada, sign and Nakshatra lords, latitude, declination, daily motion, retrograde and stationary states. Handle several bodies in one house without overlapping labels.

@@ -61,6 +61,7 @@ Each On/Off setting has its own pair of radio buttons. Tap a choice or use the a
 
 Open the palette icon in the header. Use the size buttons or adjust the slider from **50% to 125%** in steps of five percentage points. The sample rows preview the result before you tap **Apply**. Closing the panel discards pending changes. Use the **100%** preset to restore the default size while keeping your other preferences.
 
+- **Outer planets** shows Uranus, Neptune and Pluto by default. Tap a planet to follow it across the chart stack and see its house, degree, Nakshatra and Pada. Turn it off here or in **Positions** for the nine-graha view. The same choice applies to quick transits, comparisons, position exports and report diagrams. The three names stay in English across chart languages.
 - Choose a system, serif or monospaced table font. Set row spacing to Compact, Standard or Roomy and optionally shade alternate rows. These table settings apply on screen.
 - Choose **System** to follow your device theme. **Light** and **Dark** stay selected across visits. The sun and moon shortcut also saves your choice. You can customize each theme’s colors separately.
 - Choose chart labels and set an optional print heading. **Reset all** restores the original appearance, including colors, language and print heading, after you apply it.
