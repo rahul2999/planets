@@ -96,6 +96,9 @@ test('compare two new births on a phone without changing the single chart form o
   const pair = page.getByRole('region', { name: 'Side by side charts' });
   const figures = pair.locator('figure');
   await expect(figures).toHaveCount(2);
+  await expect(pair.locator('.marker.Uranus')).toHaveCount(2);
+  await expect(pair.locator('.marker.Neptune')).toHaveCount(2);
+  await expect(pair.locator('.marker.Pluto')).toHaveCount(2);
   await expect(figures.first()).toContainText('Swati');
   const [a, b] = await figures
     .locator('svg')

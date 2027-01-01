@@ -1,6 +1,7 @@
+import { useChartDisplay } from '../charts/names';
 import { useViewOption } from '../../app/chartReload';
 import { conditions, dignity } from '../../astrology/analysis';
-import { lords, mansion, planets, type Sky } from '../../astrology/sky';
+import { displayPositions, lords, mansion, planets, type Sky } from '../../astrology/sky';
 import { signs } from '../../astrology/chart';
 import { chartFor } from '../../astrology/varga';
 import { ButtonRow } from '../../components/ButtonRow';
@@ -22,7 +23,7 @@ export const themes = [
 
 export function PersonalProfile({ data }: { data: Sky }) {
   const [n, pick] = useViewOption('profileHouse', 1);
-  const d1 = chartFor(data, 'D1'),
+  const d1 = chartFor(displayPositions(data, useChartDisplay().outer), 'D1'),
     d9 = chartFor(data, 'D9');
   const sign = (d1.ascendant + n - 1) % 12;
   const ruler = lords[sign],

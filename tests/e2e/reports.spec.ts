@@ -14,6 +14,8 @@ test('preview omits identifying text by default and fits one page on both paper 
   await button(page, 'Reports').click();
   const preview = page.getByRole('region', { name: 'Printable report' });
   await expect(preview).toBeVisible();
+  await expect(preview.locator('tbody tr')).toHaveCount(12);
+  await expect(preview.locator('tbody')).toContainText('Pluto');
   await expect(preview).not.toContainText(/Example person|New Delhi|Private example/);
   await fits(page);
   await page.getByText('Options · Personal details hidden').click();

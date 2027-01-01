@@ -1,10 +1,11 @@
+import { useChartDisplay } from '../charts/names';
 import { useState } from 'react';
 import { useViewOption } from '../../app/chartReload';
 import { conditions } from '../../astrology/analysis';
 import { badhaka } from '../../astrology/bhaga';
 import { signs } from '../../astrology/chart';
 import { arudhas, karakas } from '../../astrology/indicators';
-import { lords, mansion, planets, position, type Sky } from '../../astrology/sky';
+import { displayPositions, lords, mansion, planets, position, type Sky } from '../../astrology/sky';
 import { chartFor } from '../../astrology/varga';
 import { themes } from '../reading/PersonalProfile';
 import { specialGuide, sahamGuide } from './pointGuide';
@@ -114,7 +115,7 @@ export function SahamReport({ data }: { data: Sky }) {
 }
 
 export function HouseReport({ data }: { data: Sky }) {
-  const d1 = chartFor(data, 'D1'),
+  const d1 = chartFor(displayPositions(data, useChartDisplay().outer), 'D1'),
     d9 = chartFor(data, 'D9');
   const aspects = conditions(data);
   const padas = arudhas(data);

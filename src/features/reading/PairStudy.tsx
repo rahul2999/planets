@@ -1,15 +1,17 @@
+import { useChartDisplay } from '../charts/names';
 import { combinations, conditions, house } from '../../astrology/analysis';
 import { yogaSky } from '../../astrology/yogas/division';
 import { chartFor } from '../../astrology/varga';
-import { planets, type Sky } from '../../astrology/sky';
+import { displayPositions, planets, type Sky } from '../../astrology/sky';
 import { groupOf } from '../../astrology/rules';
 import { themes } from './PersonalProfile';
 import { useViewOption } from '../../app/chartReload';
 
 export function PairStudy({ first, second }: { first: Sky; second: Sky }) {
   const [division] = useViewOption('division', 'D1');
-  const a = chartFor(first, division),
-    b = chartFor(second, division);
+  const { outer } = useChartDisplay();
+  const a = chartFor(displayPositions(first, outer), division),
+    b = chartFor(displayPositions(second, outer), division);
   const same = a.bodies
     .filter((body, i) => body.index === b.bodies[i].index)
     .map((body) => body.name + ' in ' + body.sign);
@@ -58,7 +60,7 @@ export function PairStudy({ first, second }: { first: Sky; second: Sky }) {
           </tr>
         </thead>
         <tbody>
-          {planets.map((p, i) => (
+          {a.bodies.map(({ name: p }, i) => (
             <tr key={p}>
               <th scope="row">{p}</th>
               <td>{overlay(a, b, i)}</td>

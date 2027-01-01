@@ -1,3 +1,4 @@
+import { useChartDisplay } from '../charts/names';
 import { OverviewReport, HouseReport, SpecialReport, SahamReport } from './DetailReports';
 import { YogaDivision } from '../reading/YogaDivision';
 import { BinaryChoice } from '../../components/BinaryChoice';
@@ -7,7 +8,8 @@ import { dateISO } from '../../astrology/calendar';
 import { options } from '../../astrology/divisions';
 import { useViewOption } from '../../app/chartReload';
 import { sections, presets } from './presets';
-import { planets, position, sky, type Sky } from '../../astrology/sky';
+import { chartBodies } from '../../astrology/chart';
+import { displayPositions, position, sky, type Sky } from '../../astrology/sky';
 import { localDate } from '../../locations/places';
 import { resolveWall } from '../../locations/time';
 import { type Birth, describeBirth } from '../birth/birth';
@@ -63,6 +65,8 @@ export function Reports({
   const transit = Number.isFinite(at) ? sky(at, data.site, data.settings) : undefined;
   const onePage = preset === 'One-page chart';
   const has = (value: string) => included.includes(value);
+  const { outer } = useChartDisplay();
+  const live = has('Transits') && transit && displayPositions(transit, outer);
   const valid =
     included.length > 0 &&
     (!has('Matching') || !!second) &&
@@ -94,11 +98,15 @@ export function Reports({
     Strengths: <StrengthReport data={data} />,
     'Yogas and Doshas': <YogaReport data={data} division={yogaDivision} />,
     Dashas: <PeriodReport data={data} />,
-    Transits: transit && (
+    Transits: live && (
       <Grid
         title={'Transits · ' + date + ' · local noon'}
         headers={['Planet', 'Natal', 'Transit']}
-        rows={planets.map((p, i) => [p, position(data.longitudes[i]), position(transit.longitudes[i])])}
+        rows={live.longitudes.map((v, i) => [
+          chartBodies[i].name,
+          position(displayPositions(data, outer).longitudes[i]),
+          position(v),
+        ])}
       />
     ),
     Matching: second && <MatchingReport first={swap ? second : data} second={swap ? data : second} />,

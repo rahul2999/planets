@@ -1,3 +1,4 @@
+import { useChartDisplay } from '../charts/names';
 import { PeriodTable } from '../timing/PeriodTable';
 import { Matching } from './Matching';
 import { ComparisonCharts } from './ComparisonCharts';
@@ -11,14 +12,15 @@ import { comparisonTime, selectedBirth, type HomePair, type ChartChoice } from '
 import { combinations } from '../../astrology/analysis';
 import { taraBala } from '../../astrology/indicators';
 import { signs } from '../../astrology/chart';
-import { lords, mansion, planets, sky, type Sky } from '../../astrology/sky';
+import { displayPositions, lords, mansion, planets, sky, type Sky } from '../../astrology/sky';
 import { dasha } from '../../astrology/timing';
 import { chartFor } from '../../astrology/varga';
 
 const Reports = lazy(() => import('../reports/Reports').then((m) => ({ default: m.Reports })));
-function profile(data: Sky) {
-  const d1 = chartFor(data, 'D1');
-  const d9 = chartFor(data, 'D9');
+function profile(data: Sky, outer: boolean) {
+  const points = displayPositions(data, outer);
+  const d1 = chartFor(points, 'D1');
+  const d9 = chartFor(points, 'D9');
   const star = mansion(data.longitudes[1]);
   const seventh = (d1.ascendant + 6) % 12;
   return [
@@ -29,13 +31,14 @@ function profile(data: Sky) {
     ['Seventh lord', planets[lords[seventh]] + ' in H' + d1.bodies[lords[seventh]].house],
     ['Manglik', combinations(data).find(([name]) => name === 'Manglik')?.[1] ? 'Yes' : 'No'],
     ['D9 Lagna', signs[d9.ascendant]],
-    ...planets.map((name, i) => [name + ' · D1 / D9', d1.bodies[i].sign + ' / ' + d9.bodies[i].sign]),
+    ...d1.bodies.map(({ name }, i) => [name + ' · D1 / D9', d1.bodies[i].sign + ' / ' + d9.bodies[i].sign]),
   ];
 }
 
 function Pair({ first, second }: { first: Sky; second: Sky }) {
-  const a = profile(first);
-  const b = profile(second);
+  const { outer } = useChartDisplay();
+  const a = profile(first, outer);
+  const b = profile(second, outer);
   const periods = (s: Sky) => dasha(s.at, s.longitudes[1], s.settings.year);
   const endOfWindow = Math.min(
     ...[first, second].map((s) => s.at + 120 * (s.settings.year ?? 365.25) * 86400000),

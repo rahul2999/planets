@@ -2,12 +2,13 @@ import { PeriodTable } from '../timing/PeriodTable';
 import { yogaSky } from '../../astrology/yogas/division';
 import { combinations } from '../../astrology/analysis';
 import { ReadingNote, RuleMeaning } from '../reading/RuleMeaning';
-import { useNames } from '../charts/names';
+import { chartBodies } from '../../astrology/chart';
+import { useNames, useChartDisplay } from '../charts/names';
 import { calendar, limbs } from '../../astrology/calendar';
 import type { Division } from '../../astrology/divisions';
 import { matching } from '../../astrology/matching';
 import { chartHouses } from '../../astrology/houses';
-import { mansion, planets, position, type Sky } from '../../astrology/sky';
+import { displayPositions, mansion, planets, position, type Sky } from '../../astrology/sky';
 import { shadbala } from '../../astrology/strength';
 import { dasha } from '../../astrology/timing';
 import { chartFor, chartNakshatras } from '../../astrology/varga';
@@ -46,8 +47,9 @@ export function Grid({ title, headers, rows }: { title: string; headers: string[
 }
 export function Diagram({ data, id, style }: { data: Sky; id: Division; style: Style }) {
   const labels = useNames();
-  const chart = chartFor(data, id);
-  const stars = chartNakshatras(data, id);
+  const points = displayPositions(data, useChartDisplay().outer);
+  const chart = chartFor(points, id);
+  const stars = chartNakshatras(points, id);
   const props = { ...chart, selected: chart.bodies[0], onSelect: () => {} };
   return (
     <figure>
@@ -83,13 +85,14 @@ export function Diagram({ data, id, style }: { data: Sky; id: Division; style: S
   );
 }
 export function PositionsReport({ data }: { data: Sky }) {
-  const h = chartHouses(data);
+  const points = displayPositions(data, useChartDisplay().outer);
+  const h = chartHouses(data, points.longitudes);
   return (
     <Grid
       title="Planetary positions"
       headers={['Planet', 'Longitude', 'House', 'Nakshatra', 'Pada', 'Lord']}
-      rows={data.longitudes.map((v, i) => [
-        planets[i] + (data.speed[i] < 0 ? ' ℞' : ''),
+      rows={points.longitudes.map((v, i) => [
+        chartBodies[i].name + (points.speed[i] < 0 ? ' ℞' : ''),
         position(v),
         String(h.find((x) => x.occupants.includes(i))?.number ?? '—'),
         mansion(v).name,
