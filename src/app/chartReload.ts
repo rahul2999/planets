@@ -164,7 +164,7 @@ function restoreView(input: ReadingView): ReadingView {
       typeof input.transitOrigin === 'number' &&
       Number.isInteger(input.transitOrigin) &&
       input.transitOrigin >= 0 &&
-      input.transitOrigin <= 8
+      input.transitOrigin < chartBodies.length
         ? input.transitOrigin
         : -1,
     profileHouse:

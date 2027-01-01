@@ -6,7 +6,7 @@ import { TimeSteps } from '../../components/TimeSteps';
 import { localClock, type LocalClock } from '../../locations/step';
 import { resolveWall, utcLabel } from '../../locations/time';
 import { chartFor } from '../../astrology/varga';
-import { position, planets, nakshatraLabel, type Sky } from '../../astrology/sky';
+import { position, nakshatraLabel, type ChartPositions } from '../../astrology/sky';
 import { signOf, house } from '../../astrology/placements';
 import { signs } from '../../astrology/chart';
 import { readFrom } from '../charts/reference';
@@ -105,13 +105,14 @@ export function QuickTransit({
   label = 'Transit chart',
   initial = 1,
 }: {
-  live: Sky;
+  live: ChartPositions;
   reference?: number;
   houses?: readonly [TransitBase, (base: TransitBase) => void];
   label?: string;
   initial?: number;
 }) {
-  const [selected, select] = useState(initial);
+  const [requested, select] = useState(initial);
+  const selected = requested < live.longitudes.length ? requested : 1;
   const base = houses?.[0] ?? 'Transit Lagna';
   const sky = chartFor(live, 'D1');
   const first =
@@ -179,8 +180,7 @@ export function QuickTransit({
         />
         <figcaption>
           <strong>
-            {planets[selected]} {live.speed[selected] < 0 ? '℞' : ''} · {position(live.longitudes[selected])}{' '}
-            · H{body.house}
+            {body.name} {body.retrograde ? '℞' : ''} · {position(live.longitudes[selected])} · H{body.house}
           </strong>
           <small>{star}</small>
           <small>
