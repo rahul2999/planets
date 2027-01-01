@@ -1,12 +1,23 @@
 # Research tab roadmap
 
-**Proposal for review** · All phases are pending. Implementation and catalogue work start after review. These are work stages, not separate releases.
+**Proposal for review** · All phases are pending. Implementation and catalogue work start after review. Each phase can span several small pull requests within the same release.
 
 [Main roadmap](feature-roadmap.md) · [Current comparison and research behaviour](design.md#comparison-overlay-and-research) · [Privacy](../SECURITY.md)
 
+## Review at a glance
+
+| Phase | What becomes possible |
+| --- | --- |
+| [1 · Navigation](#phase-1-move-comparison-and-existing-research) | Choose a pair on Home, read it in Charts and search existing records in Research |
+| [2 · Evidence](#phase-2-establish-the-public-catalogue-rules) | Decide which public birth details are suitable to publish |
+| [3 · People](#phase-3-build-the-catalogue-and-people-search) | Look up a person and inspect the evidence behind their chart |
+| [4 · Matches](#phase-4-find-shared-placements-and-combinations) | Find people who share a selected placement or a set of conditions |
+| [5 · Patterns](#phase-5-explore-patterns-across-groups) | Compare frequencies and see who was counted |
+| [6 · Saved studies](#phase-6-save-studies-and-grow-the-collection) | Repeat a study and track changes as coverage grows |
+
 ## What people should be able to do
 
-- Find a public figure by name, inspect the evidence behind the birth details and open the chart in Planets.
+- Find a celebrity or other public figure by name, inspect the evidence behind the birth details and open the chart in Planets.
 - Ask “Who else has my Moon Nakshatra?” or “Who shares this combination of placements?” without uploading a chart.
 - Compare how often a pattern occurs in two groups, see who was counted and inspect the exceptions.
 - Pick two people on Home and see both charts and the existing comparison analysis inside Charts.
@@ -27,9 +38,9 @@ Keep Planets free, mobile-first and browser-based on GitHub Pages. Use local cal
 
 Home is the only place to start a comparison. In Research, **Add to pair** fills A or B. Once both are selected, **Review pair** focuses the Home widget. If both slots already contain people, ask which to replace. Never discard the open chart or an unfinished Home form.
 
-## Phase 1 · Move comparison and existing research
+## Phase 1. Move comparison and existing research
 
-**Goal** Make the new navigation usable before any public birth data ships.
+**Goal** Make the new navigation usable before any public birth data ships. Work on matching and patterns can use Practice while the public catalogue is under review.
 
 - [ ] Move the existing comparison view under Charts. Keep side-by-side charts, enlargement, overlay, reference changes, division switching, swap, matching, connection analysis, reports and print.
 - [ ] Keep the first chart’s calculation settings for both people and show that choice. Swapping recalculates both. Changing the displayed division keeps matching on D1.
@@ -39,7 +50,7 @@ Home is the only place to start a comparison. In Research, **Add to pair** fills
 
 **Ready when** A phone user can open a chart, choose a second person on Home, inspect and refresh the pair in Charts, then return to the original reading. Existing Saved and Practice searches still give the same results.
 
-## Phase 2 · Establish the public catalogue rules
+## Phase 2. Establish the public catalogue rules
 
 **Goal** Agree on the evidence needed for one person before importing many.
 
@@ -57,9 +68,9 @@ Home is the only place to start a comparison. In Research, **Add to pair** fills
 
 One person can have several claims. Keep conflicting times separate and never average them. Distinguish **documented**, **reported**, **disputed** and **unknown** from the precision of the clock reading. A time given to the minute can still be disputed.
 
-**Ready when** A reviewer can trace a fictional record from evidence to chart, reject an unlicensed record, reconcile duplicate names, mark an unresolved conflict and withdraw a record without reusing its ID.
+**Ready when** A reviewer can trace a fictional record from mock evidence to chart, reject an unlicensed record, reconcile duplicate names, mark an unresolved conflict and withdraw a record without reusing its ID.
 
-## Phase 3 · Build the catalogue and People search
+## Phase 3. Build the catalogue and People search
 
 **Goal** Find a public figure and see how reliable each placement is.
 
@@ -83,7 +94,7 @@ Evaluate each requested fact independently. A stable Moon Nakshatra can have an 
 
 **Ready when** A fictional pair of namesakes opens correctly, a repeated clock hour prompts review, and a Moon crossing during an unknown birth day produces no definite Moon-star match. A failed dataset download leaves Home, Charts and Saved usable.
 
-## Phase 4 · Find shared placements and combinations
+## Phase 4. Find shared placements and combinations
 
 **Goal** Answer “Who else has this?” with a list the user can verify.
 
@@ -106,8 +117,53 @@ Evaluate each requested fact independently. A stable Moon Nakshatra can have an 
 
 ### Consistent comparisons
 
-Keep the existing individual settings when browsing saved charts. For a group study, display one shared calculation profile. Propose Lahiri, mean nodes, D1 whole signs from birth Lagna and the equal 27-star grid as the starting point. Include the chosen division method and Karaka scheme. Recalculate or invalidate cached results when the settings, engine version, claim or catalogue change. Never change a saved chart’s settings to run a study.
+Keep the existing individual settings when browsing saved charts. For a group study, display one shared calculation profile. Start with Lahiri, mean nodes, D1 whole signs from birth Lagna and the equal 27-star grid. Include the chosen division method and Karaka scheme. Recalculate or invalidate cached results when the settings, engine version, claim or catalogue change. Never change a saved chart’s settings to run a study.
 
-For **All**, one definite failure rules out the match. For **Any**, one definite success establishes it. Otherwise a missing fact that could change the answer makes the result uncertain. Evaluate linked conditions together over each possible birth interval. Two placements that occur at incompatible times cannot make a confirmed pair.
+For **All**, one definite failure rules out the match. For **Any**, one definite success establishes it. Otherwise a missing fact that could change the answer makes the result uncertain. Evaluate linked conditions together over each possible birth interval. Two placements that occur at incompatible times cannot make a confirmed match.
 
 **Ready when** The result list agrees with a hand-checked fictional set covering repeated names, shared stars, different Padas, node settings, mixed divisions and unknown times. Opening a match reproduces its evidence under the study profile.
+
+## Phase 5. Explore patterns across groups
+
+**Goal** Start with a question, see how often it occurs and inspect the underlying charts.
+
+- [ ] **Nakshatra explorer.** Pick a planet or Lagna. Show all 27 stars with counts and percentages, including zeroes. Tap a star to see Padas and matching people. Switch the same group from Moon to another planet without losing filters.
+- [ ] **Placement explorer.** Compare signs, houses, conjunctions, aspects and combinations. Offer a planet-by-star grid on wide screens and a ranked list with the same values on phones.
+- [ ] **Compare groups.** Define group A and a reference group B by field, era, region or saved collection. Default B to the other eligible people in the same catalogue. Disclose overlapping members, repeated claims and exclusions. Offer a same-era comparison for slow planets.
+- [ ] **Find combinations.** Start with a chosen placement and rank additional conditions by co-occurrence count. Show the base frequency as well as the frequency within the selected group. Let users inspect matches and counterexamples. Keep exploratory suggestions separate from user-defined tests.
+- [ ] **Explain the result.** Display matches, eligible people, the full group size, exclusions by reason, percentage and percentage-point difference. Count each person once per condition. For “any planet”, distinguish people from placement occurrences. When no one qualifies, show “No eligible charts”.
+- [ ] Show small-sample warnings, missing-time rates, uneven coverage and selection bias. Label patterns as descriptions of this collection. Avoid claims that a placement causes fame, predicts success or represents the general population.
+
+### Worked example · fictional counts
+
+A visitor selects **Moon in Swati**, filters group A to performers and compares it with the rest of the same catalogue.
+
+| Group | People | Uncertain or unavailable | Eligible | Matches | Share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Performers | 50 | 10 | 40 | 6 | 15% |
+| Other people | 100 | 20 | 80 | 8 | 10% |
+
+The observed difference is **5 percentage points**. Opening 6 shows the six matches. Opening 10 in the exclusions column explains why those people could not be counted. Adding a Pada condition may change both denominators. Recompute both groups before displaying a new comparison.
+
+**Ready when** Each number can be traced to the underlying list. Tests cover duplicate claims, a person with several matching planets, a zero denominator, a tied ranking and overlapping groups.
+
+## Phase 6. Save studies and grow the collection
+
+**Goal** Let visitors repeat a search as the catalogue changes and see why the results differ.
+
+- [ ] Save a named study locally with its filters, group definitions, calculation profile, catalogue revision and engine version. Reopen it after refresh and flag changes to the underlying data. Keep private studies in memory only.
+- [ ] Export an aggregate CSV or a portable study definition in JSON. Preview the contents and omit birth records, personal chart identifiers, notes and exact private placements by default. If a reference chart is needed, ask the recipient to select it locally.
+- [ ] Publish a coverage summary by field, region, era and birth-time quality. Grow in reviewed batches, starting with a proposed 100-person milestone after the pilot. Prioritise reliable evidence and gaps in coverage over a fixed headcount.
+- [ ] Track additions, corrections, disputes and withdrawals by revision. Invalidate stale indexes and handle missing catalogue entries gracefully. Explain that downloaded copies are outside the app’s control.
+- [ ] Measure the initial download, memory and query time on a mid-range phone before each expansion. Defer catalogue work until Research or the public picker opens. Allow cancellation, show progress and recover from missing or incompatible files.
+
+**Ready when** Reopening a study on the same data reproduces its counts. A changed revision is visible, a withdrawn person no longer appears, and opening Home alone downloads no catalogue.
+
+## Delivery and review
+
+- [ ] **First build after review** Move the navigation and comparison flow using existing charts. Verify the old link, editing, deletion, reload, hidden details and private sessions.
+- [ ] **First data milestone** Prove the evidence model and uncertainty rules with fictional records. Review redistribution terms and the public-data policy before publishing a pilot.
+- [ ] **First research milestone** Deliver name lookup, a Moon-star search and a two-condition search with inspectable results. Then expand to group comparisons and saved studies.
+- [ ] Use focused branches, small commits and squash-merged pull requests. Include the relevant local checks, keyboard navigation, screen-reader labels and phone layouts at 320 and 390 pixels. Check desktop at 1280 pixels. Keep CI off and publish app changes manually from merged main.
+
+**Decisions for review** The proposal uses a shared Home picker, starts with 25 historical figures, excludes uncertain matches from default counts and uses one common profile for group studies. The pilot size and coverage targets can change after reviewing the sources.
