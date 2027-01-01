@@ -57,4 +57,16 @@ export const sample = entries.map(([name, symbol, sign, degree, minute, prompt])
   ...locate((sign * 30 + degree) * 60 + minute, rising),
 }));
 
-export type Placement = Omit<(typeof sample)[number], 'prompt'> & { prompt: string; retrograde?: boolean };
+export const chartBodies = [
+  ...sample,
+  { name: 'Uranus', symbol: '♅' },
+  { name: 'Neptune', symbol: '♆' },
+  { name: 'Pluto', symbol: '♇' },
+] as const;
+
+export type Placement = ReturnType<typeof locate> & {
+  name: (typeof chartBodies)[number]['name'];
+  symbol: (typeof chartBodies)[number]['symbol'];
+  prompt: string;
+  retrograde?: boolean;
+};

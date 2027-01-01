@@ -1,5 +1,5 @@
 import { chartHouses } from '../astrology/houses';
-import { mansion, planets, type Sky } from '../astrology/sky';
+import { mansion, planets, type ChartPositions, type Sky } from '../astrology/sky';
 import { chartFor } from '../astrology/varga';
 import type { Period } from '../astrology/timing';
 
@@ -12,17 +12,17 @@ export function saveFile(filename: string, content: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function positionsCSV(data: Sky) {
-  const cusps = chartHouses(data);
+export function positionsCSV(data: Sky, points: ChartPositions = data) {
+  const cusps = chartHouses(data, points.longitudes);
   const header = 'Body,Sign,House,Longitude,Speed,Nakshatra,Pada,Ayanamsa,Nodes';
-  const rows = chartFor(data, 'D1').bodies.map((body, i) => {
-    const star = mansion(data.longitudes[i]);
+  const rows = chartFor(points, 'D1').bodies.map((body, i) => {
+    const star = mansion(points.longitudes[i]);
     return [
       body.name,
       body.sign,
       cusps.find((h) => h.occupants.includes(i))?.number ?? '',
-      data.longitudes[i].toFixed(6),
-      data.speed[i].toFixed(6),
+      points.longitudes[i].toFixed(6),
+      points.speed[i].toFixed(6),
       star.name,
       star.pada,
       data.settings.zodiac,
