@@ -12,6 +12,8 @@ The 0.1 feature groups are available in the prototype. Filled circles mark avail
 
 The current navigation keeps Home, Charts, Compare, Saved and Changelog. The daily Panchang opens from Home. After calculating a chart, use Analysis for strengths and rules, Compare for matching, and Reports for print previews. CI stays off and Pages publication is manual.
 
+**Proposed next steps** · The [Research tab roadmap](research-roadmap.md) covers moving comparison into Charts, finding public figures, matching planetary placements and studying patterns across groups. Implementation awaits review.
+
 ## Product commitments
 
 - **Phones first.** Design each task on a narrow touch screen before adapting it for tablets and desktops. Keep the homepage simple even as analysis tools grow.
