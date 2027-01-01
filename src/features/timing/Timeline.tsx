@@ -1,3 +1,5 @@
+import { useChartDisplay } from '../charts/names';
+import { chartBodies } from '../../astrology/chart';
 import { TransitPoints } from './TransitPoints';
 import { Junctions } from './Junctions';
 import { ButtonRow } from '../../components/ButtonRow';
@@ -9,7 +11,7 @@ import { bindus } from '../../astrology/analysis';
 import { ScrollRegion } from '../../components/ScrollRegion';
 import { TransitFinder } from './TransitFinder';
 import { useRef, useState } from 'react';
-import { day, mansion, planets, position, sky, type Sky } from '../../astrology/sky';
+import { displayPositions, day, mansion, planets, position, sky, type Sky } from '../../astrology/sky';
 import { children, current, dasha } from '../../astrology/timing';
 import { Journal } from './Journal';
 import { useViewOption } from '../../app/chartReload';
@@ -55,8 +57,12 @@ export function Timing({
 
   const matrix = bindus(data);
   const houses = useViewOption('transitBase', 'Transit Lagna');
-  const [origin, setOrigin] = useViewOption('transitOrigin', -1);
-  const reference = origin < 0 ? data.asc : data.longitudes[origin];
+  const { outer } = useChartDisplay();
+  const natal = displayPositions(data, outer);
+  const transit = live && displayPositions(live, outer);
+  const [requested, setOrigin] = useViewOption('transitOrigin', -1);
+  const origin = requested < natal.longitudes.length ? requested : -1;
+  const reference = origin < 0 ? data.asc : natal.longitudes[origin];
   const saturn =
     live && (Math.floor(live.longitudes[6] / 30) - Math.floor(data.longitudes[1] / 30) + 12) % 12;
   const tara = live && taraBala(data.longitudes[1], live.longitudes[1]);
@@ -81,10 +87,10 @@ export function Timing({
           />
         )}
         <TransitControls clock={clock} />
-        {live && (
+        {transit && (
           <QuickTransit
             key={selected?.at ?? 'clock'}
-            live={live}
+            live={transit}
             reference={reference}
             houses={houses}
             initial={selected?.hit?.body ?? (selected ? target?.lord : 1)}
@@ -152,7 +158,7 @@ export function Timing({
           <summary>Period changes · Mahadasha and Antardasha</summary>
           {showChanges && <Junctions birth={data} zone={zone} list={list} at={start} inspect={viewEvent} />}
         </details>
-        {live && (
+        {transit && (
           <details open>
             <summary>Transits compared with birth</summary>
             <p>
@@ -168,7 +174,7 @@ export function Timing({
               Count houses from
               <select value={origin} onChange={(e) => setOrigin(Number(e.target.value))}>
                 <option value="-1">Lagna</option>
-                {planets.map((p, i) => (
+                {chartBodies.slice(0, natal.longitudes.length).map(({ name: p }, i) => (
                   <option key={p} value={i}>
                     {p}
                   </option>
@@ -188,14 +194,14 @@ export function Timing({
                   </tr>
                 </thead>
                 <tbody>
-                  {live.longitudes.map((v, i) => (
-                    <tr key={planets[i]}>
+                  {transit.longitudes.map((v, i) => (
+                    <tr key={chartBodies[i].name}>
                       <th scope="row">
-                        {planets[i]} {live.speed[i] < 0 && '℞'}
+                        {chartBodies[i].name} {transit.speed[i] < 0 && '℞'}
                       </th>
                       <td>{position(v)}</td>
                       <td>{((Math.floor(v / 30) - Math.floor(reference / 30) + 12) % 12) + 1}</td>
-                      <td>{position(data.longitudes[i])}</td>
+                      <td>{position(natal.longitudes[i])}</td>
                       <td>
                         {mansion(v).name} · {mansion(v).pada}
                       </td>

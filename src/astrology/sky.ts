@@ -142,12 +142,7 @@ function vector(body: Body, time: AstroTime, s: Settings) {
   }
   return v;
 }
-export function outerPositions(s: Sky) {
-  return [Body.Uranus, Body.Neptune, Body.Pluto].map((body) => [
-    body,
-    position(norm(Ecliptic(vector(body, new AstroTime(new Date(s.at)), s.settings)).elon - s.offset)),
-  ]);
-}
+const outerBodies = [Body.Uranus, Body.Neptune, Body.Pluto];
 export const defaults: Settings = { zodiac: 'Lahiri', trueNode: false };
 
 // Exact 13°20′ boundaries can round to just below an integer after conversion.
@@ -254,13 +249,7 @@ export function sky(ms: number, site: Place, settings = defaults) {
   const after = coordinates(ms + day / 48, settings).longitudes;
   const before = coordinates(ms - day / 48, settings).longitudes;
   const speed = after.map((n, i) => difference(n, before[i]) * 24);
-  const declination = longitudes.map((n, i) => {
-    const b = latitudes[i] * rad;
-    const e = tilt.tobl * rad;
-    return (
-      Math.asin(Math.sin(b) * Math.cos(e) + Math.cos(b) * Math.sin(e) * Math.sin((n + offset) * rad)) / rad
-    );
-  });
+  const declination = longitudes.map((n, i) => declinationAt(n + offset, latitudes[i], tilt.tobl));
   return {
     at: ms,
     site,
@@ -276,10 +265,16 @@ export function sky(ms: number, site: Place, settings = defaults) {
 
 export type Sky = ReturnType<typeof sky>;
 
-export function spatial(s: Sky) {
+function declinationAt(longitude: number, latitude: number, obliquity: number) {
+  const b = latitude * rad;
+  const e = obliquity * rad;
+  return Math.asin(Math.sin(b) * Math.cos(e) + Math.cos(b) * Math.sin(e) * Math.sin(longitude * rad)) / rad;
+}
+
+export function spatial(s: Sky, targets = [...bodies, ...outerBodies]) {
   const sample = (at: number) => {
     const f = frame(at, s.settings);
-    return [...bodies, Body.Uranus, Body.Neptune, Body.Pluto].map((body) => {
+    return targets.map((body) => {
       const v = vector(body, f.time, s.settings),
         e = Ecliptic(v);
       return { body, longitude: norm(e.elon - f.offset), latitude: e.elat, au: v.Length() };
@@ -295,6 +290,31 @@ export function spatial(s: Sky) {
     auRate: (b[i].au - a[i].au) * 144,
   }));
 }
+// This view deliberately lacks the site, time and settings required by Sky.
+// Never append display-only bodies to the inputs of traditional calculations.
+export type ChartPositions = Pick<Sky, 'asc' | 'longitudes' | 'latitudes' | 'speed' | 'declination'>;
+const extended = new WeakMap<Sky, ChartPositions>();
+
+export function displayPositions(s: Sky, outer: boolean): ChartPositions {
+  if (!outer) return s;
+  const cached = extended.get(s);
+  if (cached) return cached;
+  const extra = spatial(s, outerBodies);
+  const tilt = e_tilt(new AstroTime(new Date(s.at))).tobl;
+  const result = {
+    asc: s.asc,
+    longitudes: [...s.longitudes, ...extra.map((p) => p.longitude)],
+    latitudes: [...s.latitudes, ...extra.map((p) => p.latitude)],
+    speed: [...s.speed, ...extra.map((p) => p.longitudeRate)],
+    declination: [
+      ...s.declination,
+      ...extra.map((p) => declinationAt(p.longitude + s.offset, p.latitude, tilt)),
+    ],
+  };
+  extended.set(s, result);
+  return result;
+}
+
 // Used by the transit search to refine a boundary for just one body.
 export function longitudeAt(ms: number, index: number, settings: Settings) {
   const f = frame(ms, settings);

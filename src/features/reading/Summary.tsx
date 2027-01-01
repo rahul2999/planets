@@ -1,3 +1,4 @@
+import { useChartDisplay } from '../charts/names';
 import { ChevronRight } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
 import { bindus, combinations, conditions, dignity, house, relative, signOf } from '../../astrology/analysis';
@@ -7,7 +8,7 @@ import { arudhas, karakas } from '../../astrology/indicators';
 import { useViewOption } from '../../app/chartReload';
 import { yogaSky } from '../../astrology/yogas/division';
 import { groupOf } from '../../astrology/rules';
-import { lords, mansion, planets, sky, type Sky } from '../../astrology/sky';
+import { displayPositions, lords, mansion, planets, sky, type Sky } from '../../astrology/sky';
 import { children, current, dasha } from '../../astrology/timing';
 import { shadbala } from '../../astrology/strength';
 import { chartFor } from '../../astrology/varga';
@@ -61,8 +62,10 @@ export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
   const cal = useMemo(() => calendar(s.at, s.site, s.settings), [s]);
   const scores = useMemo(() => shadbala(s)?.sort((a, b) => b.total / b.minimum - a.total / a.minimum), [s]);
   const bav = bindus(s).sort((a, b) => b.total - a.total);
+  const points = chartFor(displayPositions(s, useChartDisplay().outer), 'D1');
+  const inSign = (sign: number) => points.bodies.filter((b) => b.index === sign).map((b) => b.name);
   const same = signs.flatMap((name, j) => {
-    const bodies = planets.filter((_, i) => natal[i] === j);
+    const bodies = inSign(j);
     return bodies.length > 1 ? [bodies.join(' + ') + ' in ' + name] : [];
   });
   const ruled = planets.slice(0, 7).flatMap((n, i) => {
@@ -197,7 +200,7 @@ export function Summary({ data: s, go }: { data: Sky; go: Navigate }) {
             </span>
             {signs.map((_, j) => {
               const sign = (asc + j) % 12;
-              const occupants = planets.filter((_, i) => natal[i] === sign);
+              const occupants = inSign(sign);
               const aspects = r.filter((v) => v.aspects.includes(j + 1)).map((x) => x.name);
               return (
                 <span key={sign}>

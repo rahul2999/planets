@@ -112,6 +112,6 @@ export function houses(
   });
 }
 
-export function chartHouses(s: Sky) {
-  return houses(s, s.settings.houses, s.settings.anchor, s.settings.reference);
+export function chartHouses(s: Sky, longitudes = s.longitudes) {
+  return houses({ ...s, longitudes }, s.settings.houses, s.settings.anchor, s.settings.reference);
 }

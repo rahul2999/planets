@@ -162,6 +162,10 @@ export function Display({
           value={draft.theme}
           set={(theme) => edit({ ...draft, theme })}
         />
+        <BinaryChoice value={draft.outer} set={(outer) => edit({ ...draft, outer })}>
+          Outer planets
+        </BinaryChoice>
+        <p>Show Uranus, Neptune and Pluto in charts and positions. Traditional calculations stay the same.</p>
         <label>
           Chart names
           <select

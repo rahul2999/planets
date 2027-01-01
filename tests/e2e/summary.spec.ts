@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { button, start, fits, option } from './setup';
+import { button, radio, start, fits, option } from './setup';
 test.use({ timezoneId: 'Asia/Kolkata' });
 test.beforeEach(start);
 test.beforeEach(async ({ page }) => {
@@ -219,7 +219,7 @@ test('each chart keeps its own Nakshatras when the reference, style or visible r
   await expect(pair).toContainText('Ardra');
   await expect(pair).toContainText('Swati');
   await expect(page.getByTitle('Open D9 Nakshatras')).toContainText('Revati');
-  await expect(d1.locator('.positions .planet-star')).toHaveCount(9);
+  await expect(d1.locator('.positions .planet-star')).toHaveCount(12);
   await expect(d1.locator('button.Moon')).toContainText('Swati');
   await expect(d1.locator('button.Moon')).toContainText('Pada 4 · Rahu');
   await expect(d9.locator('button.Moon')).toContainText('Revati');
@@ -238,7 +238,40 @@ test('each chart keeps its own Nakshatras when the reference, style or visible r
   await fits(page);
   await button(page, 'Close').tap();
   await button(page, 'Expand D1').tap();
-  await expect(d1.locator('.positions .planet-star')).toHaveCount(9);
+  await expect(d1.locator('.positions .planet-star')).toHaveCount(12);
+  await fits(page);
+});
+
+test('outer planets stay selectable across divisions and can be hidden on this device', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const d1 = page.locator('#view-D1');
+  const d9 = page.locator('#view-D9');
+  for (const name of ['Uranus', 'Neptune', 'Pluto']) {
+    await d1.locator('button.' + name).tap();
+    await expect(d9.locator('.reading')).toContainText(name);
+    await expect(d1.locator('.reading')).toContainText('Nakshatra');
+    await expect(d1.locator('.marker.' + name)).toHaveClass(/active/);
+  }
+  await page.reload();
+  await expect(d1.locator('button.Pluto')).toHaveAttribute('aria-pressed', 'true');
+  await option(page, 'D1 display options', 'Wheel').tap();
+  await d1.locator('.marker.Neptune .disc').tap();
+  await expect(d9.locator('button.Neptune')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByTitle('Open D1 Nakshatras').tap();
+  await expect(page.getByRole('dialog')).toContainText('Neptune');
+  await button(page, 'Close').tap();
+  await button(page, 'Appearance').click();
+  await radio(page.getByRole('dialog'), 'Outer planets', 'Off').check();
+  await button(page, 'Apply').click();
+  await expect(d1.locator('button.Sun')).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(d1.locator('.positions button')).toHaveCount(9);
+  await button(page, 'Positions').click();
+  const table = page.getByRole('region', { name: 'Planetary details' });
+  await expect(table.locator('tbody tr')).toHaveCount(9);
+  await radio(page, 'Outer planets').check();
+  await expect(table.locator('tbody tr')).toHaveCount(12);
+  await expect(table).toContainText('Pluto');
   await fits(page);
 });
 

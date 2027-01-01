@@ -1,3 +1,20 @@
+// Reserve room for the sign label above the markers. D2 can put all
+// twelve bodies in just two signs, including the small corner triangles.
+export function markerPitch(count: number, triangle: boolean, side: boolean, east: boolean) {
+  const rows = Math.ceil(count / 3);
+  if (east && triangle) {
+    if (count <= 2) return 25;
+    return Math.min(21, Math.floor(48 / rows));
+  }
+  if (triangle) {
+    if (count <= 2) return side ? 28 : 37;
+    const width = side ? 22 : rows === 1 ? 30 : 24;
+    return Math.min(width, Math.floor(54 / rows));
+  }
+  if (count <= 2) return 37;
+  return Math.min(30, Math.floor(69 / rows));
+}
+
 // Cut the circle at its widest gap. Pool overlapping neighbours around their
 // mean angle, leaving the true longitude of each tick untouched.
 export function markerAngles(values: number[]) {

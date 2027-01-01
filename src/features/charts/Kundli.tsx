@@ -1,3 +1,4 @@
+import { markerPitch } from './markers';
 import { fieldPath } from './reference';
 import { useNames } from './names';
 import type { ChartProps } from './Wheel';
@@ -102,7 +103,7 @@ export function Kundli({
           <text x="200" y="179" className="zodiac-large">
             {String.fromCodePoint(9800 + firstHouse)}︎
           </text>
-          <text x="200" y="225" className="asc-label">
+          <text x="200" y="225" className="asc-label" style={east ? { fontSize: '18px' } : undefined}>
             {labels.sign(firstHouse)} {firstHouse === ascendant ? 'Lagna' : 'H1'}
           </text>
         </>
@@ -157,27 +158,14 @@ export function Kundli({
         const columns = Math.min(3, count);
         const side = !south && (x === 36 || x === 364);
         const triangle = side || (!south && (y === 36 || y === 364));
-        const pitch =
-          east && triangle
-            ? count > 2
-              ? 16
-              : 25
-            : count > 6
-              ? triangle
-                ? 18
-                : 23
-              : count > 2
-                ? triangle
-                  ? 21
-                  : 28
-                : side
-                  ? 28
-                  : 37;
-        const top = count > 6 ? -36 : count > 3 ? -24 : -15;
+        const pitch = markerPitch(count, triangle, side, east);
+        const top = count > 6 ? -36 : count > 3 ? -27 : -15;
         const tag =
           east && side
             ? y < 200
-              ? -19
+              ? count > 6
+                ? -25
+                : -19
               : -28
             : y === 36
               ? Math.max(-24, top)
@@ -212,7 +200,15 @@ export function Kundli({
                   <text
                     className={symbols && !names ? 'glyph' : 'abbrev'}
                     y={degrees ? -5 : 0}
-                    transform={names ? 'scale(.56)' : degrees ? 'scale(.78)' : undefined}
+                    transform={
+                      names
+                        ? 'scale(.56)'
+                        : degrees
+                          ? 'scale(.78)'
+                          : !symbols && pitch <= 30 && !labels.native
+                            ? 'scale(1.18)'
+                            : undefined
+                    }
                     textLength={names ? 54 : labels.native && !symbols ? 30 : undefined}
                     lengthAdjust="spacingAndGlyphs"
                   >

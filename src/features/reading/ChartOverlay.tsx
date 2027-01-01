@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useViewOption } from '../../app/chartReload';
 import { type Division, vargas } from '../../astrology/divisions';
 import { overlay } from '../../astrology/overlay';
-import { position, type Sky } from '../../astrology/sky';
+import { displayPositions, position, type Sky } from '../../astrology/sky';
 import { ButtonRow } from '../../components/ButtonRow';
-import { useNames } from '../charts/names';
+import { useNames, useChartDisplay } from '../charts/names';
 
 // South Indian sign positions. Leave the middle four squares for the selected house.
 const slots = [2, 3, 4, 8, 12, 16, 15, 14, 13, 9, 5, 1];
@@ -23,7 +23,14 @@ export function ChartOverlay({
   const [b, setB] = useViewOption('overlaySecond', initial);
   const [reverse, swap] = useViewOption('overlayReverse', false);
   const [selected, pick] = useState<number>();
-  const { cells, origin, left, right } = overlay(first, second, a, b, reverse);
+  const { outer } = useChartDisplay();
+  const { cells, origin, left, right } = overlay(
+    displayPositions(first, outer),
+    displayPositions(second, outer),
+    a,
+    b,
+    reverse,
+  );
   const focus = cells[selected ?? origin];
   const labels = useNames();
   const short = (rows: typeof left) =>

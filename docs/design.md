@@ -236,7 +236,11 @@ The [lunar tests](../tests/unit/astrology/deltaT.test.ts) include two late-centu
 
 True Chitra sets the propagated ecliptic position of Spica opposite Aries, using J2000 ICRS coordinates and linear proper motion without annual aberration. Custom uses the entered J2000 offset plus precession and nutation. [Bhava Chalit](../src/astrology/houses.ts) shows whole signs, equal houses centered on Lagna, or Sripati centers at thirds between angles. Planet tables and CSV follow this choice. Varga diagrams and sign-based rules retain their sign reference.
 
-Dasha years can use 360, 365.2422, 365.25 or 365.25636 days. The Purnimanta dark fortnight takes the month following the next new moon. Stationary means less than 0.01 degree per day in either direction for Mars through Saturn. The optional outer planets are shown separately. Regional Yoga and Dosha definitions differ. The displayed rules cover selected placements and cancellations.
+Dasha years can use 360, 365.2422, 365.25 or 365.25636 days. The Purnimanta dark fortnight takes the month following the next new moon. Stationary means less than 0.01 degree per day in either direction for Mars through Saturn. Regional Yoga and Dosha definitions differ. The displayed rules cover selected placements and cancellations.
+
+[Chart positions](../src/astrology/sky.ts) add Uranus, Neptune and Pluto after Ketu by default. They use the same local vectors, zodiac and observer settings as the motion table, with longitude speed sampled five minutes on each side. A display copy cached per sky keeps these three bodies out of the nine-graha calculation inputs. The chart stack projects their full longitudes into each division. Positions, CSV and the position report use the configured house cusps. Changing the first house on a chart only shifts that diagram and its placement list.
+
+Appearance and Positions share a local visibility setting. It has no effect on traditional rulerships, aspects, Karakas, Yogas, Dashas, matching or strength scores. The dedicated ephemeris keeps its full motion table. Separate model comparisons retain only the bodies supplied by each model.
 
 ## Longer searches and calendar markers
 

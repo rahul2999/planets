@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, type Dispatch, type SetStateAction } from 'react';
+import { chartBodies } from '../astrology/chart';
 import { options, type Division } from '../astrology/divisions';
 import { styles, type Style } from '../features/charts/layout';
 import { sections, presets } from '../features/reports/presets';
@@ -92,7 +93,10 @@ function restoreView(input: ReadingView): ReadingView {
   return {
     destination,
     references,
-    planet: typeof planet === 'number' && Number.isInteger(planet) && planet >= 0 && planet < 9 ? planet : 0,
+    planet:
+      typeof planet === 'number' && Number.isInteger(planet) && planet >= 0 && planet < chartBodies.length
+        ? planet
+        : 0,
     partnerId: typeof input.partnerId === 'string' ? input.partnerId : undefined,
     manual: validBirth(input.manual) ? input.manual : null,
     division: input.division === 'D9' ? 'D9' : 'D1',
@@ -160,7 +164,7 @@ function restoreView(input: ReadingView): ReadingView {
       typeof input.transitOrigin === 'number' &&
       Number.isInteger(input.transitOrigin) &&
       input.transitOrigin >= 0 &&
-      input.transitOrigin <= 8
+      input.transitOrigin < chartBodies.length
         ? input.transitOrigin
         : -1,
     profileHouse:

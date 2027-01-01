@@ -89,7 +89,14 @@ const dictionary = {
 };
 export type Language = keyof typeof dictionary;
 export const languages = Object.keys(dictionary) as Language[];
-export const LanguageContext = createContext<Language>('English');
+export const ChartContext = createContext<{
+  language: Language;
+  outer: boolean;
+  setOuter: (outer: boolean) => void;
+}>({ language: 'English', outer: true, setOuter: () => {} });
+export function useChartDisplay() {
+  return useContext(ChartContext);
+}
 export function labels(language: Language) {
   const [words, titles, lang] = dictionary[language];
   const list = words.split(' '),
@@ -115,5 +122,5 @@ export function labels(language: Language) {
   };
 }
 export function useNames() {
-  return labels(useContext(LanguageContext));
+  return labels(useChartDisplay().language);
 }

@@ -24,6 +24,9 @@ svg text {
 .Saturn { --tint: var(--Saturn); }
 .Rahu { --tint: var(--Rahu); }
 .Ketu { --tint: var(--Ketu); }
+.Uranus { --tint: var(--Uranus); }
+.Neptune { --tint: var(--Neptune); }
+.Pluto { --tint: var(--Pluto); }
 .marker, .line { --tone: var(--tint); }
 .dark :is(.marker, .line) { --tone: color-mix(in srgb, var(--tint), white 50%); }
 .marker { cursor: pointer; fill: var(--tone); }

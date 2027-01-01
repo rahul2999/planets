@@ -155,7 +155,11 @@ test('standalone sky transits and Clear leave saved charts alone', async ({ page
   await dialog.getByLabel('Explore date').fill('2024-02-29');
   await dialog.getByRole('button', { name: 'Previous year' }).click();
   await expect(dialog.getByLabel('Explore date')).toHaveValue('2023-02-28');
-  await expect(dialog.locator('.sky-position')).toHaveCount(9);
+  await expect(dialog.locator('.sky-position')).toHaveCount(12);
+  await dialog.locator('.marker.Uranus').tap();
+  await expect(dialog.locator('figcaption')).toContainText('Uranus');
+  await dialog.getByRole('button', { name: 'Next year' }).click();
+  await expect(dialog.locator('figcaption')).toContainText('Uranus');
   await fits(page);
   await dialog.getByRole('button', { name: 'Close' }).click();
   await expect(date).toHaveValue('1999-03-15');

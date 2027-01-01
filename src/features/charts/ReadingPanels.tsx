@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
-import { planets, position, sky, type Sky } from '../../astrology/sky';
+import { useChartDisplay } from './names';
+import { chartBodies } from '../../astrology/chart';
+import { displayPositions, planets, position, sky, type Sky } from '../../astrology/sky';
 import { current, dasha, children } from '../../astrology/timing';
 import { shadbala } from '../../astrology/strength';
 import { BirthPanchang } from './BirthSummary';
@@ -40,6 +42,9 @@ export function ReadingPanels({
   const live = included.includes('Transits');
   const strength = included.includes('Strengths');
   const now = useMemo(() => (live ? sky(Date.now(), data.site, data.settings) : undefined), [data, live]);
+  const { outer } = useChartDisplay();
+  const birth = displayPositions(data, outer);
+  const currentSky = now && displayPositions(now, outer);
   const rows = useMemo(() => (strength ? shadbala(data) : undefined), [data, strength]);
   return (
     <>
@@ -66,17 +71,17 @@ export function ReadingPanels({
               )}
             </details>
           );
-        const transit = p === 'Transits' && now;
+        const transit = p === 'Transits' && currentSky;
         return (
           <details className="panel report" key={p}>
             <summary>
-              {p} · {planets[selected]} · {position((transit || data).longitudes[selected])}
+              {p} · {chartBodies[selected].name} · {position((transit || birth).longitudes[selected])}
             </summary>
-            {transit && <p>Birth → {new Date(transit.at).toLocaleString()}</p>}
+            {transit && now && <p>Birth → {new Date(now.at).toLocaleString()}</p>}
             <dl>
-              {data.longitudes.map((angle, i) => (
-                <div key={planets[i]}>
-                  <dt>{planets[i]}</dt>
+              {birth.longitudes.map((angle, i) => (
+                <div key={chartBodies[i].name}>
+                  <dt>{chartBodies[i].name}</dt>
                   <dd>
                     {position(angle)}
                     {transit ? ' → ' + position(transit.longitudes[i]) : ''}

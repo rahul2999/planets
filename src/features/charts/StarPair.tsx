@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Modal } from '../../components/Modal';
 import { Grid } from '../reports/ReportSections';
 import { latta, starAspects } from '../../astrology/points';
+import { chartBodies } from '../../astrology/chart';
 import { cycle, planets, stars as namesOfStars } from '../../astrology/sky';
 import { useNames } from './names';
 import type { chartNakshatras } from '../../astrology/varga';
@@ -12,6 +13,7 @@ type Stars = ReturnType<typeof chartNakshatras>;
 export function StarPair({ stars, division }: { stars: Stars; division: Division }) {
   const names = useNames();
   const [open, show] = useState(false);
+  const grahas = stars.bodies.slice(0, planets.length);
   const points = [
     [division === 'Sun' ? 'Surya Lagna' : 'Lagna', stars.lagna],
     ['Moon', stars.bodies[1]],
@@ -49,7 +51,7 @@ export function StarPair({ stars, division }: { stars: Stars; division: Division
             title="Nakshatra map"
             headers={['Nakshatra', 'Occupants', 'Lord', 'Aspected by', 'Latta from']}
             rows={namesOfStars.map((name, index) => {
-              const planet = (i: number) => names.planet(planets[i]);
+              const planet = (i: number) => names.planet(chartBodies[i].name);
               const occupants = stars.bodies.flatMap((star, i) =>
                 star.index === index ? [planet(i) + ' ' + star.pada] : [],
               );
@@ -58,11 +60,10 @@ export function StarPair({ stars, division }: { stars: Stars; division: Division
                 name,
                 occupants.join(', ') || '—',
                 planet(cycle[index % 9]),
-                stars.bodies
+                grahas
                   .flatMap((s, i) => (starAspects(s.index, i).includes(name) ? [planet(i)] : []))
                   .join(', ') || '—',
-                stars.bodies.flatMap((s, i) => (latta(s.index, i) === name ? [planet(i)] : [])).join(', ') ||
-                  '—',
+                grahas.flatMap((s, i) => (latta(s.index, i) === name ? [planet(i)] : [])).join(', ') || '—',
               ];
             })}
           />

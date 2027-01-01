@@ -1,13 +1,21 @@
+import { useChartDisplay } from '../charts/names';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { chartHouses } from '../../astrology/houses';
-import { outerPositions } from '../../astrology/sky';
 import { ScrollRegion } from '../../components/ScrollRegion';
-import { horizon } from '../../astrology/sky';
 import { useState } from 'react';
-import { signs } from '../../astrology/chart';
+import { signs, chartBodies } from '../../astrology/chart';
 import { options, divisions } from '../../astrology/divisions';
 import { karakas } from '../../astrology/indicators';
-import { lords, mansion, norm, planets, position, type Sky } from '../../astrology/sky';
+import {
+  horizon,
+  displayPositions,
+  lords,
+  mansion,
+  norm,
+  planets,
+  position,
+  type Sky,
+} from '../../astrology/sky';
 import { chartFor, divide, methods } from '../../astrology/varga';
 import { conditions, dignity } from '../../astrology/analysis';
 import { positionsCSV, saveFile } from '../../downloads/reports';
@@ -17,9 +25,10 @@ const sanskrit = ['Surya', 'Chandra', 'Mangala', 'Budha', 'Guru', 'Shukra', 'Sha
 export function Details({ data, approximate = false }: { data: Sky; approximate?: boolean }) {
   const [sort, setSort] = useState('Planet');
   const [traditional, setTraditional] = useState(false);
-  const cusps = chartHouses(data);
   const [houseNumber, focus] = useState(1);
-  const [outer, show] = useState(false);
+  const { outer, setOuter } = useChartDisplay();
+  const points = displayPositions(data, outer);
+  const cusps = chartHouses(data, points.longitudes);
   const [columns, columnsOpen] = useState(true);
   const selected = cusps[houseNumber - 1];
   const nearby = [-1, 1].map(
@@ -27,9 +36,9 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
   );
   const relations = conditions(data);
   const roles = karakas(data);
-  const names = traditional ? sanskrit : planets;
-  const rows = chartFor(data, 'D1').bodies.map((body, i) => {
-    const v = data.longitudes[i];
+  const names = points.longitudes.map((_, i) => (traditional && sanskrit[i]) || chartBodies[i].name);
+  const rows = chartFor(points, 'D1').bodies.map((body, i) => {
+    const v = points.longitudes[i];
     const bhava = cusps.find((h) => h.occupants.includes(i))?.number;
     return { body, bhava, i, v, star: mansion(v), k: roles.find((row) => row.i === i) };
   });
@@ -46,7 +55,7 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
           <button
             type="button"
             className="text-btn"
-            onClick={() => saveFile('planets.csv', positionsCSV(data), 'text/csv')}
+            onClick={() => saveFile('planets.csv', positionsCSV(data, points), 'text/csv')}
           >
             Export CSV
           </button>
@@ -64,6 +73,9 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
           </BinaryChoice>
           <BinaryChoice value={columns} set={columnsOpen}>
             Coordinates
+          </BinaryChoice>
+          <BinaryChoice value={outer} set={setOuter}>
+            Outer planets
           </BinaryChoice>
         </div>
         <p>
@@ -98,7 +110,7 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
                   <th scope="row">
                     {names[i]}
                     {body.retrograde && ' ℞'}
-                    {i >= 2 && i < 7 && Math.abs(data.speed[i]) < 0.01 && ' · Stationary'}
+                    {i >= 2 && i < 7 && Math.abs(points.speed[i]) < 0.01 && ' · Stationary'}
                   </th>
                   <td>{position(v)}</td>
                   <td>{bhava ?? '—'}</td>
@@ -111,10 +123,10 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
                     {k?.code ?? '—'}
                     {k?.tied && ' · tie'}
                   </td>
-                  <td>{data.speed[i].toFixed(4)}</td>
+                  <td>{points.speed[i].toFixed(4)}</td>
                   <td>{v.toFixed(5)}°</td>
-                  <td>{data.latitudes[i].toFixed(3)}°</td>
-                  <td>{data.declination[i].toFixed(3)}°</td>
+                  <td>{points.latitudes[i].toFixed(3)}°</td>
+                  <td>{points.declination[i].toFixed(3)}°</td>
                   <td>{position(norm(v + data.offset))}</td>
                 </tr>
               ))}
@@ -122,19 +134,6 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
           </table>
         </ScrollRegion>
         <p>℞ means retrograde. Karaka ranks use seven planets. See Analysis for both schemes.</p>
-        <BinaryChoice value={outer} set={show}>
-          Outer planets
-        </BinaryChoice>
-        {outer && (
-          <dl>
-            {outerPositions(data).map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
       </section>
       <section className="panel report">
         <h2 tabIndex={-1} id="houses">
@@ -236,7 +235,7 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
               {options
                 .filter((id) => id.startsWith('D'))
                 .map((id) => {
-                  const chart = chartFor(data, id);
+                  const chart = chartFor(points, id);
                   return (
                     <tr key={id}>
                       <th scope="row" title={divisions[id][0]}>
@@ -251,7 +250,7 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
                       {chart.bodies.map((b, i) => (
                         <td key={b.name}>
                           {b.sign}
-                          <small>{dignity(i, b.index)}</small>
+                          {i < planets.length && <small>{dignity(i, b.index)}</small>}
                         </td>
                       ))}
                     </tr>

@@ -1,6 +1,6 @@
-import { locate, sample, type Placement } from './chart';
+import { locate, chartBodies, type Placement } from './chart';
 import type { Division } from './divisions';
-import { mansion, norm, type Sky } from './sky';
+import { mansion, norm, type ChartPositions } from './sky';
 
 // A computed boundary (e.g. 30 + 30/11) can round just below an integer.
 export function divisionPart(within: number, n: number) {
@@ -50,19 +50,19 @@ export function divide(longitude: number, id: Division): number {
 }
 
 // Use the projected longitudes before the display drops fractions of an arcminute.
-export function chartNakshatras(sky: Sky, id: Division) {
+export function chartNakshatras(sky: ChartPositions, id: Division) {
   const bodies = sky.longitudes.map((x) => mansion(divide(x, id)));
   const lagna = id === 'Moon' ? bodies[1] : id === 'Sun' ? bodies[0] : mansion(divide(sky.asc, id));
   return { lagna, bodies };
 }
 
-export function chartFor(sky: Sky, id: Division) {
+export function chartFor(sky: ChartPositions, id: Division) {
   const ascendant = Math.floor(
     (id === 'Sun' ? sky.longitudes[0] : id === 'Moon' ? sky.longitudes[1] : divide(sky.asc, id)) / 30,
   );
   const bodies: Placement[] = sky.longitudes.map((v, i) => {
     const angle = divide(v, id);
-    const { name, symbol } = sample[i];
+    const { name, symbol } = chartBodies[i];
     return {
       name,
       symbol,
