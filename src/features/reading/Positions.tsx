@@ -1,3 +1,4 @@
+import { useChartDisplay } from '../charts/names';
 import { BinaryChoice } from '../../components/BinaryChoice';
 import { chartHouses } from '../../astrology/houses';
 import { ScrollRegion } from '../../components/ScrollRegion';
@@ -25,7 +26,7 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
   const [sort, setSort] = useState('Planet');
   const [traditional, setTraditional] = useState(false);
   const [houseNumber, focus] = useState(1);
-  const [outer, show] = useState(false);
+  const { outer, setOuter } = useChartDisplay();
   const points = displayPositions(data, outer);
   const cusps = chartHouses(data, points.longitudes);
   const [columns, columnsOpen] = useState(true);
@@ -72,6 +73,9 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
           </BinaryChoice>
           <BinaryChoice value={columns} set={columnsOpen}>
             Coordinates
+          </BinaryChoice>
+          <BinaryChoice value={outer} set={setOuter}>
+            Outer planets
           </BinaryChoice>
         </div>
         <p>
@@ -130,9 +134,6 @@ export function Details({ data, approximate = false }: { data: Sky; approximate?
           </table>
         </ScrollRegion>
         <p>℞ means retrograde. Karaka ranks use seven planets. See Analysis for both schemes.</p>
-        <BinaryChoice value={outer} set={show}>
-          Outer planets
-        </BinaryChoice>
       </section>
       <section className="panel report">
         <h2 tabIndex={-1} id="houses">

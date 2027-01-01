@@ -1,4 +1,4 @@
-import { planets } from '../astrology/sky';
+import { chartBodies } from '../astrology/chart';
 import { languages, type Language } from '../features/charts/names';
 import type { StorageAccess } from './session';
 export const palette = [
@@ -26,7 +26,7 @@ export const palette = [
   'friend-text',
   'enemy',
   'enemy-text',
-  ...planets,
+  ...chartBodies.map((b) => b.name),
 ];
 export const textSize = { min: 50, max: 125, step: 5 };
 export const themes = ['System', 'Light', 'Dark'] as const;
@@ -37,6 +37,7 @@ export type Appearance = {
   tableFont: (typeof tableFonts)[number];
   spacing: (typeof rowSpacings)[number];
   stripes: boolean;
+  outer: boolean;
   scale: number;
   language: Language;
   light: Record<string, string>;
@@ -48,6 +49,7 @@ export const standard: Appearance = {
   tableFont: 'System',
   spacing: 'Standard',
   stripes: false,
+  outer: true,
   scale: 100,
   language: 'English',
   light: {},
@@ -72,6 +74,7 @@ export function loadAppearance(store: StorageAccess): Appearance {
       tableFont: tableFonts.includes(raw.tableFont) ? raw.tableFont : standard.tableFont,
       spacing: rowSpacings.includes(raw.spacing) ? raw.spacing : standard.spacing,
       stripes: raw.stripes === true,
+      outer: raw.outer !== false,
       scale:
         Number.isInteger(raw.scale) && raw.scale >= textSize.min && raw.scale <= textSize.max
           ? raw.scale

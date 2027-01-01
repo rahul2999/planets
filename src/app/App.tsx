@@ -1,7 +1,7 @@
 import { Display } from './Display';
 import { readChartReload, useChartReload, ViewContext, type ReadingView } from './chartReload';
 import { key, loadAppearance, variables, isDark, tableOptions, type Appearance } from './appearance';
-import { LanguageContext } from '../features/charts/names';
+import { ChartContext } from '../features/charts/names';
 import { useSession } from './session';
 import { useEffect, type CSSProperties, useRef, useState, useMemo } from 'react';
 import {
@@ -308,7 +308,13 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
     />
   );
   return (
-    <LanguageContext.Provider value={appearance.language}>
+    <ChartContext.Provider
+      value={{
+        language: appearance.language,
+        outer: appearance.outer,
+        setOuter: (outer) => saveAppearance({ ...appearance, outer }),
+      }}
+    >
       <div
         {...tableOptions(appearance)}
         className={'app' + (dark ? ' dark' : '')}
@@ -612,6 +618,6 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
           />
         )}
       </div>
-    </LanguageContext.Provider>
+    </ChartContext.Provider>
   );
 }

@@ -10,8 +10,8 @@ import { house } from '../../astrology/analysis';
 import { dasha } from '../../astrology/timing';
 import { StarPair } from './StarPair';
 import { chartFor, chartNakshatras, methods } from '../../astrology/varga';
-import { lords, mansion, planets, type Sky } from '../../astrology/sky';
-import { useNames } from './names';
+import { displayPositions, lords, mansion, planets, type Sky } from '../../astrology/sky';
+import { useNames, useChartDisplay } from './names';
 import { Kundli } from './Kundli';
 import { Positions, Wheel } from './Wheel';
 import { styles, type View } from './layout';
@@ -35,15 +35,16 @@ export function ChartCard({
   const labels = useNames();
   const [, divisionForYoga] = useViewOption('yogaDivision', 'D1');
   const [, go] = useViewOption('destination', { tab: 'Charts' });
-  const original = useMemo(() => chartFor(natal, division), [natal, division]);
+  const points = displayPositions(natal, useChartDisplay().outer);
+  const original = useMemo(() => chartFor(points, division), [points, division]);
   const reference = useReference(division, original.ascendant);
   const view = readFrom(original, reference.value);
   const { bodies, ascendant, firstHouse = ascendant } = view;
   const shifted = firstHouse !== ascendant;
   const selected = bodies[selection];
-  const stars = useMemo(() => chartNakshatras(natal, division), [natal, division]);
+  const stars = useMemo(() => chartNakshatras(points, division), [points, division]);
   const star = stars.bodies[selection];
-  const birthStar = mansion(natal.longitudes[selection]);
+  const birthStar = mansion(points.longitudes[selection]);
   const targets = (i: number) =>
     i > 6
       ? []
@@ -183,23 +184,36 @@ export function ChartCard({
                 <p>
                   {division} · {methods[division]}
                 </p>
-                <p>
-                  Rules houses ·{' '}
-                  {lords
-                    .flatMap((lord, i) => (lord === selection ? [house(i, firstHouse)] : []))
-                    .join(', ') || 'None'}{' '}
-                  · Same sign · {names(bodies.filter((b) => b !== selected && b.index === selected.index))}
-                </p>
-                <p>
-                  Aspects houses · {targets(selection).join(', ') || 'None'} · Receives from ·{' '}
-                  {names(bodies.filter((_, i) => targets(i).includes(selected.house)))}
-                </p>
-                <p>
-                  Mahadasha ·{' '}
-                  {periods
-                    .map((p) => new Date(p.start).getUTCFullYear() + '–' + new Date(p.end).getUTCFullYear())
-                    .join(', ')}
-                </p>
+                {selection >= planets.length ? (
+                  <p>
+                    Outer planet · Same sign ·{' '}
+                    {names(bodies.filter((b) => b !== selected && b.index === selected.index))}. This
+                    placement does not rule houses or Vimshottari periods.
+                  </p>
+                ) : (
+                  <>
+                    <p>
+                      Rules houses ·{' '}
+                      {lords
+                        .flatMap((lord, i) => (lord === selection ? [house(i, firstHouse)] : []))
+                        .join(', ') || 'None'}{' '}
+                      · Same sign ·{' '}
+                      {names(bodies.filter((b) => b !== selected && b.index === selected.index))}
+                    </p>
+                    <p>
+                      Aspects houses · {targets(selection).join(', ') || 'None'} · Receives from ·{' '}
+                      {names(bodies.filter((_, i) => targets(i).includes(selected.house)))}
+                    </p>
+                    <p>
+                      Mahadasha ·{' '}
+                      {periods
+                        .map(
+                          (p) => new Date(p.start).getUTCFullYear() + '–' + new Date(p.end).getUTCFullYear(),
+                        )
+                        .join(', ')}
+                    </p>
+                  </>
+                )}
                 {style.includes('Indian') &&
                   (
                     [

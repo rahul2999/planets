@@ -27,6 +27,7 @@ body, h1, h2, h3, p { margin: 0; }
   --sky:#1e354b;--zodiac:#fff4d8;--focus:#f5cf8a;--skyline:#142d43;--daylight:#fff8e7;--day-label:#f0d5a5;--day-hover:#ffe3ac;
   --high:#209874;--low:#d88325;--friend:#d0efd9;--friend-text:#124926;--enemy:#ffe0d4;--enemy-text:#7b2924;
   --Sun:#ad6310;--Moon:#516ca2;--Mars:#ad4d3e;--Mercury:#307165;--Jupiter:#925f1b;--Venus:#a34870;--Saturn:#505981;--Rahu:#306981;--Ketu:#835984;
+  --Uranus:#127477;--Neptune:#355da3;--Pluto:#904467;
 }
 .app {
   background: var(--canvas);
