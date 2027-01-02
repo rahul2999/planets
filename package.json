@@ -8,9 +8,9 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/research.mjs && vite",
     "datasets": "sh scripts/datasets.sh",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && node scripts/research.mjs && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:browser": "playwright test",

@@ -14,7 +14,7 @@
 
 Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts without a working record does the same. The snapshot uses your Panchang city, or an already permitted device location when enabled. London is the fallback. **Refresh sky** takes a new snapshot. Saving freezes that instant. Your birthplace stays separate. The **Chart guide** explains the terminology and controls inside the app.
 
-**Compare two charts.** On Home, choose **First chart** and **Second chart**. Search the saved library or enter either birth without saving it. Choose **Compare charts** to see both diagrams and the analysis. Switch both diagrams between D1 and D9, or tap one to enlarge it. The first chart supplies the calculation settings. Matching always uses the D1 Moon positions. Choose **Use open chart** on Home to include your current reading. The pair opens in **Charts**. **Change pair** returns to Home and **Back to single chart** returns to your previous reading and tab.
+**Compare two charts.** On Home, choose **First chart** and **Second chart**. Choose from Public charts, search the saved library or enter either birth without saving it. Choose **Compare charts** to see both diagrams and the analysis. Switch both diagrams between D1 and D9, or tap one to enlarge it. The first chart supplies the calculation settings. Matching always uses the D1 Moon positions. Choose **Use open chart** on Home to include your current reading. The pair opens in **Charts**. **Change pair** returns to Home and **Back to single chart** returns to your previous reading and tab.
 
 **Historical dates.** Open **Home → Optional details → Julian and historical dates**, or find **Historical chart** in Tools. Explore Gregorian and Julian dates from 5400 BCE to 5400 CE. The historical chart is temporary. Distant positions are estimates, and you choose the time convention yourself.
 
@@ -110,6 +110,8 @@ Use **Transits → Private timeline notes** to record or edit an event. Select i
 
 In **Charts → Overlay**, select a division for each person. Choose **A Lagna** or **B Lagna** to count the houses. Tap a sign to see full planet names, positions, Nakshatras and Padas. **Side by side** returns to the two diagrams.
 
+In **Research → Public charts**, search by name, occupation, birthplace or year. Open **Life dates and sources** to check the evidence. Review status and birth grade are separate. New records wait for review before calculation. Choose **Analyse with ChatGPT** to download the full public files or **Export matches** for a filtered placement study. See the [data guide](docs/research-roadmap.md#public-charts-today) for grading and limitations.
+
 In **Research → My charts**, choose the seven- or eight-body Karaka scheme. Every filter applies to the same planet. Try **Practice**, select Moon and Swati in D1, then switch to D9 and Revati to follow Practice A. Use **Add to pair** on two results and **Review pair** to check both choices on Home, then choose **Compare charts** to open the overlay. The three fictional examples stay separate from saved records.
 
 ## Privacy and portability
@@ -181,4 +183,4 @@ See [Contributing](CONTRIBUTING.md) for the pull request process. Use synthetic 
 
 ## License
 
-Planets is available under the [MIT License](LICENSE) © 2026 Rahul Verma. The [city dataset](CITY_DATA.txt) is attributed to GeoNames contributors under CC BY 4.0. The published site includes third-party notices in `LICENSE.txt`.
+Planets code is available under the [MIT License](LICENSE) © 2026 Rahul Verma. The [public chart collection](public/research/public-charts.json) and its placement exports are separately licensed under CC BY-SA 4.0. Retain the included attribution and licence when sharing. The [city dataset](CITY_DATA.txt) is attributed to GeoNames contributors under CC BY 4.0. The published site includes third-party notices in `LICENSE.txt`.

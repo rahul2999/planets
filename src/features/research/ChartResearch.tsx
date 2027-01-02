@@ -1,3 +1,14 @@
+import {
+  PublicControls,
+  Evidence,
+  useCatalogue,
+  filterPeople,
+  publicFilters,
+  type PublicFilters,
+} from './PublicCharts';
+import { dataset } from './dataset';
+import { saveFile } from '../../downloads/reports';
+import { publicBirth, type Person } from './catalogue';
 import { useEffect, useMemo, useState } from 'react';
 import { karakaRoles } from '../../astrology/indicators';
 import { vargas, type Division } from '../../astrology/divisions';
@@ -9,9 +20,14 @@ import { sameChoice, selectedBirth, type ChartChoice, type HomePair } from '../r
 import type { RecordEntry } from '../library/library';
 import { initialQuery, matchingPlacements, practice, researchSky, type ResearchQuery } from './research';
 
-type Item = { birth: Birth; id?: string };
-export type Study = { source: string; q: ResearchQuery; limit: number };
-export const newStudy: Study = { source: 'My charts', q: initialQuery, limit: 10 };
+type Item = { birth: Birth; id?: string; person?: Person };
+export type Study = { filters: PublicFilters; source: string; q: ResearchQuery; limit: number };
+export const newStudy: Study = {
+  filters: publicFilters,
+  source: 'Public charts',
+  q: initialQuery,
+  limit: 10,
+};
 export type ResearchActions = {
   pair: HomePair;
   update: (pair: HomePair, division: Division) => void;
@@ -37,7 +53,26 @@ export function Research({
   const { pair } = actions;
   const [replacement, replace] = useState<ChartChoice>();
   const [count, scan] = useState(16);
-  const list: Item[] = source === 'My charts' ? entries : examples;
+  const isPublic = source === 'Public charts';
+  const { catalogue, pending } = useCatalogue(isPublic);
+  const publicRows = useMemo(
+    () =>
+      catalogue && isPublic
+        ? filterPeople(catalogue.records, study.filters).map((person) => ({
+            person,
+            birth: publicBirth(person),
+          }))
+        : [],
+    [catalogue, study.filters, isPublic],
+  );
+  const [ready, waiting] = useMemo(
+    () => [
+      publicRows.filter((r) => r.person.status !== 'New'),
+      publicRows.filter((r) => r.person.status === 'New'),
+    ],
+    [publicRows],
+  );
+  const list: Item[] = isPublic ? ready : source === 'My charts' ? entries : examples;
   useEffect(() => {
     if (count >= list.length) return;
     const timer = window.setTimeout(() => scan((n) => n + 16), 12);
@@ -89,84 +124,152 @@ export function Research({
       </div>
       <ButtonRow
         label="Research source"
-        items={['My charts', 'Practice']}
+        items={['Public charts', 'My charts', 'Practice']}
         value={source}
         set={(v) => {
           update({ ...study, source: v, limit: 10 });
           scan(16);
         }}
       />
+      {isPublic &&
+        (catalogue ? (
+          <PublicControls
+            catalogue={catalogue}
+            hidden={hidden}
+            filters={study.filters}
+            update={(filters) => update({ ...study, filters, limit: 10 })}
+          />
+        ) : (
+          pending
+        ))}
       {source === 'Practice' && (
         <p>Three fictional charts. They stay separate from your library unless you save one.</p>
       )}
-      <ButtonRow
-        label="Karaka scheme"
-        items={['7 bodies', '8 bodies']}
-        value={q.eight ? '8 bodies' : '7 bodies'}
-        set={(v) =>
-          change({ eight: v === '8 bodies', role: v === '7 bodies' && q.role === 'PiK' ? 'Any' : q.role })
-        }
-      />
-      <p>
-        Rank from D1.{' '}
-        {q.eight ? 'Rahu counts backwards from 30°.' : 'The seven-body scheme combines the parental roles.'}{' '}
-        Check the same planet’s star and Pada in {q.division}.
-      </p>
-      <ButtonRow
-        caption
-        label="Jaimini Karaka"
-        value={q.role}
-        items={['Any', ...roles.map((r) => r[0])]}
-        display={(c) => (c === 'Any' ? c : roles.find((r) => r[0] === c)?.[1] + ' · ' + c)}
-        set={(role) => change({ role })}
-      />
-      <ButtonRow
-        caption
-        label="Research planet"
-        value={q.body}
-        items={['Any', ...planets]}
-        set={(body) => change({ body })}
-      />
-      <ButtonRow
-        caption
-        label="Research division"
-        value={q.division}
-        items={vargas}
-        set={(division) => change({ division })}
-      />
-      <div className="fields">
-        <label>
-          Nakshatra
-          <select value={q.star} onChange={(e) => change({ star: e.target.value })}>
-            {['Any', ...stars].map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
+      <details open={!isPublic} key={isPublic ? 'public' : 'personal'}>
+        <summary>
+          Placement filters · {q.division} · {q.body === 'Any' ? 'Any planet' : q.body}
+          {q.star !== 'Any' ? ' · ' + q.star : ''}
+        </summary>
+        <ButtonRow
+          label="Karaka scheme"
+          items={['7 bodies', '8 bodies']}
+          value={q.eight ? '8 bodies' : '7 bodies'}
+          set={(v) =>
+            change({ eight: v === '8 bodies', role: v === '7 bodies' && q.role === 'PiK' ? 'Any' : q.role })
+          }
+        />
+        <p>
+          Rank from D1.{' '}
+          {q.eight ? 'Rahu counts backwards from 30°.' : 'The seven-body scheme combines the parental roles.'}{' '}
+          Check the same planet’s star and Pada in {q.division}.
+        </p>
         <ButtonRow
           caption
-          label="Research Pada"
-          value={q.pada}
-          items={['Any', '1', '2', '3', '4']}
-          set={(pada) => change({ pada })}
+          label="Jaimini Karaka"
+          value={q.role}
+          items={['Any', ...roles.map((r) => r[0])]}
+          display={(c) => (c === 'Any' ? c : roles.find((r) => r[0] === c)?.[1] + ' · ' + c)}
+          set={(role) => change({ role })}
         />
-      </div>
+        <ButtonRow
+          caption
+          label="Research planet"
+          value={q.body}
+          items={['Any', ...planets]}
+          set={(body) => change({ body })}
+        />
+        <ButtonRow
+          caption
+          label="Research division"
+          value={q.division}
+          items={vargas}
+          set={(division) => change({ division })}
+        />
+        <div className="fields">
+          <label>
+            Nakshatra
+            <select value={q.star} onChange={(e) => change({ star: e.target.value })}>
+              {['Any', ...stars].map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+          </label>
+          <ButtonRow
+            caption
+            label="Research Pada"
+            value={q.pada}
+            items={['Any', '1', '2', '3', '4']}
+            set={(pada) => change({ pada })}
+          />
+        </div>
+      </details>
       <div className="row">
         <strong role="status">
           {matches.length} of {list.length} {list.length === 1 ? 'chart' : 'charts'} · {total}{' '}
           {total === 1 ? 'placement' : 'placements'} · {q.eight ? 8 : 7} Karakas
         </strong>
-        <button type="button" className="text-btn" onClick={() => change(initialQuery)}>
+        <button
+          type="button"
+          className="text-btn"
+          onClick={() => update({ ...study, q: initialQuery, filters: publicFilters, limit: 10 })}
+        >
           Reset filters
         </button>
       </div>
+      {isPublic && !hidden && catalogue && count >= list.length && matches.length > 0 && (
+        <button
+          className="text-btn"
+          type="button"
+          onClick={() => {
+            const people = matches.flatMap(({ item }) => (item.person ? [item.person] : []));
+            const divisions = Array.from(new Set<Division>(['D1', 'D9', q.division]));
+            const result = dataset(catalogue, people, divisions);
+            saveFile(
+              'planets-public-matches.json',
+              JSON.stringify({
+                ...result,
+                selection: {
+                  placement: q,
+                  grade: study.filters.grade,
+                  review: study.filters.stage,
+                  eligible: list.length,
+                  matched: result.records.length,
+                },
+              }),
+              'application/json',
+            );
+          }}
+        >
+          Export matches · JSON ({matches.length})
+        </button>
+      )}
       {count < list.length && (
         <p>
           Checking {count} of {list.length} charts…
         </p>
       )}
       {skipped > 0 && <p>{skipped} skipped. Research needs a place and one resolved birth time.</p>}
-      {!matches.length && count >= list.length && <p>No matching charts. Change a filter or try Practice.</p>}
+      {waiting.length > 0 && (
+        <details className="evidence">
+          <summary>{waiting.length} awaiting review · excluded from chart calculations</summary>
+          {waiting.map(({ person }) => (
+            <div key={person.id}>
+              {!hidden && (
+                <>
+                  <strong>{person.name}</strong>
+                  <div>
+                    <Evidence person={person} />
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+        </details>
+      )}
+      {(!isPublic || catalogue) &&
+        !matches.length &&
+        !(waiting.length && !list.length) &&
+        count >= list.length && <p>No matching charts. Change a filter or try Practice.</p>}
       {pair.some(Boolean) && (
         <div className="row research-pair">
           <span>{pair.map(slotLabel).join(' / ')}</span>
@@ -199,7 +302,7 @@ export function Research({
         </Modal>
       )}
       {matches.slice(0, limit).map(({ item, index, hits }) => (
-        <article key={item.id ?? item.birth.name} aria-label={label(item, index)}>
+        <article key={item.id ?? item.person?.id ?? item.birth.name} aria-label={label(item, index)}>
           <div className="row">
             <button
               type="button"
@@ -218,17 +321,17 @@ export function Research({
             </button>
           </div>
           {!hidden && <small>{describeBirth(item.birth)}</small>}
-          <ul>
-            {hits.map(({ planet, role, star, angle }) => (
-              <li key={planet}>
-                <strong>
-                  {planet} {role?.code}
-                  {role?.tied && ' (tie)'}
-                </strong>{' '}
-                · {position(angle)} · {star.name} · Pada {star.pada}
-              </li>
-            ))}
-          </ul>
+          {!hidden && item.person && <Evidence person={item.person} />}
+          {item.person && q.body === 'Any' && q.role === 'Any' && q.star === 'Any' && q.pada === 'Any' ? (
+            <details>
+              <summary>
+                {q.division} Moon · {hits.find((h) => h.planet === 'Moon')?.star.name} · All placements
+              </summary>
+              <Placements hits={hits} />
+            </details>
+          ) : (
+            <Placements hits={hits} />
+          )}
         </article>
       ))}
       {matches.length > limit && (
@@ -237,5 +340,21 @@ export function Research({
         </button>
       )}
     </section>
+  );
+}
+
+function Placements({ hits }: { hits: ReturnType<typeof matchingPlacements> }) {
+  return (
+    <ul>
+      {hits.map(({ planet, role, star, angle }) => (
+        <li key={planet}>
+          <strong>
+            {planet} {role?.code}
+            {role?.tied && ' (tie)'}
+          </strong>{' '}
+          · {position(angle)} · {star.name} · Pada {star.pada}
+        </li>
+      ))}
+    </ul>
   );
 }
