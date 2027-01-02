@@ -4,7 +4,13 @@ import { Modal } from '../../components/Modal';
 import { BirthForm } from './Home';
 import { blank, describeBirth, type Birth } from './birth';
 import type { RecordEntry } from '../library/library';
-import { comparisonTime, selectedBirth, type ChartChoice, type HomePair } from '../reading/comparison';
+import {
+  sameChoice,
+  comparisonTime,
+  selectedBirth,
+  type ChartChoice,
+  type HomePair,
+} from '../reading/comparison';
 
 const slots = ['First chart', 'Second chart'] as const;
 
@@ -135,26 +141,42 @@ export function HomeCompare({
   pair,
   setPair,
   open,
+  current,
+  notice,
 }: LibraryProps & {
   pair: HomePair;
   setPair: (pair: HomePair) => void;
-  open?: () => void;
+  open: () => void;
+  current: ChartChoice | null;
+  notice: string;
 }) {
   const [slot, pick] = useState<0 | 1 | null>(null);
   const [first, second] = pair.map((choice) => selectedBirth(choice, entries));
+  const available = !first ? 0 : !second ? 1 : -1;
   const valid =
     first && second && comparisonTime(first) !== undefined && comparisonTime(second) !== undefined;
   return (
-    <section className="panel home-compare" aria-labelledby="compare-title">
+    <section tabIndex={-1} className="panel home-compare" aria-labelledby="compare-title">
       <div className="row">
-        {open ? <h2 id="compare-title">Compare charts</h2> : <h1 id="compare-title">Compare charts</h1>}
+        <h2 id="compare-title">Compare charts</h2>
         {(pair[0] || pair[1]) && (
           <button type="button" className="text-btn" onClick={() => setPair([null, null])}>
             Clear pair
           </button>
         )}
       </div>
-      {(open || !valid) && <p>Choose a saved chart or enter a birth for each person.</p>}
+      {notice && !valid && <p role="status">{notice}</p>}
+      {!valid && <p>Choose a saved chart or enter a birth for each person.</p>}
+      {current && available >= 0 && !pair.some((c) => sameChoice(c, current)) && (
+        <button
+          className="text-btn"
+          type="button"
+          onClick={() => setPair(available === 0 ? [current, pair[1]] : [pair[0], current])}
+        >
+          Use open chart
+          {!hidden && selectedBirth(current, entries)?.name && ' · ' + selectedBirth(current, entries)?.name}
+        </button>
+      )}
       <div className="compare-slots">
         {slots.map((label, i) => {
           const birth = i === 0 ? first : second;
@@ -185,11 +207,9 @@ export function HomeCompare({
       {first && second && !valid && (
         <p role="alert">Choose two charts with a single time and a confirmed location.</p>
       )}
-      {open && (
-        <button type="button" className="primary wide" disabled={!valid} onClick={open}>
-          Compare charts <ArrowRight />
-        </button>
-      )}
+      <button type="button" className="primary wide" disabled={!valid} onClick={open}>
+        Compare charts <ArrowRight />
+      </button>
       {slot !== null && (
         <Picker
           entries={entries}

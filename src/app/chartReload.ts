@@ -180,7 +180,7 @@ function restoreView(input: ReadingView): ReadingView {
 export function readChartReload(): Snapshot | undefined {
   try {
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-    if (!['#charts', '#compare'].includes(location.hash) || nav?.type !== 'reload') return;
+    if (!['#charts', '#charts/pair', '#compare'].includes(location.hash) || nav?.type !== 'reload') return;
     const raw = sessionStorage.getItem(key);
     if (!raw) return;
     const { chart, hidden, view, scroll, pair, comparison } = JSON.parse(raw);
@@ -217,7 +217,7 @@ export function useChartReload(
     }
     if (!active) return;
     const save = (event: PageTransitionEvent) => {
-      if (event.persisted || !['#charts', '#compare'].includes(location.hash)) return;
+      if (event.persisted || !['#charts', '#charts/pair', '#compare'].includes(location.hash)) return;
       const chart = id ? { id } : record ? { birth: record } : null;
       const snapshot: Snapshot = { chart, hidden, view, pair, comparison, scroll: window.scrollY };
       try {

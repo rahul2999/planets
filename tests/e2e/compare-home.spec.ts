@@ -51,7 +51,7 @@ test('choose both saved charts on Home and keep the selected pair in Compare and
   await dialog.getByRole('button', { name: /Second example/ }).tap();
   await expect(home(page)).toContainText('Second example');
   await button(page, 'Compare charts').tap();
-  await expect(page).toHaveURL(/#compare$/);
+  await expect(page).toHaveURL(/#charts\/pair$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Compare charts');
   await expect(page.getByRole('group', { name: 'Chart tools' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Chart connections' })).toContainText('Cross-chart aspects');
@@ -63,15 +63,19 @@ test('choose both saved charts on Home and keep the selected pair in Compare and
   await expect(page.getByRole('region', { name: 'Personal profile' })).toContainText(
     'Partnership and agreements',
   );
-  await page.getByRole('link', { name: 'Compare', exact: true }).tap();
+  await page.getByRole('link', { name: 'Home', exact: true }).tap();
   await expect(home(page)).toContainText('Second example');
+  await button(page, 'Compare charts').tap();
   await button(page, 'Reports').tap();
   await option(page, 'Report type', 'Matching').tap();
   await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
   await page.reload();
   await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
-  await expect(home(page)).toContainText('Second example');
-  await page.getByRole('link', { name: 'Charts', exact: true }).tap();
+  await expect(page.getByRole('link', { name: 'Charts', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await button(page, 'Back to single chart').tap();
   await expect(page.locator('h1')).toContainText('First example');
   await expect(option(page, 'House to study', 'H7')).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('link', { name: 'Home', exact: true }).tap();

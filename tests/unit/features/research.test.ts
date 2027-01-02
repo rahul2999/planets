@@ -4,7 +4,7 @@ import {
   initialQuery,
   matchingPlacements,
   researchSky,
-} from '../../../src/features/library/research';
+} from '../../../src/features/research/research';
 import { validBirth } from '../../../src/features/birth/birth';
 
 test('fictional charts use ordinary birth calculations with repeatable filters', () => {

@@ -45,7 +45,7 @@ Home is the only place to start a comparison. In Research, **Add to pair** fills
 - [ ] Move the existing comparison view under Charts. Keep side-by-side charts, enlargement, overlay, reference changes, division switching, swap, matching, connection analysis, reports and print.
 - [ ] Keep the first chart’s calculation settings for both people and show that choice. Swapping recalculates both. Changing the displayed division keeps matching on D1.
 - [ ] Preserve the single reading and pair independently. Reload the active Charts mode, handle Back and Forward, and translate old `#compare` links to pair mode when a valid pair exists. Otherwise focus the Home widget and explain what is missing.
-- [ ] Replace the Compare tab with Research. Move the existing [research filters](../src/features/library/research.ts) and fictional practice charts into it. Keep the seven and eight Karaka options, division, planet, Nakshatra, Pada, counts, chart opening and pair selection.
+- [ ] Replace the Compare tab with Research. Move the existing [research filters](../src/features/research/research.ts) and fictional practice charts into it. Keep the seven and eight Karaka options, division, planet, Nakshatra, Pada, counts, chart opening and pair selection.
 - [ ] Preserve private sessions and hidden details. Resolve saved choices by ID. After a deletion, keep the remaining choice and explain which slot needs attention. Clearing the pair leaves library records alone.
 
 **Ready when** A phone user can open a chart, choose a second person on Home, inspect and refresh the pair in Charts, then return to the original reading. Existing Saved and Practice searches still give the same results.

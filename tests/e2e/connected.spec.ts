@@ -141,7 +141,8 @@ test('search saved placements, change Karaka scheme and compare fictional charts
   for (const name of ['Practice A', 'Practice B']) {
     await search.getByRole('article', { name }).getByRole('button', { name: 'Add to pair' }).click();
   }
-  await button(page, 'Compare pair').click();
+  await button(page, 'Review pair').click();
+  await button(page, 'Compare charts').click();
   await expect(option(page, 'Chart A division', 'D9')).toHaveAttribute('aria-pressed', 'true');
   await expect(option(page, 'Chart B division', 'D9')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('region', { name: 'Overlaid charts' })).toContainText('Practice B');
