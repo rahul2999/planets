@@ -6,7 +6,7 @@
 
 ## Get started
 
-1. Enter the birth date, local time and birthplace. Select the city with the correct region and time zone, or enter coordinates manually.
+1. Add a name if you like. Enter the birth date, local time and birthplace. Select the city with the correct region and time zone, or enter coordinates manually.
 2. Choose **Calculate chart**. Start with D1 (Rashi) and scroll to D9 (Navamsha). Select a planet to follow it across charts.
 3. Choose **Save** to keep the chart in this browser or **Export JSON** to keep a portable copy.
 
