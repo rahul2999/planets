@@ -1,3 +1,4 @@
+import { dataset } from '../../../src/features/research/dataset';
 import { readFileSync } from 'node:fs';
 import { test, expect } from 'vitest';
 import {
@@ -70,4 +71,26 @@ test('search ignores accents and the birth instant must reproduce the reported c
   expect(matchesPerson(example, 'Etude 2000')).toBe(true);
   expect(matchesPerson(example, 'not present')).toBe(false);
   expect(checkPerson({ ...example, birth: { ...example.birth, utc: '2000-01-01T11:00:00Z' } })).toBe(false);
+});
+
+test('export selects distinct published IDs and omits unreviewed people and private fields', () => {
+  const c = parseCatalogue(JSON.parse(readFileSync('public/research/public-charts.json', 'utf8')));
+  const candidate: Person = { ...example, status: 'New', id: 'pending' };
+  const library = { ...c, records: [example, candidate] };
+  const data = dataset(
+    library,
+    [{ ...example, name: 'Private edit' }, example, candidate, { ...example, id: 'foreign' }],
+    ['D1', 'D9', 'D10'],
+  );
+  expect(data.records).toHaveLength(1);
+  expect(data.records[0].name).toBe(example.name);
+  expect(data.records[0].placements).toHaveLength(39);
+  expect(data.records[0].placements.filter((p) => p.body === 'Moon').map((p) => p.division)).toEqual([
+    'D1',
+    'D9',
+    'D10',
+  ]);
+  expect(data.records[0].placements.filter((p) => p.body === 'Lagna').every((p) => p.house === 1)).toBe(true);
+  expect(data.awaitingReview).toBe(1);
+  expect(JSON.stringify(data)).not.toContain('Private edit');
 });
