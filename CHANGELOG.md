@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Enter a name directly on the birth form or leave it blank. Optional details can stay closed.
+
+## Outer planets
+
 - See Uranus, Neptune and Pluto in charts, quick transits, comparisons and reports.
 - Tap a planet to follow it across divisions or hide all three in Appearance or Positions.
 - Export the visible planets to CSV with their houses, Nakshatras and Padas.

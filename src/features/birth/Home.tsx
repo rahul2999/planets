@@ -125,12 +125,6 @@ export function BirthForm({
     setError('');
   };
   const [typed, type] = useState(false);
-  const nameField = (
-    <label>
-      Name
-      <input maxLength={80} value={birth.name} onChange={(e) => change({ name: e.target.value })} />
-    </label>
-  );
   const clock = (key: 'time' | 'end', label: string) =>
     typed ? (
       <label>
@@ -205,7 +199,16 @@ export function BirthForm({
         }
       }}
     >
-      {editActions && nameField}
+      <label className="birth-name">
+        Name
+        <input
+          type="text"
+          placeholder="Optional"
+          maxLength={80}
+          value={birth.name}
+          onChange={(e) => change({ name: e.target.value })}
+        />
+      </label>
       <div className="fields">
         <label>
           Birth date
@@ -268,7 +271,6 @@ export function BirthForm({
         <BinaryChoice value={typed} set={type}>
           Type a 12- or 24-hour time
         </BinaryChoice>
-        {!editActions && nameField}
         <label>
           Notes
           <textarea
