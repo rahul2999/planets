@@ -51,11 +51,16 @@
         "date": "1993-12-03",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Paris 15e, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "delaunay-albert-1910-10-17"
+        "personId": "delaunay-albert-1910-10-17",
+        "registry": {
+          "municipalityCode": "75115",
+          "record": "3122/",
+          "file": "1994"
+        }
       },
       "note": ""
     },
@@ -89,12 +94,17 @@
         "date": "1998-12-11",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Paris 14e, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
           "https://mathshistory.st-andrews.ac.uk/Biographies/Lichnerowicz/"
         ],
-        "personId": "lichnerowicz-andre-1915-01-21"
+        "personId": "lichnerowicz-andre-1915-01-21",
+        "registry": {
+          "municipalityCode": "75114",
+          "record": "000002460",
+          "file": "1999"
+        }
       },
       "note": ""
     },
@@ -128,7 +138,7 @@
         "date": "1998-08-06",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Princeton, New Jersey",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
           "https://mathshistory.st-andrews.ac.uk/Biographies/Weil/"
@@ -167,11 +177,16 @@
         "date": "1975-11-28",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Chamonix-Mont-Blanc, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "charlet-armand-1900-02-09"
+        "personId": "charlet-armand-1900-02-09",
+        "registry": {
+          "municipalityCode": "74056",
+          "record": "16",
+          "file": "1975"
+        }
       },
       "note": ""
     },
@@ -205,12 +220,17 @@
         "date": "1979-09-22",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Amiens, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
           "https://mathshistory.st-andrews.ac.uk/Biographies/Ehresmann/"
         ],
-        "personId": "ehresmann-charles-1905-04-19"
+        "personId": "ehresmann-charles-1905-04-19",
+        "registry": {
+          "municipalityCode": "80021",
+          "record": "1507",
+          "file": "1979"
+        }
       },
       "note": "Strasbourg used German civil time at birth. Karl appears as Charles in the death register."
     },
@@ -244,11 +264,16 @@
         "date": "1990-06-02",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Dieulefit, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "chabauty-claude-1910-05-04"
+        "personId": "chabauty-claude-1910-05-04",
+        "registry": {
+          "municipalityCode": "26114",
+          "record": "39",
+          "file": "1990"
+        }
       },
       "note": ""
     },
@@ -381,11 +406,16 @@
         "date": "2006-11-14",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Lyon 5e, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "choquet-gustave-1915-03-01"
+        "personId": "choquet-gustave-1915-03-01",
+        "registry": {
+          "municipalityCode": "69385",
+          "record": "490",
+          "file": "2006"
+        }
       },
       "note": "Solesmes was under wartime occupation. The civil clock convention needs review."
     },
@@ -419,11 +449,16 @@
         "date": "2008-08-13",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Paris 13e, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "cartan-henri-1904-07-08"
+        "personId": "cartan-henri-1904-07-08",
+        "registry": {
+          "municipalityCode": "75113",
+          "record": "1410",
+          "file": "2008"
+        }
       },
       "note": ""
     },
@@ -458,11 +493,16 @@
         "date": "1999-02-26",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Versailles, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "coulomb-jean-1904-11-07"
+        "personId": "coulomb-jean-1904-11-07",
+        "registry": {
+          "municipalityCode": "78646",
+          "record": "000000206",
+          "file": "1999"
+        }
       },
       "note": ""
     },
@@ -496,7 +536,7 @@
         "date": "1968-11-28",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Nancy, France",
         "sources": [
           "https://mathshistory.st-andrews.ac.uk/Biographies/Delsarte/"
         ],
@@ -534,11 +574,16 @@
         "date": "1992-11-29",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Paris 15e, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "dieudonne-jean-1906-07-01"
+        "personId": "dieudonne-jean-1906-07-01",
+        "registry": {
+          "municipalityCode": "75115",
+          "record": "03116",
+          "file": "1993"
+        }
       },
       "note": ""
     },
@@ -570,12 +615,17 @@
         "date": "1998-11-10",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "La Baule-Escoublac, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
           "https://mathshistory.st-andrews.ac.uk/Biographies/Leray/"
         ],
-        "personId": "leray-jean-1906-11-07"
+        "personId": "leray-jean-1906-11-07",
+        "registry": {
+          "municipalityCode": "44055",
+          "record": "00189",
+          "file": "1999"
+        }
       },
       "note": "Chantenay-sur-Loire is now part of Nantes."
     },
@@ -651,11 +701,16 @@
         "date": "2002-07-04",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Paris 14e, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "schwartz-laurent-1915-03-05"
+        "personId": "schwartz-laurent-1915-03-05",
+        "registry": {
+          "municipalityCode": "75114",
+          "record": "000001330",
+          "file": "2002"
+        }
       },
       "note": ""
     },
@@ -689,11 +744,16 @@
         "date": "1996-07-29",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Paris 16e, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "schutzenberger-marcel-paul-1920-10-24"
+        "personId": "schutzenberger-marcel-paul-1920-10-24",
+        "registry": {
+          "municipalityCode": "75116",
+          "record": "00987",
+          "file": "1996"
+        }
       },
       "note": ""
     },
@@ -768,12 +828,17 @@
         "date": "1972-12-15",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Paris 16e, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
           "https://data.bnf.fr/ark:/12148/cb14195345r"
         ],
-        "personId": "de-la-bruchollerie-monique-1915-04-20"
+        "personId": "de-la-bruchollerie-monique-1915-04-20",
+        "registry": {
+          "municipalityCode": "75116",
+          "record": "1891",
+          "file": "1972"
+        }
       },
       "note": "The register indexes the surname under Iver. The national library corroborates the date."
     },
@@ -802,16 +867,17 @@
         ]
       },
       "death": {
-        "date": "2009-08-22",
+        "date": "2009",
         "time": null,
         "zone": null,
         "place": null,
         "sources": [
-          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Samuel/"
         ],
         "personId": "samuel-pierre-1921-09-12"
       },
-      "note": ""
+      "note": "Two civil entries share the name and birth date but give different towns. A biography also differs on the day. Only the year is used."
     },
     {
       "id": "marill-rene-1921-05-10",
@@ -844,12 +910,17 @@
         "date": "1982-05-25",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Orléans, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
           "https://catalogue.bnf.fr/ark:/12148/cb11888299q"
         ],
-        "personId": "marill-rene-1921-05-10"
+        "personId": "marill-rene-1921-05-10",
+        "registry": {
+          "municipalityCode": "45234",
+          "record": "847",
+          "file": "1982"
+        }
       },
       "note": ""
     },
@@ -883,11 +954,16 @@
         "date": "1994-12-18",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Caen, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "apery-roger-1916-11-14"
+        "personId": "apery-roger-1916-11-14",
+        "registry": {
+          "municipalityCode": "14118",
+          "record": "2472",
+          "file": "1995"
+        }
       },
       "note": ""
     },
@@ -921,11 +997,16 @@
         "date": "2016-07-21",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Villejuif, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
         ],
-        "personId": "godement-roger-1921-10-01"
+        "personId": "godement-roger-1921-10-01",
+        "registry": {
+          "municipalityCode": "94076",
+          "record": "924",
+          "file": "2016"
+        }
       },
       "note": ""
     },
@@ -962,12 +1043,17 @@
         "date": "1986-04-14",
         "time": null,
         "zone": null,
-        "place": null,
+        "place": "Paris 14e, France",
         "sources": [
           "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
           "https://catalogue.bnf.fr/ark:/12148/cb11890854p"
         ],
-        "personId": "de-beauvoir-simone-1908-01-09"
+        "personId": "de-beauvoir-simone-1908-01-09",
+        "registry": {
+          "municipalityCode": "75114",
+          "record": "1119",
+          "file": "1986"
+        }
       },
       "note": "The death index spells the first name Simonne. The national library confirms the date."
     },

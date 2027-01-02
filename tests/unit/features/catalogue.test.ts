@@ -94,3 +94,14 @@ test('export selects distinct published IDs and omits unreviewed people and priv
   expect(data.awaitingReview).toBe(1);
   expect(JSON.stringify(data)).not.toContain('Private edit');
 });
+
+test('a repeated publisher is insufficient for final review', () => {
+  const confirmed: Person = { ...example, status: 'Verified' };
+  expect(checkPerson(confirmed)).toBe(true);
+  expect(
+    checkPerson({
+      ...confirmed,
+      birth: { ...example.birth, sources: [sources[0], 'https://www.one.example/repost'] },
+    }),
+  ).toBe(false);
+});

@@ -31,6 +31,7 @@ export type Person = {
     zone: string | null;
     place: string | null;
     sources: string[];
+    registry?: { municipalityCode: string; record: string; file: string };
     timeChecks?: { personId: string; date: string; time: string; zone: string; source: string }[];
   };
   note: string;
@@ -68,6 +69,9 @@ function links(items: string[]) {
   );
 }
 
+function publishers(urls: string[]) {
+  return new Set(urls.map((url) => new URL(url).hostname.replace(/^www\./, ''))).size;
+}
 export function checkPerson(p: Person) {
   const { birth: b, death: d } = p;
   if (
@@ -94,7 +98,16 @@ export function checkPerson(p: Person) {
     Date.parse(day) > Date.now()
   )
     return false;
-  if (p.status === 'Verified' && (new Set(b.sources).size < 2 || new Set(d.sources).size < 2)) return false;
+  if (
+    d.registry &&
+    (!d.place ||
+      !/^\d{5}$/.test(d.registry.municipalityCode) ||
+      !d.registry.record ||
+      !d.registry.file ||
+      d.date.length !== 10)
+  )
+    return false;
+  if (p.status === 'Verified' && (publishers(b.sources) < 2 || publishers(d.sources) < 2)) return false;
   if (d.time === null) return d.zone === null && !d.timeChecks?.length;
   if (
     !d.zone ||
@@ -113,7 +126,7 @@ export function checkPerson(p: Person) {
         c.time === d.time &&
         c.zone === d.zone &&
         d.sources.includes(c.source),
-    ) && new Set(checks.map((c) => new URL(c.source).hostname.replace(/^www\./, ''))).size >= 2
+    ) && publishers(checks.map((c) => c.source)) >= 2
   );
 }
 

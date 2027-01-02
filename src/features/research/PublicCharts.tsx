@@ -179,6 +179,11 @@ export function Evidence({ person: p }: { person: Person }) {
           <strong>Death</strong> · {d.date} · {d.time ? d.time + ' ' + d.zone : 'Time unconfirmed'}
           {d.place && ' · ' + d.place}
         </p>
+        {d.registry && (
+          <small>
+            INSEE · file {d.registry.file} · town {d.registry.municipalityCode} · record {d.registry.record}
+          </small>
+        )}
         <div>{sources(d.sources)}</div>
         {p.note && <p>{p.note}</p>}
         <small>Public ID · {p.id}</small>
