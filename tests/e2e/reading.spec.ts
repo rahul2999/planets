@@ -43,12 +43,14 @@ test('shows analysis, Panchang and two different charts on a phone', async ({ pa
   await expect(page.getByRole('heading', { name: 'Ashtakavarga', exact: true })).toBeFocused();
   await button(page, 'Panchang').click();
   await expect(page.locator('main')).toContainText('Tithi');
-  await page.getByRole('link', { name: 'Compare', exact: true }).click();
+  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await page.getByRole('button', { name: /^Use open chart/ }).click();
   await page.getByRole('button', { name: /^Second chart/ }).tap();
   await page
     .getByRole('dialog')
     .getByRole('button', { name: /New Delhi/ })
     .tap();
+  await button(page, 'Compare charts').click();
   const star = page.getByRole('row').filter({ hasText: 'Nakshatra' });
   await expect(star.locator('td').last()).toContainText('Swati');
   await expect(star.locator('td').first()).not.toContainText('Swati');

@@ -5,7 +5,7 @@ import { ChartContext } from '../features/charts/names';
 import { useSession } from './session';
 import { useEffect, type CSSProperties, useRef, useState, useMemo } from 'react';
 import {
-  Columns2,
+  Telescope,
   BookOpen,
   Bookmark,
   History,
@@ -31,8 +31,9 @@ import { ChartGuide } from '../features/charts/ChartGuide';
 import { EditChart } from '../features/birth/EditChart';
 import { Home } from '../features/birth/Home';
 import { HomeCompare } from '../features/birth/HomeCompare';
+import { Research, newStudy } from '../features/research/ChartResearch';
 import { ComparisonPage } from '../features/reading/Compare';
-import { comparisonTime, type HomePair } from '../features/reading/comparison';
+import { comparisonTime, missingSlot, type HomePair } from '../features/reading/comparison';
 import { Library } from '../features/library/SavedCharts';
 import { blank, describeBirth, skySnapshot, type Birth } from '../features/birth/birth';
 import {
@@ -49,12 +50,14 @@ import { useSkyLocation } from '../locations/useSkyLocation';
 const navigation = [
   ['#home', House, 'Home'],
   ['#charts', Orbit, 'Charts'],
-  ['#compare', Columns2, 'Compare'],
+  ['#research', Telescope, 'Research'],
   ['#saved', FolderOpen, 'Saved'],
   ['#changelog', History, 'Changelog'],
 ] as const;
 
 function currentPage() {
+  if (location.hash === '#compare' || location.hash === '#charts/pair' || location.hash === '#home/compare')
+    return location.hash;
   return navigation.find(([hash]) => hash === location.hash)?.[0] ?? '#home';
 }
 
@@ -90,6 +93,10 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   const pendingScroll = useRef(reload?.scroll ?? 0);
 
   const [page, setPage] = useState(currentPage);
+  const paired = page === '#charts/pair' || page === '#compare';
+  const section = paired ? '#charts' : page === '#home/compare' ? '#home' : page;
+  const [study, studyWith] = useState(newStudy);
+  const [notice, explain] = useState('');
   const [scheme] = useState(() => matchMedia('(prefers-color-scheme: dark)'));
   const [systemDark, setSystemDark] = useState(scheme.matches);
   useEffect(() => {
@@ -123,6 +130,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   const [homePair, setHomePair] = useState<HomePair>(reload?.pair ?? [null, null]);
   const comparison = useState<ReadingView>(reload?.comparison ?? {});
   const changePair = (pair: HomePair) => {
+    explain('');
     setHomePair(pair);
     comparison[1]({});
   };
@@ -145,7 +153,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
   const revision = useRef(0);
   const [saving, setSaving] = useState(false);
   useChartReload(
-    !privateMode && (page === '#charts' || page === '#compare') && !restoring,
+    !privateMode && section === '#charts' && !restoring,
     record,
     savedId,
     hidden,
@@ -195,14 +203,26 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
     };
   }, [privateMode, restoringId]);
   useEffect(() => {
-    document.title = 'Planets · ' + navigation.find(([hash]) => hash === page)?.[2];
-    window.scrollTo(0, 0);
-    document.querySelector('main')?.focus({ preventScroll: true });
-  }, [page]);
+    document.title = 'Planets · ' + navigation.find(([hash]) => hash === section)?.[2];
+    const target = document.querySelector<HTMLElement>(page === '#home/compare' ? '.home-compare' : 'main');
+    target?.focus({ preventScroll: true });
+    if (page === '#home/compare') target?.scrollIntoView({ block: 'center' });
+    else window.scrollTo(0, 0);
+  }, [page, section]);
+
+  useEffect(() => {
+    if (!paired || restoring) return;
+    const missing = missingSlot(homePair, entries);
+    if (missing !== -1) {
+      pendingScroll.current = 0;
+      explain('Choose a valid ' + (missing === 0 ? 'first' : 'second') + ' chart to compare.');
+      location.replace('#home/compare');
+    } else if (page === '#compare') location.replace('#charts/pair');
+  }, [paired, page, restoring, homePair, entries]);
 
   useEffect(() => {
     const y = pendingScroll.current;
-    if (!y || restoring || (page === '#compare' ? false : page !== '#charts' || !active)) return;
+    if (!y || restoring || (!paired && (page !== '#charts' || !active))) return;
     const node = document.querySelector('main');
     if (!node) return;
     const restore = () => {
@@ -220,7 +240,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
       observer.disconnect();
       window.clearTimeout(timer);
     };
-  }, [active, page, restoring]);
+  }, [active, page, paired, restoring]);
 
   function open(birth: Birth | null, id?: string, notice = '') {
     pendingScroll.current = 0;
@@ -260,7 +280,11 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
         setActive(null);
         setView({});
       }
-      if (homePair.some((c) => c && 'id' in c && c.id === id)) changePair([null, null]);
+      const slot = homePair.findIndex((c) => c && 'id' in c && c.id === id);
+      if (slot >= 0) {
+        changePair(slot === 0 ? [null, homePair[1]] : [homePair[0], null]);
+        explain('The ' + (slot === 0 ? 'first' : 'second') + ' chart was deleted. Choose a replacement.');
+      }
     } catch {
       setWarning('Could not delete this record. Check your browser storage settings.');
     }
@@ -268,21 +292,9 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
 
   const library = (
     <Library
-      research={{
-        compare: (pair, id) => {
-          setHomePair(pair);
-          comparison[1]({
-            overlay: true,
-            overlayFirst: id,
-            overlaySecond: id,
-            division: id === 'D9' ? 'D9' : 'D1',
-          });
-          location.hash = 'compare';
-        },
-        read: (birth, id, eight) => {
-          open(birth, id);
-          setView({ eightKarakas: eight });
-        },
+      research={() => {
+        studyWith({ ...study, source: 'My charts' });
+        location.hash = 'research';
       }}
       append={(added) => {
         const ids = new Set(added.map((e) => e.id));
@@ -301,7 +313,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
         setDraft(blank);
       }}
       hidden={hidden}
-      compact={page === '#home'}
+      compact={section === '#home'}
       entries={entries}
       open={open}
       remove={remove}
@@ -330,21 +342,8 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
               {navigation.map(([hash, Icon, label]) => (
                 <a
                   key={hash}
-                  href={hash}
-                  onClick={() => {
-                    if (
-                      hash === '#compare' &&
-                      page === '#charts' &&
-                      record &&
-                      comparisonTime(record) !== undefined &&
-                      !homePair[0]
-                    ) {
-                      const first = savedId ? { id: savedId } : { birth: record };
-                      const taken = homePair[1] && 'id' in homePair[1] && homePair[1].id === savedId;
-                      changePair([first, taken ? null : homePair[1]]);
-                    }
-                  }}
-                  aria-current={page === hash ? 'page' : undefined}
+                  href={paired && hash === '#charts' ? '#charts/pair' : hash}
+                  aria-current={section === hash ? 'page' : undefined}
                 >
                   <Icon />
                   {label}
@@ -384,7 +383,7 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
           </div>
         )}
         {warning && <p role="alert">{warning}</p>}
-        {page === '#home' && (
+        {section === '#home' && (
           <Home
             comparison={
               <HomeCompare
@@ -392,8 +391,16 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
                 hidden={hidden}
                 pair={homePair}
                 setPair={changePair}
+                notice={notice}
+                current={
+                  record && comparisonTime(record) !== undefined
+                    ? savedId
+                      ? { id: savedId }
+                      : { birth: record }
+                    : null
+                }
                 open={() => {
-                  location.hash = 'compare';
+                  location.hash = 'charts/pair';
                 }}
               />
             }
@@ -405,7 +412,34 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
             {library}
           </Home>
         )}
-        {page === '#compare' &&
+        {page === '#research' && (
+          <main tabIndex={-1} className="saved-page">
+            <Research
+              entries={entries}
+              hidden={hidden}
+              study={study}
+              update={studyWith}
+              actions={{
+                pair: homePair,
+                update: (pair, id) => {
+                  changePair(pair);
+                  if (pair.some(Boolean))
+                    comparison[1]({
+                      overlay: true,
+                      overlayFirst: id,
+                      overlaySecond: id,
+                      division: id === 'D9' ? 'D9' : 'D1',
+                    });
+                },
+                read: (birth, id, eight) => {
+                  open(birth, id);
+                  setView({ eightKarakas: eight });
+                },
+              }}
+            />
+          </main>
+        )}
+        {paired &&
           (restoring ? (
             <main tabIndex={-1}>
               <p role="status">Opening comparison…</p>
@@ -418,13 +452,6 @@ function SessionApp({ privateMode, toggle }: { privateMode: boolean; toggle: () 
                 setPair={changePair}
                 hidden={hidden}
                 hide={hide}
-                current={
-                  record && comparisonTime(record) !== undefined
-                    ? savedId
-                      ? { id: savedId }
-                      : { birth: record }
-                    : null
-                }
                 open={open}
               />
             </ViewContext.Provider>

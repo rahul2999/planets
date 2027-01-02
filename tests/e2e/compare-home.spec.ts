@@ -51,7 +51,7 @@ test('choose both saved charts on Home and keep the selected pair in Compare and
   await dialog.getByRole('button', { name: /Second example/ }).tap();
   await expect(home(page)).toContainText('Second example');
   await button(page, 'Compare charts').tap();
-  await expect(page).toHaveURL(/#compare$/);
+  await expect(page).toHaveURL(/#charts\/pair$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Compare charts');
   await expect(page.getByRole('group', { name: 'Chart tools' })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Chart connections' })).toContainText('Cross-chart aspects');
@@ -63,15 +63,19 @@ test('choose both saved charts on Home and keep the selected pair in Compare and
   await expect(page.getByRole('region', { name: 'Personal profile' })).toContainText(
     'Partnership and agreements',
   );
-  await page.getByRole('link', { name: 'Compare', exact: true }).tap();
+  await page.getByRole('link', { name: 'Home', exact: true }).tap();
   await expect(home(page)).toContainText('Second example');
+  await button(page, 'Compare charts').tap();
   await button(page, 'Reports').tap();
   await option(page, 'Report type', 'Matching').tap();
   await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
   await page.reload();
   await expect(page.getByRole('region', { name: 'Printable report' })).toContainText('Tamil Porutham');
-  await expect(home(page)).toContainText('Second example');
-  await page.getByRole('link', { name: 'Charts', exact: true }).tap();
+  await expect(page.getByRole('link', { name: 'Charts', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await button(page, 'Back to single chart').tap();
   await expect(page.locator('h1')).toContainText('First example');
   await expect(option(page, 'House to study', 'H7')).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('link', { name: 'Home', exact: true }).tap();
@@ -171,6 +175,57 @@ test('mix a saved chart and a new birth while keeping a choice after cancelling 
   await expect(page.locator('main')).not.toContainText(/Entered example|Library example/);
   await fits(page);
 });
+test('redirect old comparison links and keep the other chart when a record is deleted', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto('./#compare');
+  await expect(home(page)).toBeFocused();
+  await expect(home(page)).toContainText('first chart to compare');
+  await enter(page, '1990-01-06', 'One');
+  await enter(page, '1991-02-07', 'Two');
+  for (const [slot, name] of [
+    ['First', 'One'],
+    ['Second', 'Two'],
+  ] as const) {
+    await choose(page, slot);
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: new RegExp(name) })
+      .click();
+  }
+  await page.goto('./#compare');
+  await expect(page).toHaveURL(/#charts\/pair$/);
+  await button(page, 'Change pair').click();
+  await expect(home(page)).toBeFocused();
+  await page.goBack();
+  await expect(button(page, 'Back to single chart')).toBeVisible();
+  await page.goForward();
+  await expect(home(page)).toBeVisible();
+  await page.getByRole('link', { name: 'Saved', exact: true }).click();
+  await button(page, 'Delete One').click();
+  await button(page, 'Delete chart').click();
+  await page.getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(home(page)).toContainText('first chart was deleted');
+  await expect(home(page)).toContainText('Two');
+  await expect(button(page, 'Compare charts')).toBeDisabled();
+  await fits(page);
+});
+
+test('review a full research pair before replacing either chart', async ({ page }) => {
+  await page.getByRole('link', { name: 'Research' }).click();
+  await option(page, 'Research source', 'Practice').click();
+  for (const name of ['Practice A', 'Practice B', 'Practice C']) {
+    await page.getByRole('article', { name }).getByRole('button', { name: 'Add to pair' }).click();
+  }
+  await button(page, 'Replace A · Practice A').click();
+  await button(page, 'Review pair').click();
+  await expect(home(page)).toContainText('Practice C');
+  await expect(home(page)).toContainText('Practice B');
+  await button(page, 'Compare charts').click();
+  await button(page, 'Swap charts').click();
+  await button(page, 'Change pair').click();
+  await expect(home(page).getByRole('button', { name: /^First chart/ })).toContainText('Practice B');
+});
+
 test('overlay two divisions, swap the house origin and restore the pair', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await enter(page, '2000-01-01', 'North example', 'First');

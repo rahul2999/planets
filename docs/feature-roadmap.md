@@ -12,7 +12,9 @@ The 0.1 feature groups are available in the prototype. Filled circles mark avail
 
 The current navigation keeps Home, Charts, Compare, Saved and Changelog. The daily Panchang opens from Home. After calculating a chart, use Analysis for strengths and rules, Compare for matching, and Reports for print previews. CI stays off and Pages publication is manual.
 
-**Proposed next steps** · The [Research tab roadmap](research-roadmap.md) covers moving comparison into Charts, finding public figures, matching planetary placements and studying patterns across groups. Implementation awaits review.
+**[Research roadmap](research-roadmap.md)** · Home opens pairs in Charts. Research searches saved and practice charts. Next steps cover public figures, placement matches and group studies.
+
+- [ ] **AI access across Planets.** Extend stable semantic controls, documented JSON schemas, machine-readable settings and reproducible exports to each tool. Make public information discoverable to automated readers. Keep access to private charts and any changes to saved data under explicit user control.
 
 ## Product commitments
 

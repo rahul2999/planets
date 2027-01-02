@@ -2,13 +2,12 @@ import { useChartDisplay } from '../charts/names';
 import { PeriodTable } from '../timing/PeriodTable';
 import { Matching } from './Matching';
 import { ComparisonCharts } from './ComparisonCharts';
-import { HomeCompare } from '../birth/HomeCompare';
 import { lazy, Suspense } from 'react';
 import { useViewOption } from '../../app/chartReload';
 import { PairStudy } from './PairStudy';
 import type { Birth } from '../birth/birth';
 import type { RecordEntry } from '../library/library';
-import { comparisonTime, selectedBirth, type HomePair, type ChartChoice } from './comparison';
+import { comparisonTime, selectedBirth, type HomePair } from './comparison';
 import { combinations } from '../../astrology/analysis';
 import { taraBala } from '../../astrology/indicators';
 import { signs } from '../../astrology/chart';
@@ -110,7 +109,6 @@ export function ComparisonPage({
   hidden,
   hide,
   open,
-  current,
 }: {
   entries: RecordEntry[];
   pair: HomePair;
@@ -118,36 +116,35 @@ export function ComparisonPage({
   hidden: boolean;
   hide: (v: boolean) => void;
   open: (b: Birth, id?: string) => void;
-  current: ChartChoice | null;
 }) {
   const [report, showReport] = useViewOption('comparisonReport', false);
   const [a, b] = pair.map((c) => selectedBirth(c, entries));
   const at = a && comparisonTime(a);
   const first = a?.site && at !== undefined ? sky(at, a.site, a.settings) : undefined;
   const second = b && first && calculate(b, first);
-  const currentBirth = selectedBirth(current, entries);
-  const duplicate = pair.some(
-    (choice) =>
-      current &&
-      choice &&
-      ('id' in current
-        ? 'id' in choice && choice.id === current.id
-        : 'birth' in choice && choice.birth === current.birth),
-  );
   return (
     <main className="workspace compare-page" tabIndex={-1}>
       <div className="no-print">
-        <HomeCompare entries={entries} pair={pair} setPair={setPair} hidden={hidden} />
+        <h1>Compare charts</h1>
         <div className="row compare-actions">
-          {current && currentBirth && !duplicate && (
-            <button
-              type="button"
-              className="text-btn"
-              onClick={() => setPair(!a ? [current, pair[1]] : [pair[0], current])}
-            >
-              Use open chart{!hidden && currentBirth.name && ' · ' + currentBirth.name}
-            </button>
-          )}
+          <button
+            type="button"
+            className="text-btn"
+            onClick={() => {
+              location.hash = 'charts';
+            }}
+          >
+            Back to single chart
+          </button>
+          <button
+            type="button"
+            className="text-btn"
+            onClick={() => {
+              location.hash = 'home/compare';
+            }}
+          >
+            Change pair
+          </button>
           {first && second && (
             <>
               <button
@@ -167,11 +164,14 @@ export function ComparisonPage({
             {hidden ? 'Show details' : 'Hide details'}
           </button>
         </div>
+        {first && (
+          <p className="caption">
+            Both use the first chart’s settings · {first.settings.zodiac} ·{' '}
+            {first.settings.trueNode ? 'True' : 'Mean'} nodes. Matching uses D1.
+          </p>
+        )}
         {(a?.precision === 'Approximate' || b?.precision === 'Approximate') && (
           <p>Approximate birth time. Houses and divisional placements may change.</p>
-        )}
-        {pair.some((choice, index) => choice && !(index === 0 ? a : b)) && (
-          <p role="alert">A selected record is unavailable. Choose a replacement above.</p>
         )}
       </div>
       {a &&

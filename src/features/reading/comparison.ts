@@ -11,6 +11,19 @@ export function selectedBirth(choice: ChartChoice | null, entries: RecordEntry[]
   return 'birth' in choice ? choice.birth : entries.find((entry) => entry.id === choice.id)?.birth;
 }
 
+export function sameChoice(a: ChartChoice | null, b: ChartChoice | null) {
+  if (!a || !b) return false;
+  if ('id' in a) return 'id' in b && a.id === b.id;
+  return 'birth' in b && (a.birth === b.birth || JSON.stringify(a.birth) === JSON.stringify(b.birth));
+}
+
+export function missingSlot(pair: HomePair, entries: RecordEntry[]) {
+  return pair.findIndex((choice) => {
+    const birth = selectedBirth(choice, entries);
+    return !birth || comparisonTime(birth) === undefined;
+  });
+}
+
 export function comparisonTime(birth: Birth) {
   if (!birth.site) return;
   try {

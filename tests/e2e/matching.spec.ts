@@ -7,16 +7,19 @@ test('compare without storing either birth, reverse the order and export both tr
 }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   for (const date of ['2000-01-01', '1998-02-03']) {
-    await page.getByLabel('Birth date').fill(date);
-    await page.getByLabel('Birth time').fill('17:30');
-    await page.getByLabel('Birthplace').fill('New Delhi');
-    await page.locator('.suggestions button').first().click();
+    const root = date === '2000-01-01' ? page.locator('main > .composer') : page.getByRole('dialog');
+    await root.getByLabel('Birth date').fill(date);
+    await root.getByLabel('Birth time').fill('17:30');
+    await root.getByLabel('Birthplace').fill('New Delhi');
+    await root.locator('.suggestions button').first().click();
     if (date === '2000-01-01') {
       await button(page, 'Calculate chart').click();
-      await page.getByRole('link', { name: 'Compare', exact: true }).click();
+      await page.getByRole('link', { name: 'Home', exact: true }).click();
+      await page.getByRole('button', { name: /^Use open chart/ }).click();
       await page.getByRole('button', { name: /^Second chart/ }).tap();
     } else await button(page, 'Use second chart').click();
   }
+  await button(page, 'Compare charts').click();
   await expect(page.getByRole('heading', { name: /Ashtakoota .*36/ })).toBeVisible();
   await fits(page);
   await button(page, 'Swap roles').click();

@@ -4,13 +4,17 @@ import { vargas, type Division } from '../../astrology/divisions';
 import { planets, stars, position } from '../../astrology/sky';
 import { ButtonRow } from '../../components/ButtonRow';
 import { type Birth, describeBirth } from '../birth/birth';
-import type { HomePair } from '../reading/comparison';
-import type { RecordEntry } from './library';
+import { Modal } from '../../components/Modal';
+import { sameChoice, selectedBirth, type ChartChoice, type HomePair } from '../reading/comparison';
+import type { RecordEntry } from '../library/library';
 import { initialQuery, matchingPlacements, practice, researchSky, type ResearchQuery } from './research';
 
 type Item = { birth: Birth; id?: string };
+export type Study = { source: string; q: ResearchQuery; limit: number };
+export const newStudy: Study = { source: 'My charts', q: initialQuery, limit: 10 };
 export type ResearchActions = {
-  compare: (pair: HomePair, division: Division) => void;
+  pair: HomePair;
+  update: (pair: HomePair, division: Division) => void;
   read: (birth: Birth, id: string | undefined, eight: boolean) => void;
 };
 const examples: Item[] = practice.map((birth) => ({ birth }));
@@ -20,19 +24,20 @@ export function Research({
   entries,
   actions,
   hidden,
-  close,
+  study,
+  update,
 }: {
   entries: RecordEntry[];
   actions: ResearchActions;
   hidden: boolean;
-  close: () => void;
+  study: Study;
+  update: (study: Study) => void;
 }) {
-  const [source, select] = useState(entries.length ? 'Saved' : 'Practice');
-  const [q, set] = useState(initialQuery);
-  const [pair, pick] = useState<Item[]>([]);
-  const [limit, show] = useState(10);
+  const { source, q, limit } = study;
+  const { pair } = actions;
+  const [replacement, replace] = useState<ChartChoice>();
   const [count, scan] = useState(16);
-  const list: Item[] = source === 'Saved' ? entries : examples;
+  const list: Item[] = source === 'My charts' ? entries : examples;
   useEffect(() => {
     if (count >= list.length) return;
     const timer = window.setTimeout(() => scan((n) => n + 16), 12);
@@ -55,28 +60,40 @@ export function Research({
   const skipped = rows.filter((row) => !row.data).length;
   const roles = karakaRoles.filter(([code]) => q.eight || code !== 'PiK');
   const change = (patch: Partial<ResearchQuery>) => {
-    set({ ...q, ...patch });
-    show(10);
+    update({ ...study, q: { ...q, ...patch }, limit: 10 });
   };
   const label = (item: Item, index: number) =>
     hidden ? 'Chart ' + (index + 1) : item.birth.name || item.birth.place;
+  const assign = (value: ChartChoice | null, i: number) => {
+    actions.update(i === 0 ? [value, pair[1]] : [pair[0], value], q.division);
+    replace(undefined);
+  };
+  function toggle(item: Item) {
+    const next = choice(item);
+    const index = pair.findIndex((c) => sameChoice(c, next));
+    if (index >= 0) return assign(null, index);
+    const empty = pair.findIndex((c) => !selectedBirth(c, entries));
+    if (empty >= 0) return assign(next, empty);
+    replace(next);
+  }
+  const slotLabel = (c: ChartChoice | null, i: number) => {
+    const birth = selectedBirth(c, entries);
+    return (
+      (i ? 'B' : 'A') + ' · ' + (!birth ? 'Choose chart' : hidden ? 'Selected' : birth.name || birth.place)
+    );
+  };
   return (
     <section className="panel report research">
       <div className="row">
         <h1>Research charts</h1>
-        <button className="text-btn" type="button" onClick={close}>
-          Back to saved charts
-        </button>
       </div>
       <ButtonRow
         label="Research source"
-        items={['Saved', 'Practice']}
+        items={['My charts', 'Practice']}
         value={source}
         set={(v) => {
-          select(v);
-          pick([]);
+          update({ ...study, source: v, limit: 10 });
           scan(16);
-          show(10);
         }}
       />
       {source === 'Practice' && (
@@ -150,23 +167,36 @@ export function Research({
       )}
       {skipped > 0 && <p>{skipped} skipped. Research needs a place and one resolved birth time.</p>}
       {!matches.length && count >= list.length && <p>No matching charts. Change a filter or try Practice.</p>}
-      {pair.length > 0 && (
-        <div className="row">
-          <span>
-            {pair.map((item, i) => (i ? 'B · ' : 'A · ') + label(item, list.indexOf(item))).join(' / ')}
-          </span>
-          <button className="text-btn" type="button" onClick={() => pick([])}>
+      {pair.some(Boolean) && (
+        <div className="row research-pair">
+          <span>{pair.map(slotLabel).join(' / ')}</span>
+          <button className="text-btn" type="button" onClick={() => actions.update([null, null], q.division)}>
             Clear pair
           </button>
           <button
             type="button"
             className="primary"
-            disabled={pair.length !== 2}
-            onClick={() => actions.compare([choice(pair[0]), choice(pair[1])], q.division)}
+            onClick={() => {
+              location.hash = 'home/compare';
+            }}
           >
-            Compare pair
+            Review pair
           </button>
         </div>
+      )}
+      {replacement && (
+        <Modal title="Which chart should this replace?" close={() => replace(undefined)}>
+          {pair.map((c, i) => (
+            <button
+              key={i === 0 ? 'A' : 'B'}
+              type="button"
+              className="text-btn wide"
+              onClick={() => assign(replacement, i)}
+            >
+              Replace {slotLabel(c, i)}
+            </button>
+          ))}
+        </Modal>
       )}
       {matches.slice(0, limit).map(({ item, index, hits }) => (
         <article key={item.id ?? item.birth.name} aria-label={label(item, index)}>
@@ -181,11 +211,10 @@ export function Research({
             <button
               className="text-btn"
               type="button"
-              aria-pressed={pair.includes(item)}
-              disabled={!pair.includes(item) && pair.length === 2}
-              onClick={() => pick(pair.includes(item) ? pair.filter((r) => r !== item) : [...pair, item])}
+              aria-pressed={pair.some((c) => sameChoice(c, choice(item)))}
+              onClick={() => toggle(item)}
             >
-              {pair.includes(item) ? 'Remove from pair' : 'Add to pair'}
+              {pair.some((c) => sameChoice(c, choice(item))) ? 'Remove from pair' : 'Add to pair'}
             </button>
           </div>
           {!hidden && <small>{describeBirth(item.birth)}</small>}
@@ -203,7 +232,7 @@ export function Research({
         </article>
       ))}
       {matches.length > limit && (
-        <button type="button" className="text-btn" onClick={() => show(limit + 10)}>
+        <button type="button" className="text-btn" onClick={() => update({ ...study, limit: limit + 10 })}>
           Show more matches
         </button>
       )}

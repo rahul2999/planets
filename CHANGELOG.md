@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Find your saved and practice charts in the new Research tab.
+- Pick a pair on Home, compare it in Charts and return to your single reading.
+- Change one person without losing the other.
+
+## Chart names
+
 - Enter a name directly on the birth form or leave it blank. Optional details can stay closed.
 
 ## Outer planets
