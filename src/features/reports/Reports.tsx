@@ -266,7 +266,7 @@ export function Reports({
               </BinaryChoice>
             </>
           ) : (
-            <p>Enter another birth in Compare or save a second chart.</p>
+            <p>Choose a pair on Home or save a second chart.</p>
           ))}
         {valid && !onePage && order.length > 1 && (
           <>
