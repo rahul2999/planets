@@ -1,6 +1,6 @@
 # Research tab roadmap
 
-**Proposal for review** · All phases are pending. Implementation and catalogue work start after review. Each phase can span several small pull requests within the same release.
+**In progress** · Phase 1 is live. Each phase can span several small pull requests within the same release.
 
 [Main roadmap](feature-roadmap.md) · [Current comparison and research behaviour](design.md#comparison-overlay-and-research) · [Privacy](../SECURITY.md)
 
@@ -28,7 +28,7 @@ Keep Planets free, mobile-first and browser-based on GitHub Pages. Use local cal
 
 **Home · Charts · Research · Saved · Changelog**
 
-| Place | Proposed behaviour |
+| Place | Behaviour |
 | --- | --- |
 | Home | Keep one **Compare charts** widget. Pick A and B from Saved, enter details or later search the public catalogue. Offer the open chart as a quick choice. **Compare charts** opens Charts in pair mode. |
 | Charts | Show either the current reading or the pair. **Back to single chart** restores the reading and its tab. **Change pair** returns to the populated Home widget. |
@@ -42,11 +42,11 @@ Home is the only place to start a comparison. In Research, **Add to pair** fills
 
 **Goal** Make the new navigation usable before any public birth data ships. Work on matching and patterns can use Practice while the public catalogue is under review.
 
-- [ ] Move the existing comparison view under Charts. Keep side-by-side charts, enlargement, overlay, reference changes, division switching, swap, matching, connection analysis, reports and print.
-- [ ] Keep the first chart’s calculation settings for both people and show that choice. Swapping recalculates both. Changing the displayed division keeps matching on D1.
-- [ ] Preserve the single reading and pair independently. Reload the active Charts mode, handle Back and Forward, and translate old `#compare` links to pair mode when a valid pair exists. Otherwise focus the Home widget and explain what is missing.
-- [ ] Replace the Compare tab with Research. Move the existing [research filters](../src/features/research/research.ts) and fictional practice charts into it. Keep the seven and eight Karaka options, division, planet, Nakshatra, Pada, counts, chart opening and pair selection.
-- [ ] Preserve private sessions and hidden details. Resolve saved choices by ID. After a deletion, keep the remaining choice and explain which slot needs attention. Clearing the pair leaves library records alone.
+- [x] Move the existing comparison view under Charts. Keep side-by-side charts, enlargement, overlay, reference changes, division switching, swap, matching, connection analysis, reports and print.
+- [x] Keep the first chart’s calculation settings for both people and show that choice. Swapping recalculates both. Changing the displayed division keeps matching on D1.
+- [x] Preserve the single reading and pair independently. Reload the active Charts mode, handle Back and Forward, and translate old `#compare` links to pair mode when a valid pair exists. Otherwise focus the Home widget and explain what is missing.
+- [x] Replace the Compare tab with Research. Move the existing [research filters](../src/features/research/research.ts) and fictional practice charts into it. Keep the seven and eight Karaka options, division, planet, Nakshatra, Pada, counts, chart opening and pair selection.
+- [x] Preserve private sessions and hidden details. Resolve saved choices by ID. After a deletion, keep the remaining choice and explain which slot needs attention. Clearing the pair leaves library records alone.
 
 **Ready when** A phone user can open a chart, choose a second person on Home, inspect and refresh the pair in Charts, then return to the original reading. Existing Saved and Practice searches still give the same results.
 
@@ -161,9 +161,9 @@ The observed difference is **5 percentage points**. Opening 6 shows the six matc
 
 ## Delivery and review
 
-- [ ] **First build after review** Move the navigation and comparison flow using existing charts. Verify the old link, editing, deletion, reload, hidden details and private sessions.
+- [x] **First build after review** Move the navigation and comparison flow using existing charts. Verify the old link, editing, deletion, reload, hidden details and private sessions.
 - [ ] **First data milestone** Prove the evidence model and uncertainty rules with fictional records. Review redistribution terms and the public-data policy before publishing a pilot.
 - [ ] **First research milestone** Deliver name lookup, a Moon-star search and a two-condition search with inspectable results. Then expand to group comparisons and saved studies.
-- [ ] Use focused branches, small commits and squash-merged pull requests. Include the relevant local checks, keyboard navigation, screen-reader labels and phone layouts at 320 and 390 pixels. Check desktop at 1280 pixels. Keep CI off and publish app changes manually from merged main.
+- [x] Use focused branches, small commits and squash-merged pull requests. Include the relevant local checks, keyboard navigation, screen-reader labels and phone layouts at 320 and 390 pixels. Check desktop at 1280 pixels. Keep CI off and publish app changes manually from merged main.
 
 **Decisions for review** The proposal uses a shared Home picker, starts with 25 historical figures, excludes uncertain matches from default counts and uses one common profile for group studies. The pilot size and coverage targets can change after reviewing the sources.

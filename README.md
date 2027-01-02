@@ -14,7 +14,7 @@
 
 Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts without a working record does the same. The snapshot uses your Panchang city, or an already permitted device location when enabled. London is the fallback. **Refresh sky** takes a new snapshot. Saving freezes that instant. Your birthplace stays separate. The **Chart guide** explains the terminology and controls inside the app.
 
-**Compare two charts.** On Home, choose **First chart** and **Second chart**. Search the saved library or enter either birth without saving it. Choose **Compare charts** to see both diagrams and the analysis. Switch both diagrams between D1 and D9, or tap one to enlarge it. The first chart supplies the calculation settings. Matching always uses the D1 Moon positions. **Compare** has its own page. Open it from Charts to start with the current person, or return to an existing pair. Your single chart stays open under **Charts**. Choose **Profile** there to study one house at a time.
+**Compare two charts.** On Home, choose **First chart** and **Second chart**. Search the saved library or enter either birth without saving it. Choose **Compare charts** to see both diagrams and the analysis. Switch both diagrams between D1 and D9, or tap one to enlarge it. The first chart supplies the calculation settings. Matching always uses the D1 Moon positions. Choose **Use open chart** on Home to include your current reading. The pair opens in **Charts**. **Change pair** returns to Home and **Back to single chart** returns to your previous reading and tab.
 
 **Historical dates.** Open **Home → Optional details → Julian and historical dates**, or find **Historical chart** in Tools. Explore Gregorian and Julian dates from 5400 BCE to 5400 CE. The historical chart is temporary. Distant positions are estimates, and you choose the time convention yourself.
 
@@ -32,7 +32,7 @@ Choose **Sky snapshot** or **Chart for now** for the current sky. Opening Charts
 | Panchang | Daily elements and transitions, rise and set times, lunar observances, Hora, Choghadiya and a 1–90 day Muhurta finder with activity presets, Tara Bala and Chandra Bala |
 | Analysis | Planetary and sign aspects, Chara Karakas, Arudha Padas with alternate rulers, Navatara, Shadbala with six components, Bhava Bala, Yogas, Doshas and Ashtakavarga reductions |
 | Profile | House rulers, aspects, occupants, D9 placements and the chain of sign rulers |
-| Compare | House overlays, cross-chart aspects, shared Yogas, D1 and D9 placements, seventh houses, Tara Bala, Ashtakoota out of 36, ten Tamil Poruthams, a matching report and overlapping Mahadashas |
+| Charts · pair | House overlays, cross-chart aspects, shared Yogas, D1 and D9 placements, seventh houses, Tara Bala, Ashtakoota out of 36, ten Tamil Poruthams, a matching report and overlapping Mahadashas |
 | Reports | Preview a one-page chart, a detailed Kundli, divisions, Dashas, transits, Panchang or matching. Choose sections, paper size and orientation. |
 | Explore | [Advanced tools](docs/advanced-tools.md) for custom divisions, KP, return charts, ephemerides, Dasha entry charts, planetary visits, event intervals, Gochar calendars and strength comparisons |
 | Saved | Organize with favourites, folders, tags and dated notes. Start a private session. Filter by Moon sign and Nakshatra. Back up selected charts or the full library. |
@@ -108,9 +108,9 @@ Use **Transits → Private timeline notes** to record or edit an event. Select i
 
 ### Compare two charts and search placements
 
-In **Compare → Overlay**, select a division for each person. Choose **A Lagna** or **B Lagna** to count the houses. Tap a sign to see full planet names, positions, Nakshatras and Padas. **Side by side** returns to the two diagrams.
+In **Charts → Overlay**, select a division for each person. Choose **A Lagna** or **B Lagna** to count the houses. Tap a sign to see full planet names, positions, Nakshatras and Padas. **Side by side** returns to the two diagrams.
 
-In **Saved → Research charts**, choose the seven- or eight-body Karaka scheme. Every filter applies to the same planet. Try **Practice**, select Moon and Swati in D1, then switch to D9 and Revati to follow Practice A. Use **Add to pair** on two results and **Compare pair** to open their overlay. The three fictional examples stay separate from saved records.
+In **Research → My charts**, choose the seven- or eight-body Karaka scheme. Every filter applies to the same planet. Try **Practice**, select Moon and Swati in D1, then switch to D9 and Revati to follow Practice A. Use **Add to pair** on two results and **Review pair** to check both choices on Home, then choose **Compare charts** to open the overlay. The three fictional examples stay separate from saved records.
 
 ## Privacy and portability
 
@@ -128,7 +128,7 @@ Open **Explore → Detailed report** or **Reports → Detailed Kundli** to read 
 
 **Print or save PDF** is optional. It includes every row in every selected section, even when a search or section button narrows the screen. Use **Choose report sections and charts** to control the PDF. **Options** contains the paper size, orientation, chart style and personal fields. **Reports** leaves names, birth details and notes out of the preview by default. Check the preview for identifying dates or placements before printing or saving a PDF. Change automatic location use in the daily Panchang location picker.
 
-**Refreshing Charts or Compare** restores the active chart, reading tab, comparison and chart selections when tab storage is available. Unsaved births stay separate from Saved. Reloading a live sky snapshot updates the time. Private sessions clear on reload. Open dialogs, unfinished forms and some tool filters reset. Print previews require you to opt back in to identifying fields.
+**Refreshing Charts** restores the active chart, reading tab, comparison and chart selections when tab storage is available. Unsaved births stay separate from Saved. Reloading a live sky snapshot updates the time. Private sessions clear on reload. Open dialogs, unfinished forms and some tool filters reset. Print previews require you to opt back in to identifying fields.
 
 Saved charts live in IndexedDB. Clearing site data can remove them. **JSON is the restore format.** Single-chart exports include names and notes in plain text. Library backups can omit names, notes, events, tags and folders. Named layouts are opt-in.
 
