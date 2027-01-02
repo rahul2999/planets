@@ -112,18 +112,33 @@ export function PublicControls({
         </p>
       </details>
       {!hidden && (
-        <div className="row public-files">
-          <a href={cataloguePath} download>
-            Public charts JSON
-          </a>
-          <a href="./research/placements.json" download>
-            Placements JSON
-          </a>
-        </div>
+        <details>
+          <summary>Analyse with ChatGPT</summary>
+          <p>
+            Download placements for the whole collection or export the current matches below. Attach the file
+            to a chat and try this prompt.
+          </p>
+          <blockquote>
+            Count distinct people by D1 Moon Nakshatra. Show counts, percentages and the total. Repeat for
+            recorded birth times only. Explain which patterns change and how this sample limits the findings.
+          </blockquote>
+          <p>
+            The export uses Lahiri, mean nodes and whole signs. It includes D1, D9 and any selected division.
+            It excludes people awaiting review. No search text, saved charts or practice charts are shared.
+          </p>
+          <div className="row public-files">
+            <a href={cataloguePath} download>
+              Public charts JSON
+            </a>
+            <a href="./research/placements.json" download>
+              Placements JSON
+            </a>
+          </div>
+        </details>
       )}
       <small>
-        Revision {catalogue.revision} · {catalogue.records.length} public charts. Downloads include the full
-        collection.
+        Revision {catalogue.revision} · {catalogue.records.length} public charts ·{' '}
+        {catalogue.records.filter((p) => p.status === 'New').length} awaiting review
       </small>
     </div>
   );

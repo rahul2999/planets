@@ -6,6 +6,8 @@ import {
   publicFilters,
   type PublicFilters,
 } from './PublicCharts';
+import { dataset } from './dataset';
+import { saveFile } from '../../downloads/reports';
 import { publicBirth, type Person } from './catalogue';
 import { useEffect, useMemo, useState } from 'react';
 import { karakaRoles } from '../../astrology/indicators';
@@ -214,6 +216,33 @@ export function Research({
           Reset filters
         </button>
       </div>
+      {isPublic && !hidden && catalogue && count >= list.length && matches.length > 0 && (
+        <button
+          className="text-btn"
+          type="button"
+          onClick={() => {
+            const people = matches.flatMap(({ item }) => (item.person ? [item.person] : []));
+            const divisions = Array.from(new Set<Division>(['D1', 'D9', q.division]));
+            const result = dataset(catalogue, people, divisions);
+            saveFile(
+              'planets-public-matches.json',
+              JSON.stringify({
+                ...result,
+                selection: {
+                  placement: q,
+                  grade: study.filters.grade,
+                  review: study.filters.stage,
+                  eligible: list.length,
+                  matched: result.records.length,
+                },
+              }),
+              'application/json',
+            );
+          }}
+        >
+          Export matches · JSON ({matches.length})
+        </button>
+      )}
       {count < list.length && (
         <p>
           Checking {count} of {list.length} charts…

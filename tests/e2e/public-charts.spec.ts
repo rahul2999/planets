@@ -9,7 +9,7 @@ test('find a public chart, review sources and open a local copy', async ({ page 
   const list = page.locator('.research');
   await expect(list).toContainText('24 of 24 charts');
   await option(page, 'Review status', 'New').click();
-  await expect(list.getByText(/awaiting review/)).toBeVisible();
+  await expect(list.locator('summary').filter({ hasText: /excluded from chart calculations/ })).toBeVisible();
   await expect(list.getByRole('article')).toHaveCount(0);
   await option(page, 'Birth grade', 'AA').click();
   await option(page, 'Review status', 'Reviewed').click();
@@ -23,6 +23,17 @@ test('find a public chart, review sources and open a local copy', async ({ page 
   await list.getByText(/Placement filters/).click();
   await option(page, 'Research planet', 'Moon').click();
   await expect(first.getByRole('listitem')).toHaveCount(1);
+  const file = page.waitForEvent('download');
+  await page.getByRole('button', { name: /Export matches/ }).click();
+  const stream = await (await file).createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const result = JSON.parse(Buffer.concat(chunks).toString());
+  expect(result.selection.matched).toBe(1);
+  expect(result.selection.placement.body).toBe('Moon');
+  expect(result.records[0].placements).toHaveLength(26);
+  expect(result.records[0].name).toBe(name);
+  expect(result.selection).not.toHaveProperty('query');
   await fits(page);
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
