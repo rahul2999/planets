@@ -7,7 +7,7 @@ test('find a public chart, review sources and open a local copy', async ({ page 
   await page.setViewportSize({ width: 320, height: 780 });
   await page.getByRole('link', { name: 'Research' }).click();
   const list = page.locator('.research');
-  await expect(list).toContainText('24 of 24 charts');
+  await expect(list).toContainText('25 of 25 charts');
   await option(page, 'Review status', 'New').click();
   await expect(list.locator('summary').filter({ hasText: /excluded from chart calculations/ })).toBeVisible();
   await expect(list.getByRole('article')).toHaveCount(0);

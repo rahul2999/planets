@@ -1,15 +1,17 @@
 {
   "schema": "planets.public.v1",
-  "revision": 1,
+  "revision": 2,
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "credit": "Planets. Adapted from Open Gauquelin Database by Thierry Graff and contributors (CC BY-SA 4.0). Civil record extracts, city centres and dates normalized and cross-checked. Death dates include INSEE via data.gouv.fr, December 2026 snapshot (Open Licence 2.0). City coordinates include GeoNames (CC BY 4.0) and French government municipal centres (Open Licence 2.0).",
+  "credit": "Planets. Adapted from Open Gauquelin Database by Thierry Graff and contributors (CC BY-SA 4.0). Civil record extracts, city centres and dates normalized and cross-checked. Death dates include INSEE via data.gouv.fr, December 2026 snapshot (Open Licence 2.0). City coordinates include GeoNames (CC BY 4.0) and French government municipal centres (Open Licence 2.0). Contains public sector information licensed under the Open Government Licence v3.0. London Gazette notices © Crown copyright.",
   "sources": [
     "https://opengauquelin.org/about",
     "https://opengauquelin.org/downloads",
     "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
     "https://www.geonames.org/",
-    "https://geo.api.gouv.fr/"
+    "https://geo.api.gouv.fr/",
+    "https://www.thegazette.co.uk/data",
+    "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
   ],
   "grades": {
     "A": "Household or family report",
@@ -20,6 +22,90 @@
     "Reviewed": "Birth and death evidence checked. See notes for uncertainties.",
     "Verified": "Independent corroboration of reported details and resolved conflicts."
   },
+  "calendar": "Gregorian",
+  "policies": {
+    "opengauquelin.org": {
+      "publisher": "Open Gauquelin Database",
+      "basis": "CC BY-SA 4.0"
+    },
+    "www.data.gouv.fr": {
+      "publisher": "INSEE",
+      "basis": "Open Licence 2.0"
+    },
+    "mathshistory.st-andrews.ac.uk": {
+      "publisher": "MacTutor History of Mathematics",
+      "basis": "Factual reference only"
+    },
+    "www.royal.uk": {
+      "publisher": "The Royal Household",
+      "basis": "Factual reference only"
+    },
+    "news.stv.tv": {
+      "publisher": "STV News",
+      "basis": "Factual reference only"
+    },
+    "uk.investing.com": {
+      "publisher": "Reuters via Investing.com",
+      "basis": "Factual reference only"
+    },
+    "elvispresleymuseum.com": {
+      "publisher": "Elvis Presley Museum",
+      "basis": "Factual reference only"
+    },
+    "www.genealogyblog.com": {
+      "publisher": "GenealogyBlog",
+      "basis": "Factual reference only"
+    },
+    "www.graceland.com": {
+      "publisher": "Graceland",
+      "basis": "Factual reference only"
+    },
+    "www.nps.gov": {
+      "publisher": "National Park Service",
+      "basis": "Factual reference only"
+    },
+    "www.archives.gov": {
+      "publisher": "US National Archives",
+      "basis": "Factual reference only"
+    },
+    "www.countyhistorian.com": {
+      "publisher": "County Historian",
+      "basis": "Factual reference only"
+    },
+    "www.loc.gov": {
+      "publisher": "Library of Congress",
+      "basis": "Factual reference only"
+    },
+    "www.history.com": {
+      "publisher": "History",
+      "basis": "Factual reference only"
+    },
+    "data.bnf.fr": {
+      "publisher": "Bibliothèque nationale de France",
+      "basis": "Factual reference only"
+    },
+    "catalogue.bnf.fr": {
+      "publisher": "Bibliothèque nationale de France",
+      "basis": "Factual reference only"
+    },
+    "www.thegazette.co.uk": {
+      "publisher": "The London Gazette",
+      "basis": "OGL 3.0"
+    },
+    "www.theguardian.com": {
+      "publisher": "The Guardian",
+      "basis": "Factual reference only"
+    },
+    "www.westminster-abbey.org": {
+      "publisher": "Westminster Abbey",
+      "basis": "Factual reference only"
+    },
+    "dai.mun.ca": {
+      "publisher": "Daily News, Memorial University of Newfoundland",
+      "basis": "Factual reference only"
+    }
+  },
+  "retiredIds": [],
   "records": [
     {
       "id": "delaunay-albert-1910-10-17",
@@ -62,7 +148,14 @@
           "file": "1994"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "lichnerowicz-andre-1915-01-21",
@@ -106,7 +199,14 @@
           "file": "1999"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "weil-andre-1906-05-06",
@@ -145,7 +245,14 @@
         ],
         "personId": "weil-andre-1906-05-06"
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "charlet-armand-1900-02-09",
@@ -188,7 +295,14 @@
           "file": "1975"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "ehresmann-charles-1905-04-19",
@@ -232,7 +346,14 @@
           "file": "1979"
         }
       },
-      "note": "Strasbourg used German civil time at birth. Karl appears as Charles in the death register."
+      "note": "Strasbourg used German civil time at birth. Karl appears as Charles in the death register.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "chabauty-claude-1910-05-04",
@@ -275,7 +396,64 @@
           "file": "1990"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
+    },
+    {
+      "id": "piaf-edith-1915-12-19",
+      "name": "Édith Piaf",
+      "aliases": [
+        "Edith Giovanna Gassion",
+        "Édith Gassion",
+        "La Môme"
+      ],
+      "fields": [
+        "actor",
+        "singer"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1915-12-19",
+        "time": "05:00",
+        "city": "Paris",
+        "country": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488,
+        "zone": "Europe/Paris",
+        "utc": "1915-12-19T05:00:00Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · 1915, Naissances, 20 20N 302 · image 10 / 22",
+        "sources": [
+          "https://opengauquelin.org/person/piaf-edith-1915-12-19#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1963",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://catalogue.bnf.fr/ark:/12148/cb13898453f"
+        ],
+        "personId": "piaf-edith-1915-12-19"
+      },
+      "note": "The reported day and registered date differ. Only the year is used.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": [
+          "Death day"
+        ]
+      }
     },
     {
       "id": "elizabeth-ii",
@@ -299,10 +477,11 @@
         "zone": "Europe/London",
         "utc": "1926-04-21T01:40:00Z",
         "precision": "Recorded",
-        "evidence": "Royal household account",
+        "evidence": "Household announcement · London Gazette 33153, page 2773",
         "sources": [
           "https://www.royal.uk/the-queens-early-life-and-education",
-          "https://www.royal.uk/70-facts-mark-queens-platinum-jubilee"
+          "https://www.royal.uk/70-facts-mark-queens-platinum-jubilee",
+          "https://www.thegazette.co.uk/London/issue/33153/data.pdf"
         ]
       },
       "death": {
@@ -332,7 +511,14 @@
           }
         ]
       },
-      "note": "Local death time from the registered certificate, distinct from the public announcement."
+      "note": "Local death time from the registered certificate, distinct from the public announcement.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Family or household",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "elvis-presley",
@@ -374,7 +560,14 @@
         ],
         "personId": "elvis-presley"
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Delivery record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "choquet-gustave-1915-03-01",
@@ -417,7 +610,16 @@
           "file": "2006"
         }
       },
-      "note": "Solesmes was under wartime occupation. The civil clock convention needs review."
+      "note": "Solesmes was under wartime occupation. The civil clock convention needs review.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Unresolved",
+        "conflicts": [
+          "Birth clock"
+        ]
+      }
     },
     {
       "id": "cartan-henri-1904-07-08",
@@ -460,7 +662,14 @@
           "file": "2008"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "coulomb-jean-1904-11-07",
@@ -504,7 +713,14 @@
           "file": "1999"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "delsarte-jean-1903-10-19",
@@ -542,7 +758,14 @@
         ],
         "personId": "delsarte-jean-1903-10-19"
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "dieudonne-jean-1906-07-01",
@@ -585,7 +808,14 @@
           "file": "1993"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "leray-jean-1906-11-07",
@@ -627,7 +857,14 @@
           "file": "1999"
         }
       },
-      "note": "Chantenay-sur-Loire is now part of Nantes."
+      "note": "Chantenay-sur-Loire is now part of Nantes.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "john-f-kennedy",
@@ -669,7 +906,14 @@
         ],
         "personId": "john-f-kennedy"
       },
-      "note": "Birth time is approximate. The official pronouncement was around 13:00 Central time. The exact moment of death is unknown."
+      "note": "Birth time is approximate. The official pronouncement was around 13:00 Central time. The exact moment of death is unknown.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Family or household",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "schwartz-laurent-1915-03-05",
@@ -712,7 +956,14 @@
           "file": "2002"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "schutzenberger-marcel-paul-1920-10-24",
@@ -755,7 +1006,14 @@
           "file": "1996"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "marilyn-monroe",
@@ -796,7 +1054,16 @@
         ],
         "personId": "marilyn-monroe"
       },
-      "note": "The date of discovery does not establish an exact time of death. Only the year is used."
+      "note": "The date of discovery does not establish an exact time of death. Only the year is used.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": [
+          "Death day"
+        ]
+      }
     },
     {
       "id": "de-la-bruchollerie-monique-1915-04-20",
@@ -840,7 +1107,14 @@
           "file": "1972"
         }
       },
-      "note": "The register indexes the surname under Iver. The national library corroborates the date."
+      "note": "The register indexes the surname under Iver. The national library corroborates the date.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "samuel-pierre-1921-09-12",
@@ -877,7 +1151,130 @@
         ],
         "personId": "samuel-pierre-1921-09-12"
       },
-      "note": "Two civil entries share the name and birth date but give different towns. A biography also differs on the day. Only the year is used."
+      "note": "Two civil entries share the name and birth date but give different towns. A biography also differs on the day. Only the year is used.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": [
+          "Death day"
+        ]
+      }
+    },
+    {
+      "id": "george-kent-1902",
+      "name": "Prince George, Duke of Kent",
+      "aliases": [
+        "George Edward"
+      ],
+      "fields": [
+        "royalty",
+        "sailor"
+      ],
+      "grade": "A",
+      "status": "New",
+      "birth": {
+        "date": "1902-12-20",
+        "time": "19:35",
+        "city": "Sandringham",
+        "country": "GB",
+        "lat": 52.83779,
+        "lon": 0.45599,
+        "zone": "Europe/London",
+        "utc": "1902-12-20T19:35:00Z",
+        "precision": "Recorded",
+        "evidence": "Household announcement · London Gazette 27507, page 8837",
+        "sources": [
+          "https://www.thegazette.co.uk/London/issue/27507/data.pdf",
+          "https://www.westminster-abbey.org/abbey-commemorations/royals/george-duke-of-kent-son-of-george-v",
+          "https://dai.mun.ca/PDFs/dailynews/DailyNews19321121.pdf#page=8"
+        ]
+      },
+      "death": {
+        "personId": "george-kent-1902",
+        "date": "1942-08-25",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.westminster-abbey.org/abbey-commemorations/royals/george-duke-of-kent-son-of-george-v"
+        ]
+      },
+      "note": "The estate kept clocks 30 minutes ahead. The announcement does not say which clock was used. The UTC value assumes civil time and remains provisional.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Family or household",
+        "clock": "Unresolved",
+        "conflicts": [
+          "Birth clock"
+        ]
+      }
+    },
+    {
+      "id": "princess-margaret-1930",
+      "name": "Princess Margaret",
+      "aliases": [
+        "Margaret Rose",
+        "Countess of Snowdon"
+      ],
+      "fields": [
+        "royalty"
+      ],
+      "grade": "A",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1930-08-21",
+        "time": "21:22",
+        "city": "Glamis",
+        "country": "GB",
+        "lat": 56.60858,
+        "lon": -3.00332,
+        "zone": "Europe/London",
+        "utc": "1930-08-21T20:22:00Z",
+        "precision": "Recorded",
+        "evidence": "Household announcement · London Gazette 33636, page 5225",
+        "sources": [
+          "https://www.thegazette.co.uk/London/issue/33636/data.pdf",
+          "https://www.thegazette.co.uk/the-life-and-reign-of-queen-elizabeth-ii"
+        ]
+      },
+      "death": {
+        "personId": "princess-margaret-1930",
+        "date": "2002-02-09",
+        "time": "06:30",
+        "zone": "Europe/London",
+        "place": "London, England",
+        "sources": [
+          "https://www.royal.uk/death-princess-margaret",
+          "https://www.theguardian.com/uk/2002/feb/09/monarchy.princessmargaret"
+        ],
+        "timeChecks": [
+          {
+            "personId": "princess-margaret-1930",
+            "date": "2002-02-09",
+            "time": "06:30",
+            "zone": "Europe/London",
+            "source": "https://www.royal.uk/death-princess-margaret"
+          },
+          {
+            "personId": "princess-margaret-1930",
+            "date": "2002-02-09",
+            "time": "06:30",
+            "zone": "Europe/London",
+            "source": "https://www.theguardian.com/uk/2002/feb/09/monarchy.princessmargaret"
+          }
+        ]
+      },
+      "note": "Both death reports cite the same household announcement. Hospital admission was earlier.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Family or household",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "marill-rene-1921-05-10",
@@ -922,7 +1319,14 @@
           "file": "1982"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "apery-roger-1916-11-14",
@@ -965,7 +1369,14 @@
           "file": "1995"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "godement-roger-1921-10-01",
@@ -1008,7 +1419,14 @@
           "file": "2016"
         }
       },
-      "note": ""
+      "note": "",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     },
     {
       "id": "de-beauvoir-simone-1908-01-09",
@@ -1055,48 +1473,14 @@
           "file": "1986"
         }
       },
-      "note": "The death index spells the first name Simonne. The national library confirms the date."
-    },
-    {
-      "id": "piaf-edith-1915-12-19",
-      "name": "Édith Piaf",
-      "aliases": [
-        "Edith Giovanna Gassion",
-        "Édith Gassion",
-        "La Môme"
-      ],
-      "fields": [
-        "actor",
-        "singer"
-      ],
-      "grade": "AA",
-      "status": "Reviewed",
-      "birth": {
-        "date": "1915-12-19",
-        "time": "05:00",
-        "city": "Paris",
-        "country": "FR",
-        "lat": 48.85341,
-        "lon": 2.3488,
-        "zone": "Europe/Paris",
-        "utc": "1915-12-19T05:00:00Z",
-        "precision": "Approximate",
-        "evidence": "Civil birth registration · 1915, Naissances, 20 20N 302 · image 10 / 22",
-        "sources": [
-          "https://opengauquelin.org/person/piaf-edith-1915-12-19#birth-certificate"
-        ]
-      },
-      "death": {
-        "date": "1963",
-        "time": null,
-        "zone": null,
-        "place": null,
-        "sources": [
-          "https://catalogue.bnf.fr/ark:/12148/cb13898453f"
-        ],
-        "personId": "piaf-edith-1915-12-19"
-      },
-      "note": "The reported day and registered date differ. Only the year is used."
+      "note": "The death index spells the first name Simonne. The national library confirms the date.",
+      "review": {
+        "date": "2027-01-02",
+        "scope": "Deceased adult",
+        "kind": "Civil record",
+        "clock": "Civil",
+        "conflicts": []
+      }
     }
   ]
 }
