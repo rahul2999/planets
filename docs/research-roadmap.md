@@ -84,7 +84,7 @@ Join records by `id` within the same `revision`. The fixed profile uses Lahiri a
 
 - [x] Start with a pilot of 25 well-documented historical figures across arts, sport, science and public life, spanning different places and generations. Prefer deceased adults for the pilot. Include examples with uncertain times so the limits are visible.
 - [ ] Prioritise birth records made public for reuse, first-person accounts and traceable biographies. Treat unsourced celebrity charts as leads only. Verify each claim, record permission to redistribute and retain required attribution. Check that any licence conditions fit a downloadable static dataset.
-- [x] Keep the MIT code licence separate from data permissions. Resolve the repository’s restrictions on publishing personal birth records and source references before including real records. Use fictional fixtures in tests and screenshots. Do not copy chart images, biographies or bulk lists.
+- [x] Keep code rights separate from data permissions. Resolve the repository’s restrictions on publishing personal birth records and source references before including real records. Use fictional fixtures in tests and screenshots. Do not copy chart images, biographies or bulk lists.
 - [ ] Define a separate review path for living public figures, including publication scope, evidence of permission and a correction or removal process. Exclude minors, private contacts, home addresses, private notes and speculative personal claims.
 
 | Record | Minimum information |

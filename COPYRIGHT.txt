@@ -1,0 +1,10 @@
+Planets
+Copyright © 2026–2027 Rahul Verma. All rights reserved.
+
+The hosted Planets website is free to use. No licence to reuse, modify
+or redistribute the original Planets source code is granted here.
+Earlier versions remain subject to the terms under which they were released.
+
+Third-party software and data retain their own terms. The Public charts
+collection and its placement exports are provided separately under
+CC BY-SA 4.0. See the credits and source references in the data files.

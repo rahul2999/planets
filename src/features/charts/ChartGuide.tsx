@@ -109,7 +109,7 @@ export function ChartGuide({ close }: { close: () => void }) {
       <p>
         Planets · 0.1 prototype · City data © GeoNames contributors ·{' '}
         <a className="text-btn" href="./LICENSE.txt" target="_blank" rel="noreferrer">
-          Licenses
+          Copyright and third-party notices
         </a>
       </p>
     </Modal>
