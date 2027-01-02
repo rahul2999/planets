@@ -1,0 +1,1016 @@
+{
+  "schema": "planets.public.v1",
+  "revision": 1,
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "credit": "Planets. Adapted from Open Gauquelin Database by Thierry Graff and contributors (CC BY-SA 4.0). Civil record extracts, city centres and dates normalized and cross-checked. Death dates include INSEE via data.gouv.fr, December 2026 snapshot (Open Licence 2.0). City coordinates include GeoNames (CC BY 4.0) and French government municipal centres (Open Licence 2.0).",
+  "sources": [
+    "https://opengauquelin.org/about",
+    "https://opengauquelin.org/downloads",
+    "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
+    "https://www.geonames.org/",
+    "https://geo.api.gouv.fr/"
+  ],
+  "grades": {
+    "A": "Household or family report",
+    "AA": "Civil birth record or contemporaneous delivery record"
+  },
+  "reviews": {
+    "New": "Added, still needs review",
+    "Reviewed": "Birth and death evidence checked. See notes for uncertainties.",
+    "Verified": "Independent corroboration of reported details and resolved conflicts."
+  },
+  "records": [
+    {
+      "id": "delaunay-albert-1910-10-17",
+      "name": "Albert Delaunay",
+      "aliases": [
+        "Albert Félicien Marie Delaunay"
+      ],
+      "fields": [
+        "physician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1910-10-17",
+        "time": "21:15",
+        "city": "Mortagne-sur-Sèvre",
+        "country": "FR",
+        "lat": 46.993,
+        "lon": -0.9542,
+        "zone": "Europe/Paris",
+        "utc": "1910-10-17T21:05:39Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration · Mortagne-sur-Sèvre Naissances 1910 AC151 · image 10 / 14",
+        "sources": [
+          "https://opengauquelin.org/person/delaunay-albert-1910-10-17#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1993-12-03",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "delaunay-albert-1910-10-17"
+      },
+      "note": ""
+    },
+    {
+      "id": "lichnerowicz-andre-1915-01-21",
+      "name": "André Lichnerowicz",
+      "aliases": [
+        "Léon Jean Maurice André Lichnerowicz"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1915-01-21",
+        "time": "10:00",
+        "city": "Bourbon-l’Archambault",
+        "country": "FR",
+        "lat": 46.5829,
+        "lon": 3.0448,
+        "zone": "Europe/Paris",
+        "utc": "1915-01-21T10:00:00Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration",
+        "sources": [
+          "https://opengauquelin.org/person/lichnerowicz-andre-1915-01-21#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1998-12-11",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Lichnerowicz/"
+        ],
+        "personId": "lichnerowicz-andre-1915-01-21"
+      },
+      "note": ""
+    },
+    {
+      "id": "weil-andre-1906-05-06",
+      "name": "André Weil",
+      "aliases": [
+        "André Abraham Weil"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1906-05-06",
+        "time": "19:00",
+        "city": "Paris",
+        "country": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488,
+        "zone": "Europe/Paris",
+        "utc": "1906-05-06T18:50:39Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · 1906, Naissances, 10 - 10 10N 360 · image 14 / 31",
+        "sources": [
+          "https://opengauquelin.org/person/weil-andre-1906-05-06#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1998-08-06",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Weil/"
+        ],
+        "personId": "weil-andre-1906-05-06"
+      },
+      "note": ""
+    },
+    {
+      "id": "charlet-armand-1900-02-09",
+      "name": "Armand Charlet",
+      "aliases": [
+        "Jules Armand Charlet"
+      ],
+      "fields": [
+        "mountaineer"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1900-02-09",
+        "time": "17:00",
+        "city": "Chamonix-Mont-Blanc",
+        "country": "FR",
+        "lat": 45.98255,
+        "lon": 6.92677,
+        "zone": "Europe/Paris",
+        "utc": "1900-02-09T16:50:39Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · Chamonix-Mont-Blanc (Haute-Savoie, France) Naissances 1891-1919 4 E 4157 · image 92 / 340",
+        "sources": [
+          "https://opengauquelin.org/person/charlet-armand-1900-02-09#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1975-11-28",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "charlet-armand-1900-02-09"
+      },
+      "note": ""
+    },
+    {
+      "id": "ehresmann-charles-1905-04-19",
+      "name": "Charles Ehresmann",
+      "aliases": [
+        "Karl Ehresmann"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1905-04-19",
+        "time": "17:00",
+        "city": "Strasbourg",
+        "country": "FR",
+        "lat": 48.58392,
+        "lon": 7.74553,
+        "zone": "Europe/Berlin",
+        "utc": "1905-04-19T16:00:00Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · 1 E 329 - Naissances · actes n° 761 à 1740 (23/02/1905 au 11/05/1905). - 1905 · image 376 / 493",
+        "sources": [
+          "https://opengauquelin.org/person/ehresmann-charles-1905-04-19#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1979-09-22",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Ehresmann/"
+        ],
+        "personId": "ehresmann-charles-1905-04-19"
+      },
+      "note": "Strasbourg used German civil time at birth. Karl appears as Charles in the death register."
+    },
+    {
+      "id": "chabauty-claude-1910-05-04",
+      "name": "Claude Chabauty",
+      "aliases": [
+        "Claude Gilbert Chabauty"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1910-05-04",
+        "time": "18:00",
+        "city": "Oran",
+        "country": "DZ",
+        "lat": 35.69906,
+        "lon": -0.63588,
+        "zone": "Africa/Algiers",
+        "utc": "1910-05-04T17:50:39Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · ANOM Algérie ORAN 1910 · image 361 / 927",
+        "sources": [
+          "https://opengauquelin.org/person/chabauty-claude-1910-05-04#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1990-06-02",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "chabauty-claude-1910-05-04"
+      },
+      "note": ""
+    },
+    {
+      "id": "elizabeth-ii",
+      "name": "Elizabeth II",
+      "aliases": [
+        "Elizabeth Alexandra Mary Windsor",
+        "Queen Elizabeth II"
+      ],
+      "fields": [
+        "monarch"
+      ],
+      "grade": "A",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1926-04-21",
+        "time": "02:40",
+        "city": "London",
+        "country": "GB",
+        "lat": 51.50853,
+        "lon": -0.12574,
+        "zone": "Europe/London",
+        "utc": "1926-04-21T01:40:00Z",
+        "precision": "Recorded",
+        "evidence": "Royal household account",
+        "sources": [
+          "https://www.royal.uk/the-queens-early-life-and-education",
+          "https://www.royal.uk/70-facts-mark-queens-platinum-jubilee"
+        ]
+      },
+      "death": {
+        "date": "2022-09-08",
+        "time": "15:10",
+        "zone": "Europe/London",
+        "place": "Balmoral, Scotland",
+        "sources": [
+          "https://news.stv.tv/scotland/queen-elizabeths-death-certificate-revealed-after-monarch-died-at-balmoral-castle-in-scotland",
+          "https://uk.investing.com/news/general/queen-elizabeth-died-of-old-age-death-certificate-shows-2766389"
+        ],
+        "personId": "elizabeth-ii",
+        "timeChecks": [
+          {
+            "personId": "elizabeth-ii",
+            "date": "2022-09-08",
+            "time": "15:10",
+            "zone": "Europe/London",
+            "source": "https://news.stv.tv/scotland/queen-elizabeths-death-certificate-revealed-after-monarch-died-at-balmoral-castle-in-scotland"
+          },
+          {
+            "personId": "elizabeth-ii",
+            "date": "2022-09-08",
+            "time": "15:10",
+            "zone": "Europe/London",
+            "source": "https://uk.investing.com/news/general/queen-elizabeth-died-of-old-age-death-certificate-shows-2766389"
+          }
+        ]
+      },
+      "note": "Local death time from the registered certificate, distinct from the public announcement."
+    },
+    {
+      "id": "elvis-presley",
+      "name": "Elvis Presley",
+      "aliases": [
+        "Elvis Aaron Presley",
+        "Elvis Aron Presley"
+      ],
+      "fields": [
+        "singer",
+        "actor"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1935-01-08",
+        "time": "04:35",
+        "city": "Tupelo",
+        "country": "US",
+        "lat": 34.25807,
+        "lon": -88.70464,
+        "zone": "America/Chicago",
+        "utc": "1935-01-08T10:35:00Z",
+        "precision": "Recorded",
+        "evidence": "Dr. Robert Hunt’s delivery ledger",
+        "sources": [
+          "https://elvispresleymuseum.com/birth-of-elvis",
+          "https://www.genealogyblog.com/?p=38578"
+        ]
+      },
+      "death": {
+        "date": "1977-08-16",
+        "time": null,
+        "zone": null,
+        "place": "Memphis, Tennessee",
+        "sources": [
+          "https://www.graceland.com/elvis-faq",
+          "https://www.graceland.com/biography"
+        ],
+        "personId": "elvis-presley"
+      },
+      "note": ""
+    },
+    {
+      "id": "choquet-gustave-1915-03-01",
+      "name": "Gustave Choquet",
+      "aliases": [
+        "Gustave Alfred Arthur Choquet"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "New",
+      "birth": {
+        "date": "1915-03-01",
+        "time": "05:00",
+        "city": "Solesmes",
+        "country": "FR",
+        "lat": 50.173,
+        "lon": 3.5144,
+        "zone": "Europe/Paris",
+        "utc": "1915-03-01T05:00:00Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · Archives départementales du Nord SOLESMES / NMD [1915 - 1915]3 E 7101 · image 10 / 49",
+        "sources": [
+          "https://opengauquelin.org/person/choquet-gustave-1915-03-01#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "2006-11-14",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "choquet-gustave-1915-03-01"
+      },
+      "note": "Solesmes was under wartime occupation. The civil clock convention needs review."
+    },
+    {
+      "id": "cartan-henri-1904-07-08",
+      "name": "Henri Cartan",
+      "aliases": [
+        "Henri Paul Cartan"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1904-07-08",
+        "time": "22:00",
+        "city": "Nancy",
+        "country": "FR",
+        "lat": 48.68439,
+        "lon": 6.18496,
+        "zone": "Europe/Paris",
+        "utc": "1904-07-08T21:50:39Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · 1904, 12 avril-21 juillet. Cote:2 E 293 · image 179 / 203",
+        "sources": [
+          "https://opengauquelin.org/person/cartan-henri-1904-07-08#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "2008-08-13",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "cartan-henri-1904-07-08"
+      },
+      "note": ""
+    },
+    {
+      "id": "coulomb-jean-1904-11-07",
+      "name": "Jean Coulomb",
+      "aliases": [
+        "Jean Marie François Joseph Coulomb"
+      ],
+      "fields": [
+        "mathematician",
+        "geophysicist"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1904-11-07",
+        "time": "23:50",
+        "city": "Blida",
+        "country": "DZ",
+        "lat": 36.47004,
+        "lon": 2.8277,
+        "zone": "Africa/Algiers",
+        "utc": "1904-11-07T23:40:39Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration · ANOM BLIDA 1904 Naissances · image 59 / 67",
+        "sources": [
+          "https://opengauquelin.org/person/coulomb-jean-1904-11-07#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1999-02-26",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "coulomb-jean-1904-11-07"
+      },
+      "note": ""
+    },
+    {
+      "id": "delsarte-jean-1903-10-19",
+      "name": "Jean Delsarte",
+      "aliases": [
+        "Jean Frédéric Auguste Delsarte"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1903-10-19",
+        "time": "08:30",
+        "city": "Fourmies",
+        "country": "FR",
+        "lat": 50.0064,
+        "lon": 4.0594,
+        "zone": "Europe/Paris",
+        "utc": "1903-10-19T08:20:39Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration · FOURMIES / N [1903 - 1904] · image 75 / 209",
+        "sources": [
+          "https://opengauquelin.org/person/delsarte-jean-1903-10-19#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1968-11-28",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Delsarte/"
+        ],
+        "personId": "delsarte-jean-1903-10-19"
+      },
+      "note": ""
+    },
+    {
+      "id": "dieudonne-jean-1906-07-01",
+      "name": "Jean Dieudonné",
+      "aliases": [
+        "Jean Alexandre Eugène Dieudonné"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1906-07-01",
+        "time": "13:10",
+        "city": "Lille",
+        "country": "FR",
+        "lat": 50.63391,
+        "lon": 3.05512,
+        "zone": "Europe/Paris",
+        "utc": "1906-07-01T13:00:39Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration · LILLE / N [1906-05-06 - 1906-07-10] - 3 E 15064 · image 252 / 297",
+        "sources": [
+          "https://opengauquelin.org/person/dieudonne-jean-1906-07-01#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1992-11-29",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "dieudonne-jean-1906-07-01"
+      },
+      "note": ""
+    },
+    {
+      "id": "leray-jean-1906-11-07",
+      "name": "Jean Leray",
+      "aliases": [],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1906-11-07",
+        "time": "14:00",
+        "city": "Chantenay-sur-Loire",
+        "country": "FR",
+        "lat": 47.21667,
+        "lon": -1.58333,
+        "zone": "Europe/Paris",
+        "utc": "1906-11-07T13:50:39Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · 2Z 241 - Chantenay sur Loire Naissances 1906 · image 124 / 144",
+        "sources": [
+          "https://opengauquelin.org/person/leray-jean-1906-11-07#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1998-11-10",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Leray/"
+        ],
+        "personId": "leray-jean-1906-11-07"
+      },
+      "note": "Chantenay-sur-Loire is now part of Nantes."
+    },
+    {
+      "id": "john-f-kennedy",
+      "name": "John F. Kennedy",
+      "aliases": [
+        "John Fitzgerald Kennedy",
+        "JFK"
+      ],
+      "fields": [
+        "president",
+        "politician"
+      ],
+      "grade": "A",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1917-05-29",
+        "time": "15:00",
+        "city": "Brookline",
+        "country": "US",
+        "lat": 42.33176,
+        "lon": -71.12116,
+        "zone": "America/New_York",
+        "utc": "1917-05-29T20:00:00Z",
+        "precision": "Approximate",
+        "evidence": "Family recollection recorded by the National Park Service",
+        "sources": [
+          "https://www.nps.gov/articles/000/kennedy-mantle-clock.htm",
+          "https://www.nps.gov/jofi/faqs.htm"
+        ]
+      },
+      "death": {
+        "date": "1963-11-22",
+        "time": null,
+        "zone": null,
+        "place": "Dallas, Texas",
+        "sources": [
+          "https://www.archives.gov/research/jfk/warren-commission-report/chapter-2.html",
+          "https://www.archives.gov/files/research/jfk/review-board/report/arrb-final-report.pdf#page=26"
+        ],
+        "personId": "john-f-kennedy"
+      },
+      "note": "Birth time is approximate. The official pronouncement was around 13:00 Central time. The exact moment of death is unknown."
+    },
+    {
+      "id": "schwartz-laurent-1915-03-05",
+      "name": "Laurent Schwartz",
+      "aliases": [
+        "Laurent Moïse Schwartz"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1915-03-05",
+        "time": "14:00",
+        "city": "Paris",
+        "country": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488,
+        "zone": "Europe/Paris",
+        "utc": "1915-03-05T14:00:00Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · Archives de Paris, 1915 , Naissances , 16 16N 113 · image 8 / 11",
+        "sources": [
+          "https://opengauquelin.org/person/schwartz-laurent-1915-03-05#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "2002-07-04",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "schwartz-laurent-1915-03-05"
+      },
+      "note": ""
+    },
+    {
+      "id": "schutzenberger-marcel-paul-1920-10-24",
+      "name": "Marcel-Paul Schützenberger",
+      "aliases": [],
+      "fields": [
+        "computer scientist",
+        "statistician",
+        "physician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1920-10-24",
+        "time": "06:00",
+        "city": "Paris",
+        "country": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488,
+        "zone": "Europe/Paris",
+        "utc": "1920-10-24T06:00:00Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration · Archives de Paris, Naissances 7e - 7N 139 · image 10 / 31",
+        "sources": [
+          "https://opengauquelin.org/person/schutzenberger-marcel-paul-1920-10-24#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1996-07-29",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "schutzenberger-marcel-paul-1920-10-24"
+      },
+      "note": ""
+    },
+    {
+      "id": "marilyn-monroe",
+      "name": "Marilyn Monroe",
+      "aliases": [
+        "Norma Jeane Mortenson",
+        "Norma Jeane Baker"
+      ],
+      "fields": [
+        "actor",
+        "model"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1926-06-01",
+        "time": "09:30",
+        "city": "Los Angeles",
+        "country": "US",
+        "lat": 34.05223,
+        "lon": -118.24368,
+        "zone": "America/Los_Angeles",
+        "utc": "1926-06-01T17:30:00Z",
+        "precision": "Recorded",
+        "evidence": "Transcribed Los Angeles birth certificate",
+        "sources": [
+          "https://www.countyhistorian.com/knol/4hmquk6fx4gu-272-marilyn-monroe.html"
+        ]
+      },
+      "death": {
+        "date": "1962",
+        "time": null,
+        "zone": null,
+        "place": "Los Angeles, California",
+        "sources": [
+          "https://www.loc.gov/pictures/item/2004679143/marc/",
+          "https://www.history.com/this-day-in-history/August-5/marilyn-monroe-is-found-dead"
+        ],
+        "personId": "marilyn-monroe"
+      },
+      "note": "The date of discovery does not establish an exact time of death. Only the year is used."
+    },
+    {
+      "id": "de-la-bruchollerie-monique-1915-04-20",
+      "name": "Monique de La Bruchollerie",
+      "aliases": [
+        "Monique Adrienne Marie Yver de la Bruchollerie"
+      ],
+      "fields": [
+        "pianist"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1915-04-20",
+        "time": "06:35",
+        "city": "Paris",
+        "country": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488,
+        "zone": "Europe/Paris",
+        "utc": "1915-04-20T06:35:00Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration · Archives de Paris 1915, Naissances, 08 8N 169 · image 25 / 31",
+        "sources": [
+          "https://opengauquelin.org/person/de-la-bruchollerie-monique-1915-04-20#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1972-12-15",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
+          "https://data.bnf.fr/ark:/12148/cb14195345r"
+        ],
+        "personId": "de-la-bruchollerie-monique-1915-04-20"
+      },
+      "note": "The register indexes the surname under Iver. The national library corroborates the date."
+    },
+    {
+      "id": "samuel-pierre-1921-09-12",
+      "name": "Pierre Samuel",
+      "aliases": [],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1921-09-12",
+        "time": "21:00",
+        "city": "Paris",
+        "country": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488,
+        "zone": "Europe/Paris",
+        "utc": "1921-09-12T20:00:00Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration · Archives de Paris 16 Naissances 16N 127_2 · image 17 / 31",
+        "sources": [
+          "https://opengauquelin.org/person/samuel-pierre-1921-09-12#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "2009-08-22",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "samuel-pierre-1921-09-12"
+      },
+      "note": ""
+    },
+    {
+      "id": "marill-rene-1921-05-10",
+      "name": "René Marill Albérès",
+      "aliases": [
+        "René Marill"
+      ],
+      "fields": [
+        "journalist",
+        "literary critic"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1921-05-10",
+        "time": "11:30",
+        "city": "Perpignan",
+        "country": "FR",
+        "lat": 42.69764,
+        "lon": 2.89541,
+        "zone": "Europe/Paris",
+        "utc": "1921-05-10T10:30:00Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration",
+        "sources": [
+          "https://opengauquelin.org/person/marill-rene-1921-05-10#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1982-05-25",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
+          "https://catalogue.bnf.fr/ark:/12148/cb11888299q"
+        ],
+        "personId": "marill-rene-1921-05-10"
+      },
+      "note": ""
+    },
+    {
+      "id": "apery-roger-1916-11-14",
+      "name": "Roger Apéry",
+      "aliases": [
+        "Roger Georges Denys Apery"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1916-11-14",
+        "time": "06:00",
+        "city": "Rouen",
+        "country": "FR",
+        "lat": 49.44313,
+        "lon": 1.09932,
+        "zone": "Europe/Paris",
+        "utc": "1916-11-14T06:00:00Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · Rouen - Naissances 01/01/1914-31/12/1917 - hdepot3 / Q241 · image 298 / 441",
+        "sources": [
+          "https://opengauquelin.org/person/apery-roger-1916-11-14#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1994-12-18",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "apery-roger-1916-11-14"
+      },
+      "note": ""
+    },
+    {
+      "id": "godement-roger-1921-10-01",
+      "name": "Roger Godement",
+      "aliases": [
+        "Roger Jean Henri Godement"
+      ],
+      "fields": [
+        "mathematician"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1921-10-01",
+        "time": "00:30",
+        "city": "Le Havre",
+        "country": "FR",
+        "lat": 49.49346,
+        "lon": 0.10785,
+        "zone": "Europe/Paris",
+        "utc": "1921-09-30T23:30:00Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration · Le Havre Naissances 4 E 20041 · image 265 / 279",
+        "sources": [
+          "https://opengauquelin.org/person/godement-roger-1921-10-01#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "2016-07-21",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees"
+        ],
+        "personId": "godement-roger-1921-10-01"
+      },
+      "note": ""
+    },
+    {
+      "id": "de-beauvoir-simone-1908-01-09",
+      "name": "Simone de Beauvoir",
+      "aliases": [
+        "Simone Lucie Ernestine Marie Bertrand de Beauvoir",
+        "Simonne Lucie Ernestine Marie Bertrand de Beauvoir"
+      ],
+      "fields": [
+        "novelist",
+        "philosopher",
+        "feminist"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1908-01-09",
+        "time": "04:30",
+        "city": "Paris",
+        "country": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488,
+        "zone": "Europe/Paris",
+        "utc": "1908-01-09T04:20:39Z",
+        "precision": "Recorded",
+        "evidence": "Civil birth registration · Archives de Paris 1908, Naissances, 06 6N 246 · image 15 / 31",
+        "sources": [
+          "https://opengauquelin.org/person/de-beauvoir-simone-1908-01-09#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1986-04-14",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees",
+          "https://catalogue.bnf.fr/ark:/12148/cb11890854p"
+        ],
+        "personId": "de-beauvoir-simone-1908-01-09"
+      },
+      "note": "The death index spells the first name Simonne. The national library confirms the date."
+    },
+    {
+      "id": "piaf-edith-1915-12-19",
+      "name": "Édith Piaf",
+      "aliases": [
+        "Edith Giovanna Gassion",
+        "Édith Gassion",
+        "La Môme"
+      ],
+      "fields": [
+        "actor",
+        "singer"
+      ],
+      "grade": "AA",
+      "status": "Reviewed",
+      "birth": {
+        "date": "1915-12-19",
+        "time": "05:00",
+        "city": "Paris",
+        "country": "FR",
+        "lat": 48.85341,
+        "lon": 2.3488,
+        "zone": "Europe/Paris",
+        "utc": "1915-12-19T05:00:00Z",
+        "precision": "Approximate",
+        "evidence": "Civil birth registration · 1915, Naissances, 20 20N 302 · image 10 / 22",
+        "sources": [
+          "https://opengauquelin.org/person/piaf-edith-1915-12-19#birth-certificate"
+        ]
+      },
+      "death": {
+        "date": "1963",
+        "time": null,
+        "zone": null,
+        "place": null,
+        "sources": [
+          "https://catalogue.bnf.fr/ark:/12148/cb13898453f"
+        ],
+        "personId": "piaf-edith-1915-12-19"
+      },
+      "note": "The reported day and registered date differ. Only the year is used."
+    }
+  ]
+}
