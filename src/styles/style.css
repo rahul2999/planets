@@ -110,6 +110,7 @@ main { max-width: 600px; padding-top: 14px; }
 }
 .composer { padding-block: 16px 8px; }
 .composer form { margin-top: 14px; }
+.birth-name { margin-bottom: 12px; }
 .fields { display: flex; flex-wrap: wrap; gap: 12px; }
 .fields > * { flex: 1 1 122px; }
 label { display: block; font-size: .86rem; font-weight: 550; min-width: 0; }

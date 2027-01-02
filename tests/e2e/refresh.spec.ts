@@ -8,7 +8,9 @@ async function calculate(page: Page) {
   await page.getByLabel('Birth time').fill('17:30');
   await page.getByLabel('Birthplace').fill('New Delhi');
   await page.locator('.suggestions button').first().tap();
-  await page.getByText('Optional details').tap();
+  await expect(page.getByLabel('Name', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Name', { exact: true })).not.toHaveAttribute('required');
+  await expect(page.locator('details.optional')).not.toHaveAttribute('open');
   await page.getByLabel('Name', { exact: true }).fill('Reload example');
   await button(page, 'Calculate chart').tap();
   await expect(page.locator('h1')).toHaveText('Reload example');

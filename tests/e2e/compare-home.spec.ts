@@ -18,7 +18,9 @@ async function enter(page: Page, date: string, name: string, slot?: 'First' | 'S
   await root.getByLabel('Birth time').fill('17:30');
   await root.getByLabel('Birthplace').fill('New Delhi');
   await root.locator('.suggestions button').first().tap();
-  await root.getByText('Optional details').tap();
+  await expect(root.getByLabel('Name', { exact: true })).toBeVisible();
+  await expect(root.getByLabel('Name', { exact: true })).not.toHaveAttribute('required');
+  await expect(root.locator('details.optional')).not.toHaveAttribute('open');
   await root.getByLabel('Name', { exact: true }).fill(name);
   await root
     .getByRole('button', { name: slot ? 'Use ' + slot.toLowerCase() + ' chart' : 'Calculate chart' })
