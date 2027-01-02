@@ -1,3 +1,4 @@
+import { PublicPicker } from '../research/PublicCharts';
 import { useState } from 'react';
 import { ArrowRight, Search, Plus, ChevronRight } from 'lucide-react';
 import { Modal } from '../../components/Modal';
@@ -34,6 +35,7 @@ function Picker({
   const [query, search] = useState('');
   const [limit, show] = useState(8);
   const [draft, edit] = useState<Birth>(current && 'birth' in current && !hidden ? current.birth : blank);
+  const [publicList, browse] = useState(false);
   const [manual, enter] = useState(entries.length === 0 || (!!current && 'birth' in current && !hidden));
   const [error, warn] = useState('');
   const term = query.trim().toLowerCase();
@@ -50,17 +52,38 @@ function Picker({
     );
   return (
     <Modal title={slots[slot]} close={close}>
-      {entries.length > 0 && (
-        <fieldset className="segments" aria-label="Chart source">
-          <button type="button" aria-pressed={!manual} onClick={() => enter(false)}>
+      <fieldset className="segments" aria-label="Chart source">
+        {entries.length > 0 && (
+          <button
+            type="button"
+            aria-pressed={!publicList && !manual}
+            onClick={() => {
+              browse(false);
+              enter(false);
+            }}
+          >
             Saved charts
           </button>
-          <button type="button" aria-pressed={manual} onClick={() => enter(true)}>
-            Enter birth
+        )}
+        <button
+          type="button"
+          aria-pressed={!publicList && manual}
+          onClick={() => {
+            browse(false);
+            enter(true);
+          }}
+        >
+          Enter birth
+        </button>
+        {!hidden && (
+          <button type="button" aria-pressed={publicList} onClick={() => browse(true)}>
+            Public charts
           </button>
-        </fieldset>
-      )}
-      {manual ? (
+        )}
+      </fieldset>
+      {publicList && !hidden ? (
+        <PublicPicker excluded={selectedBirth(excluded, entries)} choose={(birth) => choose({ birth })} />
+      ) : manual ? (
         <div className="comparison-entry">
           <p>Use these details without saving them to your library.</p>
           <BirthForm

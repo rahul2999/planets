@@ -93,4 +93,16 @@
 .research .text-btn {min-height:38px}
 .overlay-placements {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px}
 .overlay-placements p {margin:0;font-size:.89rem;border-top:1px solid var(--rule);padding-block:6px}
-.research .fields + .row {margin-top:10px}
+.research .fields + .row, .research > details + .row {margin-top:10px}
+.public-controls {display:grid;gap:6px;margin:8px 0 12px;grid-template-columns:minmax(0,1fr)}
+.public-controls small,.evidence small {font-size:.8rem;color:var(--muted)}
+.public-controls a,.evidence a {color:var(--accent);display:inline-flex;align-items:center;min-height:36px;font-weight:600;text-decoration:underline}
+.public-files {gap:0 10px;font-size:.85rem}
+.public-meta,.evidence > div {display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;font-size:.82rem}
+.public-meta {margin-block:5px}
+.public-meta strong {background:var(--wash);color:var(--accent);border-radius:5px;padding:3px 6px}
+.evidence {font-size:.86rem;margin:4px 0}
+.research .evidence summary {min-height:38px}
+.research > details {border-block:1px solid var(--rule);padding-block:4px}
+.research > details summary {min-height:40px}
+[aria-label="Chart source"].segments {flex-wrap:wrap}
