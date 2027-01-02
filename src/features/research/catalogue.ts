@@ -4,7 +4,17 @@ import { comparisonTime } from '../reading/comparison';
 
 export const stages = ['New', 'Reviewed', 'Verified'] as const;
 export type Stage = (typeof stages)[number];
+export type Review = {
+  date: string;
+  scope: 'Deceased adult';
+  kind: 'Family or household' | 'Delivery record' | 'Civil record';
+  clock: 'Civil' | 'Unresolved';
+  conflicts: ('Birth clock' | 'Death day' | 'Death time')[];
+  independentCheck?: string;
+  alternativeTimes?: { time: string; source: string }[];
+};
 export type Person = {
+  review: Review;
   id: string;
   name: string;
   aliases: string[];
@@ -44,6 +54,12 @@ export type Catalogue = {
   licenseUrl: string;
   grades: Record<Person['grade'], string>;
   reviews: Record<Stage, string>;
+  calendar: 'Gregorian';
+  policies: Record<
+    string,
+    { publisher: string; basis: 'CC BY-SA 4.0' | 'Open Licence 2.0' | 'OGL 3.0' | 'Factual reference only' }
+  >;
+  retiredIds: string[];
   records: Person[];
 };
 
@@ -69,13 +85,56 @@ function links(items: string[]) {
   );
 }
 
+function validReview(p: Person) {
+  const r = p.review;
+  if (
+    r?.scope !== 'Deceased adult' ||
+    !Array.isArray(r.conflicts) ||
+    !['Civil', 'Unresolved'].includes(r.clock) ||
+    !['Family or household', 'Delivery record', 'Civil record'].includes(r.kind) ||
+    (p.grade === 'A') !== (r.kind === 'Family or household') ||
+    !/^\d{4}-\d\d-\d\d$/.test(r.date) ||
+    !Number.isFinite(Date.parse(r.date)) ||
+    new Date(r.date).toISOString().slice(0, 10) !== r.date ||
+    Date.parse(r.date) > Date.now() ||
+    r.date < p.death.date
+  )
+    return false;
+  const latestBirth = p.birth.date;
+  const majority = String(Number(latestBirth.slice(0, 4)) + 18) + latestBirth.slice(4);
+  const earliestDeath = p.death.date.length === 4 ? p.death.date + '-01-01' : p.death.date;
+  if (earliestDeath < majority) return false;
+  if (
+    r.conflicts.some((c) => !['Birth clock', 'Death day', 'Death time'].includes(c)) ||
+    (r.conflicts.length && !p.note.trim())
+  )
+    return false;
+  if (r.conflicts.includes('Death day') && p.death.date.length !== 4) return false;
+  if (r.conflicts.includes('Death time') && p.death.time !== null) return false;
+  if (
+    (r.clock === 'Unresolved') !== r.conflicts.includes('Birth clock') ||
+    (r.clock === 'Unresolved' && p.status !== 'New')
+  )
+    return false;
+  if (
+    r.alternativeTimes?.length &&
+    (r.clock !== 'Unresolved' ||
+      !r.alternativeTimes.every(
+        (t) => p.birth.sources.includes(t.source) && /^([01]\d|2[0-3]):[0-5]\d$/.test(t.time),
+      ))
+  )
+    return false;
+  return p.status !== 'Verified' || (!r.conflicts.length && Boolean(r.independentCheck?.trim()));
+}
+
 function publishers(urls: string[]) {
   return new Set(urls.map((url) => new URL(url).hostname.replace(/^www\./, ''))).size;
 }
 export function checkPerson(p: Person) {
   const { birth: b, death: d } = p;
   if (
-    !p.id ||
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.id) ||
+    !validReview(p) ||
     !p.name ||
     !p.fields?.length ||
     !Array.isArray(p.aliases) ||
@@ -137,13 +196,39 @@ export function parseCatalogue(value: unknown): Catalogue {
     c?.schema !== 'planets.public.v1' ||
     !Number.isInteger(c.revision) ||
     !Array.isArray(c.records) ||
+    c.calendar !== 'Gregorian' ||
+    !c.policies ||
+    !Array.isArray(c.retiredIds) ||
+    c.license !== 'CC BY-SA 4.0' ||
+    c.licenseUrl !== 'https://creativecommons.org/licenses/by-sa/4.0/' ||
     !c.credit ||
     !c.license ||
     !c.grades ||
     !c.reviews
   )
     throw Error('Unrecognized catalogue');
+  const retired = new Set(c.retiredIds);
+  const identities = new Map<string, string>();
   for (const p of c.records) {
+    if (retired.has(p.id)) throw Error('Retired public ID: ' + p.id);
+    for (const url of [...p.birth.sources, ...p.death.sources]) {
+      const link = new URL(url);
+      const policy = c.policies[link.hostname];
+      if (
+        link.protocol !== 'https:' ||
+        link.username ||
+        link.password ||
+        !policy?.publisher?.trim() ||
+        !['CC BY-SA 4.0', 'Open Licence 2.0', 'OGL 3.0', 'Factual reference only'].includes(policy.basis)
+      )
+        throw Error('Missing publication basis: ' + p.id);
+    }
+    for (const label of [p.name, ...p.aliases]) {
+      const identity = [normalize(label), p.birth.date, p.birth.country, normalize(p.birth.city)].join('|');
+      const previous = identities.get(identity);
+      if (previous && previous !== p.id) throw Error('Possible duplicate: ' + previous + ' and ' + p.id);
+      identities.set(identity, p.id);
+    }
     if (ids.has(p.id) || !checkPerson(p)) throw Error('Duplicate or inconsistent record: ' + p.id);
     ids.add(p.id);
   }

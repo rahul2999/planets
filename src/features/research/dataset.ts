@@ -61,6 +61,8 @@ export function dataset(c: Catalogue, records = c.records, divisions: Division[]
     grades: c.grades,
     reviews: c.reviews,
     profile: {
+      model: 'Planets 0.1 · Astronomy Engine 2.1.19',
+      calendar: c.calendar,
       zodiac: defaults.zodiac,
       nodes: 'Mean',
       houses: 'Whole sign',

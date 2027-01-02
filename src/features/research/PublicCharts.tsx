@@ -172,7 +172,7 @@ export function Evidence({ person: p }: { person: Person }) {
           <strong>Birth</strong> · {b.date} {b.time} · {b.precision} · {b.city}, {b.country}
           <br />
           {b.zone} · {b.lat}°, {b.lon}°<br />
-          {b.utc} · {b.evidence}
+          {p.review.clock === 'Civil' ? b.utc : 'UTC unconfirmed'} · {b.evidence}
         </p>
         <div>{sources(b.sources)}</div>
         <p>
@@ -186,6 +186,15 @@ export function Evidence({ person: p }: { person: Person }) {
         )}
         <div>{sources(d.sources)}</div>
         {p.note && <p>{p.note}</p>}
+        <p>
+          {p.review.kind} · {p.review.date} ·{' '}
+          {p.review.clock === 'Civil' ? 'Civil time' : 'Clock under review'}
+        </p>
+        {p.review.alternativeTimes?.map((t) => (
+          <p key={t.time + t.source}>
+            Other reported time · {t.time} {sources([t.source])}
+          </p>
+        ))}
         <small>Public ID · {p.id}</small>
       </details>
     </>
