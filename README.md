@@ -181,6 +181,6 @@ Build before running the browser suite. The [test guide](tests/README.md) covers
 
 See [Contributing](CONTRIBUTING.md) for the pull request process. Use synthetic records for examples and bug reports.
 
-## License
+## Copyright and data licences
 
-Planets code is available under the [MIT License](LICENSE) © 2026 Rahul Verma. The [public chart collection](public/research/public-charts.json) and its placement exports are separately licensed under CC BY-SA 4.0. Retain the included attribution and licence when sharing. The [city dataset](CITY_DATA.txt) is attributed to GeoNames contributors under CC BY 4.0. The published site includes third-party notices in `LICENSE.txt`.
+The hosted app is free to use. © 2026–2027 Rahul Verma. All rights reserved. The current Planets source code is published without a reuse licence. See the [copyright notice](COPYRIGHT.txt). The [public chart collection](public/research/public-charts.json) and its placement exports are separately licensed under CC BY-SA 4.0. Retain the included attribution and licence when sharing. The [city dataset](CITY_DATA.txt) is attributed to GeoNames contributors under CC BY 4.0. The published site includes third-party notices in `LICENSE.txt`.

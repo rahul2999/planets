@@ -12,6 +12,14 @@ test('the static bundle contains only local app assets and licenses', async () =
   if (!('output' in result)) throw new Error('Expected a single build');
   const files = result.output.map((file) => file.fileName);
   assert.ok(files.includes('index.html') && files.includes('LICENSE.txt'));
+  const notice = result.output.find((file) => file.fileName === 'LICENSE.txt');
+  assert.ok(notice?.type === 'asset');
+  const [rights, credits] = String(notice.source).split('Third-party notices');
+  assert.match(rights, /All rights reserved/);
+  assert.doesNotMatch(rights, /Permission is hereby granted/i);
+  assert.match(credits, /MIT License/);
+  assert.match(credits, /GeoNames/);
+  assert.match(rights, /CC BY-SA 4\.0/);
   for (const file of result.output) {
     assert.match(file.fileName, /^(index\.html|LICENSE\.txt|assets\/[\w-]+\.(css|js|svg|png))$/);
     if (file.type === 'asset' && file.fileName === 'index.html') {

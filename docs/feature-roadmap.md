@@ -2,7 +2,7 @@
 
 **First release · 0.1 · In development**
 
-Planets is a free, MIT-licensed Vedic astrology website. Someone opening their first Kundli on a phone should be able to generate and understand a chart in a few steps. An experienced astrologer should be able to inspect the same chart down to individual calculations, compare divisions and save a preferred layout.
+Planets is a free Vedic astrology website. Someone opening their first Kundli on a phone should be able to generate and understand a chart in a few steps. An experienced astrologer should be able to inspect the same chart down to individual calculations, compare divisions and save a preferred layout.
 
 **0.1 is one release.** All the first-release features below ship together, including compatibility, Shadbala and Ashtakavarga. The work can land in small pull requests. Later releases will refine the experience and add specialist features as needed.
 

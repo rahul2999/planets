@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Planets remains free to use on the web. The current source code has no reuse licence.
+- Find copyright and third-party notices in the chart guide.
+
+## Public charts
+
 - Search Public charts by name, occupation, birthplace or year.
 - Check the birth evidence and review status before opening or comparing a chart.
 - Download public placements or just the matches to explore patterns in ChatGPT.

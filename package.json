@@ -2,7 +2,7 @@
   "name": "planets",
   "version": "0.1.0-dev",
   "private": true,
-  "license": "MIT",
+  "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": ">=22.12"

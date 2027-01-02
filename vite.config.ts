@@ -69,7 +69,7 @@ export default defineConfig({
         this.emitFile({
           type: 'asset',
           fileName: 'LICENSE.txt',
-          source: [readFileSync('LICENSE', 'utf8'), ...notices].join('\n\n'),
+          source: [readFileSync('COPYRIGHT.txt', 'utf8'), 'Third-party notices', ...notices].join('\n\n'),
         });
       },
     },
