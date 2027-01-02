@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Check when a public chart was reviewed and see where its birth time came from.
+- Explore two more historical records. One still needs its local clock confirmed.
+
+## Code rights
+
 - Planets remains free to use on the web. The current source code has no reuse licence.
 - Find copyright and third-party notices in the chart guide.
 
