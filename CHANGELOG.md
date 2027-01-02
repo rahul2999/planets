@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Search Public charts by name, occupation, birthplace or year.
+- Check the birth evidence and review status before opening or comparing a chart.
+- Download public placements or just the matches to explore patterns in ChatGPT.
+
+## Research and comparison
+
 - Find your saved and practice charts in the new Research tab.
 - Pick a pair on Home, compare it in Charts and return to your single reading.
 - Change one person without losing the other.

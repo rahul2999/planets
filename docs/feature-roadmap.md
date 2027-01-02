@@ -10,9 +10,9 @@ The prototype calculates charts from birth inputs. Sky snapshot calculates a cha
 
 The 0.1 feature groups are available in the prototype. Filled circles mark available features. See the [advanced feature inventory](#advanced-feature-inventory) for partial and open items. Release verification remains open, including independent checks of complete Shadbala examples, physical phone and screen reader tests, and performance measurements on a mid-range phone. The acceptance table below describes the release criteria.
 
-The current navigation keeps Home, Charts, Compare, Saved and Changelog. The daily Panchang opens from Home. After calculating a chart, use Analysis for strengths and rules, Compare for matching, and Reports for print previews. CI stays off and Pages publication is manual.
+The current navigation keeps Home, Charts, Research, Saved and Changelog. The daily Panchang opens from Home. After calculating a chart, use Analysis for strengths and rules, the pair view in Charts for matching, and Reports for print previews. CI stays off and Pages publication is manual.
 
-**[Research roadmap](research-roadmap.md)** · Home opens pairs in Charts. Research searches saved and practice charts. Next steps cover public figures, placement matches and group studies.
+**[Research roadmap](research-roadmap.md)** · Home opens pairs in Charts. Research searches Public charts, My charts and Practice. Public chart evidence and placement exports support analysis in ChatGPT. Next steps cover wider coverage, combined placement matches and group studies.
 
 - [ ] **AI access across Planets.** Extend stable semantic controls, documented JSON schemas, machine-readable settings and reproducible exports to each tool. Make public information discoverable to automated readers. Keep access to private charts and any changes to saved data under explicit user control.
 

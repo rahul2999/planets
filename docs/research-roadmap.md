@@ -1,6 +1,6 @@
 # Research tab roadmap
 
-**In progress** · Phase 1 is live. Each phase can span several small pull requests within the same release.
+**In progress** · Phase 1 and the first Public charts collection are live. Each phase can span several small pull requests within the same release.
 
 [Main roadmap](feature-roadmap.md) · [Current comparison and research behaviour](design.md#comparison-overlay-and-research) · [Privacy](../SECURITY.md)
 
@@ -30,9 +30,9 @@ Keep Planets free, mobile-first and browser-based on GitHub Pages. Use local cal
 
 | Place | Behaviour |
 | --- | --- |
-| Home | Keep one **Compare charts** widget. Pick A and B from Saved, enter details or later search the public catalogue. Offer the open chart as a quick choice. **Compare charts** opens Charts in pair mode. |
+| Home | Keep one **Compare charts** widget. Pick A and B from Saved, enter details or search Public charts. Offer the open chart as a quick choice. **Compare charts** opens Charts in pair mode. |
 | Charts | Show either the current reading or the pair. **Back to single chart** restores the reading and its tab. **Change pair** returns to the populated Home widget. |
-| Research | Replace the Compare navigation item. Start with **People**, **Find matches** and **Patterns** as those features ship. Open a result in Charts and return to the same search. |
+| Research | Replace the Compare navigation item. Choose **Public charts**, **My charts** or **Practice** and apply placement filters. Open a result in Charts and return to the same search. |
 | Saved | Keep personal library management. The existing **Research charts** entry becomes a shortcut to Research with **My charts** selected. |
 | Changelog | Keep the current history. Show catalogue revisions separately inside Research. |
 
@@ -50,13 +50,41 @@ Home is the only place to start a comparison. In Research, **Add to pair** fills
 
 **Ready when** A phone user can open a chart, choose a second person on Home, inspect and refresh the pair in Charts, then return to the original reading. Existing Saved and Practice searches still give the same results.
 
+## Public charts today
+
+**Revision 1** contains 25 deceased public figures. The collection leans heavily towards French scientists. Results describe this collection only. Many earlier births fall outside the supported years 1900–2100. Grow coverage with documented records that permit redistribution and retain their source links and required credits.
+
+| Label | Meaning |
+| --- | --- |
+| AA (23) | Civil birth evidence or a contemporary delivery record, including transcriptions |
+| A (2) | A family or household account |
+| ○ New (1) | Searchable evidence only. Resolve the historical clock before using it in calculations. |
+| ◐ Reviewed (24) | Checked birth and death evidence. Read the precision label and any remaining caveats. |
+| ✓ Verified (0) | Reserve for a human review confirming independent evidence for both events and resolution of conflicts. Two links alone are insufficient. |
+
+Grades describe the **Planets** assessment of birth evidence. They do not certify clock precision or reproduce another catalogue’s ratings. The app labels rounded times and calculates at the reported time. A house, Pada or divisional sign can change with a small shift. Repeat a study using only recorded times.
+
+Death details must belong to the same person. Match names, aliases, birth date and birthplace before using a civil entry. Keep the year if the day conflicts. A death time needs two distinct publishers supporting the same person, local date, time and zone. Distinguish death from discovery, pronouncement and announcement. In this revision, 22 people have a full death date, three have a year only, 23 have a place and one has a published clock time. Missing times remain null.
+
+### Using the public files with ChatGPT
+
+Open **Research → Public charts → Analyse with ChatGPT**. Upload the placements file for all eligible people, or choose **Export matches** for just the people who matched. The app never sends charts to a model. Public exports exclude saved charts, practice records, pair choices and search text.
+
+| File | Contents |
+| --- | --- |
+| [public-charts.json](../public/research/public-charts.json) | `planets.public.v1` with names, aliases, fields, birth claims, clock precision, local and UTC values, city centres, evidence, death details, notes and review status |
+| `research/placements.json` | `planets.placements.v1` generated on build with D1 and D9 positions for 24 people. Each division has 12 bodies and Lagna. Includes sign, longitude, whole-sign house, Nakshatra, Pada, star lord, D1 motion and both D1 Karaka schemes. |
+| `planets-public-matches.json` | Same placement format, plus the selected division, filter criteria excluding free text, eligible count and matched count. Includes matches beyond the first screen. |
+
+Join records by `id` within the same `revision`. The fixed profile uses Lahiri and mean nodes. Count people once per condition. For example, ask for the distribution of D1 Moon Nakshatras, the denominator, how many records have approximate times and whether excluding them changes the result. Avoid inferring causation or estimating population frequencies.
+
 ## Phase 2. Establish the public catalogue rules
 
 **Goal** Agree on the evidence needed for one person before importing many.
 
-- [ ] Start with a proposed pilot of 25 well-documented historical figures across arts, sport, science and public life, spanning different places and generations. Prefer deceased adults for the pilot. Include examples with uncertain times so the limits are visible.
+- [x] Start with a pilot of 25 well-documented historical figures across arts, sport, science and public life, spanning different places and generations. Prefer deceased adults for the pilot. Include examples with uncertain times so the limits are visible.
 - [ ] Prioritise birth records made public for reuse, first-person accounts and traceable biographies. Treat unsourced celebrity charts as leads only. Verify each claim, record permission to redistribute and retain required attribution. Check that any licence conditions fit a downloadable static dataset.
-- [ ] Keep the MIT code licence separate from data permissions. Resolve the repository’s restrictions on publishing personal birth records and source references before including real records. Use fictional fixtures in tests and screenshots. Do not copy chart images, biographies or bulk lists.
+- [x] Keep the MIT code licence separate from data permissions. Resolve the repository’s restrictions on publishing personal birth records and source references before including real records. Use fictional fixtures in tests and screenshots. Do not copy chart images, biographies or bulk lists.
 - [ ] Define a separate review path for living public figures, including publication scope, evidence of permission and a correction or removal process. Exclude minors, private contacts, home addresses, private notes and speculative personal claims.
 
 | Record | Minimum information |
@@ -76,9 +104,11 @@ One person can have several claims. Keep conflicting times separate and never av
 
 - [ ] Build a repeatable import and review process. Validate dates, calendar conversions, city coordinates, historical time zones, daylight-saving gaps and repeated hours. Flag unsupported dates outside the current 1900–2100 range. Keep the original claim alongside every correction.
 - [ ] Publish reviewed records as versioned static files with counts and checksums. Load a small name and alias index on demand. Fetch groups of records from the same site and use a browser worker for indexing. Keep personal queries, names typed into search and birth details out of requests and URLs.
-- [ ] Start Research with **Public figures**, **My charts** and **Practice** as separate sources. Search public names and aliases with spelling and accent tolerance. Filter by field, era, region, evidence and time precision. Show enough context to distinguish namesakes.
+- [x] Start Research with **Public charts**, **My charts** and **Practice**. Search names, aliases, occupations, birth locations and years with accent tolerance. Filter by birth evidence and review status.
+- [ ] Extend search to spelling variants, era ranges and time precision.
 - [ ] On a result, show the name, field, time quality, Moon star if known and the reason it matched. Open an evidence panel or a read-only chart. **Save a copy** creates an independent local record. Catalogue updates never overwrite it.
-- [ ] Allow public records in the Home picker. A comparison or full timed chart requires a confirmed place and one resolved birth instant. Offer the existing limited reading for an unknown time or range and explain which features are unavailable.
+- [x] Allow public records in the Home picker. A comparison or full timed chart requires a confirmed place and one resolved birth instant.
+- [ ] Offer the existing limited reading for an unknown time or range and explain which features are unavailable.
 
 ### How uncertain times affect results
 
